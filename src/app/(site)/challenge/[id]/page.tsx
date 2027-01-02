@@ -56,7 +56,7 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
         <Avatar name={challenge.creator_name} url={challenge.creator_avatar} size={48} />
         <div className="min-w-0">
           <Eyebrow className="text-brand-400">{mine ? "Your challenge" : "Beat my lineup"}</Eyebrow>
-          <h1 className="text-xl text-white">
+          <h1 className="text-xl text-ink">
             {mine ? (
               "Can they beat your five?"
             ) : (
@@ -65,7 +65,7 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
               </>
             )}
           </h1>
-          <p className="text-sm text-neutral-400">The same players, the same money. The better result wins.</p>
+          <p className="text-sm text-ink-muted">The same players, the same money. The better result wins.</p>
         </div>
       </header>
 
@@ -97,14 +97,14 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
       {canTake ? (
         <div className="flex flex-col gap-3">
           {!user && (
-            <label className="flex flex-col gap-1 text-sm text-neutral-300">
+            <label className="flex flex-col gap-1 text-sm text-ink-body">
               Your name on the board
               <input
                 value={name}
                 onChange={(ev) => setName(ev.target.value)}
                 maxLength={CHALLENGE_NAME_MAX}
                 placeholder="Guest GM"
-                className="rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2.5 text-base text-white placeholder:text-neutral-600 focus:border-brand-500 focus:outline-none"
+                className="rounded-xl border border-line-strong bg-panel px-3 py-2.5 text-base text-ink placeholder:text-ink-dim focus:border-brand-500 focus:outline-none"
               />
             </label>
           )}
@@ -118,12 +118,12 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
       ) : mine ? (
         <ShareAgain id={params.id} />
       ) : (
-        <p className="text-center text-sm text-neutral-400">
+        <p className="text-center text-sm text-ink-muted">
           You&apos;re on the board. Your first try is the one that counts.
         </p>
       )}
 
-      <Link href="/" className="text-center text-sm font-semibold text-neutral-500 transition hover:text-brand-400">
+      <Link href="/" className="text-center text-sm font-semibold text-ink-faint transition hover:text-brand-400">
         Play Courtside GM <Icon name="arrow_forward" />
       </Link>
     </main>

@@ -196,7 +196,7 @@ export default function GroupGauntletLegacy({
                     : `${tier.name} round cleared`
                   : "Your run is over"}
               </p>
-              <p className="mt-1 text-sm text-neutral-300">
+              <p className="mt-1 text-sm text-ink-body">
                 {won && round < GAUNTLET_ROUNDS
                   ? `Next: Round ${round + 1} · ${tierOf(round + 1).name} CPU`
                   : `${roundsCleared(entry ?? { log: [] })} of ${GAUNTLET_ROUNDS} rounds cleared · standings update as everyone finishes`}
@@ -238,15 +238,15 @@ export default function GroupGauntletLegacy({
 function RoundBanner({ round, category }: { round: number; category: string }) {
   const tier = tierOf(round);
   return (
-    <div className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-3">
+    <div className="rounded-xl border border-line bg-panel/40 px-4 py-3">
       <div className="mb-2 flex items-center justify-between gap-2">
         <span className="text-sm font-bold" style={{ color: tier.color }}>
           <EmojiIcon emoji={tier.emoji} /> Round {round} of {GAUNTLET_ROUNDS} · {tier.name}
         </span>
-        <PoolLabel id={category} className="text-xs text-neutral-500" />
+        <PoolLabel id={category} className="text-xs text-ink-faint" />
       </div>
       <Pips cleared={round - 1} current={round} />
-      <p className="mt-1.5 text-center text-2xs text-neutral-500">
+      <p className="mt-1.5 text-center text-2xs text-ink-faint">
         Same pool and same {DIFFICULTY_LABELS[tier.difficulty] ?? tier.name} CPU for everyone in the group
       </p>
     </div>
@@ -259,7 +259,7 @@ function Pips({ cleared, current }: { cleared: number; current: number }) {
       {Array.from({ length: GAUNTLET_ROUNDS }, (_, i) => (
         <div
           key={i}
-          className={`h-1.5 flex-1 rounded-full ${i + 1 === current ? "bg-lime-400" : i < cleared ? "bg-green-500/60" : "bg-neutral-800"}`}
+          className={`h-1.5 flex-1 rounded-full ${i + 1 === current ? "bg-lime-400" : i < cleared ? "bg-green-500/60" : "bg-panel-raised"}`}
         />
       ))}
     </div>
@@ -316,18 +316,18 @@ function Hub({
           </Eyebrow>
           {done ? (
             <div className="mx-auto mt-3 max-w-md rounded-2xl border-2 border-lime-400/60 bg-lime-400/10 px-6 py-5">
-              <Eyebrow className="text-neutral-400">Last one standing</Eyebrow>
+              <Eyebrow className="text-ink-muted">Last one standing</Eyebrow>
               <p className="mt-1 text-3xl font-title font-extrabold text-lime-300">
                 {winner?.userId === userId ? "You!" : winner?.name}
               </p>
-              <p className="mt-1 text-sm text-neutral-400">
+              <p className="mt-1 text-sm text-ink-muted">
                 {winner && `${roundsCleared(winner)} of ${GAUNTLET_ROUNDS} rounds`}
                 {mine && winner?.userId !== userId && ` · you finished ${ordinal(mine.place)}`}
               </p>
               {myRating && <RatingLine label="Gauntlet rating" change={myRating.change} after={myRating.after} />}
             </div>
           ) : (
-            <Title size="message" className="mt-1 text-white">
+            <Title size="message" className="mt-1 text-ink">
               {next !== null
                 ? `Round ${next}: ${tierOf(next).name} CPU`
                 : me
@@ -359,7 +359,7 @@ function Hub({
             >
               {busy ? "Loading…" : me.inRound === next ? `Resume round ${next}` : `Play round ${next}`}
             </button>
-            <p className="text-center text-2xs text-neutral-500">
+            <p className="text-center text-2xs text-ink-faint">
               <PoolLabel id={g.rounds[next - 1].category} /> · one shot per round · out at your first series lost
             </p>
           </div>
@@ -371,7 +371,7 @@ function Hub({
             Standings
           </Eyebrow>
           <ol className="flex flex-col gap-1.5">
-            <li className="flex items-center gap-2 px-3 text-4xs font-bold uppercase tracking-wider text-neutral-600">
+            <li className="flex items-center gap-2 px-3 text-4xs font-bold uppercase tracking-wider text-ink-dim">
               <span className="w-8 shrink-0">Place</span>
               <span className="flex-1">GM</span>
               <span className="shrink-0">Run</span>
@@ -382,19 +382,19 @@ function Hub({
               return (
                 <li
                   key={s.userId}
-                  className={`rounded-xl border px-3 py-2.5 ${s.userId === userId ? "border-red-500/50 bg-red-500/5" : "border-neutral-800 bg-neutral-900/40"}`}
+                  className={`rounded-xl border px-3 py-2.5 ${s.userId === userId ? "border-red-500/50 bg-red-500/5" : "border-line bg-panel/40"}`}
                 >
                   <div className="flex items-center gap-2">
-                    <span className="w-8 shrink-0 font-num text-xs font-bold text-neutral-500">{ordinal(s.place)}</span>
-                    <span className="min-w-0 flex-1 truncate text-sm font-semibold text-white">
+                    <span className="w-8 shrink-0 font-num text-xs font-bold text-ink-faint">{ordinal(s.place)}</span>
+                    <span className="min-w-0 flex-1 truncate text-sm font-semibold text-ink">
                       {s.userId === userId ? "You" : s.name}
                       {s.cpu && (
-                        <Eyebrow as="span" size="xs" className="ml-1.5 text-neutral-500">
+                        <Eyebrow as="span" size="xs" className="ml-1.5 text-ink-faint">
                           cpu
                         </Eyebrow>
                       )}
                     </span>
-                    <span className="shrink-0 text-2xs text-neutral-400">{statusLine(s)}</span>
+                    <span className="shrink-0 text-2xs text-ink-muted">{statusLine(s)}</span>
                     {done && (
                       <span
                         className={`w-10 shrink-0 text-right font-num text-2xs font-bold ${delta === null ? "" : delta >= 0 ? "text-emerald-400" : "text-red-400"}`}
@@ -428,7 +428,7 @@ function Hub({
                                 : "bg-red-500/20 text-red-300"
                               : live
                                 ? "animate-pulse bg-brand-500/20 text-brand-300"
-                                : "bg-neutral-800/60 text-neutral-700"
+                                : "bg-panel-raised/60 text-ink-off"
                           } ${open ? "ring-1 ring-transparent hover:ring-neutral-500" : ""} ${
                             detail?.userId === s.userId && detail.round === round ? "ring-neutral-300" : ""
                           }`}
@@ -445,7 +445,7 @@ function Hub({
               );
             })}
           </ol>
-          <p className="mt-2 text-center text-2xs leading-relaxed text-neutral-600">
+          <p className="mt-2 text-center text-2xs leading-relaxed text-ink-dim">
             More rounds cleared ranks higher. Out in the same round: more games won in that series, then the bigger team
             edge over the CPU. Tap a round you&rsquo;ve played to see anyone&rsquo;s team in it.
             {done ? "" : " Ratings move only between the people here, by where you finish."}
@@ -487,13 +487,13 @@ function RoundDetail({ matchId, userId, round }: { matchId: string; userId: stri
   }, [matchId, userId, round]);
 
   if (error) return <p className="mt-2 text-center text-xs text-red-400">{error}</p>;
-  if (!data) return <p className="mt-2 text-center text-xs text-neutral-500">Loading round {round}…</p>;
+  if (!data) return <p className="mt-2 text-center text-xs text-ink-faint">Loading round {round}…</p>;
   const { draft, series } = data;
   const tier = tierOf(round);
   const side = (label: string, roster: DraftState["userRoster"], strength: number) => (
     <div className="min-w-0">
-      <Eyebrow size="sm" className="mb-1 truncate text-neutral-400">
-        {label} <span className="text-neutral-600">· {strength.toFixed(1)}</span>
+      <Eyebrow size="sm" className="mb-1 truncate text-ink-muted">
+        {label} <span className="text-ink-dim">· {strength.toFixed(1)}</span>
       </Eyebrow>
       <div className="flex flex-col gap-1">
         {roster.map((e, i) =>
@@ -503,8 +503,8 @@ function RoundDetail({ matchId, userId, round }: { matchId: string; userId: stri
     </div>
   );
   return (
-    <div className="mt-3 flex flex-col gap-3 border-t border-neutral-800 pt-3">
-      <p className="text-center text-xs text-neutral-400">
+    <div className="mt-3 flex flex-col gap-3 border-t border-line pt-3">
+      <p className="text-center text-xs text-ink-muted">
         Round {round} · {poolName(draft.category)} · vs {tier.name} CPU ·{" "}
         <span className={series.winner === "user" ? "font-bold text-green-400" : "font-bold text-red-400"}>
           {series.userWins}-{series.cpuWins}
@@ -514,7 +514,7 @@ function RoundDetail({ matchId, userId, round }: { matchId: string; userId: stri
         {side("Team", draft.userRoster, gauntletStrength(draft.userRoster, draft.category))}
         {side(`${tier.name} CPU`, draft.cpuRoster, gauntletStrength(draft.cpuRoster, draft.category))}
       </div>
-      <p className="text-center font-num text-3xs text-neutral-500">
+      <p className="text-center font-num text-3xs text-ink-faint">
         {series.games.map((gm) => `${gm.userScore}-${gm.cpuScore}`).join(" · ")}
       </p>
     </div>

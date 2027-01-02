@@ -20,8 +20,8 @@ function Items({ items }: { items: NoteItem[] }) {
   return (
     <ul className="flex flex-col gap-2.5">
       {items.map(([title, detail]) => (
-        <li key={title} className="text-sm leading-relaxed text-neutral-400">
-          <span className="font-semibold text-neutral-100">{title}.</span> {detail}
+        <li key={title} className="text-sm leading-relaxed text-ink-muted">
+          <span className="font-semibold text-ink-bright">{title}.</span> {detail}
         </li>
       ))}
     </ul>
@@ -37,16 +37,16 @@ export default function DevNotesPage() {
           <Eyebrow size="xs" className="text-brand-400">
             Dev Notes
           </Eyebrow>
-          <Title className="mt-1 text-white" style={{ textWrap: "balance" }}>
+          <Title className="mt-1 text-ink" style={{ textWrap: "balance" }}>
             What&apos;s new in Courtside GM
           </Title>
-          <p className="mt-2 text-sm text-neutral-500">Every week&apos;s updates, in one place.</p>
+          <p className="mt-2 text-sm text-ink-faint">Every week&apos;s updates, in one place.</p>
         </header>
 
         {DEV_NOTES.map((note, i) => (
-          <article key={note.id} className="rounded-2xl border border-neutral-800 bg-neutral-900/40 p-5 sm:p-6">
+          <article key={note.id} className="rounded-2xl border border-line bg-panel/40 p-5 sm:p-6">
             <div className="flex items-center justify-between gap-3">
-              <p className="font-num text-xs font-semibold text-neutral-500">{note.range}</p>
+              <p className="font-num text-xs font-semibold text-ink-faint">{note.range}</p>
               {i === 0 && (
                 <Eyebrow
                   as="span"
@@ -57,7 +57,7 @@ export default function DevNotesPage() {
                 </Eyebrow>
               )}
             </div>
-            <h2 className="mt-2 text-lg font-bold leading-snug text-white" style={{ textWrap: "balance" }}>
+            <h2 className="mt-2 text-lg font-bold leading-snug text-ink" style={{ textWrap: "balance" }}>
               {note.headline}
             </h2>
 

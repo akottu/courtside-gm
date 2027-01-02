@@ -8,7 +8,7 @@ import { modeRules } from "@/domain/modes/modeRules";
 import { modeInfo } from "@/components/home/modeInfo";
 
 const pill =
-  "inline-flex min-h-9 items-center gap-1.5 rounded-full border border-neutral-800 px-3 text-xs font-semibold text-neutral-400 transition hover:border-neutral-600 hover:text-white";
+  "inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line px-3 text-xs font-semibold text-ink-muted transition hover:border-line-bold hover:text-ink";
 
 /**
  * The two small buttons every game screen has, in the same spot (top right

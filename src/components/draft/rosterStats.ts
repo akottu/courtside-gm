@@ -26,21 +26,21 @@ export function rosterTabStats({
     figure === null
       ? []
       : figure
-        ? [{ label: figure[1], value: figure[0], valueClass: "font-num font-bold text-neutral-100" }]
+        ? [{ label: figure[1], value: figure[0], valueClass: "font-num font-bold text-ink-bright" }]
         : [
             {
               label: "Left",
               value: `$${money}`,
-              valueClass: `font-money font-bold ${mine ? "text-brand-400" : "text-neutral-100"}`,
+              valueClass: `font-money font-bold ${mine ? "text-brand-400" : "text-ink-bright"}`,
             },
           ];
   return [
     ...first,
-    { label: "Spots", value: `${filled}/${spots}`, valueClass: "font-num font-bold text-neutral-100" },
+    { label: "Spots", value: `${filled}/${spots}`, valueClass: "font-num font-bold text-ink-bright" },
     {
       label: "Power",
       value: power === null ? "–" : power.toFixed(1),
-      valueClass: "font-power font-bold text-neutral-100",
+      valueClass: "font-power font-bold text-ink-bright",
     },
   ];
 }

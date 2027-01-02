@@ -22,7 +22,7 @@ export default function LockerRoomPanel({
   if (!up) return null;
   return (
     <section aria-labelledby="locker-h" className="flex w-full flex-col gap-1.5">
-      <Eyebrow as="h2" size="sm" className="text-neutral-400" id="locker-h">
+      <Eyebrow as="h2" size="sm" className="text-ink-muted" id="locker-h">
         Locker room
       </Eyebrow>
       <div className="flex flex-col gap-1 rounded-lg border border-amber-400/40 bg-amber-400/5 px-3 py-2 text-xs">
@@ -39,17 +39,17 @@ function Gain({ who, roster, player, category }: { who: string; roster: Roster; 
   const name = surname(player.name);
   if (added.length === 0)
     return (
-      <p className="text-neutral-400">
+      <p className="text-ink-muted">
         {who === "you" ? "You" : who} + {name}: no bonus
       </p>
     );
   return (
-    <p className="text-neutral-200">
+    <p className="text-ink-soft">
       {who === "you" ? "You" : who} + {name}:{" "}
       <span className={`font-num font-bold ${change >= 0 ? "text-emerald-400" : "text-red-400"}`}>
         {signed(change)}
       </span>{" "}
-      <span className="text-neutral-400">({added.map((b) => b.label).join(" · ")})</span>
+      <span className="text-ink-muted">({added.map((b) => b.label).join(" · ")})</span>
     </p>
   );
 }

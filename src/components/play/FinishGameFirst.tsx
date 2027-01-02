@@ -33,11 +33,11 @@ export default function FinishGameFirst({
   const name = gameName(game);
   return (
     <Modal labelledBy={id} onClose={busy ? () => {} : onClose}>
-      <div className="flex flex-col gap-4 rounded-2xl border border-neutral-800 bg-neutral-950 p-5 text-center shadow-2xl">
-        <h2 id={id} className="text-lg font-extrabold text-white">
+      <div className="flex flex-col gap-4 rounded-2xl border border-line bg-panel-deep p-5 text-center shadow-2xl">
+        <h2 id={id} className="text-lg font-extrabold text-ink">
           {confirming ? `Resign your ${name} game?` : "Finish your game first"}
         </h2>
-        <p className="text-sm text-neutral-400">
+        <p className="text-sm text-ink-muted">
           {confirming
             ? "It counts as a loss on your rating against that CPU, and it pays no coins."
             : game.solo
@@ -50,7 +50,7 @@ export default function FinishGameFirst({
               type="button"
               onClick={() => setConfirming(false)}
               disabled={busy}
-              className="min-h-11 rounded-xl border border-neutral-700 bg-neutral-900 text-sm font-bold text-neutral-200 transition hover:bg-neutral-800 disabled:opacity-50"
+              className="min-h-11 rounded-xl border border-line-strong bg-panel text-sm font-bold text-ink-soft transition hover:bg-panel-raised disabled:opacity-50"
             >
               Back
             </button>
@@ -61,7 +61,7 @@ export default function FinishGameFirst({
                 setBusy(true);
                 void onResign().finally(() => setBusy(false));
               }}
-              className="min-h-11 rounded-xl bg-red-500 text-sm font-bold text-white transition hover:bg-red-400 disabled:opacity-60"
+              className="min-h-11 rounded-xl bg-red-500 text-sm font-bold text-ink transition hover:bg-red-400 disabled:opacity-60"
             >
               {busy ? "Resigning…" : "Resign"}
             </button>
@@ -79,7 +79,7 @@ export default function FinishGameFirst({
               <button
                 type="button"
                 onClick={() => setConfirming(true)}
-                className="min-h-11 rounded-xl border border-neutral-700 bg-neutral-900 text-sm font-bold text-neutral-200 transition hover:border-red-500/40 hover:text-red-300"
+                className="min-h-11 rounded-xl border border-line-strong bg-panel text-sm font-bold text-ink-soft transition hover:border-red-500/40 hover:text-red-300"
               >
                 <Icon name="flag" /> Resign it
               </button>
@@ -87,7 +87,7 @@ export default function FinishGameFirst({
             <button
               type="button"
               onClick={onClose}
-              className="min-h-10 text-sm font-semibold text-neutral-400 hover:text-neutral-200"
+              className="min-h-10 text-sm font-semibold text-ink-muted hover:text-ink-soft"
             >
               {closeLabel}
             </button>

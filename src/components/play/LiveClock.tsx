@@ -60,7 +60,7 @@ export default function LiveClock({
 
   return (
     <div className="flex flex-col items-center">
-      <Eyebrow as="span" size="sm" className="text-neutral-500">
+      <Eyebrow as="span" size="sm" className="text-ink-faint">
         {label}
       </Eyebrow>
       <span

@@ -218,8 +218,8 @@ export default function NewGame() {
           }`}
         >
           <Step n={3} title="Settings">
-            <div className="flex flex-col gap-3 rounded-2xl border border-neutral-800 bg-surface p-4">
-              <p className="flex items-center gap-2 text-lg font-extrabold text-white">
+            <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
+              <p className="flex items-center gap-2 text-lg font-extrabold text-ink">
                 <EmojiIcon emoji={mode.emoji} style={{ color: mode.color }} />
                 {mode.name}
               </p>
@@ -242,11 +242,11 @@ export default function NewGame() {
                   )}
                   {opponent === "friend" && user && <FriendSettings setup={friend} meId={user.id} />}
                   {versusCpu && <CpuLevelSlider level={level} onChange={setLevel} ratings={cpuRatings} />}
-                  <p className="text-sm leading-relaxed text-neutral-300">{note}</p>
+                  <p className="text-sm leading-relaxed text-ink-body">{note}</p>
                   {puzzleDone && (
-                    <p className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-3 py-2 text-sm text-neutral-300">
+                    <p className="rounded-xl border border-line bg-panel/40 px-3 py-2 text-sm text-ink-body">
                       <Icon name="check" className="text-lime-400" /> Done today:{" "}
-                      <span className="font-bold text-white">{puzzleDone}</span>
+                      <span className="font-bold text-ink">{puzzleDone}</span>
                     </p>
                   )}
                   {user && <ModeRatingLine mode={mode} ratings={ratings} tone={tone} />}
@@ -257,17 +257,17 @@ export default function NewGame() {
           </Step>
 
           {opponent === "friend" && (
-            <section className="rounded-2xl border border-neutral-800 bg-surface p-4">
+            <section className="rounded-2xl border border-line bg-surface p-4">
               <JoinByCode />
             </section>
           )}
 
-          <section aria-labelledby="standings-h" className="rounded-2xl border border-neutral-800 bg-surface p-4">
+          <section aria-labelledby="standings-h" className="rounded-2xl border border-line bg-surface p-4">
             <div className="mb-3 flex items-center justify-between gap-3">
-              <h2 id="standings-h" className="text-sm font-extrabold text-white">
+              <h2 id="standings-h" className="text-sm font-extrabold text-ink">
                 Standings
               </h2>
-              <div role="tablist" className="flex rounded-full border border-neutral-800 p-0.5 text-xs font-bold">
+              <div role="tablist" className="flex rounded-full border border-line p-0.5 text-xs font-bold">
                 {(["mode", "all"] as const).map((b) => (
                   <button
                     key={b}
@@ -275,7 +275,7 @@ export default function NewGame() {
                     aria-selected={board === b}
                     onClick={() => setBoard(b)}
                     className={`min-h-8 rounded-full px-3 transition ${
-                      board === b ? "bg-neutral-800 text-white" : "text-neutral-400 hover:text-neutral-200"
+                      board === b ? "bg-panel-raised text-ink" : "text-ink-muted hover:text-ink-soft"
                     }`}
                   >
                     {b === "mode" ? "This mode" : "All modes"}
@@ -289,13 +289,13 @@ export default function NewGame() {
       </div>
 
       <div
-        className="sticky bottom-0 z-10 -mx-4 border-t border-neutral-800 bg-neutral-950/95 px-4 pt-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border"
+        className="sticky bottom-0 z-10 -mx-4 border-t border-line bg-panel-deep/95 px-4 pt-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border"
         // Clear the phone's home bar.
         style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom, 0px))" }}
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="truncate text-[15px] font-bold text-white">{summary}</p>
+            <p className="truncate text-[15px] font-bold text-ink">{summary}</p>
             {(online.error ?? startError) && (
               <p className="text-xs font-semibold text-red-400">{online.error ?? startError}</p>
             )}
@@ -325,7 +325,7 @@ export default function NewGame() {
 function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-3">
-      <Eyebrow as="h2" className="text-neutral-400">
+      <Eyebrow as="h2" className="text-ink-muted">
         {n} · {title}
       </Eyebrow>
       {children}

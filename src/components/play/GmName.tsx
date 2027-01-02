@@ -25,7 +25,7 @@ export default function GmName({ prompt = "You appear as" }: { prompt?: string }
   }
 
   return (
-    <div className="text-center text-sm text-neutral-500">
+    <div className="text-center text-sm text-ink-faint">
       {editing ? (
         <span className="inline-flex items-center gap-2">
           <input
@@ -35,18 +35,18 @@ export default function GmName({ prompt = "You appear as" }: { prompt?: string }
             maxLength={GM_NAME_MAX}
             onChange={(e) => setValue(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && void save()}
-            className="w-40 rounded-lg border border-neutral-700 bg-neutral-950 px-2 py-1 text-sm text-white focus:border-brand-500 focus:outline-none"
+            className="w-40 rounded-lg border border-line-strong bg-panel-deep px-2 py-1 text-sm text-ink focus:border-brand-500 focus:outline-none"
           />
           <button onClick={() => void save()} disabled={saving} className="font-semibold text-brand-400">
             Save
           </button>
-          <button onClick={() => setEditing(false)} className="text-neutral-500">
+          <button onClick={() => setEditing(false)} className="text-ink-faint">
             Cancel
           </button>
         </span>
       ) : (
         <>
-          {prompt} <span className="font-username text-base text-neutral-100">{displayName}</span> &middot;{" "}
+          {prompt} <span className="font-username text-base text-ink-bright">{displayName}</span> &middot;{" "}
           <button
             onClick={() => {
               setValue(displayName ?? "");

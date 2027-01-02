@@ -110,7 +110,7 @@ function DeficitInner() {
       <span className={`font-money font-bold ${userShort ? "font-money text-red-400" : "text-emerald-400"}`}>
         ${userStart}
       </span>{" "}
-      vs the CPU&rsquo;s <span className="font-money font-bold text-neutral-300">${cpuStart}</span> &mdash;{" "}
+      vs the CPU&rsquo;s <span className="font-money font-bold text-ink-body">${cpuStart}</span> &mdash;{" "}
       <span className={`font-bold ${userShort ? "text-red-400" : "text-emerald-400"}`}>
         {userShort ? `$${gap} short` : `$${gap} ahead`}
       </span>

@@ -19,7 +19,7 @@ export default function ModesTab() {
   const { modes, loading, buy } = useModeStatuses();
   if (loading || !modes) {
     return (
-      <p className="py-8 text-center text-sm text-neutral-500">
+      <p className="py-8 text-center text-sm text-ink-faint">
         {loading ? "Loading your modes…" : "Sign in to unlock modes."}
       </p>
     );
@@ -30,10 +30,10 @@ export default function ModesTab() {
   return (
     <section aria-labelledby="modes-h" className="flex w-full flex-col gap-3">
       <div>
-        <Eyebrow as="h2" className="text-neutral-500" id="modes-h">
+        <Eyebrow as="h2" className="text-ink-faint" id="modes-h">
           Modes · {open} of {shown.length} open
         </Eyebrow>
-        <p className="mt-1 text-sm text-neutral-400">
+        <p className="mt-1 text-sm text-ink-muted">
           A mode goes on sale after {MODE_UNLOCK_GAMES} games of the one before it in its group, then it&rsquo;s yours
           for coins. Games against the CPU, online and in groups all count (a Gauntlet counts whole runs). The daily
           puzzles are always open.
@@ -44,7 +44,7 @@ export default function ModesTab() {
         if (inGroup.length === 0) return null;
         return (
           <div key={group.kind} className="flex flex-col gap-2">
-            <h3 className="mt-1 text-sm font-extrabold text-white">{group.name}</h3>
+            <h3 className="mt-1 text-sm font-extrabold text-ink">{group.name}</h3>
             <ul className="flex flex-col gap-2">
               {inGroup.map((c) => {
                 const m = statusOf.get(c.id);
@@ -53,20 +53,18 @@ export default function ModesTab() {
                 return (
                   <li
                     key={c.id}
-                    className={`rounded-xl border px-4 py-3 ${unlocked ? "border-neutral-800 bg-surface" : "border-dashed border-neutral-800 bg-transparent"}`}
+                    className={`rounded-xl border px-4 py-3 ${unlocked ? "border-line bg-surface" : "border-dashed border-line bg-transparent"}`}
                   >
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex min-w-0 items-center gap-2.5">
                         {unlocked ? (
                           <EmojiIcon emoji={c.emoji} className="shrink-0 text-[22px]" style={{ color: c.color }} />
                         ) : (
-                          <Icon name="lock" className="shrink-0 text-[22px] text-neutral-500" />
+                          <Icon name="lock" className="shrink-0 text-[22px] text-ink-faint" />
                         )}
                         <div className="min-w-0">
-                          <p className={`truncate font-bold ${unlocked ? "text-white" : "text-neutral-300"}`}>
-                            {c.name}
-                          </p>
-                          <p className="text-xs text-neutral-500">
+                          <p className={`truncate font-bold ${unlocked ? "text-ink" : "text-ink-body"}`}>{c.name}</p>
+                          <p className="text-xs text-ink-faint">
                             {!m
                               ? "Always open"
                               : m.unlocked
@@ -80,7 +78,7 @@ export default function ModesTab() {
                       {unlocked && (
                         <Link
                           href={href}
-                          className="font-button inline-flex min-h-9 shrink-0 items-center rounded-full border border-neutral-700 px-3.5 text-xs font-semibold text-neutral-200 hover:border-neutral-500"
+                          className="font-button inline-flex min-h-9 shrink-0 items-center rounded-full border border-line-strong px-3.5 text-xs font-semibold text-ink-soft hover:border-line-loud"
                         >
                           Play
                         </Link>

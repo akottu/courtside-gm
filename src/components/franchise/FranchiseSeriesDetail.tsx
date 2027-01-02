@@ -11,9 +11,9 @@ export default function FranchiseSeriesDetail({ result, series }: { result: Mont
   const wins = seriesWins(series);
   const name = (t: typeof a) => t?.name ?? "GM";
   return (
-    <div className="flex flex-col gap-4 rounded-xl border border-neutral-800 bg-surface-sunken p-3.5">
-      <p className="text-sm text-neutral-300">
-        <span className="font-bold text-white">{playoffRoundName(series.round, rounds)}:</span> {name(a)} {wins[0]},{" "}
+    <div className="flex flex-col gap-4 rounded-xl border border-line bg-surface-sunken p-3.5">
+      <p className="text-sm text-ink-body">
+        <span className="font-bold text-ink">{playoffRoundName(series.round, rounds)}:</span> {name(a)} {wins[0]},{" "}
         {name(b)} {wins[1]}
       </p>
 
@@ -22,43 +22,39 @@ export default function FranchiseSeriesDetail({ result, series }: { result: Mont
           {series.games.map((g, i) => (
             <li
               key={i}
-              className="grid grid-cols-[1.75rem_minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 rounded-lg border border-neutral-800 px-3 py-2 text-sm sm:grid-cols-[4.5rem_minmax(0,1fr)_auto_minmax(0,1fr)]"
+              className="grid grid-cols-[1.75rem_minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 rounded-lg border border-line px-3 py-2 text-sm sm:grid-cols-[4.5rem_minmax(0,1fr)_auto_minmax(0,1fr)]"
             >
-              <span className="text-xs font-semibold text-neutral-500">
+              <span className="text-xs font-semibold text-ink-faint">
                 <span className="sm:hidden">G{i + 1}</span>
                 <span className="hidden sm:inline">Game {i + 1}</span>
               </span>
-              <span className={`truncate text-right ${g.a > g.b ? "font-bold text-white" : "text-neutral-400"}`}>
+              <span className={`truncate text-right ${g.a > g.b ? "font-bold text-ink" : "text-ink-muted"}`}>
                 {name(a)}
               </span>
               <span className="whitespace-nowrap text-center font-num">
-                <span
-                  className={`inline-block w-8 text-right ${g.a > g.b ? "font-bold text-white" : "text-neutral-500"}`}
-                >
+                <span className={`inline-block w-8 text-right ${g.a > g.b ? "font-bold text-ink" : "text-ink-faint"}`}>
                   {g.a}
                 </span>
-                <span className="text-neutral-600"> – </span>
-                <span
-                  className={`inline-block w-8 text-left ${g.b > g.a ? "font-bold text-white" : "text-neutral-500"}`}
-                >
+                <span className="text-ink-dim"> – </span>
+                <span className={`inline-block w-8 text-left ${g.b > g.a ? "font-bold text-ink" : "text-ink-faint"}`}>
                   {g.b}
                 </span>
               </span>
-              <span className={`truncate ${g.b > g.a ? "font-bold text-white" : "text-neutral-400"}`}>{name(b)}</span>
+              <span className={`truncate ${g.b > g.a ? "font-bold text-ink" : "text-ink-muted"}`}>{name(b)}</span>
             </li>
           ))}
         </ol>
       ) : (
-        <p className="text-xs text-neutral-500">Game-by-game scores weren&rsquo;t kept for this month.</p>
+        <p className="text-xs text-ink-faint">Game-by-game scores weren&rsquo;t kept for this month.</p>
       )}
 
       <div className="flex flex-col gap-6">
         {[a, b].map((t, i) =>
           t?.roster ? (
             <div key={t.userId} className="flex min-w-0 flex-col gap-2">
-              <p className="font-sans text-sm text-neutral-400">
-                <span className="font-username text-base text-white">{t.name}</span> · #{t.rank} · power{" "}
-                <span className="font-power font-bold text-white">{t.score.toFixed(1)}</span>
+              <p className="font-sans text-sm text-ink-muted">
+                <span className="font-username text-base text-ink">{t.name}</span> · #{t.rank} · power{" "}
+                <span className="font-power font-bold text-ink">{t.score.toFixed(1)}</span>
                 {typeof t.money === "number" && (
                   <>
                     {" "}
@@ -76,7 +72,7 @@ export default function FranchiseSeriesDetail({ result, series }: { result: Mont
               />
             </div>
           ) : (
-            <p key={i} className="text-xs text-neutral-500">
+            <p key={i} className="text-xs text-ink-faint">
               {name(t)}&rsquo;s roster wasn&rsquo;t kept for this month.
             </p>
           ),

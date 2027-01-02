@@ -23,7 +23,7 @@ export default function Sparkline({
     .join(" ");
   const end = points[points.length - 1];
   const start = points[0];
-  const color = end > start ? "text-emerald-400" : end < start ? "text-red-400" : "text-neutral-600";
+  const color = end > start ? "text-emerald-400" : end < start ? "text-red-400" : "text-ink-dim";
   return (
     <svg
       width={width}

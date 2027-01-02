@@ -165,7 +165,7 @@ function PackageDealInner() {
           <Icon name="link" /> Six players became five:{" "}
           {final.youCut ? (
             <>
-              you cut <span className="font-semibold text-white">{final.youCut.player.name}</span>
+              you cut <span className="font-semibold text-ink">{final.youCut.player.name}</span>
             </>
           ) : (
             "you kept everyone"
@@ -173,7 +173,7 @@ function PackageDealInner() {
           {" · "}
           {final.cpuCut ? (
             <>
-              the CPU cut <span className="font-semibold text-white">{final.cpuCut.player.name}</span>
+              the CPU cut <span className="font-semibold text-ink">{final.cpuCut.player.name}</span>
             </>
           ) : (
             "the CPU kept everyone"

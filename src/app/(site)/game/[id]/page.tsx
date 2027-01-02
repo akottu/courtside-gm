@@ -169,11 +169,11 @@ export default function GamePage({ params }: { params: { id: string } }) {
       savedRecap={game.recap_text ? { text: game.recap_text, source: game.recap_source } : null}
       status={
         <div className="text-center">
-          <Eyebrow className="text-neutral-500">
+          <Eyebrow className="text-ink-faint">
             <PoolLabel id={game.category} name={categoryName(game.category)} /> ·{" "}
             <IconText text={MODE_LABELS[mode] ?? mode} />
           </Eyebrow>
-          <p className="mt-1 text-xs text-neutral-600">
+          <p className="mt-1 text-xs text-ink-dim">
             {mine ? "" : `${ownerName} · `}
             {formatDate(game.played_at)}
           </p>

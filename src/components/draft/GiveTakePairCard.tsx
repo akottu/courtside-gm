@@ -15,14 +15,14 @@ export default function GiveTakePairCard({ pair, opponent = "CPU" }: { pair: Giv
         {pair.position} · {gap === 0 ? "even pair" : `${gap}-point gap`}
       </Eyebrow>
       <div className="flex flex-col gap-1">
-        <p className="text-2xs font-semibold text-neutral-400">Win the bid, he&rsquo;s yours</p>
+        <p className="text-2xs font-semibold text-ink-muted">Win the bid, he&rsquo;s yours</p>
         <PlayerCard player={pair.better} showRating size="md" />
       </div>
       <div className="flex flex-col gap-1">
-        <p className="text-2xs font-semibold text-neutral-400">The other side gets him</p>
+        <p className="text-2xs font-semibold text-ink-muted">The other side gets him</p>
         <PlayerCard player={pair.worse} showRating size="md" />
       </div>
-      <p className="text-center text-2xs text-neutral-500">
+      <p className="text-center text-2xs text-ink-faint">
         Lose the bid and it&rsquo;s the other way round: {opponent} gets the better one.
       </p>
     </div>

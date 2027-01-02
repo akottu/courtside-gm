@@ -50,7 +50,7 @@ export default function LockedPool({
       action={
         <div className="flex w-full flex-col items-center gap-4">
           {sale && (
-            <p className="text-sm text-neutral-300">
+            <p className="text-sm text-ink-body">
               Price <Coins amount={sale.cost} /> · you have <Coins amount={pools.coins} />
             </p>
           )}
@@ -72,7 +72,7 @@ export default function LockedPool({
             )}
             <Link
               href={backHref}
-              className="font-button inline-flex min-h-11 items-center rounded-xl border border-neutral-700 px-4 font-semibold text-neutral-200 hover:border-neutral-500"
+              className="font-button inline-flex min-h-11 items-center rounded-xl border border-line-strong px-4 font-semibold text-ink-soft hover:border-line-loud"
             >
               Pick another pool
             </Link>
@@ -89,7 +89,7 @@ export default function LockedPool({
             earn?.condition ? ` ${earn.condition} to put it on sale.` : ""
           }`}
       {sale && short && (
-        <span className="mt-2 block text-xs text-neutral-500">
+        <span className="mt-2 block text-xs text-ink-faint">
           {(sale.cost - pools.coins).toLocaleString()} {sale.cost - pools.coins === 1 ? "coin" : "coins"} to go: games
           pay coins.
         </span>

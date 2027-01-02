@@ -29,7 +29,7 @@ export default function CourtShop({
 }) {
   return (
     <>
-      <p className="mt-3 text-2xs text-neutral-500">
+      <p className="mt-3 text-2xs text-ink-faint">
         Your court sits behind your roster in every game and on your profile.
       </p>
       {lockerItems("court", category).map((ids, g) => (
@@ -44,7 +44,7 @@ export default function CourtShop({
             return (
               <button
                 key={id}
-                className={`relative h-28 overflow-hidden rounded-xl border-2 text-left ${worn ? "border-brand-500" : "border-transparent hover:border-neutral-600"} ${have ? "" : "[&>:not(.tile-lock)]:opacity-40"}`}
+                className={`relative h-28 overflow-hidden rounded-xl border-2 text-left ${worn ? "border-brand-500" : "border-transparent hover:border-line-bold"} ${have ? "" : "[&>:not(.tile-lock)]:opacity-40"}`}
                 disabled={busy || (!have && !canBuy)}
                 onClick={() =>
                   have
@@ -53,15 +53,15 @@ export default function CourtShop({
                 }
               >
                 {look && <CourtArt look={look} fit="height" />}
-                <span className="absolute inset-x-0 bottom-0 bg-black/70 px-2 py-1 text-2xs font-semibold text-white">
-                  {COURTS[id].label} {worn && <span className="text-neutral-400">· Wearing</span>}
+                <span className="absolute inset-x-0 bottom-0 bg-black/70 px-2 py-1 text-2xs font-semibold text-ink">
+                  {COURTS[id].label} {worn && <span className="text-ink-muted">· Wearing</span>}
                 </span>
                 {!have && <TileOverlay state="earned" price={price} affordable={canBuy} />}
               </button>
             );
           })}
           {Array.from({ length: emptyHooks("court", ids.length) }, (_, i) => (
-            <div key={`hook-${i}`} aria-hidden className="h-28 rounded-xl border border-dashed border-neutral-900" />
+            <div key={`hook-${i}`} aria-hidden className="h-28 rounded-xl border border-dashed border-line-faint" />
           ))}
         </div>
       ))}

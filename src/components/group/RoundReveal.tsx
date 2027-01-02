@@ -54,7 +54,7 @@ export default function RoundReveal({
 
   if (!big) {
     return (
-      <section aria-label="The last player" className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60">
+      <section aria-label="The last player" className="w-full rounded-xl border border-line bg-panel/60">
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
@@ -63,21 +63,21 @@ export default function RoundReveal({
           className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left"
         >
           <span className="min-w-0">
-            <Eyebrow as="span" size="xs" className="block text-neutral-500">
+            <Eyebrow as="span" size="xs" className="block text-ink-faint">
               Last player
             </Eyebrow>
-            <span className={`block truncate text-sm font-semibold ${mine ? "text-brand-300" : "text-neutral-200"}`}>
+            <span className={`block truncate text-sm font-semibold ${mine ? "text-brand-300" : "text-ink-soft"}`}>
               {headline}
             </span>
           </span>
           {bids && (
-            <span className="inline-flex shrink-0 items-center gap-0.5 text-2xs text-neutral-400">
+            <span className="inline-flex shrink-0 items-center gap-0.5 text-2xs text-ink-muted">
               {open ? "Hide" : "Every bid"} <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
             </span>
           )}
         </button>
         {open && bids && (
-          <div className="border-t border-neutral-800 px-3 py-2.5">
+          <div className="border-t border-line px-3 py-2.5">
             {bids}
             <Sidelines entry={entry} name={name} />
           </div>
@@ -89,7 +89,7 @@ export default function RoundReveal({
   return (
     <section
       aria-label="The last player"
-      className="flex w-full animate-pop flex-col items-center gap-3 rounded-2xl border border-neutral-800 bg-neutral-900 p-4 text-center"
+      className="flex w-full animate-pop flex-col items-center gap-3 rounded-2xl border border-line bg-panel p-4 text-center"
     >
       <div className="flex items-center gap-2.5">
         <PlayerSilhouette
@@ -99,12 +99,12 @@ export default function RoundReveal({
           name={entry.player.name}
           className="h-10 w-10"
         />
-        <p className={`text-base font-bold ${mine ? "text-brand-300" : "text-white"}`}>{headline}</p>
+        <p className={`text-base font-bold ${mine ? "text-brand-300" : "text-ink"}`}>{headline}</p>
       </div>
       {bids}
       <Sidelines entry={entry} name={name} />
       {entry.how === "priority" && (
-        <p className="text-2xs text-neutral-500">
+        <p className="text-2xs text-ink-faint">
           {entry.amountPaid === 0 && entry.bids.every((b) => b.passed)
             ? "Everyone passed on him twice, so he went to the top of the tie list for $0."
             : "A tie, settled by the tie list."}
@@ -127,7 +127,7 @@ function Sidelines({ entry, name }: { entry: GroupHistoryEntry; name: (seat: num
   const shown = lines.filter(([, who]) => who.length > 0);
   if (!shown.length) return null;
   return (
-    <p className="mt-1 text-2xs text-neutral-500">
+    <p className="mt-1 text-2xs text-ink-faint">
       {shown.map(([label, who]) => `${label}: ${who.join(", ")}`).join(" · ")}
     </p>
   );

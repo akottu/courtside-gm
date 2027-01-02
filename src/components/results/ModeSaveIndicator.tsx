@@ -132,16 +132,16 @@ export default function ModeSaveIndicator({
   const base = "flex flex-wrap items-center justify-center gap-2 text-center text-xs";
 
   if (loading) {
-    return <div className={`${base} text-neutral-600`}>Checking your account&hellip;</div>;
+    return <div className={`${base} text-ink-dim`}>Checking your account&hellip;</div>;
   }
 
   if (!user) {
     return (
-      <div className={`${base} text-neutral-500`}>
+      <div className={`${base} text-ink-faint`}>
         <span>Sign in to save your games</span>
         <button
           onClick={() => void signInWithGoogle()}
-          className="rounded-full border border-neutral-700 px-3 py-1 font-semibold text-neutral-300 transition hover:border-brand-500 hover:text-brand-400"
+          className="rounded-full border border-line-strong px-3 py-1 font-semibold text-ink-body transition hover:border-brand-500 hover:text-brand-400"
         >
           Sign in with Google
         </button>
@@ -150,7 +150,7 @@ export default function ModeSaveIndicator({
   }
 
   if (status === "saving" || status === "idle") {
-    return <div className={`${base} text-neutral-500`}>Saving game and adding up your coins&hellip;</div>;
+    return <div className={`${base} text-ink-faint`}>Saving game and adding up your coins&hellip;</div>;
   }
 
   if (status === "error") {
@@ -173,7 +173,7 @@ export default function ModeSaveIndicator({
         <span>&#10003; Game saved</span>
         <Link
           href="/profile"
-          className="font-semibold text-neutral-400 underline-offset-2 transition hover:text-brand-400 hover:underline"
+          className="font-semibold text-ink-muted underline-offset-2 transition hover:text-brand-400 hover:underline"
         >
           View profile
         </Link>
@@ -182,7 +182,7 @@ export default function ModeSaveIndicator({
         <div className="flex items-center gap-1.5 text-brand-400">
           <Coins amount={coinsEarned.total} plus className="text-sm" />
           {coinsEarned.breakdown.length > 1 && (
-            <span className="text-3xs text-neutral-500">
+            <span className="text-3xs text-ink-faint">
               ({coinsEarned.breakdown.map((b) => `${b.label} +${b.amount}`).join(", ")})
             </span>
           )}
@@ -191,7 +191,7 @@ export default function ModeSaveIndicator({
       {coinsEarned?.capped && <DailyCapNote />}
       {rating && <RatingResult rating={rating} />}
       {modeWeek && (
-        <p className="text-neutral-400">
+        <p className="text-ink-muted">
           {counted
             ? "Your Daily Mode game is in: your best one today is on the board. See where you stand on the home page."
             : `Practice run: this game isn't on today's board (there are ${MODE_WEEK_TRIES_PER_DAY} tries a day).`}

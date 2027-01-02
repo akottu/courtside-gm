@@ -78,20 +78,20 @@ function AccountMenu({
         className="flex items-center gap-2 rounded-full transition hover:opacity-90"
       >
         <Avatar name={displayName ?? null} url={avatarUrl ?? null} size={32} />
-        <span className="hidden max-w-[14ch] truncate text-sm font-semibold text-neutral-200 sm:inline">
+        <span className="hidden max-w-[14ch] truncate text-sm font-semibold text-ink-soft sm:inline">
           {displayName}
         </span>
       </button>
       {open && (
         <div
           role="menu"
-          className="absolute right-0 top-full mt-2 w-40 overflow-hidden rounded-xl border border-neutral-800 bg-neutral-950 py-1 shadow-xl"
+          className="absolute right-0 top-full mt-2 w-40 overflow-hidden rounded-xl border border-line bg-panel-deep py-1 shadow-xl"
         >
           <Link
             href="/profile"
             role="menuitem"
             onClick={() => setOpen(false)}
-            className="block px-3 py-2 text-sm font-semibold text-neutral-200 transition hover:bg-neutral-900 hover:text-brand-400"
+            className="block px-3 py-2 text-sm font-semibold text-ink-soft transition hover:bg-panel hover:text-brand-400"
           >
             Profile
           </Link>
@@ -102,7 +102,7 @@ function AccountMenu({
               setOpen(false);
               onSignOut();
             }}
-            className="block w-full px-3 py-2 text-left text-sm font-semibold text-neutral-400 transition hover:bg-neutral-900 hover:text-neutral-100"
+            className="block w-full px-3 py-2 text-left text-sm font-semibold text-ink-muted transition hover:bg-panel hover:text-ink-bright"
           >
             Sign out
           </button>
@@ -124,15 +124,15 @@ export default function SiteHeader() {
   if (!enabled) return null;
 
   return (
-    <header className="sticky top-0 z-header border-b border-neutral-900 bg-background/85 backdrop-blur">
+    <header className="sticky top-0 z-header border-b border-line-faint bg-background/85 backdrop-blur">
       <div className="mx-auto flex max-w-[1120px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <Link href="/" className="text-white transition hover:opacity-85">
+        <Link href="/" className="text-ink transition hover:opacity-85">
           <Wordmark className="text-[22px] sm:text-[24px]" />
         </Link>
 
         <div className="flex items-center gap-2 sm:gap-3">
           {loading ? (
-            <span className="h-8 w-24 animate-pulse rounded-full bg-neutral-900" />
+            <span className="h-8 w-24 animate-pulse rounded-full bg-panel" />
           ) : user ? (
             <>
               {/* Last known balance shows while the real one loads. */}
@@ -152,7 +152,7 @@ export default function SiteHeader() {
           ) : (
             <button
               onClick={() => void signInWithGoogle()}
-              className="flex items-center gap-2 rounded-full border border-neutral-700 bg-white px-3.5 py-1.5 text-xs font-bold text-neutral-900 transition hover:bg-neutral-200 active:scale-[0.98]"
+              className="flex items-center gap-2 rounded-full border border-line-strong bg-white px-3.5 py-1.5 text-xs font-bold text-neutral-900 transition hover:bg-neutral-200 active:scale-[0.98]"
             >
               <GoogleMark />
               Sign in with Google

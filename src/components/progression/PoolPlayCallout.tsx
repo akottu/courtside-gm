@@ -41,7 +41,7 @@ export default function PoolPlayCallout({ poolId, name, how, free }: Props) {
   } else if (won) {
     text = (
       <>
-        {!coinsOnly && <span className="font-bold text-white">You&apos;ve done the winning part. </span>}
+        {!coinsOnly && <span className="font-bold text-ink">You&apos;ve done the winning part. </span>}
         Unlock {name} for {cost} coins on the play page.
       </>
     );
@@ -49,7 +49,7 @@ export default function PoolPlayCallout({ poolId, name, how, free }: Props) {
   } else {
     text = (
       <>
-        <span className="font-bold text-white">{known ? "To unlock:" : "Unlocks as you play:"}</span> {how}.
+        <span className="font-bold text-ink">{known ? "To unlock:" : "Unlocks as you play:"}</span> {how}.
         {known ? "" : " Modern Day is free from your first game."}
       </>
     );
@@ -60,7 +60,7 @@ export default function PoolPlayCallout({ poolId, name, how, free }: Props) {
 
   return (
     <section className="flex flex-col gap-3 rounded-[18px] border border-brand-700 bg-brand-tint p-4 sm:flex-row sm:items-center sm:justify-between">
-      <p className="text-sm text-neutral-200">{text}</p>
+      <p className="text-sm text-ink-soft">{text}</p>
       <Link href={action.href} className={button}>
         {action.label}
       </Link>

@@ -97,7 +97,7 @@ const bracketOf = (run: SavedRun) =>
 function OpponentLine({ team }: { team: BracketTeam }) {
   return (
     <span>
-      <span className="font-team text-white">{teamLabel(team)}</span>
+      <span className="font-team text-ink">{teamLabel(team)}</span>
       {team.level && (
         <>
           {" "}
@@ -107,7 +107,7 @@ function OpponentLine({ team }: { team: BracketTeam }) {
           </span>
         </>
       )}{" "}
-      · <span className="text-neutral-300">{team.facility.name}</span>
+      · <span className="text-ink-body">{team.facility.name}</span>
     </span>
   );
 }
@@ -132,8 +132,8 @@ function Ladder({ bracket }: { bracket: Bracket }) {
         ? "border-red-400/60 bg-red-500/5"
         : won
           ? "border-amber-300/30"
-          : "border-neutral-800 bg-surface";
-    const roundTone = won ? "text-amber-300" : current ? "text-white" : "text-neutral-500";
+          : "border-line bg-surface";
+    const roundTone = won ? "text-amber-300" : current ? "text-ink" : "text-ink-faint";
     return { r, them, won, current, score, box, roundTone };
   });
   return (
@@ -149,7 +149,7 @@ function Ladder({ bracket }: { bracket: Bracket }) {
             <span className={`w-11 shrink-0 text-3xs font-bold uppercase tracking-wide ${roundTone}`}>{r.short}</span>
             {them ? (
               <span className="flex min-w-0 flex-1 items-baseline gap-1.5">
-                <span className="min-w-0 truncate text-xs text-neutral-200">
+                <span className="min-w-0 truncate text-xs text-ink-soft">
                   ({them.seed}) {them.name}
                 </span>
                 {them.level && (
@@ -159,7 +159,7 @@ function Ladder({ bracket }: { bracket: Bracket }) {
                 )}
               </span>
             ) : (
-              <span className="flex-1 text-xs text-neutral-600">To be decided</span>
+              <span className="flex-1 text-xs text-ink-dim">To be decided</span>
             )}
             {score && (
               <span className={`shrink-0 font-num text-xs font-bold ${won ? "text-green-300" : "text-red-300"}`}>
@@ -178,13 +178,13 @@ function Ladder({ bracket }: { bracket: Bracket }) {
             className={`flex min-w-0 flex-1 flex-col gap-0.5 rounded-xl border px-1.5 py-2 text-center ${box}`}
           >
             <span className={`truncate text-3xs font-bold uppercase tracking-wide ${roundTone}`}>{r.name}</span>
-            <span className="truncate text-3xs text-neutral-300">{them ? `(${them.seed}) ${them.name}` : "?"}</span>
+            <span className="truncate text-3xs text-ink-body">{them ? `(${them.seed}) ${them.name}` : "?"}</span>
             {them?.level ? (
               <span className="truncate text-3xs font-semibold" style={{ color: cpuTierColor(them.level) }}>
                 {DIFFICULTY_LABELS[them.level]}
               </span>
             ) : (
-              <span className="text-3xs text-neutral-600">·</span>
+              <span className="text-3xs text-ink-dim">·</span>
             )}
             {score && (
               <span className={`font-num text-2xs font-bold ${won ? "text-green-300" : "text-red-300"}`}>{score}</span>
@@ -213,11 +213,11 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => void; onN
               <Icon name="wand_stars" className="text-base" /> Cinderella · {REGIONS[bracket.region]} region
               {won > 0 ? " · your run" : ""}
             </Eyebrow>
-            <Title size="hero" className="mt-2 text-white">
+            <Title size="hero" className="mt-2 text-ink">
               {won > 0 ? `Into the ${next.name}` : "Can the 16 seed go all the way?"}
             </Title>
             {bracket.opponent && (
-              <p className="mt-1.5 text-[15px] text-neutral-300">
+              <p className="mt-1.5 text-[15px] text-ink-body">
                 Next: <OpponentLine team={bracket.opponent} /> · your {yourFacility(won).name} · one game, win or go
                 home
                 {best > 0 && ` · best: ${best === CINDERELLA_ROUND_COUNT ? "champion" : `${best} won`}`}
@@ -232,7 +232,7 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => void; onN
               <Icon name="play_arrow" className="text-2xl" /> {won > 0 ? `Play the ${next.name}` : "Start a run"}
             </button>
             {onNewRun && (
-              <button onClick={onNewRun} className="min-h-10 text-sm font-semibold text-neutral-400 hover:text-white">
+              <button onClick={onNewRun} className="min-h-10 text-sm font-semibold text-ink-muted hover:text-ink">
                 Start over with a new bracket
               </button>
             )}
@@ -251,7 +251,7 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => void; onN
 
         <section aria-labelledby="how-h" className={`${card} flex flex-col gap-2 p-[18px]`}>
           <SectionLabel id="how-h">How it works</SectionLabel>
-          <p className="text-sm leading-relaxed text-neutral-300">
+          <p className="text-sm leading-relaxed text-ink-body">
             Sixty-three AI GMs and you, the 16 seed. Every round is a fresh draft from a random pool with the full $
             {STARTING_BUDGET}, then one game against whoever came out of your part of the bracket: win and you advance,
             lose and you&rsquo;re out. Seeds set their CPU level and facilities, so the 1 seed is a Legend with an{" "}
@@ -395,12 +395,12 @@ function CinderellaInner() {
             <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
               <span className="font-bold text-amber-300">
                 <Icon name="wand_stars" className="align-[-3px] text-base" /> {stage.name}
-                <span className="font-normal text-neutral-400">
+                <span className="font-normal text-ink-muted">
                   {" "}
                   · {REGIONS[before.region]} · your {yourFacility(round - 1).name} vs their {opponent.facility.name}
                 </span>
               </span>
-              <span className="text-neutral-400">
+              <span className="text-ink-muted">
                 <OpponentLine team={opponent} /> ·{" "}
                 <PoolLabel id={draft.category} className="inline-flex max-w-[220px] align-bottom" />
               </span>
@@ -425,7 +425,7 @@ function CinderellaInner() {
 
   const status = (
     <div className={`${card} flex flex-col gap-3 px-4 py-3`}>
-      <p className="text-center text-[15px] font-bold text-white">
+      <p className="text-center text-[15px] font-bold text-ink">
         {champion ? (
           "👑 Champions. The 16 seed cut down the nets."
         ) : won && bracketNow.opponent ? (

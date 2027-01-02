@@ -45,17 +45,17 @@ export default function LockerTierRow({
         aria-label={`Try on tier ${TIER_NAMES[tier]}`}
       >
         <span
-          className={`flex h-7 w-8 shrink-0 items-center justify-center rounded-md text-2xs font-black ${state === "wearing" ? "bg-brand-500 text-neutral-950" : state === "owned" ? "bg-neutral-800 text-neutral-100" : "bg-neutral-900 text-neutral-500"}`}
+          className={`flex h-7 w-8 shrink-0 items-center justify-center rounded-md text-2xs font-black ${state === "wearing" ? "bg-brand-500 text-neutral-950" : state === "owned" ? "bg-panel-raised text-ink-bright" : "bg-panel text-ink-faint"}`}
         >
           {TIER_NAMES[tier]}
         </span>
         <span className="min-w-0 flex-1">
-          <span className={`block truncate text-xs ${state === "later" ? "text-neutral-500" : "text-neutral-200"}`}>
+          <span className={`block truncate text-xs ${state === "later" ? "text-ink-faint" : "text-ink-soft"}`}>
             {blurb}
           </span>
           {previewing && <span className="block text-3xs font-semibold text-brand-300">Trying it on</span>}
         </span>
-        <Icon name="visibility" className={`text-sm ${previewing ? "text-brand-300" : "text-neutral-600"}`} />
+        <Icon name="visibility" className={`text-sm ${previewing ? "text-brand-300" : "text-ink-dim"}`} />
       </button>
       {state === "wearing" && (
         <span className={`${action} flex items-center gap-1 bg-brand-500/15 text-brand-300`}>
@@ -65,7 +65,7 @@ export default function LockerTierRow({
       {state === "owned" && (
         <button
           type="button"
-          className={`${action} bg-neutral-800 text-neutral-100 hover:bg-neutral-700`}
+          className={`${action} bg-panel-raised text-ink-bright hover:bg-panel-strong`}
           disabled={busy}
           onClick={onWear}
           aria-label={`Wear tier ${TIER_NAMES[tier]}`}
@@ -87,7 +87,7 @@ export default function LockerTierRow({
       )}
       {state === "later" && price !== null && (
         <span
-          className={`${action} flex items-center gap-1 bg-neutral-900 text-neutral-600`}
+          className={`${action} flex items-center gap-1 bg-panel text-ink-dim`}
           title={`Buy ${TIER_NAMES[(tier - 1) as Tier]} first`}
         >
           <Icon name="lock" /> {price.toLocaleString()}

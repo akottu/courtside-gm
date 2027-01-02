@@ -46,7 +46,7 @@ export default function JerseyShop({
   return (
     <>
       <JerseyNumberField number={style.number} busy={busy} onSave={(n) => onWear({ number: n })} />
-      <p className="mt-2 text-2xs text-neutral-500">{BLURBS[category]}</p>
+      <p className="mt-2 text-2xs text-ink-faint">{BLURBS[category]}</p>
       {jerseyItems(category).map(({ keys }, g) => (
         <div
           key={g}
@@ -65,7 +65,7 @@ export default function JerseyShop({
               <button
                 key={key}
                 title={label}
-                className={`relative flex flex-col items-center gap-1 rounded-xl border p-1.5 transition ${worn === key ? "border-brand-500 bg-brand-500/10" : "border-neutral-800 bg-neutral-900/60 hover:border-neutral-600"} ${have ? "" : "[&>:not(.tile-lock)]:opacity-40"}`}
+                className={`relative flex flex-col items-center gap-1 rounded-xl border p-1.5 transition ${worn === key ? "border-brand-500 bg-brand-500/10" : "border-line bg-panel/60 hover:border-line-bold"} ${have ? "" : "[&>:not(.tile-lock)]:opacity-40"}`}
                 disabled={busy || (!have && !canBuy)}
                 onClick={() =>
                   have ? onWear({ avatar, avatarTier: tier }) : onBuy(item, { avatar, avatarTier: undefined })
@@ -81,13 +81,13 @@ export default function JerseyShop({
                     label={`${label} #${number}`}
                   />
                 )}
-                <span className="w-full truncate text-center text-3xs text-neutral-400">{label}</span>
+                <span className="w-full truncate text-center text-3xs text-ink-muted">{label}</span>
                 {!have && <TileOverlay state="earned" price={price} affordable={canBuy} small />}
               </button>
             );
           })}
           {Array.from({ length: emptyHooks(category === "colors" ? "jerseySolid" : "jersey", keys.length) }, (_, i) => (
-            <div key={`hook-${i}`} aria-hidden className="rounded-xl border border-dashed border-neutral-900" />
+            <div key={`hook-${i}`} aria-hidden className="rounded-xl border border-dashed border-line-faint" />
           ))}
         </div>
       ))}

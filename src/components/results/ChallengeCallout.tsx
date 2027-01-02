@@ -34,10 +34,10 @@ export default function ChallengeCallout({
       aria-labelledby="challenge-callout-h"
       className="mx-auto flex w-full max-w-md flex-col items-center gap-3 rounded-2xl border border-brand-500/40 bg-brand-500/5 p-5 text-center"
     >
-      <h2 id="challenge-callout-h" className="text-balance text-lg text-white">
+      <h2 id="challenge-callout-h" className="text-balance text-lg text-ink">
         Can your friends beat this five?
       </h2>
-      <p className="text-balance text-sm text-neutral-300">They draft from the same players. The better result wins.</p>
+      <p className="text-balance text-sm text-ink-body">They draft from the same players. The better result wins.</p>
       <button
         onClick={onChallenge}
         disabled={state === "creating"}

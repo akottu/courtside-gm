@@ -41,16 +41,16 @@ export default function ModeRatings({
 
   if (variant === "list") {
     if (played.length === 0)
-      return <p className="text-sm text-neutral-400">Play a rated game to get your first rating.</p>;
+      return <p className="text-sm text-ink-muted">Play a rated game to get your first rating.</p>;
     return (
       <ul className="flex flex-col">
         {played.map((m) => {
           const r = ratings.find((x) => x.format === m.id)!;
           return (
-            <li key={m.id} className="flex items-center gap-2.5 border-b border-neutral-900 py-2.5 last:border-0">
+            <li key={m.id} className="flex items-center gap-2.5 border-b border-line-faint py-2.5 last:border-0">
               <EmojiIcon emoji={m.emoji} style={{ color: m.color }} />
-              <span className="min-w-0 flex-1 truncate text-sm font-semibold text-white">{m.name}</span>
-              <span className="w-12 text-right font-num text-sm font-bold text-white">{r.rating}</span>
+              <span className="min-w-0 flex-1 truncate text-sm font-semibold text-ink">{m.name}</span>
+              <span className="w-12 text-right font-num text-sm font-bold text-ink">{r.rating}</span>
             </li>
           );
         })}
@@ -62,7 +62,7 @@ export default function ModeRatings({
     <div className="flex flex-col gap-4">
       {RATING_BOARD_GROUPS.map((group) => (
         <div key={group.kind} className="flex flex-col gap-2">
-          <h3 className="text-sm font-extrabold text-white">{group.name}</h3>
+          <h3 className="text-sm font-extrabold text-ink">{group.name}</h3>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(230px,1fr))]">
             {group.boards.map((m) => {
               const r = ratings.find((x) => x.format === m.id);
@@ -70,7 +70,7 @@ export default function ModeRatings({
               return (
                 <div
                   key={m.id}
-                  className={`flex items-center rounded-[14px] border ${featured ? "col-span-full gap-3.5 px-4 py-4" : "gap-2.5 px-3 py-3"} ${r ? "border-neutral-800 bg-[#0f0f0f]" : "border-neutral-900 bg-[#0b0b0b]"}`}
+                  className={`flex items-center rounded-[14px] border ${featured ? "col-span-full gap-3.5 px-4 py-4" : "gap-2.5 px-3 py-3"} ${r ? "border-line bg-[#0f0f0f]" : "border-line-faint bg-[#0b0b0b]"}`}
                 >
                   <EmojiIcon
                     emoji={m.emoji}
@@ -79,19 +79,19 @@ export default function ModeRatings({
                   />
                   <div className="min-w-0 flex-1">
                     <p
-                      className={`truncate font-bold ${featured ? "text-lg" : "text-sm"} ${r ? "text-white" : "text-neutral-500"}`}
+                      className={`truncate font-bold ${featured ? "text-lg" : "text-sm"} ${r ? "text-ink" : "text-ink-faint"}`}
                     >
                       {m.name}
                     </p>
-                    <p className="text-xs text-neutral-400">{r ? ratedGames(r) : "Not played yet"}</p>
+                    <p className="text-xs text-ink-muted">{r ? ratedGames(r) : "Not played yet"}</p>
                   </div>
                   <div className="text-right">
                     <p
-                      className={`font-bignum font-bold ${featured ? "text-[28px]" : "text-[17px]"} ${r ? "text-white" : "text-neutral-600"}`}
+                      className={`font-bignum font-bold ${featured ? "text-[28px]" : "text-[17px]"} ${r ? "text-ink" : "text-ink-dim"}`}
                     >
                       {r ? r.rating : ELO_START}
                     </p>
-                    {!r && <p className="text-2xs font-bold text-neutral-600">Unrated</p>}
+                    {!r && <p className="text-2xs font-bold text-ink-dim">Unrated</p>}
                   </div>
                 </div>
               );
@@ -100,7 +100,7 @@ export default function ModeRatings({
         </div>
       ))}
       {played.length === 0 && (
-        <p className="text-sm text-neutral-400">
+        <p className="text-sm text-ink-muted">
           Play a rated game, against people or the CPU, to get your first rating.
         </p>
       )}

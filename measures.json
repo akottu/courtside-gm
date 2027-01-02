@@ -2,7 +2,7 @@
   "$comment": "The numbers the code is held to (docs/standards/architecture-standards.md §10). A floor may only rise and a ceiling only fall: `npm run measures` fails when one gets worse, and when one gets better without its limit being moved (`npm run measures -- --write`). baseline is the value when the measure was first recorded.",
   "measures": {
     "colors.hardCoded": {
-      "ceiling": 4049,
+      "ceiling": 1756,
       "baseline": 4049,
       "since": "2027-01-02"
     },
@@ -197,7 +197,7 @@
       "since": "2027-01-02"
     },
     "duplication.clones": {
-      "ceiling": 230,
+      "ceiling": 229,
       "baseline": 237,
       "since": "2027-01-02"
     },

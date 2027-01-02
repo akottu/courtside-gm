@@ -13,7 +13,7 @@ const TABS = [
 export default function AdminTabs() {
   const path = usePathname();
   return (
-    <nav aria-label="Admin pages" className="flex gap-5 border-b border-neutral-800">
+    <nav aria-label="Admin pages" className="flex gap-5 border-b border-line">
       {TABS.map((t) => {
         const on = path === t.href;
         return (
@@ -21,7 +21,7 @@ export default function AdminTabs() {
             key={t.href}
             href={t.href}
             aria-current={on ? "page" : undefined}
-            className={`-mb-px border-b-2 pb-2.5 font-tab text-sm font-semibold ${on ? "border-brand-500 text-white" : "border-transparent text-neutral-400 hover:text-white"}`}
+            className={`-mb-px border-b-2 pb-2.5 font-tab text-sm font-semibold ${on ? "border-brand-500 text-ink" : "border-transparent text-ink-muted hover:text-ink"}`}
           >
             {t.label}
           </Link>

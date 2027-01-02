@@ -61,7 +61,7 @@ export default function CourtFloor({
       <CourtArt look={c} />
       {/* Light floors need a deeper wash for the roster's text to read. */}
       <div
-        className={`pointer-events-none absolute inset-0 ${lightFloor(c) ? "bg-neutral-950/55" : "bg-neutral-950/30"}`}
+        className={`pointer-events-none absolute inset-0 ${lightFloor(c) ? "bg-panel-deep/55" : "bg-panel-deep/30"}`}
         aria-hidden
       />
       {/* At least a half court tall (50:47), the roster centered on it, inside the boundary: clear of the city
@@ -88,7 +88,7 @@ export default function CourtFloor({
 function CourtBench({ court, className, children }: { court?: CourtLook; className: string; children: ReactNode }) {
   return (
     <div
-      className={`on-court relative mt-3 overflow-hidden rounded-2xl border-t-4 px-3 pb-3 pt-2 ${court ? "" : "border-neutral-800 bg-neutral-900/50"}`}
+      className={`on-court relative mt-3 overflow-hidden rounded-2xl border-t-4 px-3 pb-3 pt-2 ${court ? "" : "border-line bg-panel/50"}`}
       style={
         court
           ? {
@@ -98,7 +98,7 @@ function CourtBench({ court, className, children }: { court?: CourtLook; classNa
           : undefined
       }
     >
-      <div className="pointer-events-none absolute inset-0 bg-neutral-950/45" aria-hidden />
+      <div className="pointer-events-none absolute inset-0 bg-panel-deep/45" aria-hidden />
       <p
         className="relative mb-2 text-center text-3xs font-black uppercase tracking-[0.3em]"
         style={{ color: court ? court.lines : undefined }}

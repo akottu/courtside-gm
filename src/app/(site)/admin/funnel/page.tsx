@@ -63,7 +63,7 @@ export default function FunnelPage() {
                 key={d}
                 onClick={() => setDays(d)}
                 aria-pressed={days === d}
-                className={`min-h-10 rounded-full border px-3.5 text-sm font-semibold ${days === d ? "border-brand-500 bg-brand-500/10 text-brand-300" : "border-neutral-700 text-neutral-300 hover:border-neutral-500"}`}
+                className={`min-h-10 rounded-full border px-3.5 text-sm font-semibold ${days === d ? "border-brand-500 bg-brand-500/10 text-brand-300" : "border-line-strong text-ink-body hover:border-line-loud"}`}
               >
                 {d}d
               </button>
@@ -72,9 +72,9 @@ export default function FunnelPage() {
         }
       />
 
-      {!loading && !user && <p className="text-neutral-400">Sign in with the admin account to see this.</p>}
+      {!loading && !user && <p className="text-ink-muted">Sign in with the admin account to see this.</p>}
       {error && <p className="text-red-400">{error}</p>}
-      {user && !report && !error && <p className="text-neutral-500">Loading…</p>}
+      {user && !report && !error && <p className="text-ink-faint">Loading…</p>}
 
       {report && f && (
         <>
@@ -86,8 +86,8 @@ export default function FunnelPage() {
               ["Events", report.events],
             ].map(([label, n]) => (
               <div key={label} className={`${card} p-4`}>
-                <Eyebrow className="text-neutral-400">{label}</Eyebrow>
-                <p className="mt-1 font-bignum text-3xl font-extrabold text-white">{n}</p>
+                <Eyebrow className="text-ink-muted">{label}</Eyebrow>
+                <p className="mt-1 font-bignum text-3xl font-extrabold text-ink">{n}</p>
               </div>
             ))}
           </div>
@@ -98,12 +98,12 @@ export default function FunnelPage() {
               {steps.map((s) => (
                 <li key={s.label} className="flex flex-col gap-1">
                   <div className="flex items-baseline justify-between gap-3 text-sm">
-                    <span className="text-neutral-200">{s.label}</span>
-                    <span className="font-num text-neutral-300">
-                      {s.n} <span className="text-neutral-500">· {pct(s.n, s.of)}</span>
+                    <span className="text-ink-soft">{s.label}</span>
+                    <span className="font-num text-ink-body">
+                      {s.n} <span className="text-ink-faint">· {pct(s.n, s.of)}</span>
                     </span>
                   </div>
-                  <span className="h-2 overflow-hidden rounded-full bg-neutral-800">
+                  <span className="h-2 overflow-hidden rounded-full bg-panel-raised">
                     <span
                       className="block h-full rounded-full bg-brand-500"
                       style={{ width: s.of ? `${(s.n / s.of) * 100}%` : 0 }}
@@ -112,9 +112,9 @@ export default function FunnelPage() {
                 </li>
               ))}
             </ol>
-            <p className="text-sm text-neutral-400">
-              Came back within 7 days: <span className="font-num text-white">{f.cameBackWeek}</span> of the{" "}
-              {f.weekCohort} who arrived at least a week ago ({pct(f.cameBackWeek, f.weekCohort)}).
+            <p className="text-sm text-ink-muted">
+              Came back within 7 days: <span className="font-num text-ink">{f.cameBackWeek}</span> of the {f.weekCohort}{" "}
+              who arrived at least a week ago ({pct(f.cameBackWeek, f.weekCohort)}).
             </p>
           </section>
 
@@ -134,12 +134,12 @@ export default function FunnelPage() {
                 rows={report.referrers.map((r) => [r.host, r.visitors])}
                 empty="No new visitors yet."
               />
-              <Eyebrow className="mt-4 text-neutral-400">Devices</Eyebrow>
-              <p className="mt-1 text-sm text-neutral-300">
+              <Eyebrow className="mt-4 text-ink-muted">Devices</Eyebrow>
+              <p className="mt-1 text-sm text-ink-body">
                 {report.devices.map((d) => `${d.device} ${d.visitors}`).join(" · ") || "–"}
               </p>
-              <Eyebrow className="mt-3 text-neutral-400">Shares</Eyebrow>
-              <p className="mt-1 text-sm text-neutral-300">
+              <Eyebrow className="mt-3 text-ink-muted">Shares</Eyebrow>
+              <p className="mt-1 text-sm text-ink-body">
                 {report.shares.map((s) => `${s.what} ${s.count}`).join(" · ") || "–"}
               </p>
             </section>
@@ -183,12 +183,12 @@ export default function FunnelPage() {
 }
 
 function Table({ head, rows, empty }: { head: string[]; rows: (string | number)[][]; empty: string }) {
-  if (rows.length === 0) return <p className="mt-3 text-sm text-neutral-500">{empty}</p>;
+  if (rows.length === 0) return <p className="mt-3 text-sm text-ink-faint">{empty}</p>;
   return (
     <div className="mt-3 overflow-x-auto">
       <table className="w-full text-sm">
         <thead>
-          <tr className="text-left text-xs uppercase tracking-wider text-neutral-500">
+          <tr className="text-left text-xs uppercase tracking-wider text-ink-faint">
             {head.map((h, i) => (
               <th key={h} className={`pb-2 font-semibold ${i ? "text-right" : ""}`}>
                 {h}
@@ -198,9 +198,9 @@ function Table({ head, rows, empty }: { head: string[]; rows: (string | number)[
         </thead>
         <tbody>
           {rows.map((r) => (
-            <tr key={String(r[0])} className="border-t border-neutral-800">
+            <tr key={String(r[0])} className="border-t border-line">
               {r.map((c, i) => (
-                <td key={i} className={`py-2 ${i ? "text-right font-num text-neutral-200" : "text-neutral-300"}`}>
+                <td key={i} className={`py-2 ${i ? "text-right font-num text-ink-soft" : "text-ink-body"}`}>
                   {c}
                 </td>
               ))}

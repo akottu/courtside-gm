@@ -27,9 +27,9 @@ export default function TileOverlay({
 }) {
   if (state === "locked" && revealed && hint)
     return (
-      <span className="tile-lock pointer-events-none absolute inset-0 flex items-center justify-center rounded-[inherit] bg-neutral-950/85 p-1.5">
+      <span className="tile-lock pointer-events-none absolute inset-0 flex items-center justify-center rounded-[inherit] bg-panel-deep/85 p-1.5">
         <span
-          className={`line-clamp-4 text-center font-semibold leading-tight text-white ${small ? "text-4xs" : "text-3xs"}`}
+          className={`line-clamp-4 text-center font-semibold leading-tight text-ink ${small ? "text-4xs" : "text-3xs"}`}
         >
           {hint}
         </span>
@@ -38,10 +38,10 @@ export default function TileOverlay({
   return (
     <span aria-hidden className="tile-lock pointer-events-none absolute inset-0 flex items-center justify-center">
       {state === "locked" ? (
-        <Icon name="lock" className="text-3xl text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]" />
+        <Icon name="lock" className="text-3xl text-ink drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]" />
       ) : (
         <span
-          className={`inline-flex items-center gap-1 rounded-md bg-black/70 px-1.5 py-0.5 font-coins font-bold ${small ? "text-3xs" : "text-xs"} ${affordable ? "text-brand-300" : "text-neutral-400"}`}
+          className={`inline-flex items-center gap-1 rounded-md bg-black/70 px-1.5 py-0.5 font-coins font-bold ${small ? "text-3xs" : "text-xs"} ${affordable ? "text-brand-300" : "text-ink-muted"}`}
         >
           <Icon name="toll" />
           {price?.toLocaleString()}

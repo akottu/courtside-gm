@@ -15,13 +15,13 @@ export default function WinChanceBar({ odds, won }: { odds: number; won: boolean
         role="img"
         aria-label={`Going in, you had a ${pct}% chance of winning the series`}
       >
-        <Eyebrow as="span" size="sm" className="shrink-0 text-neutral-500">
+        <Eyebrow as="span" size="sm" className="shrink-0 text-ink-faint">
           Going in
         </Eyebrow>
         <span className="flex h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-red-900/70">
           <span className="h-full rounded-full bg-emerald-400" style={{ width: `${pct}%` }} />
         </span>
-        <span className="w-9 shrink-0 text-right font-num text-sm font-bold text-white">{pct}%</span>
+        <span className="w-9 shrink-0 text-right font-num text-sm font-bold text-ink">{pct}%</span>
       </div>
       {upset && (
         <span

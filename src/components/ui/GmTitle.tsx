@@ -5,7 +5,7 @@
  */
 export default function GmTitle({ title }: { title: string }) {
   return (
-    <span className="truncate font-nickname text-3xs font-bold uppercase tracking-wide text-neutral-200 text-halo">
+    <span className="truncate font-nickname text-3xs font-bold uppercase tracking-wide text-ink-soft text-halo">
       {title}
     </span>
   );

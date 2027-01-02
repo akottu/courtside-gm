@@ -52,18 +52,18 @@ export default function DraftHighlights({ roster, budget = 25, winnerRoster, win
   const spentNothing = bigSpend.paid === 0;
 
   const tile = (label: string, name: string, nameClass: string, detail: string) => (
-    <div className="rounded-xl border border-neutral-800 bg-neutral-900/50 px-2 py-2.5 text-center">
-      <Eyebrow size="xs" className="text-neutral-500">
+    <div className="rounded-xl border border-line bg-panel/50 px-2 py-2.5 text-center">
+      <Eyebrow size="xs" className="text-ink-faint">
         {label}
       </Eyebrow>
       <p className={`mt-1 truncate font-player text-base ${nameClass}`}>{name}</p>
-      <p className="text-2xs text-neutral-500">{detail}</p>
+      <p className="text-2xs text-ink-faint">{detail}</p>
     </div>
   );
 
   return (
     <div className="mx-auto w-full max-w-md">
-      <Eyebrow as="h3" className="mb-2 text-center text-neutral-500">
+      <Eyebrow as="h3" className="mb-2 text-center text-ink-faint">
         Draft Highlights
       </Eyebrow>
       <div className="grid grid-cols-3 gap-2">
@@ -80,7 +80,7 @@ export default function DraftHighlights({ roster, budget = 25, winnerRoster, win
           `${mvp.player.rating} OVR · $${mvp.paid}${mvpIsTheirs ? ` · ${winnerName ?? "CPU"}` : ""}`,
         )}
         {spentNothing
-          ? tile("Biggest Spend", "None", "text-neutral-500", "all free")
+          ? tile("Biggest Spend", "None", "text-ink-faint", "all free")
           : tile(
               "Biggest Spend",
               lastName(bigSpend.player.name) ?? "",

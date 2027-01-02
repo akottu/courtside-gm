@@ -17,7 +17,7 @@ export default function ThemePreview() {
       <Eyebrow as="h2" id="kit-theme" className="text-brand-400">
         Light and dark
       </Eyebrow>
-      <label className="flex min-h-11 items-center gap-3 text-neutral-300">
+      <label className="flex min-h-11 items-center gap-3 text-ink-body">
         <input
           type="checkbox"
           checked={preview}

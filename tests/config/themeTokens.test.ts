@@ -39,6 +39,29 @@ test("dark is the colours the site had before tokens: the page, text, cards, wel
   for (const [name, hex] of Object.entries(before)) assert.equal(dark.get(name), hex, name);
 });
 
+test("the neutral tokens' dark values are the neutral steps (and white) the classes they replaced used", () => {
+  const steps: Record<string, string> = {
+    ink: "#ffffff",
+    "ink-bright": "#f5f5f5",
+    "ink-soft": "#e5e5e5",
+    "ink-body": "#d4d4d4",
+    "ink-muted": "#a3a3a3",
+    "ink-faint": "#737373",
+    "ink-dim": "#525252",
+    "ink-off": "#404040",
+    "line-loud": "#737373",
+    "line-bold": "#525252",
+    "line-strong": "#404040",
+    line: "#262626",
+    "line-faint": "#171717",
+    "panel-strong": "#404040",
+    "panel-raised": "#262626",
+    panel: "#171717",
+    "panel-deep": "#0a0a0a",
+  };
+  for (const [name, hex] of Object.entries(steps)) assert.equal(dark.get(name), hex, name);
+});
+
 test("the mode kinds' dark values are KIND_COLORS, so a name and its icon match", () => {
   const byToken = { "kind-1v1": "1v1", "kind-solo": "Solo", "kind-group": "Group", "kind-puzzle": "Puzzle" } as const;
   for (const [token, kind] of Object.entries(byToken)) assert.equal(dark.get(token), KIND_COLORS[kind], token);

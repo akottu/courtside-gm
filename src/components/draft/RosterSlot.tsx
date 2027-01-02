@@ -111,7 +111,7 @@ export default function RosterSlot({
         {penalty ? `Place here (-${penalty})` : "Place here"}
       </button>
     ) : (
-      <div className="flex min-h-[52px] w-full items-center rounded-xl border border-dashed border-neutral-800 px-3 text-sm text-neutral-500 [.on-court_&]:border-neutral-600 [.on-court_&]:bg-neutral-950/45 [.on-court_&]:text-neutral-300 [.on-court_&]:backdrop-blur-sm">
+      <div className="flex min-h-[52px] w-full items-center rounded-xl border border-dashed border-line px-3 text-sm text-ink-faint [.on-court_&]:border-line-bold [.on-court_&]:bg-panel-deep/45 [.on-court_&]:text-ink-body [.on-court_&]:backdrop-blur-sm">
         Open slot
       </div>
     );
@@ -127,7 +127,7 @@ export default function RosterSlot({
           : null;
 
     slot = (
-      <div className="flex min-h-[52px] w-full items-center gap-2.5 rounded-xl border border-neutral-800 bg-[#141414] px-2.5 py-2 [.on-court_&]:border-neutral-700/70 [.on-court_&]:bg-neutral-950/55 [.on-court_&]:backdrop-blur-sm">
+      <div className="flex min-h-[52px] w-full items-center gap-2.5 rounded-xl border border-line bg-[#141414] px-2.5 py-2 [.on-court_&]:border-line-strong/70 [.on-court_&]:bg-panel-deep/55 [.on-court_&]:backdrop-blur-sm">
         <PlayerSilhouette
           teams={entry.player.teams}
           season={kitSeason(entry.player)}
@@ -140,12 +140,12 @@ export default function RosterSlot({
             position, chemistry: tap for which). Nothing shifts when one appears. */}
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-1.5">
-            <p className="font-player truncate text-sm font-semibold text-white">{entry.player.name}</p>
+            <p className="font-player truncate text-sm font-semibold text-ink">{entry.player.name}</p>
             {note && <NoteChip note={note} />}
             {badge && (
               <span
                 className={`shrink-0 rounded px-1 py-0.5 text-4xs font-bold leading-none ${
-                  hasChemistry ? "bg-emerald-500/20 text-emerald-400" : "bg-neutral-800 text-neutral-500"
+                  hasChemistry ? "bg-emerald-500/20 text-emerald-400" : "bg-panel-raised text-ink-faint"
                 }`}
               >
                 {badge}
@@ -153,7 +153,7 @@ export default function RosterSlot({
             )}
           </div>
           <div className="flex items-center justify-between gap-2">
-            <p className="min-w-0 truncate text-xs text-neutral-400">{playerLine(entry.player)}</p>
+            <p className="min-w-0 truncate text-xs text-ink-muted">{playerLine(entry.player)}</p>
             <div className="flex shrink-0 items-center gap-1.5">
               {!noPrice && <span className="w-7 text-right font-money text-xs text-brand-400">${entry.paid}</span>}
               {showRating ? (
@@ -186,7 +186,7 @@ export default function RosterSlot({
       <Eyebrow
         as="span"
         size="sm"
-        className="pl-1 text-neutral-400 [.on-court_&]:self-start [.on-court_&]:rounded-md [.on-court_&]:px-1.5 [.on-court_&]:py-0.5 [.on-court_&]:text-neutral-200 [.on-court_&]:bg-neutral-950/60 [.on-court_&]:backdrop-blur-sm"
+        className="pl-1 text-ink-muted [.on-court_&]:self-start [.on-court_&]:rounded-md [.on-court_&]:px-1.5 [.on-court_&]:py-0.5 [.on-court_&]:text-ink-soft [.on-court_&]:bg-panel-deep/60 [.on-court_&]:backdrop-blur-sm"
       >
         {positionLabel}
       </Eyebrow>

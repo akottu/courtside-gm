@@ -10,7 +10,7 @@ import type { IconName } from "./iconPaths";
  */
 
 /** A plain card. */
-export const card = "rounded-[18px] border border-neutral-800 bg-surface";
+export const card = "rounded-[18px] border border-line bg-surface";
 /** The amber card for the main thing to play. */
 export const playCard = "rounded-[22px] border border-brand-700 bg-brand-tint";
 
@@ -18,7 +18,7 @@ export const playCard = "rounded-[22px] border border-brand-700 bg-brand-tint";
 export const btnPrimary =
   "inline-flex font-button min-h-12 items-center justify-center gap-2 rounded-[14px] bg-brand-500 px-5 text-[15px] font-extrabold text-neutral-950 transition hover:bg-brand-400 active:scale-[0.98] disabled:opacity-50";
 export const btnOutline =
-  "inline-flex font-button min-h-11 items-center justify-center gap-2 rounded-xl border border-neutral-700 px-4 text-sm font-semibold text-neutral-200 transition hover:border-neutral-500 hover:text-white disabled:opacity-50";
+  "inline-flex font-button min-h-11 items-center justify-center gap-2 rounded-xl border border-line-strong px-4 text-sm font-semibold text-ink-soft transition hover:border-line-loud hover:text-ink disabled:opacity-50";
 export const btnTeal =
   "inline-flex font-button min-h-12 items-center justify-center gap-2 rounded-[14px] bg-teal-400 px-5 text-[15px] font-extrabold text-teal-950 transition hover:bg-teal-300 active:scale-[0.98] disabled:opacity-50";
 
@@ -35,7 +35,7 @@ export function SectionLabel({
   id?: string;
 }) {
   return (
-    <As id={id} className={`font-label text-xs font-bold uppercase tracking-[0.16em] text-neutral-400 ${className}`}>
+    <As id={id} className={`font-label text-xs font-bold uppercase tracking-[0.16em] text-ink-muted ${className}`}>
       {children}
     </As>
   );
@@ -62,7 +62,7 @@ export function PageHeader({
       {back && (
         <Link
           href={back.href}
-          className="inline-flex min-h-8 items-center gap-1.5 self-start text-sm font-semibold text-neutral-400 hover:text-white"
+          className="inline-flex min-h-8 items-center gap-1.5 self-start text-sm font-semibold text-ink-muted hover:text-ink"
         >
           <Icon name="arrow_back" /> {back.label}
         </Link>
@@ -70,8 +70,8 @@ export function PageHeader({
       {(title || right) && (
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="min-w-0">
-            {title && <Title className="text-white">{title}</Title>}
-            {subtitle && <p className="mt-1.5 text-[15px] text-neutral-400">{subtitle}</p>}
+            {title && <Title className="text-ink">{title}</Title>}
+            {subtitle && <p className="mt-1.5 text-[15px] text-ink-muted">{subtitle}</p>}
           </div>
           {right}
         </div>

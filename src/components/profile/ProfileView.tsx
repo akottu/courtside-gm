@@ -27,12 +27,12 @@ const LIST_CAP = 5;
 
 function StatTile({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <div className="rounded-xl border border-neutral-800 bg-neutral-900/50 px-4 py-3">
-      <Eyebrow size="sm" className="text-neutral-500">
+    <div className="rounded-xl border border-line bg-panel/50 px-4 py-3">
+      <Eyebrow size="sm" className="text-ink-faint">
         {label}
       </Eyebrow>
       <p className="mt-1 font-bignum text-2xl font-extrabold text-brand-400">{value}</p>
-      {sub && <p className="text-2xs text-neutral-500">{sub}</p>}
+      {sub && <p className="text-2xs text-ink-faint">{sub}</p>}
     </div>
   );
 }
@@ -111,7 +111,7 @@ export default function ProfileView({ userId }: { userId: string }) {
         <div className="flex min-w-0 flex-1 basis-full items-center gap-4 sm:basis-auto sm:gap-5">
           <Avatar name={profile.display_name} url={profile.avatar_url} size={76} className="shrink-0" />
           <div className="min-w-0 flex-1">
-            <Title className="text-white">
+            <Title className="text-ink">
               <GmLabel name={profile.display_name} style={profile.avatar_url} />
             </Title>
             {profile.gm_title && (
@@ -120,11 +120,11 @@ export default function ProfileView({ userId }: { userId: string }) {
                 {profile.gm_title_reason &&
                   (profile.gm_title_reason as string).length < 80 &&
                   !/keeping to|distinctive|1-3 words|actually,/i.test(profile.gm_title_reason as string) && (
-                    <p className="text-3xs italic text-neutral-600">{profile.gm_title_reason}</p>
+                    <p className="text-3xs italic text-ink-dim">{profile.gm_title_reason}</p>
                   )}
               </div>
             )}
-            <p className="text-sm text-neutral-500">
+            <p className="text-sm text-ink-faint">
               {cpuGames.length === 1 ? "1 game vs CPU" : `${cpuGames.length} games vs CPU`}
               {pvpGames.length > 0 && ` · ${pvpGames.length} vs GMs`}
             </p>
@@ -149,17 +149,17 @@ export default function ProfileView({ userId }: { userId: string }) {
       <BestTeams court={wornCourt(look)} games={games ?? []} userId={userId} />
 
       {(games ?? []).length === 0 ? (
-        <div className="rounded-2xl border border-neutral-800 bg-neutral-900/40 py-14 text-center">
-          <p className="text-lg font-bold text-white">No games yet</p>
+        <div className="rounded-2xl border border-line bg-panel/40 py-14 text-center">
+          <p className="text-lg font-bold text-ink">No games yet</p>
         </div>
       ) : (
         <>
           {/* Stats tab toggle */}
-          <div className="flex gap-1 rounded-lg bg-neutral-900 p-0.5 self-start">
+          <div className="flex gap-1 rounded-lg bg-panel p-0.5 self-start">
             <button
               onClick={() => setStatsTab("cpu")}
               className={`rounded-md px-4 py-1.5 text-xs font-semibold transition ${
-                statsTab === "cpu" ? "bg-brand-500 text-black" : "text-neutral-500 hover:text-white"
+                statsTab === "cpu" ? "bg-brand-500 text-black" : "text-ink-faint hover:text-ink"
               }`}
             >
               vs CPU
@@ -167,7 +167,7 @@ export default function ProfileView({ userId }: { userId: string }) {
             <button
               onClick={() => setStatsTab("pvp")}
               className={`rounded-md px-4 py-1.5 text-xs font-semibold transition ${
-                statsTab === "pvp" ? "bg-brand-500 text-black" : "text-neutral-500 hover:text-white"
+                statsTab === "pvp" ? "bg-brand-500 text-black" : "text-ink-faint hover:text-ink"
               }`}
             >
               vs GMs
@@ -191,7 +191,7 @@ export default function ProfileView({ userId }: { userId: string }) {
 
           {pvpRatings.length > 0 && (
             <section>
-              <Eyebrow as="h2" className="mb-3 text-neutral-400">
+              <Eyebrow as="h2" className="mb-3 text-ink-muted">
                 Ratings by mode
               </Eyebrow>
               <ModeRatings ratings={pvpRatings} />
@@ -199,7 +199,7 @@ export default function ProfileView({ userId }: { userId: string }) {
           )}
 
           <section>
-            <Eyebrow as="h2" className="mb-3 text-neutral-400">
+            <Eyebrow as="h2" className="mb-3 text-ink-muted">
               Recent games
             </Eyebrow>
             <ul className="flex flex-col gap-2">
@@ -210,7 +210,7 @@ export default function ProfileView({ userId }: { userId: string }) {
             {(games ?? []).length > LIST_CAP && (
               <button
                 onClick={() => setShowAllGames((v) => !v)}
-                className="mt-2 text-xs font-semibold text-neutral-500 hover:text-brand-400 transition"
+                className="mt-2 text-xs font-semibold text-ink-faint hover:text-brand-400 transition"
               >
                 {showAllGames ? "Show less" : `Show all ${(games ?? []).length}`}
               </button>
@@ -219,7 +219,7 @@ export default function ProfileView({ userId }: { userId: string }) {
         </>
       )}
 
-      <Link href="/" className="mx-auto text-sm font-semibold text-neutral-500 transition hover:text-brand-400">
+      <Link href="/" className="mx-auto text-sm font-semibold text-ink-faint transition hover:text-brand-400">
         <Icon name="arrow_back" /> Back to the game
       </Link>
     </main>

@@ -62,13 +62,13 @@ export default function ChatPanel({
   return (
     <div className="fixed bottom-4 right-4 z-overlay flex flex-col items-end gap-2">
       {open && (
-        <div className="flex h-80 w-72 flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900/95 shadow-2xl backdrop-blur sm:w-80">
+        <div className="flex h-80 w-72 flex-col overflow-hidden rounded-2xl border border-line bg-panel/95 shadow-2xl backdrop-blur sm:w-80">
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-neutral-800 px-4 py-2">
+          <div className="flex items-center justify-between border-b border-line px-4 py-2">
             <Eyebrow as="span" className="text-brand-400">
               {team === null ? "Chat" : "Team chat"}
             </Eyebrow>
-            <button onClick={() => setOpen(false)} className="text-neutral-500 hover:text-white" aria-label="Close">
+            <button onClick={() => setOpen(false)} className="text-ink-faint hover:text-ink" aria-label="Close">
               <Icon name="close" />
             </button>
           </div>
@@ -76,7 +76,7 @@ export default function ChatPanel({
           {/* Messages */}
           <div className="flex-1 overflow-y-auto px-3 py-2">
             {messages.length === 0 ? (
-              <p className="py-8 text-center text-xs text-neutral-600">No messages yet. Say something!</p>
+              <p className="py-8 text-center text-xs text-ink-dim">No messages yet. Say something!</p>
             ) : (
               <div className="flex flex-col gap-1">
                 {messages.map((msg) => {
@@ -84,11 +84,11 @@ export default function ChatPanel({
                   return (
                     <div key={msg.id} className={`flex flex-col ${isMe ? "items-end" : "items-start"}`}>
                       {!isMe && (
-                        <span className="mb-0.5 text-3xs font-semibold text-neutral-500">{msg.display_name}</span>
+                        <span className="mb-0.5 text-3xs font-semibold text-ink-faint">{msg.display_name}</span>
                       )}
                       <div
                         className={`max-w-[85%] rounded-xl px-3 py-1.5 text-sm ${
-                          isMe ? "bg-brand-500/20 text-brand-200" : "bg-neutral-800 text-neutral-300"
+                          isMe ? "bg-brand-500/20 text-brand-200" : "bg-panel-raised text-ink-body"
                         }`}
                       >
                         {renderBody(msg)}
@@ -107,7 +107,7 @@ export default function ChatPanel({
               e.preventDefault();
               handleSend();
             }}
-            className="flex gap-2 border-t border-neutral-800 px-3 py-2"
+            className="flex gap-2 border-t border-line px-3 py-2"
           >
             <input
               type="text"
@@ -116,7 +116,7 @@ export default function ChatPanel({
               placeholder="Say something…"
               aria-label="Message"
               maxLength={500}
-              className="min-w-0 flex-1 rounded-lg bg-neutral-800 px-3 py-1.5 text-[16px] text-white placeholder-neutral-600 outline-none focus:ring-1 focus:ring-brand-500/50"
+              className="min-w-0 flex-1 rounded-lg bg-panel-raised px-3 py-1.5 text-[16px] text-ink placeholder-ink-dim outline-none focus:ring-1 focus:ring-brand-500/50"
             />
             <button
               type="submit"
@@ -136,7 +136,7 @@ export default function ChatPanel({
       >
         <Icon name={open ? "close" : "chat"} />
         {!open && unread > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-3xs font-bold text-white">
+          <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-3xs font-bold text-ink">
             {unread > 9 ? "9+" : unread}
           </span>
         )}

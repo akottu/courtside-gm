@@ -26,22 +26,22 @@ export default function DailyStreak({ size = "normal" }: { size?: "normal" | "co
   }
 
   return (
-    <div className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3">
+    <div className="w-full rounded-xl border border-line bg-panel/60 px-4 py-3">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Icon name="local_fire_department" className="text-lg text-brand-400" />
           <div>
-            <p className="text-sm font-bold text-white">
+            <p className="text-sm font-bold text-ink">
               {streak > 0 ? (
                 <>
                   <span className="text-brand-400">{streak}</span> day streak
                 </>
               ) : (
-                <span className="text-neutral-500">No active streak</span>
+                <span className="text-ink-faint">No active streak</span>
               )}
             </p>
             {bestStreak > 0 && (
-              <p className="text-2xs text-neutral-500">
+              <p className="text-2xs text-ink-faint">
                 Best: {bestStreak} day{bestStreak !== 1 ? "s" : ""}
               </p>
             )}
@@ -55,7 +55,7 @@ export default function DailyStreak({ size = "normal" }: { size?: "normal" | "co
           </div>
         )}
       </div>
-      {streak === 0 && <p className="mt-1 text-2xs text-neutral-600">Play a game today to start a new streak!</p>}
+      {streak === 0 && <p className="mt-1 text-2xs text-ink-dim">Play a game today to start a new streak!</p>}
     </div>
   );
 }

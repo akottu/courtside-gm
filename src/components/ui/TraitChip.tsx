@@ -64,9 +64,9 @@ export function TraitNote({ playerId, className = "" }: { playerId: number; clas
           <EmojiIcon emoji={t.emoji} />
         </span>
         <span className={`min-w-0 font-semibold ${buff ? "text-emerald-300" : "text-red-300"}`}>{t.name}</span>
-        <span className="ml-auto shrink-0 pl-2 text-3xs font-medium text-neutral-500">{t.chance}% chance per game</span>
+        <span className="ml-auto shrink-0 pl-2 text-3xs font-medium text-ink-faint">{t.chance}% chance per game</span>
       </p>
-      <p className="mt-0.5 text-[12px] leading-snug text-neutral-400">{t.text}</p>
+      <p className="mt-0.5 text-[12px] leading-snug text-ink-muted">{t.text}</p>
     </div>
   );
 }

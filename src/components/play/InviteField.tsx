@@ -36,13 +36,13 @@ export default function InviteField({
   const quick = friends.filter((f) => !picked.has(f.friend_id)).slice(0, QUICK_FRIENDS);
   return (
     <div className="flex flex-col gap-2">
-      <Eyebrow className="text-neutral-400">{max === 1 ? "Who are you challenging?" : "Who are you inviting?"}</Eyebrow>
+      <Eyebrow className="text-ink-muted">{max === 1 ? "Who are you challenging?" : "Who are you inviting?"}</Eyebrow>
       {invitees.length > 0 && (
         <ul className="flex flex-wrap gap-1.5" aria-label="Invited">
           {invitees.map((p) => (
             <li
               key={p.id}
-              className="flex items-center gap-1.5 rounded-full border border-pink-400/40 bg-pink-400/10 py-1 pl-1 pr-2 text-sm font-semibold text-white"
+              className="flex items-center gap-1.5 rounded-full border border-pink-400/40 bg-pink-400/10 py-1 pl-1 pr-2 text-sm font-semibold text-ink"
             >
               <Avatar name={p.display_name} url={p.avatar_url} size={22} />
               <span className="max-w-[10rem] truncate">{p.display_name}</span>
@@ -50,7 +50,7 @@ export default function InviteField({
                 type="button"
                 onClick={() => onRemove(p.id)}
                 aria-label={`Don't invite ${p.display_name}`}
-                className="ml-0.5 text-neutral-400 hover:text-white"
+                className="ml-0.5 text-ink-muted hover:text-ink"
               >
                 <Icon name="close" />
               </button>
@@ -72,7 +72,7 @@ export default function InviteField({
             }
             badge={(p) => (friendIds.has(p.id) ? "Friend" : null)}
             onPick={onInvite}
-            inputClassName="w-full rounded-xl border border-neutral-800 bg-neutral-950 px-3 py-2.5 text-[16px] text-white placeholder-neutral-500 outline-none focus:border-pink-400/50"
+            inputClassName="w-full rounded-xl border border-line bg-panel-deep px-3 py-2.5 text-[16px] text-ink placeholder-ink-faint outline-none focus:border-pink-400/50"
           />
           {quick.length > 0 && (
             <div className="flex flex-wrap gap-1.5" aria-label="Your friends">
@@ -88,7 +88,7 @@ export default function InviteField({
                       username: null,
                     })
                   }
-                  className="flex items-center gap-1.5 rounded-full border border-neutral-800 py-1 pl-1 pr-2.5 text-xs font-semibold text-neutral-300 transition hover:border-pink-400/50 hover:text-white"
+                  className="flex items-center gap-1.5 rounded-full border border-line py-1 pl-1 pr-2.5 text-xs font-semibold text-ink-body transition hover:border-pink-400/50 hover:text-ink"
                 >
                   <Avatar name={f.display_name} url={f.avatar_url} size={20} />
                   <span className="max-w-[8rem] truncate">{f.display_name}</span>
@@ -99,7 +99,7 @@ export default function InviteField({
           )}
         </>
       )}
-      <p className="text-xs text-neutral-500">
+      <p className="text-xs text-ink-faint">
         {invitees.length === 0
           ? "Leave it empty to get a link to send instead."
           : max === 1

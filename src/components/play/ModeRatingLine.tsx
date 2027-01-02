@@ -14,19 +14,19 @@ export default function ModeRatingLine({
 }) {
   const rating = ratings?.find((r) => r.format === modeRatingFormat(mode.id));
   return (
-    <p className="flex items-baseline justify-between gap-3 rounded-xl border border-neutral-800 bg-neutral-900/40 px-3 py-2">
-      <span className="text-xs font-semibold text-neutral-400">Your {mode.name} rating</span>
+    <p className="flex items-baseline justify-between gap-3 rounded-xl border border-line bg-panel/40 px-3 py-2">
+      <span className="text-xs font-semibold text-ink-muted">Your {mode.name} rating</span>
       {ratings === null ? (
-        <span className="h-4 w-10 animate-pulse rounded bg-neutral-800" />
+        <span className="h-4 w-10 animate-pulse rounded bg-panel-raised" />
       ) : rating ? (
         <span className={`font-num text-base font-bold ${tone}`}>
           {rating.rating}
-          <span className="ml-1.5 font-sans text-2xs font-semibold text-neutral-500">
+          <span className="ml-1.5 font-sans text-2xs font-semibold text-ink-faint">
             {rating.wins}–{rating.losses}
           </span>
         </span>
       ) : (
-        <span className="text-xs text-neutral-500">Not rated yet</span>
+        <span className="text-xs text-ink-faint">Not rated yet</span>
       )}
     </p>
   );

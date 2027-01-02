@@ -71,8 +71,8 @@ export default function SeatTagMark({ tag }: { tag: SeatTag }) {
       tipClassName="w-max max-w-[min(240px,calc(100vw-16px))] leading-snug"
       tip={
         <>
-          <p className="font-bold text-white">{title}</p>
-          {detail && <p className="text-neutral-300">{detail}</p>}
+          <p className="font-bold text-ink">{title}</p>
+          {detail && <p className="text-ink-body">{detail}</p>}
         </>
       }
     >
@@ -107,7 +107,7 @@ function markOf(tag: SeatTag): [React.ReactNode, string, string?] {
       return [icon("domino_mask", "text-emerald-300"), "Stolen", "You took him off the other side."];
     case "handed":
       return [
-        icon("swap_horiz", "text-neutral-300"),
+        icon("swap_horiz", "text-ink-body"),
         "Handed over",
         "Lost the bid on the pair, so you were handed the worse half.",
       ];

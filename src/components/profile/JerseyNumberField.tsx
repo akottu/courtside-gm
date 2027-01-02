@@ -24,7 +24,7 @@ export default function JerseyNumberField({
     else if (!valid) setDraft(saved);
   };
   return (
-    <label className="mt-3 flex items-center gap-2 text-2xs text-neutral-400">
+    <label className="mt-3 flex items-center gap-2 text-2xs text-ink-muted">
       Your number
       <input
         value={draft}
@@ -37,9 +37,9 @@ export default function JerseyNumberField({
           if (e.key === "Enter") save();
         }}
         aria-invalid={!valid}
-        className="w-14 rounded-lg border border-neutral-700 bg-neutral-950 px-2 py-1 text-center text-[16px] font-bold text-white focus:border-brand-500 focus:outline-none aria-[invalid=true]:border-red-500"
+        className="w-14 rounded-lg border border-line-strong bg-panel-deep px-2 py-1 text-center text-[16px] font-bold text-ink focus:border-brand-500 focus:outline-none aria-[invalid=true]:border-red-500"
       />
-      <span className="text-neutral-600">On your Colors, Teams and Premium jerseys. Free to change.</span>
+      <span className="text-ink-dim">On your Colors, Teams and Premium jerseys. Free to change.</span>
     </label>
   );
 }

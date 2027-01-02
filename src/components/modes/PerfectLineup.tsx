@@ -21,12 +21,12 @@ export default function PerfectLineup({ title, breakdown, highlight = false }: P
     <section
       aria-label={title}
       className={`flex min-w-0 flex-col gap-2 rounded-2xl border bg-surface p-3 ${
-        highlight ? "border-violet-400/50" : "border-neutral-800"
+        highlight ? "border-violet-400/50" : "border-line"
       }`}
     >
       <div className="flex items-center justify-between gap-2 px-1">
-        <h2 className="text-sm font-bold text-white">{title}</h2>
-        <span className="flex gap-1 pr-1.5 font-tablehead text-4xs font-bold uppercase tracking-wider text-neutral-500 sm:gap-2.5">
+        <h2 className="text-sm font-bold text-ink">{title}</h2>
+        <span className="flex gap-1 pr-1.5 font-tablehead text-4xs font-bold uppercase tracking-wider text-ink-faint sm:gap-2.5">
           <span className="w-7 text-right sm:w-8">Rtg</span>
           <span className="w-6 text-right sm:w-7">Pos</span>
           <span className="w-7 text-right sm:w-8">Chem</span>
@@ -45,9 +45,9 @@ export default function PerfectLineup({ title, breakdown, highlight = false }: P
           ) : (
             <div
               key={lineupRowKey(null, i)}
-              className="flex min-h-12 items-center gap-2 rounded-xl border-2 border-dashed border-neutral-800 px-2 text-xs text-neutral-500"
+              className="flex min-h-12 items-center gap-2 rounded-xl border-2 border-dashed border-line px-2 text-xs text-ink-faint"
             >
-              <span className="w-6 text-center font-badge text-3xs font-bold text-neutral-400">
+              <span className="w-6 text-center font-badge text-3xs font-bold text-ink-muted">
                 {ROSTER_POSITIONS[i]}
               </span>
               Open
@@ -55,13 +55,12 @@ export default function PerfectLineup({ title, breakdown, highlight = false }: P
           ),
         )}
       </div>
-      <p className="px-1 text-xs text-neutral-400">
-        Ratings after position <span className="font-bold font-power text-white">{strength.toFixed(1)}</span> +
-        chemistry{" "}
-        <span className={`font-bold font-num ${chemistry > 0 ? "text-emerald-400" : "text-neutral-500"}`}>
+      <p className="px-1 text-xs text-ink-muted">
+        Ratings after position <span className="font-bold font-power text-ink">{strength.toFixed(1)}</span> + chemistry{" "}
+        <span className={`font-bold font-num ${chemistry > 0 ? "text-emerald-400" : "text-ink-faint"}`}>
           {chemistry.toFixed(1)}
         </span>{" "}
-        = <span className="font-black font-power text-white">{score.toFixed(1)}</span>
+        = <span className="font-black font-power text-ink">{score.toFixed(1)}</span>
       </p>
       {groups.length > 0 ? (
         <ul className="flex flex-col gap-0.5 px-1 text-xs text-emerald-400">
@@ -72,7 +71,7 @@ export default function PerfectLineup({ title, breakdown, highlight = false }: P
           ))}
         </ul>
       ) : (
-        <p className="px-1 text-xs text-neutral-500">No teammates, so no chemistry.</p>
+        <p className="px-1 text-xs text-ink-faint">No teammates, so no chemistry.</p>
       )}
     </section>
   );

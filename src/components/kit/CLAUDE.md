@@ -11,7 +11,7 @@ shape. Screens use these and pass only a colour or a layout class, never a font 
 | `Eyebrow` | The small capitals label over a card or section | "Daily draft", "Play again", "Today's puzzles", "Your move" |
 | `Title` | A page's or a screen's title, in the title font (three sizes: hero, page, message) | Every page's h1, a run's header (Gauntlet, The Cut), "Match not found" |
 | `ModeName` | A mode's or a pool's name in the mode font (Bungee Inline); with `kind`, in its kind's colour (`KIND_COLORS`: 1v1 amber, Solo rose, Group lime, Puzzle violet) | Mode tiles on New game (kind colour), the home Play again card (white), pool names (`PoolLabel`, the pools page: never a kind colour), the opponent choices |
-| `theme.css` | The colour tokens (`--color-*`) every themed colour comes from: dark values (the site's own, unchanged) and light's (a draft until approved); `tailwind.config.ts` maps classes to them (`bg-surface`, `text-kind-solo`) | Every colour that follows light and dark |
+| `theme.css` | The colour tokens (`--color-*`) every themed colour comes from: dark values (the site's own, unchanged) and light's (a draft until approved); `tailwind.config.ts` maps classes to them: text `text-ink` (white) to `text-ink-off`, borders `border-line-loud` to `border-line-faint` (`border-line` the usual), panel fills `bg-panel-strong` to `bg-panel-deep` (`bg-panel` the usual), `bg-surface`, `text-kind-solo` | Every colour that follows light and dark |
 | `IconAction` | An action that is only an icon: no circle, a 36px tap area | The footer's Instagram, YouTube, sound and Dev Notes |
 
 Adding a role: add its component and its row here, add it in every variant to `admin/kitParts.tsx` (the kit page,

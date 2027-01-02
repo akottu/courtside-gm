@@ -223,10 +223,10 @@ export default function ModeResults({
         }
         bannerExtra={
           <>
-            <p className="flex flex-wrap items-center justify-center gap-x-1.5 text-[13px] text-neutral-300">
+            <p className="flex flex-wrap items-center justify-center gap-x-1.5 text-[13px] text-ink-body">
               <PoolLabel id={draft.category} /> · vs {opponent}
             </p>
-            <p className="text-[15px] text-neutral-200">
+            <p className="text-[15px] text-ink-soft">
               Power <strong className="font-power">{userStrength.toFixed(1)}</strong> vs{" "}
               <span className="font-power">{cpuStrength.toFixed(1)}</span>
             </p>
@@ -285,7 +285,7 @@ export default function ModeResults({
 
       {save}
 
-      <div className="flex w-full flex-col gap-2 border-t border-neutral-900 pt-5">{actions}</div>
+      <div className="flex w-full flex-col gap-2 border-t border-line-faint pt-5">{actions}</div>
     </main>
   );
 }
@@ -307,7 +307,7 @@ export function ResultButton({
       ? "min-h-14 bg-brand-500 text-[17px] font-extrabold text-neutral-950 hover:bg-brand-400"
       : variant === "secondary"
         ? "min-h-14 border border-brand-700 font-bold text-brand-300 hover:border-brand-500"
-        : "min-h-12 border border-neutral-700 text-sm font-semibold text-neutral-200 hover:border-neutral-500";
+        : "min-h-12 border border-line-strong text-sm font-semibold text-ink-soft hover:border-line-loud";
   return (
     <button
       onClick={onClick}
@@ -347,7 +347,7 @@ export function ResultActions({
   const opponent = vs ?? (origin === "online" ? "online" : defaultOpponentFor(MODE_CATALOG.find((m) => m.id === mode)));
   const base =
     "flex min-h-14 items-center justify-center gap-2 rounded-[14px] px-2 text-sm font-bold leading-tight transition active:scale-[0.98] disabled:opacity-50 sm:text-[15px]";
-  const outline = `${base} border border-neutral-700 text-neutral-100 hover:border-neutral-500`;
+  const outline = `${base} border border-line-strong text-ink-bright hover:border-line-loud`;
   return (
     <div className="flex flex-col gap-2.5">
       <div className={`grid gap-2.5 ${onRunItBack ? "grid-cols-[2fr_2fr_1fr]" : "grid-cols-[3fr_1fr]"}`}>

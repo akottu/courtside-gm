@@ -35,30 +35,30 @@ export default function CpuLevelSlider({
   const high = ratingOf(CPU_TIER_IDS[CPU_TIER_IDS.length - 1]);
 
   return (
-    <div className="rounded-2xl border border-neutral-800 bg-[#0c0c0c] p-3.5">
+    <div className="rounded-2xl border border-line bg-[#0c0c0c] p-3.5">
       <div className="flex items-end justify-between gap-3">
         <div className="min-w-0">
-          <Eyebrow size="xs" className="text-neutral-500">
+          <Eyebrow size="xs" className="text-ink-faint">
             You&apos;ll play
           </Eyebrow>
           <p className="truncate text-lg font-extrabold leading-tight" style={{ color }}>
             {random ? "A random CPU" : `${DIFFICULTY_LABELS[level]} CPU`}
           </p>
-          <p className="mt-0.5 text-xs text-neutral-400">
+          <p className="mt-0.5 text-xs text-ink-muted">
             {random ? (
               "Any of the seven, each with its own style"
             ) : (
               <>
-                <span className="font-bold text-neutral-200">{CPU_STYLES[level].name}</span> · {CPU_STYLES[level].blurb}
+                <span className="font-bold text-ink-soft">{CPU_STYLES[level].name}</span> · {CPU_STYLES[level].blurb}
               </>
             )}
           </p>
         </div>
         <div className="shrink-0 text-right">
-          <Eyebrow size="xs" className="text-neutral-500">
+          <Eyebrow size="xs" className="text-ink-faint">
             Rating
           </Eyebrow>
-          <p className="font-num text-lg font-bold leading-tight text-white">
+          <p className="font-num text-lg font-bold leading-tight text-ink">
             {random ? `${low}–${high}` : ratingOf(level)}
           </p>
         </div>
@@ -95,7 +95,7 @@ export default function CpuLevelSlider({
             aria-valuetext={random ? "Random" : `${DIFFICULTY_LABELS[level]}, rated ${ratingOf(level)}`}
             className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
           />
-          <Eyebrow as="div" size="xs" className="mt-2 flex justify-between text-neutral-500">
+          <Eyebrow as="div" size="xs" className="mt-2 flex justify-between text-ink-faint">
             <span>Rookie</span>
             <span>Legend</span>
           </Eyebrow>
@@ -106,8 +106,8 @@ export default function CpuLevelSlider({
           onClick={() => onChange(random ? "starter" : "random")}
           className={`inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition ${
             random
-              ? "border-neutral-400 bg-neutral-800 text-white"
-              : "border-neutral-700 text-neutral-300 hover:border-neutral-500"
+              ? "border-neutral-400 bg-panel-raised text-ink"
+              : "border-line-strong text-ink-body hover:border-line-loud"
           }`}
         >
           <Icon name="casino" /> Random

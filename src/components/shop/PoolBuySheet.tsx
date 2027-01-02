@@ -40,20 +40,20 @@ export default function PoolBuySheet({
 
   return (
     <Modal labelledBy="pool-buy-h" onClose={onClose}>
-      <div className="flex flex-col gap-4 rounded-2xl border border-neutral-800 bg-surface p-5">
+      <div className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5">
         <div>
-          <h2 id="pool-buy-h" className="text-lg font-extrabold text-white">
+          <h2 id="pool-buy-h" className="text-lg font-extrabold text-ink">
             <PoolLabel id={pool.poolId} name={`Unlock ${pool.name}`} />
           </h2>
-          <p className="mt-1 text-sm text-neutral-400">
+          <p className="mt-1 text-sm text-ink-muted">
             {poolSize(pool.poolId)} players. Yours for every mode, for good.
           </p>
         </div>
-        <p className="text-sm text-neutral-300">
+        <p className="text-sm text-ink-body">
           Price <Coins amount={pool.cost} /> · you have <Coins amount={coins} />
         </p>
         {short && (
-          <p className="text-xs text-neutral-500">
+          <p className="text-xs text-ink-faint">
             {(pool.cost - coins).toLocaleString()} {pool.cost - coins === 1 ? "coin" : "coins"} to go: games pay coins.
           </p>
         )}
@@ -74,7 +74,7 @@ export default function PoolBuySheet({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-11 items-center rounded-xl border border-neutral-700 px-4 font-semibold text-neutral-200 hover:border-neutral-500"
+            className="inline-flex min-h-11 items-center rounded-xl border border-line-strong px-4 font-semibold text-ink-soft hover:border-line-loud"
           >
             Not now
           </button>

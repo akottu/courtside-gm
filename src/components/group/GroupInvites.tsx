@@ -33,11 +33,11 @@ export default function GroupInvites({
   return (
     <section
       aria-label="Invites"
-      className="flex w-full flex-col gap-2 rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-3 text-left"
+      className="flex w-full flex-col gap-2 rounded-xl border border-line bg-panel/40 px-4 py-3 text-left"
     >
       {mine && (
-        <div className="flex flex-col gap-2.5 border-b border-neutral-800 pb-3">
-          <p className="text-sm font-bold text-white">You&rsquo;re invited. Take a seat?</p>
+        <div className="flex flex-col gap-2.5 border-b border-line pb-3">
+          <p className="text-sm font-bold text-ink">You&rsquo;re invited. Take a seat?</p>
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
@@ -51,7 +51,7 @@ export default function GroupInvites({
               type="button"
               disabled={busy}
               onClick={onDecline}
-              className="min-h-11 rounded-xl border border-neutral-700 text-sm font-bold text-neutral-300 transition hover:border-neutral-500 hover:text-white disabled:opacity-60"
+              className="min-h-11 rounded-xl border border-line-strong text-sm font-bold text-ink-body transition hover:border-line-loud hover:text-ink disabled:opacity-60"
             >
               Decline
             </button>
@@ -59,15 +59,15 @@ export default function GroupInvites({
         </div>
       )}
       {waiting.length > 0 && (
-        <p className="text-sm text-neutral-300">
+        <p className="text-sm text-ink-body">
           <Icon name="schedule" className="text-brand-400" /> Invited:{" "}
-          <span className="font-semibold text-white">{waiting.map((i) => i.name).join(", ")}</span>
-          <span className="text-neutral-500"> · waiting for them to accept</span>
+          <span className="font-semibold text-ink">{waiting.map((i) => i.name).join(", ")}</span>
+          <span className="text-ink-faint"> · waiting for them to accept</span>
         </p>
       )}
       {declined.length > 0 && (
-        <p className="text-xs text-neutral-500">
-          Declined: <span className="text-neutral-400">{declined.map((i) => i.name).join(", ")}</span>
+        <p className="text-xs text-ink-faint">
+          Declined: <span className="text-ink-muted">{declined.map((i) => i.name).join(", ")}</span>
         </p>
       )}
     </section>

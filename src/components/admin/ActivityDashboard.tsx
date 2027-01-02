@@ -37,12 +37,12 @@ export default function ActivityDashboard() {
       <AdminTabs />
       <div className="flex flex-wrap items-center gap-3">
         <AudienceFilter value={who} onChange={setWho} />
-        <label className="flex items-center gap-2 text-sm text-neutral-400">
+        <label className="flex items-center gap-2 text-sm text-ink-muted">
           Mode
           <select
             value={mode}
             onChange={(e) => setMode(e.target.value)}
-            className="min-h-10 rounded-full border border-neutral-700 bg-surface px-3 text-sm font-semibold text-white"
+            className="min-h-10 rounded-full border border-line-strong bg-surface px-3 text-sm font-semibold text-ink"
           >
             {MODE_GROUPS.map((g) => (
               <option key={g.id} value={g.id}>
@@ -60,12 +60,12 @@ export default function ActivityDashboard() {
         </label>
       </div>
 
-      {!authLoading && !user && <p className="text-neutral-400">Sign in with the admin account to see this.</p>}
+      {!authLoading && !user && <p className="text-ink-muted">Sign in with the admin account to see this.</p>}
       {today && (
-        <p className="text-sm text-neutral-400">
-          Today (Eastern), these modes: <span className="font-semibold text-white">{today.drafts}</span>{" "}
+        <p className="text-sm text-ink-muted">
+          Today (Eastern), these modes: <span className="font-semibold text-ink">{today.drafts}</span>{" "}
           {today.drafts === 1 ? "game" : "games"} played,{" "}
-          <span className="font-semibold text-white">{today.people + today.ai}</span>{" "}
+          <span className="font-semibold text-ink">{today.people + today.ai}</span>{" "}
           {today.people + today.ai === 1 ? "play" : "plays"} ({today.people} by real users, {today.ai} by AI GMs). A
           head-to-head or group game is one game with a play for each person in it; a Franchise signing is a play.
         </p>
@@ -82,12 +82,12 @@ export default function ActivityDashboard() {
         {user && feed.loading && feed.games.length === 0 && (
           <div className="flex flex-col gap-3 py-4" aria-busy>
             {[0, 1, 2, 3, 4].map((i) => (
-              <div key={i} className="h-12 animate-pulse rounded-lg bg-neutral-900" />
+              <div key={i} className="h-12 animate-pulse rounded-lg bg-panel" />
             ))}
           </div>
         )}
         {!feed.loading && !feed.error && feed.games.length === 0 && user && (
-          <p className="py-6 text-sm text-neutral-400">No games for these filters.</p>
+          <p className="py-6 text-sm text-ink-muted">No games for these filters.</p>
         )}
         {feed.error && <p className="py-4 text-sm text-red-400">{feed.error}</p>}
       </section>

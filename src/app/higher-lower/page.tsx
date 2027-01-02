@@ -23,9 +23,7 @@ function HigherLowerInner() {
   const endless = useSearchParams().get("endless") === "1";
   const tab = (on: boolean) =>
     `flex min-h-10 items-center rounded-full border px-4 text-sm font-semibold transition ${
-      on
-        ? "border-violet-400 bg-violet-400/10 text-violet-300"
-        : "border-neutral-800 text-neutral-300 hover:border-neutral-600"
+      on ? "border-violet-400 bg-violet-400/10 text-violet-300" : "border-line text-ink-body hover:border-line-bold"
     }`;
   return (
     <>
@@ -35,10 +33,10 @@ function HigherLowerInner() {
         <GameInfoButtons mode="higher-lower" className="-mb-3" />
         <div className="flex flex-col gap-1">
           <Eyebrow className="text-violet-300">Puzzle</Eyebrow>
-          <Title size="message" className="text-white">
+          <Title size="message" className="text-ink">
             Higher or Lower
           </Title>
-          <p className="text-sm text-neutral-400">
+          <p className="text-sm text-ink-muted">
             Is the next player rated higher or lower? One wrong guess ends the run, and the ratings get closer the
             longer you go. Arrow keys work too.
           </p>

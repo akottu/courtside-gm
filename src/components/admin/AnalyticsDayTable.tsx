@@ -23,7 +23,7 @@ export default function AnalyticsDayTable({
     <div className="overflow-x-auto">
       <table className="w-full min-w-[640px] text-right text-sm">
         <thead>
-          <tr className="text-2xs uppercase tracking-[0.1em] text-neutral-500">
+          <tr className="text-2xs uppercase tracking-[0.1em] text-ink-faint">
             <th className="py-2 pr-3 text-left font-bold">Day (ET)</th>
             {columns.map((c) => (
               <th key={c.label} title={c.title} className="px-2 py-2 font-bold">
@@ -37,7 +37,7 @@ export default function AnalyticsDayTable({
             <tr
               key={d.day}
               onClick={() => onSelect(d.day)}
-              className={`cursor-pointer border-t border-neutral-900 font-num hover:bg-neutral-900 ${d.day === selected ? "bg-neutral-900 text-white" : "text-neutral-300"}`}
+              className={`cursor-pointer border-t border-line-faint font-num hover:bg-panel ${d.day === selected ? "bg-panel text-ink" : "text-ink-body"}`}
             >
               <td className="whitespace-nowrap py-2 pr-3 text-left font-sans">
                 <button type="button" onClick={() => onSelect(d.day)} className="font-semibold">
@@ -48,7 +48,7 @@ export default function AnalyticsDayTable({
                 const v = c.value(d);
                 return (
                   <td key={c.label} className="px-2 py-2">
-                    {v === null ? "–" : v === 0 ? <span className="text-neutral-700">0</span> : v}
+                    {v === null ? "–" : v === 0 ? <span className="text-ink-off">0</span> : v}
                   </td>
                 );
               })}

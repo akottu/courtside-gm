@@ -103,7 +103,7 @@ function DownhillInner() {
   const banner = (
     <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 px-4 py-2.5 text-center text-xs text-amber-200">
       <Icon name="downhill_skiing" />{" "}
-      <span className="font-semibold text-white">
+      <span className="font-semibold text-ink">
         Your next bid: {cap("user") === null ? "anything" : `$${cap("user")} or less`}
       </span>
       {" · "}

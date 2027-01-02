@@ -16,8 +16,7 @@ interface Props {
 /** One side of Higher or Lower: who he is, and his rating once it's known. */
 export default function HlPlayerCard({ player, revealed, verdict = null, label }: Props) {
   const rating = tierText(player.rating, true);
-  const ring =
-    verdict === "right" ? "border-emerald-400" : verdict === "wrong" ? "border-red-400" : "border-neutral-800";
+  const ring = verdict === "right" ? "border-emerald-400" : verdict === "wrong" ? "border-red-400" : "border-line";
   return (
     <div
       className={`flex min-w-0 flex-1 flex-row items-center gap-3 rounded-3xl border-2 bg-surface px-4 py-4 text-left transition sm:flex-col sm:py-6 sm:text-center ${ring}`}
@@ -30,19 +29,19 @@ export default function HlPlayerCard({ player, revealed, verdict = null, label }
         className="h-14 w-14 sm:order-2 sm:h-24 sm:w-24"
       />
       <div className="min-w-0 flex-1 sm:order-3 sm:flex-none">
-        <Eyebrow size="sm" className="text-neutral-500 sm:hidden">
+        <Eyebrow size="sm" className="text-ink-faint sm:hidden">
           {label}
         </Eyebrow>
-        <p className="text-lg font-player font-extrabold text-white sm:text-2xl" style={{ textWrap: "balance" }}>
+        <p className="text-lg font-player font-extrabold text-ink sm:text-2xl" style={{ textWrap: "balance" }}>
           {player.name}
         </p>
-        <p className="mt-0.5 text-xs text-neutral-400 sm:text-sm">{playerLine(player)}</p>
+        <p className="mt-0.5 text-xs text-ink-muted sm:text-sm">{playerLine(player)}</p>
       </div>
-      <Eyebrow size="sm" className="order-1 hidden text-neutral-500 sm:block">
+      <Eyebrow size="sm" className="order-1 hidden text-ink-faint sm:block">
         {label}
       </Eyebrow>
       <p
-        className={`shrink-0 font-rating text-[64px] font-black leading-[0.8] tracking-tight sm:order-4 sm:text-7xl ${revealed ? rating.className : "text-neutral-600"}`}
+        className={`shrink-0 font-rating text-[64px] font-black leading-[0.8] tracking-tight sm:order-4 sm:text-7xl ${revealed ? rating.className : "text-ink-dim"}`}
         style={revealed ? rating.style : undefined}
         aria-live="polite"
       >

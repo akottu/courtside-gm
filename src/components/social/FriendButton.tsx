@@ -53,7 +53,7 @@ export default function FriendButton({ targetId }: { targetId: string }) {
           <button
             onClick={() => void handleRemove()}
             disabled={busy}
-            className="absolute right-0 top-full mt-1 z-popover rounded-lg border border-red-500/30 bg-neutral-900 px-3 py-1.5 text-xs font-semibold text-red-400 shadow-lg transition hover:bg-red-500/10"
+            className="absolute right-0 top-full mt-1 z-popover rounded-lg border border-red-500/30 bg-panel px-3 py-1.5 text-xs font-semibold text-red-400 shadow-lg transition hover:bg-red-500/10"
           >
             Remove friend
           </button>
@@ -66,7 +66,7 @@ export default function FriendButton({ targetId }: { targetId: string }) {
     return (
       <button
         disabled
-        className="rounded-lg border border-neutral-700 bg-neutral-800 px-3 py-1.5 text-xs font-semibold text-neutral-500 cursor-default"
+        className="rounded-lg border border-line-strong bg-panel-raised px-3 py-1.5 text-xs font-semibold text-ink-faint cursor-default"
       >
         Request sent
       </button>

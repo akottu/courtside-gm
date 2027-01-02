@@ -23,14 +23,14 @@ export default function LegalPage({
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-8 px-4 pb-16 pt-8">
       <header>
         {eyebrow && <Eyebrow className="text-brand-400">{eyebrow}</Eyebrow>}
-        <Title className="mt-1 text-white" style={{ textWrap: "balance" }}>
+        <Title className="mt-1 text-ink" style={{ textWrap: "balance" }}>
           {title}
         </Title>
-        {dated && <p className="mt-1 text-xs text-neutral-500">Last updated {LEGAL_UPDATED}</p>}
-        <div className="mt-4 text-[15px] leading-relaxed text-neutral-300">{intro}</div>
+        {dated && <p className="mt-1 text-xs text-ink-faint">Last updated {LEGAL_UPDATED}</p>}
+        <div className="mt-4 text-[15px] leading-relaxed text-ink-body">{intro}</div>
       </header>
       <div className="legal flex flex-col gap-7">{children}</div>
-      <nav className="flex flex-wrap gap-4 border-t border-neutral-800 pt-5 text-sm font-semibold text-neutral-400">
+      <nav className="flex flex-wrap gap-4 border-t border-line pt-5 text-sm font-semibold text-ink-muted">
         <Link href="/" className="hover:text-brand-400">
           Home
         </Link>
@@ -57,8 +57,8 @@ export function LegalSection({
 }) {
   const Heading = level === 2 ? "h2" : "h3";
   return (
-    <section className="flex flex-col gap-2.5 text-[15px] leading-relaxed text-neutral-300 [&_a]:font-semibold [&_a]:text-brand-400 [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-white">
-      <Heading className="text-lg font-extrabold text-white">{title}</Heading>
+    <section className="flex flex-col gap-2.5 text-[15px] leading-relaxed text-ink-body [&_a]:font-semibold [&_a]:text-brand-400 [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-ink">
+      <Heading className="text-lg font-extrabold text-ink">{title}</Heading>
       {children}
     </section>
   );
@@ -68,7 +68,7 @@ export function LegalSection({
 export function LegalPart({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
     <section id={id} className="flex scroll-mt-20 flex-col gap-7">
-      <h2 className="border-b border-neutral-800 pb-2 text-2xl font-title text-white">{title}</h2>
+      <h2 className="border-b border-line pb-2 text-2xl font-title text-ink">{title}</h2>
       {children}
     </section>
   );

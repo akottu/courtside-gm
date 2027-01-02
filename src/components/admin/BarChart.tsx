@@ -62,7 +62,7 @@ export default function BarChart({
   return (
     <div className="flex flex-col gap-2">
       {series.length > 1 && (
-        <ul className="flex flex-wrap gap-4 text-xs text-neutral-300" aria-label="Legend">
+        <ul className="flex flex-wrap gap-4 text-xs text-ink-body" aria-label="Legend">
           {series.map((s) => (
             <li key={s.name} className="flex items-center gap-1.5">
               <svg width="10" height="10" aria-hidden>
@@ -132,19 +132,19 @@ export default function BarChart({
         </svg>
         {shown !== null && (
           <div
-            className="pointer-events-none absolute top-0 z-popover whitespace-nowrap rounded-lg border border-neutral-700 bg-neutral-900 px-2.5 py-1.5 text-xs shadow-lg"
+            className="pointer-events-none absolute top-0 z-popover whitespace-nowrap rounded-lg border border-line-strong bg-panel px-2.5 py-1.5 text-xs shadow-lg"
             style={{
               left: `${((padL + shown * col + col / 2) / W) * 100}%`,
               transform: shown > labels.length / 2 ? "translateX(-105%)" : "translateX(5%)",
             }}
           >
-            <p className="font-semibold text-white">{labels[shown]}</p>
+            <p className="font-semibold text-ink">{labels[shown]}</p>
             {series.map((s) => (
-              <p key={s.name} className="flex items-center gap-1.5 text-neutral-300">
+              <p key={s.name} className="flex items-center gap-1.5 text-ink-body">
                 <svg width="8" height="8" aria-hidden>
                   <rect width="8" height="8" rx="2" className={s.fill} />
                 </svg>
-                {s.name} <span className="font-num text-white">{s.values[shown] ?? 0}</span>
+                {s.name} <span className="font-num text-ink">{s.values[shown] ?? 0}</span>
               </p>
             ))}
           </div>

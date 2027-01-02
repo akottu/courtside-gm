@@ -10,9 +10,9 @@ export default function MulliganStatus({ draft, opponent = "CPU" }: { draft: Dra
       <p className="flex flex-wrap justify-center gap-x-3 gap-y-0.5 font-num">
         <span>
           <Icon name="replay" /> Your mulligan{" "}
-          <span className="font-bold text-white">{m.left.user > 0 ? "ready" : "used"}</span>
+          <span className="font-bold text-ink">{m.left.user > 0 ? "ready" : "used"}</span>
         </span>
-        <span className="text-neutral-400">
+        <span className="text-ink-muted">
           {opponent}&rsquo;s {m.left.cpu > 0 ? "ready" : "used"}
         </span>
       </p>

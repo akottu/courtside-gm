@@ -38,14 +38,14 @@ export default function ModeUnlockActions({
   return (
     <div className={`flex w-full flex-col gap-2 ${compact ? "" : "items-center"}`}>
       <div className="w-full">
-        <p className="text-xs text-neutral-400">
+        <p className="text-xs text-ink-muted">
           <Icon name="lock" className="mr-1 align-[-2px] text-[14px]" />
           {status.forSale
             ? `On sale: you've played ${MODE_UNLOCK_GAMES} ${status.afterName} ${word(MODE_UNLOCK_GAMES)}`
             : `Play ${MODE_UNLOCK_GAMES} ${status.afterName} ${word(MODE_UNLOCK_GAMES)} to put it on sale: ${status.progress} of ${MODE_UNLOCK_GAMES}`}
         </p>
         <div
-          className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-neutral-800"
+          className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-panel-raised"
           role="progressbar"
           aria-valuemin={0}
           aria-valuemax={MODE_UNLOCK_GAMES}
@@ -62,7 +62,7 @@ export default function ModeUnlockActions({
         {status.after && MODE_HREF[status.after] && (
           <Link
             href={MODE_HREF[status.after]}
-            className="font-button inline-flex min-h-9 items-center rounded-full border border-neutral-700 px-3.5 text-xs font-semibold text-neutral-200 hover:border-neutral-500"
+            className="font-button inline-flex min-h-9 items-center rounded-full border border-line-strong px-3.5 text-xs font-semibold text-ink-soft hover:border-line-loud"
           >
             Play {status.afterName}
           </Link>
@@ -84,12 +84,12 @@ export default function ModeUnlockActions({
         </button>
       </div>
       {!status.forSale && !error && (
-        <p className="text-2xs text-neutral-500">
+        <p className="text-2xs text-ink-faint">
           {toGo} more {status.afterName} {word(toGo)}, then it&rsquo;s yours for {status.cost.toLocaleString()} coins.
         </p>
       )}
       {status.forSale && short && !error && (
-        <p className="text-2xs text-neutral-500">
+        <p className="text-2xs text-ink-faint">
           You have {coins.toLocaleString()} coins; {(status.cost - coins).toLocaleString()} to go.
         </p>
       )}

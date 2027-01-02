@@ -16,15 +16,15 @@ export default function LuxuryTaxMeter({ draft, opponent = "CPU" }: { draft: Dra
     <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 px-4 py-2.5 text-xs text-amber-100">
       <p className="flex flex-wrap justify-center gap-x-3 gap-y-0.5 font-num">
         <span>
-          <Icon name="diamond" /> Spent <span className="font-money font-bold text-white">${spent}</span>
+          <Icon name="diamond" /> Spent <span className="font-money font-bold text-ink">${spent}</span>
         </span>
-        <span className={over > 0 ? "text-red-300" : "text-neutral-400"}>
+        <span className={over > 0 ? "text-red-300" : "text-ink-muted"}>
           {over > 0 ? `Over by $${over} · −${tax.toFixed(1)}` : `$${LUX_SOFT_CAP - spent} before the tax`}
         </span>
-        <span className="text-neutral-400">
+        <span className="text-ink-muted">
           {over > 0 ? "next $1" : "first $1 over"}: −{nextDollarTax(Math.max(spent, LUX_SOFT_CAP)).toFixed(1)}
         </span>
-        <span className="text-neutral-500">
+        <span className="text-ink-faint">
           {opponent} ${theirs}
           {luxuryTax(theirs) > 0 ? ` · −${luxuryTax(theirs).toFixed(1)}` : ""}
         </span>

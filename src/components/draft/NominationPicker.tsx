@@ -29,9 +29,7 @@ export default function NominationPicker({
         <p className="text-sm font-bold text-amber-300">
           <Icon name="my_location" /> Your nomination
         </p>
-        <p className="text-2xs text-neutral-400">
-          Pick who goes up for bid next. You&rsquo;ll bid on them right after.
-        </p>
+        <p className="text-2xs text-ink-muted">Pick who goes up for bid next. You&rsquo;ll bid on them right after.</p>
       </div>
       <div className="flex max-h-[26rem] flex-col gap-1.5 overflow-y-auto pr-0.5">
         {byRating.map((p) => (
@@ -47,7 +45,7 @@ export default function NominationPicker({
       </div>
       {held.length > 0 && (
         <div className="flex flex-col gap-1.5">
-          <Eyebrow size="xs" className="text-center text-neutral-600">
+          <Eyebrow size="xs" className="text-center text-ink-dim">
             Unsold · back once the rest have gone up
           </Eyebrow>
           {held.map((p) => (
@@ -64,8 +62,8 @@ export default function NominationPicker({
 /** While the other side is choosing who goes up. */
 export function NominationWaiting({ opponent }: { opponent: string }) {
   return (
-    <div className="w-full rounded-xl border border-neutral-800 bg-neutral-900/50 px-4 py-6 text-center">
-      <p className="animate-pulse text-sm font-semibold text-neutral-300">
+    <div className="w-full rounded-xl border border-line bg-panel/50 px-4 py-6 text-center">
+      <p className="animate-pulse text-sm font-semibold text-ink-body">
         <Icon name="my_location" /> {opponent} is choosing who goes up for bid…
       </p>
     </div>

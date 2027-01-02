@@ -50,16 +50,16 @@ export default function BiddingWarPanel({
       <Eyebrow size="sm" className="text-amber-300">
         <Icon name="gavel" /> Bidding war
       </Eyebrow>
-      <p className="font-money text-4xl font-extrabold text-white" aria-live="polite">
+      <p className="font-money text-4xl font-extrabold text-ink" aria-live="polite">
         ${war.price}
       </p>
-      <p className="text-sm text-neutral-300">
+      <p className="text-sm text-ink-body">
         {holder ? `${holder} ${holder === "You" ? "hold" : "holds"} it at $${war.price}` : "No bids yet"}
         {war.out.cpu ? ` · ${opponent} dropped out` : war.out.user ? " · you dropped out" : ""}
       </p>
       {mine ? (
         <>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-800" aria-hidden>
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-panel-raised" aria-hidden>
             <div
               className="h-full rounded-full bg-amber-400 transition-[width] duration-100"
               style={{ width: `${Math.min(100, (left / seconds) * 100)}%` }}
@@ -78,14 +78,14 @@ export default function BiddingWarPanel({
               Drop out
             </button>
           </div>
-          <p className="text-2xs text-neutral-500">
+          <p className="text-2xs text-ink-faint">
             {canRaise(draft, "user")
               ? `${Math.ceil(left)}s · run out and you drop`
               : `You can't afford $${next}, so you're out.`}
           </p>
         </>
       ) : (
-        <p className="text-xs text-neutral-500">{war.out.user ? "You're out." : `${opponent}'s turn…`}</p>
+        <p className="text-xs text-ink-faint">{war.out.user ? "You're out." : `${opponent}'s turn…`}</p>
       )}
     </div>
   );

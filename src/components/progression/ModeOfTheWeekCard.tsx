@@ -92,9 +92,9 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
           power={me.team_rating}
         />
       ) : (
-        <p className="text-[15px] text-neutral-300">
-          <PoolLabel id={today.pool} name={categoryName(today.pool)} className="font-semibold text-neutral-200" />{" "}
-          &middot; play as often as you like, your best game counts
+        <p className="text-[15px] text-ink-body">
+          <PoolLabel id={today.pool} name={categoryName(today.pool)} className="font-semibold text-ink-soft" /> &middot;
+          play as often as you like, your best game counts
         </p>
       )}
       <div className="mt-1 flex items-start gap-2">
@@ -134,19 +134,19 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
                 key={t}
                 onClick={() => setTab(t)}
                 className={`rounded-full px-3 py-1 transition ${
-                  tab === t ? "bg-neutral-800 text-white" : "text-neutral-500 hover:text-neutral-300"
+                  tab === t ? "bg-panel-raised text-ink" : "text-ink-faint hover:text-ink-body"
                 }`}
               >
                 {t === "today" ? "Today" : "Yesterday"}
               </button>
             ))}
           </div>
-          <p className="text-2xs text-neutral-500 md:self-end">
+          <p className="text-2xs text-ink-faint md:self-end">
             {past ? "Final · ranked" : "Live standings · ranked"} by each GM&rsquo;s best game of the day: result, then
             margin, then team power
           </p>
           {failed ? (
-            <p className="text-xs text-neutral-600 md:self-start">Standings are unavailable right now.</p>
+            <p className="text-xs text-ink-dim md:self-start">Standings are unavailable right now.</p>
           ) : (
             <div className="min-w-0 md:self-start">
               <ModeWeekStandings

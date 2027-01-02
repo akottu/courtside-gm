@@ -23,12 +23,12 @@ export default function DeviceSetting<T extends string>({
   onChange: (choice: T) => void;
 }) {
   return (
-    <div className="flex flex-col gap-2 rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3">
+    <div className="flex flex-col gap-2 rounded-xl border border-line bg-panel/60 px-4 py-3">
       <div className="min-w-0">
-        <p id={id} className="text-sm font-semibold text-white">
+        <p id={id} className="text-sm font-semibold text-ink">
           {title}
         </p>
-        <p className="text-2xs text-neutral-500">{note}</p>
+        <p className="text-2xs text-ink-faint">{note}</p>
       </div>
       <div
         role="radiogroup"
@@ -44,7 +44,7 @@ export default function DeviceSetting<T extends string>({
             aria-checked={value === c}
             onClick={() => onChange(c)}
             className={`min-h-9 rounded-md px-2 text-xs font-semibold transition ${
-              value === c ? "bg-brand-500/20 text-brand-300" : "text-neutral-400 hover:text-neutral-200"
+              value === c ? "bg-brand-500/20 text-brand-300" : "text-ink-muted hover:text-ink-soft"
             }`}
           >
             {labels[c]}

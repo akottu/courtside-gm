@@ -24,7 +24,7 @@ export default function TrailerSlot({ className = "" }: { className?: string }) 
 
   return (
     <section aria-labelledby="trailer-h" className={`${card} flex min-w-0 flex-col gap-2.5 px-4 py-3 ${className}`}>
-      <Eyebrow as="h2" id="trailer-h" className="flex items-baseline justify-between gap-2 text-neutral-500">
+      <Eyebrow as="h2" id="trailer-h" className="flex items-baseline justify-between gap-2 text-ink-faint">
         <span className="truncate">
           <Icon name="smart_display" className="mr-1 text-xs text-brand-400" />
           {trailer ? <>New trailer · {trailer.mode}</> : "Mode trailers"}
@@ -34,17 +34,17 @@ export default function TrailerSlot({ className = "" }: { className?: string }) 
             href={trailerLink(trailer)}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 font-bold normal-case tracking-normal text-neutral-400 transition hover:text-white"
+            className="shrink-0 font-bold normal-case tracking-normal text-ink-muted transition hover:text-ink"
           >
             YouTube
           </a>
         )}
       </Eyebrow>
       {!trailer ? (
-        <div className="flex aspect-video flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-neutral-800 bg-neutral-950 px-6 text-center">
-          <Icon name="movie" className="text-3xl text-neutral-600" />
-          <p className="text-sm font-bold text-neutral-300">Coming soon</p>
-          <p className="text-xs text-neutral-500">A trailer for every game mode, a new one each day.</p>
+        <div className="flex aspect-video flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-line bg-panel-deep px-6 text-center">
+          <Icon name="movie" className="text-3xl text-ink-dim" />
+          <p className="text-sm font-bold text-ink-body">Coming soon</p>
+          <p className="text-xs text-ink-faint">A trailer for every game mode, a new one each day.</p>
         </div>
       ) : (
         <iframe
@@ -64,7 +64,7 @@ export default function TrailerSlot({ className = "" }: { className?: string }) 
               href={short}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1 text-neutral-400 transition hover:text-white"
+              className="flex items-center gap-1 text-ink-muted transition hover:text-ink"
             >
               <Icon name="smart_display" /> Watch the Short
             </a>

@@ -19,16 +19,16 @@ export default function AchievementsPanel() {
   const count = unlocked?.size ?? 0;
 
   return (
-    <section id="achievements" className="scroll-mt-24 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5">
+    <section id="achievements" className="scroll-mt-24 rounded-2xl border border-line bg-panel/60 p-5">
       <div className="flex items-baseline justify-between gap-3">
         <Eyebrow as="h2" size="lg" className="text-brand-400">
           Achievements
         </Eyebrow>
-        <span className="font-num text-sm font-bold text-white">
-          {unlocked ? count : "…"} <span className="text-neutral-500">/ {ACHIEVEMENT_COUNT}</span>
+        <span className="font-num text-sm font-bold text-ink">
+          {unlocked ? count : "…"} <span className="text-ink-faint">/ {ACHIEVEMENT_COUNT}</span>
         </span>
       </div>
-      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-neutral-800">
+      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-panel-raised">
         <div
           className="h-full rounded-full bg-brand-500 transition-all"
           style={{ width: `${(count / ACHIEVEMENT_COUNT) * 100}%` }}
@@ -41,13 +41,13 @@ export default function AchievementsPanel() {
           const got = list.filter((a) => unlocked?.has(a.id)).length;
           const open = openCat === cat;
           return (
-            <div key={cat} className="rounded-xl border border-neutral-800 bg-neutral-950/40">
+            <div key={cat} className="rounded-xl border border-line bg-panel-deep/40">
               <button
                 onClick={() => setOpenCat(open ? null : cat)}
                 className="flex w-full items-center justify-between px-4 py-3 text-left"
               >
-                <span className="text-sm font-semibold text-white">{cat}</span>
-                <span className="flex items-center gap-3 font-num text-xs text-neutral-500">
+                <span className="text-sm font-semibold text-ink">{cat}</span>
+                <span className="flex items-center gap-3 font-num text-xs text-ink-faint">
                   {got}/{list.length}
                   <span>
                     <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
@@ -61,17 +61,17 @@ export default function AchievementsPanel() {
                     return (
                       <li
                         key={a.id}
-                        className={`rounded-lg border px-3 py-2 ${at ? "border-brand-500/40 bg-brand-500/5" : "border-neutral-900 bg-neutral-950 opacity-60"}`}
+                        className={`rounded-lg border px-3 py-2 ${at ? "border-brand-500/40 bg-brand-500/5" : "border-line-faint bg-panel-deep opacity-60"}`}
                       >
-                        <p className={`text-xs font-bold ${at ? "text-white" : "text-neutral-400"}`}>
+                        <p className={`text-xs font-bold ${at ? "text-ink" : "text-ink-muted"}`}>
                           <Icon name={at ? "trophy" : "lock"} className={at ? "text-brand-400" : ""} /> {a.name}
                         </p>
-                        <p className="text-2xs text-neutral-500">{a.description}</p>
+                        <p className="text-2xs text-ink-faint">{a.description}</p>
                         {at && (
-                          <p className="mt-1 flex flex-wrap items-center gap-2 text-3xs text-neutral-600">
+                          <p className="mt-1 flex flex-wrap items-center gap-2 text-3xs text-ink-dim">
                             {new Date(at).toLocaleDateString()}
                             {a.reward && a.reward.kind !== "jersey" && (
-                              <span className="text-neutral-500">
+                              <span className="text-ink-faint">
                                 {(a.rewards ?? []).map(rewardLabel).join(" and ")}: for sale in the locker
                               </span>
                             )}

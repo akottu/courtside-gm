@@ -39,7 +39,7 @@ export default function Shop() {
         right={
           user ? (
             <div className="flex flex-col items-end gap-1">
-              <p className="text-sm text-neutral-400">
+              <p className="text-sm text-ink-muted">
                 You have <Coins amount={coins} className="text-base" />
               </p>
               {profile?.username && (
@@ -55,8 +55,8 @@ export default function Shop() {
         }
       />
       {loading ? null : !user ? (
-        <div className="flex flex-col items-start gap-3 rounded-2xl border border-neutral-800 bg-surface p-5">
-          <p className="text-sm text-neutral-300">Sign in to earn coins and spend them here.</p>
+        <div className="flex flex-col items-start gap-3 rounded-2xl border border-line bg-surface p-5">
+          <p className="text-sm text-ink-body">Sign in to earn coins and spend them here.</p>
           <button
             onClick={() => void signInWithGoogle()}
             className="rounded-xl bg-brand-500 px-5 py-2.5 font-bold text-black transition hover:bg-brand-400"
@@ -76,7 +76,7 @@ export default function Shop() {
                 className={`min-h-10 shrink-0 rounded-full border px-4 text-sm font-semibold transition ${
                   tab === t
                     ? "border-brand-500 bg-brand-selected text-brand-400"
-                    : "border-neutral-800 text-neutral-300 hover:border-neutral-600"
+                    : "border-line text-ink-body hover:border-line-bold"
                 }`}
               >
                 {TAB_NAMES[t]}

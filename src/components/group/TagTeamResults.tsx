@@ -99,14 +99,14 @@ export default function TagTeamResults({
         <div
           className={`rounded-2xl border px-6 py-4 text-center ${won ? "border-brand-500/40 bg-brand-500/5" : "border-red-500/40 bg-red-500/5"}`}
         >
-          <Eyebrow className="text-neutral-400">
+          <Eyebrow className="text-ink-muted">
             <Icon name="group" /> Tag Team · {gms(mine)}
           </Eyebrow>
           <p className={`mt-1 text-xl font-title font-extrabold ${won ? "text-brand-400" : "text-red-400"}`}>
             {won ? "Your team won the series!" : "Your team lost the series"}
           </p>
           {me >= 0 && (
-            <p className="mt-1 inline-flex items-center gap-1 text-sm text-neutral-300">
+            <p className="mt-1 inline-flex items-center gap-1 text-sm text-ink-body">
               Your coins: <Coins amount={tagTeamCoins(won)} />
             </p>
           )}

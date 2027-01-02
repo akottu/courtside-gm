@@ -24,11 +24,11 @@ export default function FranchiseMyTeam({
   if (team === undefined || (!ready && !failed))
     return (
       <div className="flex flex-col gap-1.5 md:self-start" aria-label="Loading your team">
-        <div className="aspect-[5/6] animate-pulse rounded-2xl bg-neutral-900/70 md:aspect-auto md:h-[316px]" />
+        <div className="aspect-[5/6] animate-pulse rounded-2xl bg-panel/70 md:aspect-auto md:h-[316px]" />
       </div>
     );
   if (failed)
-    return <p className="text-xs text-neutral-600 md:self-start">Your team didn&rsquo;t load. Reload to try again.</p>;
+    return <p className="text-xs text-ink-dim md:self-start">Your team didn&rsquo;t load. Reload to try again.</p>;
   // No team: the same court with every spot open, so the card keeps its height (the card's hint says why).
   const players =
     !team || team.roster.length === 0

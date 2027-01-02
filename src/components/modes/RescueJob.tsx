@@ -76,7 +76,7 @@ export default function RescueJob() {
       {banner}
       <PuzzleRatingNote attempt={g.rating} signedIn={!!user} onSignIn={() => void signInWithGoogle()} />
       {g.daily && user && (
-        <p className="text-xs text-neutral-500">
+        <p className="text-xs text-ink-faint">
           {g.counted === null
             ? g.error
               ? `Couldn't save your try: ${g.error}`

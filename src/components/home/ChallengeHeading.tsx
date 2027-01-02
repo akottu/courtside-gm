@@ -31,12 +31,12 @@ export default function ChallengeHeading({
           <Icon name={icon} className="mr-1 text-sm" /> {label}
           {note && <span className="opacity-60"> &middot; {note}</span>}
         </Eyebrow>
-        <span className="inline-flex shrink-0 items-center gap-1 text-xs text-neutral-400">
+        <span className="inline-flex shrink-0 items-center gap-1 text-xs text-ink-muted">
           <Icon name={clock.final ? "flag" : "schedule"} />{" "}
           <span className="font-num">{clock.final ? "Final" : clock.text}</span>
         </span>
       </div>
-      <p className="mt-1.5 flex min-w-0 items-center gap-2.5 font-cardtitle text-[22px] text-white">{title}</p>
+      <p className="mt-1.5 flex min-w-0 items-center gap-2.5 font-cardtitle text-[22px] text-ink">{title}</p>
     </div>
   );
 }

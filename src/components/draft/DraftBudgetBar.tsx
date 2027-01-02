@@ -30,10 +30,10 @@ export default function Header({
   cpuFigure,
 }: HeaderProps) {
   return (
-    <div className="sticky top-0 z-sticky border-b border-neutral-900 bg-surface-sunken/95 backdrop-blur">
+    <div className="sticky top-0 z-sticky border-b border-line-faint bg-surface-sunken/95 backdrop-blur">
       <div className="mx-auto grid max-w-[1180px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-2.5 sm:px-6 sm:py-3">
         <div className="min-w-0">
-          <Eyebrow size="sm" className="text-neutral-400">
+          <Eyebrow size="sm" className="text-ink-muted">
             You
           </Eyebrow>
           <p className="font-money text-lg font-bold leading-tight text-brand-400 sm:text-xl">
@@ -43,24 +43,24 @@ export default function Header({
 
         <div className="min-w-0 text-center">
           {progress ? (
-            <p className="text-[13px] font-extrabold text-white sm:text-[15px]">{progress}</p>
+            <p className="text-[13px] font-extrabold text-ink sm:text-[15px]">{progress}</p>
           ) : (
-            <Link href="/" className="text-sm font-bold text-white transition hover:text-brand-400">
+            <Link href="/" className="text-sm font-bold text-ink transition hover:text-brand-400">
               Courtside GM
             </Link>
           )}
           {categoryName && (
-            <p className="mt-0.5 line-clamp-2 text-xs text-neutral-400 sm:truncate sm:text-[13px]">
+            <p className="mt-0.5 line-clamp-2 text-xs text-ink-muted sm:truncate sm:text-[13px]">
               {typeof categoryName === "string" ? <IconText text={categoryName} /> : categoryName}
             </p>
           )}
         </div>
 
         <div className="min-w-0 text-right">
-          <Eyebrow size="sm" className="truncate text-neutral-400">
+          <Eyebrow size="sm" className="truncate text-ink-muted">
             {opponent}
           </Eyebrow>
-          <p className="font-money text-lg font-bold leading-tight text-neutral-100 sm:text-xl">
+          <p className="font-money text-lg font-bold leading-tight text-ink-bright sm:text-xl">
             {cpuFigure ?? `$${cpuBudget}`}
           </p>
         </div>

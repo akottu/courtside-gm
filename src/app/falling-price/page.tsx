@@ -254,9 +254,9 @@ function FallingClock({
 
   if (!player) return null;
   return (
-    <div className="flex w-full flex-col gap-3 rounded-2xl border border-neutral-800 bg-neutral-900 p-4">
+    <div className="flex w-full flex-col gap-3 rounded-2xl border border-line bg-panel p-4">
       <div className="flex items-baseline justify-between">
-        <span className="text-sm text-neutral-400">{count > 0 ? "Opens at" : "Price now"}</span>
+        <span className="text-sm text-ink-muted">{count > 0 ? "Opens at" : "Price now"}</span>
         <span className="font-money text-5xl font-extrabold text-brand-400" aria-live="polite">
           ${price}
         </span>
@@ -268,10 +268,10 @@ function FallingClock({
               key={n}
               className={`flex h-11 w-11 items-center justify-center rounded-full border-2 font-num text-xl font-extrabold transition ${
                 n === count
-                  ? "scale-110 border-amber-400 bg-amber-400/15 text-white"
+                  ? "scale-110 border-amber-400 bg-amber-400/15 text-ink"
                   : n > count
-                    ? "border-neutral-800 text-neutral-700"
-                    : "border-neutral-700 text-neutral-500"
+                    ? "border-line text-ink-off"
+                    : "border-line-strong text-ink-faint"
               }`}
             >
               {n}
@@ -279,7 +279,7 @@ function FallingClock({
           ))}
         </div>
       )}
-      <div className="h-2 overflow-hidden rounded-full bg-neutral-800" aria-hidden>
+      <div className="h-2 overflow-hidden rounded-full bg-panel-raised" aria-hidden>
         <div
           className="h-full rounded-full bg-amber-400 transition-all duration-700 ease-linear"
           style={{ width: `${start > 0 ? (price / start) * 100 : 0}%` }}
@@ -292,7 +292,7 @@ function FallingClock({
       >
         {canGrab ? `Grab him for $${price}` : `You have $${draft.userBudget}: wait for it`}
       </button>
-      <p className="text-center text-xs text-neutral-500">
+      <p className="text-center text-xs text-ink-faint">
         {count > 0
           ? "Grab him before the count runs out and he's yours at the top price · Space to grab"
           : cpuWatching

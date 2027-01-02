@@ -56,12 +56,12 @@ export default function GroupSeriesView({
     const roster = state.seats[seat].roster;
     const chem = chemistryBonuses(roster, state.category);
     return (
-      <div className="min-w-0 rounded-[18px] border border-neutral-800 bg-surface p-3">
+      <div className="min-w-0 rounded-[18px] border border-line bg-surface p-3">
         <p
-          className={`mb-2 flex items-baseline justify-between px-1 text-xs font-bold uppercase tracking-[0.16em] ${seat === me ? "text-brand-400" : "text-neutral-400"}`}
+          className={`mb-2 flex items-baseline justify-between px-1 text-xs font-bold uppercase tracking-[0.16em] ${seat === me ? "text-brand-400" : "text-ink-muted"}`}
         >
           <span className="truncate">{seat === me ? "Your Squad" : `${state.seats[seat].name} Squad`}</span>
-          <span className="font-num text-sm normal-case tracking-normal text-neutral-300">
+          <span className="font-num text-sm normal-case tracking-normal text-ink-body">
             {strengths[seat].toFixed(1)}
           </span>
         </p>
@@ -103,7 +103,7 @@ export default function GroupSeriesView({
         boxScores={draftBoxScores({ userRoster: leftRoster, cpuRoster: rightRoster }, shown.games)}
         gamesTitle={`${name(left)} vs ${name(right)}`}
         bannerExtra={
-          <p className="text-[15px] text-neutral-200">
+          <p className="text-[15px] text-ink-soft">
             Power <strong className="font-power">{strengths[left].toFixed(1)}</strong> vs{" "}
             <span className="font-power">{strengths[right].toFixed(1)}</span>
           </p>

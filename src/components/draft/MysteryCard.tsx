@@ -14,7 +14,7 @@ export default function MysteryCard({ revealed }: { revealed: RevealedHints }) {
   return (
     <div className="w-full max-w-md rounded-2xl border-2 border-amber-400/40 bg-gradient-to-b from-amber-400/5 to-neutral-950 p-4">
       <div className="flex items-center gap-3">
-        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-neutral-900">
+        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-panel">
           {revealed.team ? (
             <PlayerSilhouette
               teams={[revealed.team]}
@@ -33,7 +33,7 @@ export default function MysteryCard({ revealed }: { revealed: RevealedHints }) {
             {revealed.era && <Chip>{revealed.era}</Chip>}
             {revealed.team && <Chip>{revealed.team}</Chip>}
             {revealed.tier && revealed.rating === undefined && <Chip>{revealed.tier} tier</Chip>}
-            {none && <span className="text-xs text-neutral-600">No hints yet — buy some below.</span>}
+            {none && <span className="text-xs text-ink-dim">No hints yet — buy some below.</span>}
           </div>
         </div>
         <span
@@ -72,7 +72,7 @@ export function HintShop({
 }) {
   return (
     <div className="w-full">
-      <Eyebrow size="xs" className="mb-1.5 text-center text-neutral-500">
+      <Eyebrow size="xs" className="mb-1.5 text-center text-ink-faint">
         Buy hints{spent !== undefined ? ` · spent $${spent}` : ""}
       </Eyebrow>
       <div className="grid grid-cols-5 gap-1.5">
@@ -89,12 +89,12 @@ export function HintShop({
                 has
                   ? "border-amber-400/40 bg-amber-400/10 text-amber-400"
                   : cant
-                    ? "border-neutral-900 text-neutral-600 opacity-30"
-                    : "border-neutral-700 text-neutral-400 hover:border-amber-400 hover:text-amber-300"
+                    ? "border-line-faint text-ink-dim opacity-30"
+                    : "border-line-strong text-ink-muted hover:border-amber-400 hover:text-amber-300"
               }`}
             >
               <span className="text-3xs font-bold capitalize">{hint}</span>
-              <span className="font-money text-4xs text-neutral-600">{has ? <Icon name="check" /> : `$${cost}`}</span>
+              <span className="font-money text-4xs text-ink-dim">{has ? <Icon name="check" /> : `$${cost}`}</span>
             </button>
           );
         })}

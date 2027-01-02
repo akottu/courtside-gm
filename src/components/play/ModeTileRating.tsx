@@ -32,14 +32,14 @@ export default function ModeTileRating({
   return (
     <span title="Your rating" className={`font-num font-bold ${tone}`}>
       {lead && (
-        <span className="mr-1.5 font-sans text-[0.8em] text-white" title="What its standings rank by first">
+        <span className="mr-1.5 font-sans text-[0.8em] text-ink" title="What its standings rank by first">
           {/* Its icon from the icon set, never the raw emoji. */}
           <IconText text={lead} />
         </span>
       )}
       {r.rating}
       {place !== null && (
-        <span className="ml-1 font-sans text-[0.7em] font-semibold text-neutral-400" title="Your place on its board">
+        <span className="ml-1 font-sans text-[0.7em] font-semibold text-ink-muted" title="Your place on its board">
           ({ordinal(place)})
         </span>
       )}

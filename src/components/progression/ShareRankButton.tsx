@@ -44,8 +44,8 @@ export default function ShareRankButton({ text, url }: { text: string; url: stri
       </button>
       {showFallback && failed && (
         <Modal labelledBy={titleId} onClose={() => setShowFallback(false)}>
-          <div className="flex flex-col gap-3 rounded-2xl border border-neutral-800 bg-neutral-950 p-5">
-            <h2 id={titleId} className="text-base font-bold text-white">
+          <div className="flex flex-col gap-3 rounded-2xl border border-line bg-panel-deep p-5">
+            <h2 id={titleId} className="text-base font-bold text-ink">
               Share your rank
             </h2>
             <CopyFallback text={failed} label="Copy this and paste it in the chat" />

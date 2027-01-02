@@ -23,15 +23,15 @@ export default function RankLine({
   power: number;
 }) {
   return (
-    <p className="text-[15px] text-neutral-200">
+    <p className="text-[15px] text-ink-soft">
       {past ? "Finished" : "Ranked"} <span className={`font-num font-bold ${rankClass}`}>{ordinal(rank)}</span>
-      <span className="text-neutral-500"> &middot; </span>
+      <span className="text-ink-faint"> &middot; </span>
       Result{" "}
       <span className={`font-num font-bold ${won ? "text-emerald-400" : "text-red-400"}`}>
         {resultFromSide(seriesResult, won)}
       </span>
-      <span className="text-neutral-500"> &middot; </span>
-      Power <span className="font-power font-bold text-white">{power.toFixed(1)}</span>
+      <span className="text-ink-faint"> &middot; </span>
+      Power <span className="font-power font-bold text-ink">{power.toFixed(1)}</span>
     </p>
   );
 }

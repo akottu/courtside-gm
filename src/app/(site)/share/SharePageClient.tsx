@@ -62,7 +62,7 @@ export default function SharePageClient({ params }: Props) {
 
     return (
       <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center gap-6 px-5 py-10 text-center">
-        <div className="w-full rounded-2xl border border-neutral-800 bg-neutral-900/40 p-6">
+        <div className="w-full rounded-2xl border border-line bg-panel/40 p-6">
           <Eyebrow className="text-brand-400">
             {catLabel} &middot; vs {opponent}
           </Eyebrow>
@@ -80,7 +80,7 @@ export default function SharePageClient({ params }: Props) {
                     name={p.name}
                     className="h-14 w-14"
                   />
-                  <span className="text-3xs text-neutral-400">{p.name.split(" ").slice(-1)[0]}</span>
+                  <span className="text-3xs text-ink-muted">{p.name.split(" ").slice(-1)[0]}</span>
                   <span className="text-3xs font-bold text-brand-400">{p.rating}</span>
                 </div>
               ))}
@@ -88,8 +88,8 @@ export default function SharePageClient({ params }: Props) {
           )}
         </div>
 
-        <h2 className="text-xl font-bold text-white">Think you can beat that?</h2>
-        <p className="text-sm text-neutral-400">
+        <h2 className="text-xl font-bold text-ink">Think you can beat that?</h2>
+        <p className="text-sm text-ink-muted">
           Courtside GM is a blind-bid NBA draft. $25, five roster slots, then your lineup plays a 7-game series.
         </p>
         <div className="flex w-full max-w-sm flex-col gap-2">
@@ -101,7 +101,7 @@ export default function SharePageClient({ params }: Props) {
           </Link>
           <Link
             href={FRIEND_HREF}
-            className="rounded-xl border border-neutral-700 bg-neutral-800 py-3 font-bold text-neutral-300 transition hover:bg-neutral-700"
+            className="rounded-xl border border-line-strong bg-panel-raised py-3 font-bold text-ink-body transition hover:bg-panel-strong"
           >
             Challenge a friend
           </Link>
@@ -123,12 +123,12 @@ export default function SharePageClient({ params }: Props) {
         height={630}
         priority
         unoptimized
-        className="w-full rounded-2xl border border-neutral-800"
+        className="w-full rounded-2xl border border-line"
       />
-      <Title size="message" className="text-white">
+      <Title size="message" className="text-ink">
         Think you can beat that?
       </Title>
-      <p className="text-sm text-neutral-400">
+      <p className="text-sm text-ink-muted">
         Courtside GM is a blind-bid NBA draft. $25, five roster slots, then your lineup plays a 7-game series.
       </p>
       <div className="flex w-full max-w-sm flex-col gap-2">
@@ -140,7 +140,7 @@ export default function SharePageClient({ params }: Props) {
         </Link>
         <Link
           href={FRIEND_HREF}
-          className="rounded-xl border border-neutral-700 bg-neutral-800 py-3 font-bold text-neutral-300 transition hover:bg-neutral-700"
+          className="rounded-xl border border-line-strong bg-panel-raised py-3 font-bold text-ink-body transition hover:bg-panel-strong"
         >
           Challenge a friend
         </Link>

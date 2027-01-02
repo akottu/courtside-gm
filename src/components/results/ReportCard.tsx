@@ -6,7 +6,7 @@ import type { ReportCard as Card, ReportLine } from "@/domain/recap/reportCard";
 const ICONS: Record<ReportLine["kind"], { name: IconName; className: string }> = {
   "best-buy": { name: "sell", className: "text-emerald-400" },
   overpaid: { name: "trending_up", className: "text-red-400" },
-  "money-left": { name: "savings", className: "text-neutral-400" },
+  "money-left": { name: "savings", className: "text-ink-muted" },
 };
 
 /** A line's text with its dollar amounts in the money style, and the rating that ends a best buy in the rating style. */
@@ -17,7 +17,7 @@ function styled(text: string, kind: ReportLine["kind"]): ReactNode {
         {part}
       </span>
     ) : kind === "best-buy" && /^\d+$/.test(part) ? (
-      <span key={i} className="font-rating text-white">
+      <span key={i} className="font-rating text-ink">
         {part}
       </span>
     ) : (
@@ -32,22 +32,22 @@ function styled(text: string, kind: ReportLine["kind"]): ReactNode {
  */
 export default function ReportCard({ card, share }: { card: Card; share?: ReactNode }) {
   return (
-    <section aria-labelledby="report-card-h" className="rounded-2xl border border-neutral-800 bg-surface p-5">
+    <section aria-labelledby="report-card-h" className="rounded-2xl border border-line bg-surface p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <Eyebrow className="text-neutral-500">Your draft</Eyebrow>
+          <Eyebrow className="text-ink-faint">Your draft</Eyebrow>
           <h2 id="report-card-h" className="mt-1 font-nickname text-3xl leading-tight text-brand-400">
             {card.label.name}
           </h2>
         </div>
         {share}
       </div>
-      <p className="mt-2 text-sm text-neutral-300">{styled(card.line, "overpaid")}</p>
+      <p className="mt-2 text-sm text-ink-body">{styled(card.line, "overpaid")}</p>
       <ul className="mt-4 flex flex-col gap-2">
         {card.lines.map((l) => (
           <li
             key={l.kind}
-            className="flex items-center gap-3 rounded-xl border border-neutral-800 bg-neutral-900/50 px-3 py-2.5 text-sm text-neutral-300"
+            className="flex items-center gap-3 rounded-xl border border-line bg-panel/50 px-3 py-2.5 text-sm text-ink-body"
           >
             <Icon name={ICONS[l.kind].name} className={`shrink-0 text-lg ${ICONS[l.kind].className}`} />
             <span className="min-w-0">
@@ -59,7 +59,7 @@ export default function ReportCard({ card, share }: { card: Card; share?: ReactN
                 <>
                   {l.lead}
                   {l.player ? ": " : " "}
-                  {l.player && <strong className="font-player text-white">{l.player}</strong>}
+                  {l.player && <strong className="font-player text-ink">{l.player}</strong>}
                   {l.player ? (l.kind === "overpaid" ? ", " : " ") : ""}
                   {styled(l.detail, l.kind)}
                 </>

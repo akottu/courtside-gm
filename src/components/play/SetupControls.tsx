@@ -4,7 +4,7 @@ import Eyebrow from "@/components/kit/Eyebrow";
 /** Small building blocks shared by New game's Online and friend settings. */
 
 export function Label({ children }: { children: React.ReactNode }) {
-  return <Eyebrow className="mb-2 text-neutral-400">{children}</Eyebrow>;
+  return <Eyebrow className="mb-2 text-ink-muted">{children}</Eyebrow>;
 }
 
 /** A row of 2–3 large options, each with a one-line hint. */
@@ -31,13 +31,13 @@ export function Choice<T extends string>({
             className={`min-h-[52px] rounded-xl border px-3.5 py-2.5 text-left transition ${
               value === v
                 ? "border-brand-500 bg-brand-selected"
-                : "border-neutral-800 bg-surface-sunken hover:border-neutral-600"
+                : "border-line bg-surface-sunken hover:border-line-bold"
             }`}
           >
-            <span className={`block text-[15px] font-bold ${value === v ? "text-brand-400" : "text-neutral-100"}`}>
+            <span className={`block text-[15px] font-bold ${value === v ? "text-brand-400" : "text-ink-bright"}`}>
               {title}
             </span>
-            <span className="block text-xs leading-snug text-neutral-400">{hint}</span>
+            <span className="block text-xs leading-snug text-ink-muted">{hint}</span>
           </button>
         ))}
       </div>
@@ -71,7 +71,7 @@ export function Chips<T extends string | number>({
             className={`min-h-11 min-w-0 flex-1 truncate rounded-xl border px-1 text-[13px] font-bold transition ${
               value === o
                 ? "border-brand-500 bg-brand-selected text-brand-400"
-                : "border-neutral-800 bg-surface-sunken text-neutral-300 hover:border-neutral-600"
+                : "border-line bg-surface-sunken text-ink-body hover:border-line-bold"
             }`}
           >
             {render(o)}

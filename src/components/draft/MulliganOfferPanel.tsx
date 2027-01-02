@@ -35,9 +35,9 @@ export default function MulliganOfferPanel({
     <div className="flex w-full animate-pop flex-col items-center gap-3 rounded-xl border border-sky-400/40 bg-sky-400/10 px-4 py-4 text-center">
       <p className="text-sm font-semibold text-sky-100">
         <Icon name="replay" /> {opponent} won {offer.player.name} for{" "}
-        <span className="font-money font-bold text-white">${offer.paid}</span>. Call your mulligan?
+        <span className="font-money font-bold text-ink">${offer.paid}</span>. Call your mulligan?
       </p>
-      <p className="text-xs text-neutral-400">
+      <p className="text-xs text-ink-muted">
         The sale&rsquo;s off, {opponent} gets the ${offer.paid} back, and he goes straight back up with both first bids
         showing. You get {MULLIGAN_COUNT} a draft.
       </p>

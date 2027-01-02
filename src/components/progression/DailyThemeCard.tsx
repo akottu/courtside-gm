@@ -191,13 +191,13 @@ export default function DailyThemeCard({
           power={mine.avgRating}
         />
       ) : past && user && ranked ? (
-        <p className="text-[15px] text-neutral-300">
+        <p className="text-[15px] text-ink-body">
           {boardNewRules ? "You didn\u2019t play yesterday\u2019s draft." : "You didn\u2019t win a draft yesterday."}
         </p>
       ) : past ? (
-        <p className="text-[15px] text-neutral-300">{yesterday.theme.description}</p>
+        <p className="text-[15px] text-ink-body">{yesterday.theme.description}</p>
       ) : (
-        <p className="text-[15px] text-neutral-300">
+        <p className="text-[15px] text-ink-body">
           {theme.description} &middot; {poolSize(theme.id)} players
         </p>
       )}
@@ -232,7 +232,7 @@ export default function DailyThemeCard({
                 key={t}
                 onClick={() => setTab(t)}
                 className={`rounded-full px-3 py-1 transition ${
-                  tab === t ? "bg-neutral-800 text-white" : "text-neutral-500 hover:text-neutral-300"
+                  tab === t ? "bg-panel-raised text-ink" : "text-ink-faint hover:text-ink-body"
                 }`}
               >
                 {t === "today" ? "Today" : "Yesterday"}
@@ -240,7 +240,7 @@ export default function DailyThemeCard({
             ))}
           </div>
           {/* How the board is ranked (each row shows its place's coins). */}
-          <p className="text-2xs text-neutral-500 md:self-end">
+          <p className="text-2xs text-ink-faint md:self-end">
             {past ? "Ranked" : "Live standings · ranked"} by{" "}
             {boardNewRules ? "result, then power" : "power · wins only"}
           </p>

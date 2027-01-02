@@ -11,12 +11,74 @@ function font(name: string, ...fallbacks: string[]): string[] {
   return [`var(--font-${name})`, ...fallbacks];
 }
 
+/**
+ * The neutral tokens (kit/theme.css): text (ink), borders (line) and panel fills, each step's dark value the neutral
+ * step it replaced. They sit where `neutral` sits in Tailwind's palette, and each group runs from light to dark as the
+ * neutral steps did, so the stylesheet orders their classes as it ordered the classes they replaced.
+ */
+const NEUTRAL_TOKENS = {
+  ink: {
+    DEFAULT: token("ink"),
+    bright: token("ink-bright"),
+    soft: token("ink-soft"),
+    body: token("ink-body"),
+    muted: token("ink-muted"),
+    faint: token("ink-faint"),
+    dim: token("ink-dim"),
+    off: token("ink-off"),
+  },
+  line: {
+    loud: token("line-loud"),
+    bold: token("line-bold"),
+    strong: token("line-strong"),
+    DEFAULT: token("line"),
+    faint: token("line-faint"),
+  },
+  panel: {
+    strong: token("panel-strong"),
+    raised: token("panel-raised"),
+    DEFAULT: token("panel"),
+    deep: token("panel-deep"),
+  },
+};
+
 const config: Config = {
   content: [
     // Everything under src/: hooks and contexts render class names too.
     "./src/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
+    // Tailwind's palette in its own order, with the neutral tokens beside `neutral`.
+    colors: {
+      inherit: colors.inherit,
+      current: colors.current,
+      transparent: colors.transparent,
+      black: colors.black,
+      white: colors.white,
+      slate: colors.slate,
+      gray: colors.gray,
+      zinc: colors.zinc,
+      neutral: colors.neutral,
+      ...NEUTRAL_TOKENS,
+      stone: colors.stone,
+      red: colors.red,
+      orange: colors.orange,
+      amber: colors.amber,
+      yellow: colors.yellow,
+      lime: colors.lime,
+      green: colors.green,
+      emerald: colors.emerald,
+      teal: colors.teal,
+      cyan: colors.cyan,
+      sky: colors.sky,
+      blue: colors.blue,
+      indigo: colors.indigo,
+      violet: colors.violet,
+      purple: colors.purple,
+      fuchsia: colors.fuchsia,
+      pink: colors.pink,
+      rose: colors.rose,
+    },
     extend: {
       // The site's type: one style per kind of text, each a font-<style> class (fonts in src/app/fonts/siteFonts.ts).
       // Use these, never a font by name (tests/config/fontStyles.test.ts). Body text needs no class.

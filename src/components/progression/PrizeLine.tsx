@@ -26,8 +26,8 @@ export default function PrizeLine({
 }) {
   if (!prizes || prizes.length === 0) {
     return (
-      <p className={`text-xs text-neutral-400 ${className}`}>
-        <span className="font-semibold text-neutral-300">No coins on this board.</span>
+      <p className={`text-xs text-ink-muted ${className}`}>
+        <span className="font-semibold text-ink-body">No coins on this board.</span>
         {note && ` ${note}`}
       </p>
     );
@@ -35,10 +35,10 @@ export default function PrizeLine({
   return (
     <div className={`flex flex-col gap-0.5 ${className}`}>
       <p
-        className={`flex items-center text-neutral-400 ${per ? "flex-nowrap justify-between gap-x-1 text-2xs" : "flex-wrap gap-x-2.5 gap-y-1 text-xs"}`}
+        className={`flex items-center text-ink-muted ${per ? "flex-nowrap justify-between gap-x-1 text-2xs" : "flex-wrap gap-x-2.5 gap-y-1 text-xs"}`}
       >
         {/* Coins an hour: no label, "an hour" once at the end, all on one line. */}
-        {!per && <span className="font-semibold text-neutral-300">Coins{when ? ` ${when}` : ""}:</span>}
+        {!per && <span className="font-semibold text-ink-body">Coins{when ? ` ${when}` : ""}:</span>}
         {prizes.map((p, i) => {
           const label = typeof p === "number" ? ORDINALS[i] : p.label;
           const coins = typeof p === "number" ? p : p.coins;
@@ -50,7 +50,7 @@ export default function PrizeLine({
         })}
         {per === "hr" && <span className="whitespace-nowrap">an hour</span>}
       </p>
-      {note && <p className="text-2xs text-neutral-500">{note}</p>}
+      {note && <p className="text-2xs text-ink-faint">{note}</p>}
     </div>
   );
 }

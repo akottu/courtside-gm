@@ -46,23 +46,23 @@ export default function MissionSheet({
         : [];
   return (
     <Modal labelledBy="mission-sheet-h" onClose={onClose}>
-      <div className="flex max-h-[85vh] w-full max-w-md flex-col gap-4 overflow-y-auto rounded-2xl border border-neutral-800 bg-neutral-950 p-5">
+      <div className="flex max-h-[85vh] w-full max-w-md flex-col gap-4 overflow-y-auto rounded-2xl border border-line bg-panel-deep p-5">
         <div className="flex items-start gap-3">
           <EmojiIcon emoji={m.emoji} className="mt-0.5 shrink-0 text-2xl text-brand-400" />
           <div className="min-w-0 flex-1">
-            <h2 id="mission-sheet-h" className="text-lg font-extrabold text-white">
+            <h2 id="mission-sheet-h" className="text-lg font-extrabold text-ink">
               {m.name}
             </h2>
-            <p className="text-sm text-neutral-300">{m.description}</p>
+            <p className="text-sm text-ink-body">{m.description}</p>
           </div>
-          <button onClick={onClose} aria-label="Close" className="shrink-0 text-neutral-500 hover:text-white">
+          <button onClick={onClose} aria-label="Close" className="shrink-0 text-ink-faint hover:text-ink">
             <Icon name="close" />
           </button>
         </div>
 
         {counts.length > 0 && (
           <div>
-            <Eyebrow size="sm" className="mb-1.5 text-neutral-500">
+            <Eyebrow size="sm" className="mb-1.5 text-ink-faint">
               Counts in
             </Eyebrow>
             <ul className="flex flex-wrap gap-1.5">
@@ -70,7 +70,7 @@ export default function MissionSheet({
                 <li
                   key={c.id}
                   className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs ${
-                    c.open ? "border-neutral-700 text-neutral-200" : "border-neutral-800 text-neutral-600"
+                    c.open ? "border-line-strong text-ink-soft" : "border-line text-ink-dim"
                   }`}
                 >
                   {!c.open && <Icon name="lock" className="text-2xs" aria-label="Locked" />}
@@ -81,12 +81,12 @@ export default function MissionSheet({
           </div>
         )}
 
-        <p className="text-sm text-neutral-400">
+        <p className="text-sm text-ink-muted">
           {m.completed ? (
             <span className="font-semibold text-emerald-400">Done</span>
           ) : (
             <>
-              Progress <span className="font-num text-neutral-200">{missionProgressLabel(m)}</span> · worth{" "}
+              Progress <span className="font-num text-ink-soft">{missionProgressLabel(m)}</span> · worth{" "}
               <Coins amount={each} plus />
             </>
           )}
@@ -101,9 +101,9 @@ export default function MissionSheet({
               Play it
             </Link>
           ) : (
-            <div className="rounded-xl border border-neutral-800 bg-neutral-900 p-3 text-sm">
-              <p className="font-semibold text-neutral-200">Can&apos;t do this one yet</p>
-              <p className="text-neutral-400">{route.blocked}</p>
+            <div className="rounded-xl border border-line bg-panel p-3 text-sm">
+              <p className="font-semibold text-ink-soft">Can&apos;t do this one yet</p>
+              <p className="text-ink-muted">{route.blocked}</p>
               <Link href={route.unlockHref} className="mt-2 inline-block font-semibold text-brand-400 hover:underline">
                 See how to unlock
               </Link>

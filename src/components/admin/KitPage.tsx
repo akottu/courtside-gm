@@ -23,8 +23,8 @@ export default function KitPage() {
         subtitle="Every kit part in every variant. A change here lands on every screen that uses the part."
       />
       <AdminTabs />
-      {!loading && !user && <p className="text-neutral-400">Sign in with the admin account to see this.</p>}
-      {user && admin === false && <p className="text-neutral-400">Not an admin.</p>}
+      {!loading && !user && <p className="text-ink-muted">Sign in with the admin account to see this.</p>}
+      {user && admin === false && <p className="text-ink-muted">Not an admin.</p>}
       {admin && (
         <div className="flex flex-col gap-4">
           <ThemePreview />

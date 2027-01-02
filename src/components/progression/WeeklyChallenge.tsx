@@ -156,9 +156,9 @@ export default function WeeklyChallenge({
           power={Number(mine.team_rating)}
         />
       ) : past && user && rows ? (
-        <p className="text-[15px] text-neutral-300">You didn&rsquo;t play last week&rsquo;s challenge.</p>
+        <p className="text-[15px] text-ink-body">You didn&rsquo;t play last week&rsquo;s challenge.</p>
       ) : (
-        <p className="text-[15px] text-neutral-300">
+        <p className="text-[15px] text-ink-body">
           Same draft for everyone &middot; stars only &middot; your best try counts
         </p>
       )}
@@ -199,7 +199,7 @@ export default function WeeklyChallenge({
                 key={t}
                 onClick={() => setTab(t)}
                 className={`rounded-full px-3 py-1 transition ${
-                  tab === t ? "bg-neutral-800 text-white" : "text-neutral-500 hover:text-neutral-300"
+                  tab === t ? "bg-panel-raised text-ink" : "text-ink-faint hover:text-ink-body"
                 }`}
               >
                 {t === "this" ? "This week" : "Last week"}
@@ -207,11 +207,11 @@ export default function WeeklyChallenge({
             ))}
           </div>
           {/* How the board is ranked; the live board also says what it pays. */}
-          <p className="text-2xs text-neutral-500 md:self-end">
+          <p className="text-2xs text-ink-faint md:self-end">
             {past ? "Ranked" : "Live standings · ranked"} by series result, then power, then fewest tries
           </p>
           {failed ? (
-            <p className="text-xs text-neutral-600 md:self-start">Standings are unavailable right now.</p>
+            <p className="text-xs text-ink-dim md:self-start">Standings are unavailable right now.</p>
           ) : (
             <div className="min-w-0 md:self-start">
               <ChallengeStandings

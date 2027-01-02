@@ -51,16 +51,16 @@ export default function SnakePicker({
                   ? "border-amber-400 bg-amber-400/15"
                   : side === "user"
                     ? "border-brand-500/30 bg-brand-500/5"
-                    : "border-neutral-800 bg-neutral-900/60"
+                    : "border-line bg-panel/60"
               } ${done ? "opacity-70" : ""}`}
             >
-              <Eyebrow as="span" size="xs" className="text-neutral-500">
+              <Eyebrow as="span" size="xs" className="text-ink-faint">
                 {i + 1}
               </Eyebrow>
-              <span className={`text-2xs font-bold ${side === "user" ? "text-brand-400" : "text-neutral-300"}`}>
+              <span className={`text-2xs font-bold ${side === "user" ? "text-brand-400" : "text-ink-body"}`}>
                 {side === "user" ? "You" : opponent}
               </span>
-              <span className="w-full truncate text-3xs text-neutral-400">
+              <span className="w-full truncate text-3xs text-ink-muted">
                 {done ? surname(done.player.name) : current ? "on clock" : " "}
               </span>
             </li>
@@ -69,9 +69,9 @@ export default function SnakePicker({
       </ol>
 
       {last && (
-        <p className="animate-pop text-center text-xs text-neutral-400" key={now}>
+        <p className="animate-pop text-center text-xs text-ink-muted" key={now}>
           {last.side === "user" ? "You took" : `${opponent} took`}{" "}
-          <span className="font-semibold text-neutral-100">{last.player.name}</span>
+          <span className="font-semibold text-ink-bright">{last.player.name}</span>
         </p>
       )}
 
@@ -80,16 +80,16 @@ export default function SnakePicker({
           <p className="text-sm font-bold text-amber-300">
             <Icon name="sync_alt" /> Your pick · {now + 1} of {order.length}
           </p>
-          <p className="text-2xs text-neutral-400">
+          <p className="text-2xs text-ink-muted">
             Tap a player and he&rsquo;s yours.{again ? " You pick again right after." : ""}
           </p>
         </div>
       ) : onClock ? (
-        <div className="rounded-xl border border-neutral-800 bg-neutral-900/50 px-4 py-2.5 text-center">
-          <p className="animate-pulse text-sm font-semibold text-neutral-300">
+        <div className="rounded-xl border border-line bg-panel/50 px-4 py-2.5 text-center">
+          <p className="animate-pulse text-sm font-semibold text-ink-body">
             <Icon name="sync_alt" /> {opponent} is picking…
           </p>
-          <p className="text-2xs text-neutral-500">
+          <p className="text-2xs text-ink-faint">
             {order[now + 1] === "user" ? "You're up next." : `Then ${opponent} again.`}
           </p>
         </div>
@@ -118,7 +118,7 @@ export default function SnakePicker({
         )}
       </div>
       {leftOver > 0 && (
-        <Eyebrow size="xs" className="text-center text-neutral-600">
+        <Eyebrow size="xs" className="text-center text-ink-dim">
           {SNAKE_POOL_SIZE} on the board · {leftOver} won&rsquo;t get picked
         </Eyebrow>
       )}

@@ -29,7 +29,7 @@ export default function HeaderShop({
 }) {
   return (
     <>
-      <p className="mt-3 text-2xs text-neutral-500">Your banner runs across the top of your profile.</p>
+      <p className="mt-3 text-2xs text-ink-faint">Your banner runs across the top of your profile.</p>
       {lockerItems("header", category).map((ids, g) => (
         <div key={g} className="mt-2 flex flex-col gap-2">
           {ids.map((id) => {
@@ -41,7 +41,7 @@ export default function HeaderShop({
             return (
               <button
                 key={id}
-                className={`fx-preview relative rounded-2xl border-2 text-left ${worn ? "border-brand-500" : "border-transparent hover:border-neutral-600"} ${have ? "" : "[&>:not(.tile-lock)]:opacity-40"}`}
+                className={`fx-preview relative rounded-2xl border-2 text-left ${worn ? "border-brand-500" : "border-transparent hover:border-line-bold"} ${have ? "" : "[&>:not(.tile-lock)]:opacity-40"}`}
                 disabled={busy || (!have && !canBuy)}
                 onClick={() =>
                   have
@@ -54,10 +54,10 @@ export default function HeaderShop({
                     text={displayName}
                     color={style.color}
                     tier={style.colorTier}
-                    className="truncate text-sm font-bold text-white"
+                    className="truncate text-sm font-bold text-ink"
                   />
-                  <span className="shrink-0 rounded-md bg-black/60 px-2 py-0.5 text-2xs font-semibold text-white">
-                    {h.label} {worn && <span className="text-neutral-300">· Wearing</span>}
+                  <span className="shrink-0 rounded-md bg-black/60 px-2 py-0.5 text-2xs font-semibold text-ink">
+                    {h.label} {worn && <span className="text-ink-body">· Wearing</span>}
                   </span>
                 </HeaderBanner>
                 {!have && <TileOverlay state="earned" price={price} affordable={canBuy} />}

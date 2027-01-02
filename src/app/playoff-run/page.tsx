@@ -155,18 +155,18 @@ function PlayoffHeader({
             <p className="font-num text-sm font-bold text-rose-200 sm:text-base">
               <IconText text={t.big} />
             </p>
-            <p className="mt-0.5 text-3xs leading-tight text-neutral-500 sm:text-2xs">{t.small}</p>
+            <p className="mt-0.5 text-3xs leading-tight text-ink-faint sm:text-2xs">{t.small}</p>
           </div>
         ))}
       </div>
       <div className="flex items-center gap-3 border-t border-rose-400/15 px-3 py-2.5 sm:px-4">
-        <Eyebrow as="span" size="xs" className="shrink-0 text-neutral-500">
+        <Eyebrow as="span" size="xs" className="shrink-0 text-ink-faint">
           Draft
         </Eyebrow>
-        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-neutral-800">
+        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-panel-raised">
           <div className="h-full rounded-full bg-rose-400 transition-all" style={{ width: `${pct}%` }} />
         </div>
-        <span className="shrink-0 font-num text-2xs text-neutral-400">
+        <span className="shrink-0 font-num text-2xs text-ink-muted">
           {total - drafted} of {total} left
         </span>
       </div>
@@ -230,7 +230,7 @@ function RoundReveal({ h, state }: { h: GroupHistoryEntry; state: GroupState }) 
           ? `You win him for $${h.amountPaid}!${h.how === "priority" ? " (tie → priority)" : ""}`
           : `${nameOf(state, h.winner!)} wins him for $${h.amountPaid}.${h.how === "priority" ? " (tie → priority)" : ""}`;
   return (
-    <div className="flex w-full animate-pop flex-col items-center gap-3 rounded-2xl border border-neutral-800 bg-neutral-900 p-5 text-center">
+    <div className="flex w-full animate-pop flex-col items-center gap-3 rounded-2xl border border-line bg-panel p-5 text-center">
       <div className="flex items-center gap-2.5">
         <PlayerSilhouette
           teams={h.player.teams}
@@ -239,7 +239,7 @@ function RoundReveal({ h, state }: { h: GroupHistoryEntry; state: GroupState }) 
           name={h.player.name}
           className="h-10 w-10"
         />
-        <p className="font-player text-sm text-neutral-400">{h.player.name}</p>
+        <p className="font-player text-sm text-ink-muted">{h.player.name}</p>
       </div>
       <div className="grid w-full grid-cols-2 gap-x-4 gap-y-1 text-sm">
         {bids.map((b) => (
@@ -249,8 +249,8 @@ function RoundReveal({ h, state }: { h: GroupHistoryEntry; state: GroupState }) 
               b.seat === h.winner
                 ? "bg-brand-500/10 font-bold text-brand-300"
                 : b.seat === ME
-                  ? "text-white"
-                  : "text-neutral-400"
+                  ? "text-ink"
+                  : "text-ink-muted"
             }`}
           >
             <span className="truncate">{nameOf(state, b.seat)}</span>
@@ -260,7 +260,7 @@ function RoundReveal({ h, state }: { h: GroupHistoryEntry; state: GroupState }) 
       </div>
       <p
         className={`text-base font-bold ${
-          h.winner === ME ? "text-brand-400" : h.winner === null ? "text-neutral-400" : "text-red-400"
+          h.winner === ME ? "text-brand-400" : h.winner === null ? "text-ink-muted" : "text-red-400"
         }`}
       >
         <IconText text={outcome} />
@@ -279,13 +279,13 @@ function GroupHistory({ state, defaultOpen = true }: { state: GroupState; defaul
   if (state.history.length === 0) return null;
   const badge = (text: string, tone: "amber" | "grey") => (
     <span
-      className={`rounded-full px-1.5 py-0.5 text-xs ${tone === "amber" ? "bg-brand-900/40 font-semibold text-brand-300" : "bg-neutral-700/60 text-neutral-400"}`}
+      className={`rounded-full px-1.5 py-0.5 text-xs ${tone === "amber" ? "bg-brand-900/40 font-semibold text-brand-300" : "bg-panel-strong/60 text-ink-muted"}`}
     >
       {text}
     </span>
   );
   return (
-    <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60">
+    <div className="rounded-2xl border border-line bg-panel/60">
       <button
         onClick={() => setOpen((o) => !o)}
         className="flex w-full items-center justify-between px-5 py-4 text-left"
@@ -294,15 +294,13 @@ function GroupHistory({ state, defaultOpen = true }: { state: GroupState; defaul
         <Eyebrow as="span" size="lg" className="text-rose-400">
           Draft History
         </Eyebrow>
-        <span className="text-neutral-500">
+        <span className="text-ink-faint">
           <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
         </span>
       </button>
       {open && (
-        <div className="border-t border-neutral-800 px-2 py-3 sm:px-4">
-          <div
-            className={`${GROUP_GRID} px-2 pb-1.5 text-3xs font-bold uppercase tracking-wider text-neutral-600 sm:px-3`}
-          >
+        <div className="border-t border-line px-2 py-3 sm:px-4">
+          <div className={`${GROUP_GRID} px-2 pb-1.5 text-3xs font-bold uppercase tracking-wider text-ink-dim sm:px-3`}>
             <span className="text-center">#</span>
             <span className="text-center">Ovr</span>
             <span>Player</span>
@@ -327,17 +325,17 @@ function GroupHistory({ state, defaultOpen = true }: { state: GroupState; defaul
                         ? "border border-yellow-900/30 bg-yellow-950/20"
                         : iLost
                           ? "border border-red-900/30 bg-red-950/20"
-                          : "bg-neutral-800/30"
+                          : "bg-panel-raised/30"
                   }`}
                 >
-                  <span className="flex h-6 w-6 items-center justify-center justify-self-center rounded-full bg-neutral-700/60 text-2xs font-bold text-neutral-300">
+                  <span className="flex h-6 w-6 items-center justify-center justify-self-center rounded-full bg-panel-strong/60 text-2xs font-bold text-ink-body">
                     {h.round}
                   </span>
                   <TierRating rating={h.player.rating} className="text-center font-rating text-sm font-bold" />
-                  <span className="font-player truncate text-sm font-medium text-neutral-100">{h.player.name}</span>
+                  <span className="font-player truncate text-sm font-medium text-ink-bright">{h.player.name}</span>
                   <span className="flex justify-center">
                     {h.how === "free" || !mine ? (
-                      <span className="text-xs text-neutral-600">–</span>
+                      <span className="text-xs text-ink-dim">–</span>
                     ) : mine.passed ? (
                       badge("pass", "grey")
                     ) : (
@@ -346,7 +344,7 @@ function GroupHistory({ state, defaultOpen = true }: { state: GroupState; defaul
                   </span>
                   <span className="hidden justify-center sm:flex">
                     {h.how === "free" ? (
-                      <span className="text-xs text-neutral-600">–</span>
+                      <span className="text-xs text-ink-dim">–</span>
                     ) : topRival === null ? (
                       badge("pass", "grey")
                     ) : (
@@ -354,7 +352,7 @@ function GroupHistory({ state, defaultOpen = true }: { state: GroupState; defaul
                     )}
                   </span>
                   <span
-                    className={`truncate text-right text-xs ${iWon ? "font-semibold text-green-400" : h.winner === null ? "text-yellow-500" : "text-neutral-300"}`}
+                    className={`truncate text-right text-xs ${iWon ? "font-semibold text-green-400" : h.winner === null ? "text-yellow-500" : "text-ink-body"}`}
                   >
                     <IconText
                       text={
@@ -381,19 +379,19 @@ function FieldPanel({ state }: { state: GroupState }) {
         const gm = CPU_GMS[i];
         const players = seat.roster.filter(Boolean);
         return (
-          <div key={gm.name} className="rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2">
+          <div key={gm.name} className="rounded-xl border border-line bg-panel/60 px-3 py-2">
             <div className="flex items-center justify-between gap-2">
-              <span className="truncate text-sm font-semibold text-white">{gm.name}</span>
+              <span className="truncate text-sm font-semibold text-ink">{gm.name}</span>
               <Eyebrow as="span" size="xs" className="shrink-0" style={{ color: cpuTierColor(gm.difficulty) }}>
                 {DIFFICULTY_LABELS[gm.difficulty]}
               </Eyebrow>
             </div>
-            <div className="mt-0.5 flex items-center justify-between text-2xs text-neutral-500">
+            <div className="mt-0.5 flex items-center justify-between text-2xs text-ink-faint">
               <span className="font-money text-brand-400">${seat.budget}</span>
               <span>{players.length}/5</span>
             </div>
             {players.length > 0 && (
-              <p className="mt-1 truncate text-2xs text-neutral-400">
+              <p className="mt-1 truncate text-2xs text-ink-muted">
                 {players.map((e, j) => (
                   <span key={j} className="mr-1.5">
                     {surname(e!.player.name)} <TierRating rating={e!.player.rating} />
@@ -501,25 +499,25 @@ function PlayoffRunInner() {
     const left = (state.queue ?? []).length;
     return (
       <main className="mx-auto flex min-h-screen w-full max-w-[1180px] flex-col">
-        <div className="sticky top-0 z-sticky border-b border-neutral-800 bg-background/90 backdrop-blur">
+        <div className="sticky top-0 z-sticky border-b border-line bg-background/90 backdrop-blur">
           <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
             <div className="flex flex-col">
-              <span className="text-xs text-neutral-500">You</span>
+              <span className="text-xs text-ink-faint">You</span>
               <span className="font-money text-lg font-bold text-brand-400">${me.budget}</span>
-              <span className="text-2xs text-neutral-500">{groupOpenSlots(state, ME)} slots left</span>
+              <span className="text-2xs text-ink-faint">{groupOpenSlots(state, ME)} slots left</span>
             </div>
             <div className="text-center">
-              <Link href="/" className="text-sm font-bold tracking-wide text-white transition hover:text-brand-400">
+              <Link href="/" className="text-sm font-bold tracking-wide text-ink transition hover:text-brand-400">
                 Courtside GM
               </Link>
-              <p className="text-2xs text-neutral-500">
+              <p className="text-2xs text-ink-faint">
                 <Icon name="trophy" /> Playoff Run · <PoolLabel id={state.category} />
               </p>
             </div>
             <div className="flex flex-col items-end">
-              <span className="text-xs text-neutral-500">{CPU_GMS.length} CPU GMs</span>
+              <span className="text-xs text-ink-faint">{CPU_GMS.length} CPU GMs</span>
               <span className="font-money text-lg font-bold text-brand-400">${richest}</span>
-              <span className="text-2xs text-neutral-500">richest rival</span>
+              <span className="text-2xs text-ink-faint">richest rival</span>
             </div>
           </div>
         </div>
@@ -563,7 +561,7 @@ function PlayoffRunInner() {
                     id: "field",
                     label: "The Field",
                     meta: `${state.seats.length - 1} GMs`,
-                    activeClass: "bg-neutral-800 text-neutral-200",
+                    activeClass: "bg-panel-raised text-ink-soft",
                   },
                 ]}
               />
@@ -607,7 +605,7 @@ function PlayoffRunInner() {
                   <GameNav />
                 </>
               ) : (
-                <p className="py-10 text-sm text-neutral-500">The CPU GMs are finishing the draft…</p>
+                <p className="py-10 text-sm text-ink-faint">The CPU GMs are finishing the draft…</p>
               )}
             </div>
           </div>
@@ -711,13 +709,13 @@ function PlayoffRunInner() {
               champion ? "border-brand-500/40 bg-brand-500/5" : "border-red-500/40 bg-red-500/5"
             }`}
           >
-            <Eyebrow className="text-neutral-400">
+            <Eyebrow className="text-ink-muted">
               <Icon name="trophy" /> Playoff Run · #{mySeed} seed
             </Eyebrow>
             <p className={`mt-1 text-xl font-title font-extrabold ${champion ? "text-brand-400" : "text-red-400"}`}>
               {champion ? "You won the bracket!" : `Eliminated in the ${roundName} by ${oppName}`}
             </p>
-            <p className="mt-1 text-xs text-neutral-500">
+            <p className="mt-1 text-xs text-ink-faint">
               {roundsWon} of {ROUND_NAMES.length} rounds won · {DIFFICULTY_LABELS[CPU_GMS[oppSeat - 1].difficulty]} CPU
               GM
             </p>
@@ -725,8 +723,8 @@ function PlayoffRunInner() {
 
           {/* The whole bracket, right under your result: tap any series to see its games. */}
           <div className="mt-6">
-            <h2 className="text-center text-2xl font-cardtitle font-extrabold text-white">The Bracket</h2>
-            <p className="mb-4 mt-1 text-center text-xs text-neutral-500">
+            <h2 className="text-center text-2xl font-cardtitle font-extrabold text-ink">The Bracket</h2>
+            <p className="mb-4 mt-1 text-center text-xs text-ink-faint">
               Every series is its own best-of-7 · tap one to see its games and box scores
             </p>
             <VisualBracket

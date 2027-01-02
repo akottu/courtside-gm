@@ -237,9 +237,9 @@ function RoundBanner({ g, round }: { g: G; round: number }) {
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
         <span className="inline-flex items-center gap-2 font-bold text-lime-300">
           <Icon name="content_cut" /> Round {round}
-          <span className="font-normal text-neutral-400">· {left} GMs left</span>
+          <span className="font-normal text-ink-muted">· {left} GMs left</span>
         </span>
-        <span className="text-neutral-400">
+        <span className="text-ink-muted">
           <span className="font-bold" style={{ color: tier.color }}>
             {tier.name} CPU
           </span>{" "}
@@ -250,7 +250,7 @@ function RoundBanner({ g, round }: { g: G; round: number }) {
           />
         </span>
       </div>
-      <p className="text-xs leading-snug text-neutral-400">
+      <p className="text-xs leading-snug text-ink-muted">
         Everyone drafts this same pool against this same CPU. Lowest power is cut; tied for last, more money left
         survives.
       </p>
@@ -270,9 +270,7 @@ function TierLadder({ g, round }: { g: G; round: number }) {
           className="flex min-w-0 flex-1 flex-col items-center gap-1.5"
         >
           <span className="h-1.5 w-full rounded-full" style={{ background: i <= now ? t.color : "#262626" }} />
-          <span
-            className={`truncate text-2xs font-bold ${i === now ? "text-white" : "hidden text-neutral-500 sm:block"}`}
-          >
+          <span className={`truncate text-2xs font-bold ${i === now ? "text-ink" : "hidden text-ink-faint sm:block"}`}>
             {t.name === "Hall of Fame" ? "HOF" : t.name}
           </span>
         </li>
@@ -308,19 +306,19 @@ function RoundLockedIn({
           <Eyebrow className="text-lime-300">Round {round} locked in</Eyebrow>
           <div className="mt-3 flex items-end justify-center gap-10">
             <div>
-              <p className="font-bignum text-[40px] font-extrabold leading-none tabular-nums text-white">
+              <p className="font-bignum text-[40px] font-extrabold leading-none tabular-nums text-ink">
                 {(log.score ?? 0).toFixed(1)}
               </p>
-              <Eyebrow className="mt-1.5 text-neutral-400">Power</Eyebrow>
+              <Eyebrow className="mt-1.5 text-ink-muted">Power</Eyebrow>
             </div>
             <div>
-              <p className="font-bignum text-[40px] font-extrabold leading-none tabular-nums text-neutral-300">
+              <p className="font-bignum text-[40px] font-extrabold leading-none tabular-nums text-ink-body">
                 {money(log.moneyLeft)}
               </p>
-              <Eyebrow className="mt-1.5 text-neutral-400">Money left</Eyebrow>
+              <Eyebrow className="mt-1.5 text-ink-muted">Money left</Eyebrow>
             </div>
           </div>
-          <p className="mt-4 text-[15px] text-neutral-300">
+          <p className="mt-4 text-[15px] text-ink-body">
             {closed || match.status === "done"
               ? "The round is closed. See who was cut in the standings."
               : waiting > 0
@@ -433,7 +431,7 @@ function Hub({
             </Eyebrow>
             {done ? (
               <>
-                <Eyebrow className="text-neutral-400">Last one standing</Eyebrow>
+                <Eyebrow className="text-ink-muted">Last one standing</Eyebrow>
                 <Title size="hero" className="text-lime-200">
                   {winner ? (winner.userId === userId ? "You!" : winner.name) : "Nobody"}
                 </Title>
@@ -445,7 +443,7 @@ function Hub({
               </>
             ) : (
               <>
-                <Title size="hero" className="text-white">
+                <Title size="hero" className="text-ink">
                   {heading}
                 </Title>
                 <p className="text-[15px] text-[#cbd5d5]">{sub}</p>
@@ -509,7 +507,7 @@ function Hub({
         <section aria-labelledby="st-h" className="flex flex-col gap-2.5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <SectionLabel id="st-h">Standings</SectionLabel>
-            <p className="text-[13px] text-neutral-400">Power each round · tap one to see the team</p>
+            <p className="text-[13px] text-ink-muted">Power each round · tap one to see the team</p>
           </div>
           <PrizeLine
             prizes={groupPrizeLines(standings.length)}
@@ -524,18 +522,18 @@ function Hub({
               return (
                 <li
                   key={s.userId}
-                  className={`flex flex-col gap-2 rounded-2xl border px-3.5 py-3 ${isMe ? "border-lime-400 bg-[#140f1f]" : "border-neutral-800 bg-surface"} ${s.status === "out" ? "opacity-70" : ""}`}
+                  className={`flex flex-col gap-2 rounded-2xl border px-3.5 py-3 ${isMe ? "border-lime-400 bg-[#140f1f]" : "border-line bg-surface"} ${s.status === "out" ? "opacity-70" : ""}`}
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className="w-[34px] shrink-0 font-num text-[13px] font-bold text-neutral-400">
+                    <span className="w-[34px] shrink-0 font-num text-[13px] font-bold text-ink-muted">
                       {stillIn ? "—" : ordinal(s.place)}
                     </span>
-                    <span className="min-w-0 flex-1 truncate text-[15px] font-bold text-white">
+                    <span className="min-w-0 flex-1 truncate text-[15px] font-bold text-ink">
                       {isMe ? "You" : s.name}
-                      {s.cpu && <span className="ml-1.5 text-2xs font-bold text-neutral-400">CPU</span>}
+                      {s.cpu && <span className="ml-1.5 text-2xs font-bold text-ink-muted">CPU</span>}
                     </span>
                     <span
-                      className={`shrink-0 text-[13px] ${s.status === "out" ? "text-red-300" : s.status === "cleared" ? "font-bold text-lime-300" : "text-neutral-300"}`}
+                      className={`shrink-0 text-[13px] ${s.status === "out" ? "text-red-300" : s.status === "cleared" ? "font-bold text-lime-300" : "text-ink-body"}`}
                     >
                       {isMe && toPlay !== null && !done ? "Your turn" : statusLine(g, s)}
                     </span>
@@ -572,7 +570,7 @@ function Hub({
                                 ? "bg-[#3a1212] text-red-300"
                                 : roundOver(round) && !l.forfeit && visible
                                   ? "bg-[#1c1530] text-lime-100"
-                                  : "bg-neutral-800 text-neutral-300"
+                                  : "bg-panel-raised text-ink-body"
                               : live
                                 ? "bg-[#2a2208] text-brand-400"
                                 : "bg-[#141414]"
@@ -612,19 +610,19 @@ function Hub({
         <section className={`${card} grid gap-4 p-[18px] [grid-template-columns:repeat(auto-fit,minmax(220px,1fr))]`}>
           <div>
             <SectionLabel as="p">Who&rsquo;s cut</SectionLabel>
-            <p className="mt-1.5 text-sm leading-relaxed text-neutral-300">
+            <p className="mt-1.5 text-sm leading-relaxed text-ink-body">
               Lowest power each round. Tied for last, more money left survives.
             </p>
           </div>
           <div>
             <SectionLabel as="p">Dead even</SectionLabel>
-            <p className="mt-1.5 text-sm leading-relaxed text-neutral-300">
+            <p className="mt-1.5 text-sm leading-relaxed text-ink-body">
               Same score and same money: nobody&rsquo;s cut, play the next round. A tie in the final is sudden death.
             </p>
           </div>
           <div>
             <SectionLabel as="p">Out of time</SectionLabel>
-            <p className="mt-1.5 text-sm leading-relaxed text-neutral-300">
+            <p className="mt-1.5 text-sm leading-relaxed text-ink-body">
               Not played when the round closes and you&rsquo;re cut. The CPU gets tougher as the field shrinks.
               {done ? "" : " Ratings move only between the people here."}
             </p>
@@ -677,13 +675,13 @@ function RoundDetail({
   }, [matchId, userId, round]);
 
   if (error) return <p className="mt-2 text-center text-xs text-red-400">{error}</p>;
-  if (!data) return <p className="mt-2 text-center text-xs text-neutral-500">Loading round {round}…</p>;
+  if (!data) return <p className="mt-2 text-center text-xs text-ink-faint">Loading round {round}…</p>;
   const { draft } = data;
   const tier = eliminationRoundTier(g, round);
   const side = (label: string, roster: DraftState["userRoster"], strength: number) => (
     <div className="min-w-0">
-      <Eyebrow size="sm" className="mb-1 truncate text-neutral-400">
-        {label} <span className="text-neutral-600">· {strength.toFixed(1)}</span>
+      <Eyebrow size="sm" className="mb-1 truncate text-ink-muted">
+        {label} <span className="text-ink-dim">· {strength.toFixed(1)}</span>
       </Eyebrow>
       <div className="flex flex-col gap-1">
         {roster.map((e, i) =>
@@ -693,10 +691,10 @@ function RoundDetail({
     </div>
   );
   return (
-    <div className="mt-3 flex flex-col gap-3 border-t border-neutral-800 pt-3">
-      <p className="text-center text-xs text-neutral-400">
+    <div className="mt-3 flex flex-col gap-3 border-t border-line pt-3">
+      <p className="text-center text-xs text-ink-muted">
         Round {round} · <PoolLabel id={draft.category} /> · vs {tier.name} CPU · score{" "}
-        <span className="font-bold text-white">{(log?.score ?? 0).toFixed(1)}</span> · {money(log?.moneyLeft)} left
+        <span className="font-bold text-ink">{(log?.score ?? 0).toFixed(1)}</span> · {money(log?.moneyLeft)} left
       </p>
       <div className="grid gap-3 sm:grid-cols-2">
         {side("Team", draft.userRoster, gauntletStrength(draft.userRoster, draft.category))}

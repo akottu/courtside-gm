@@ -32,15 +32,15 @@ function NotifRow({ n, onRead }: { n: Notification; onRead: () => void }) {
     <div
       className={`flex items-start gap-2.5 px-3 py-2.5 transition ${
         n.read ? "opacity-60" : "bg-brand-500/5"
-      } hover:bg-neutral-800/60`}
+      } hover:bg-panel-raised/60`}
     >
       <EmojiIcon emoji={icon} className="mt-0.5 text-base leading-none text-brand-400" />
       <div className="min-w-0 flex-1">
-        <p className={`text-xs leading-snug ${n.read ? "text-neutral-400" : "text-white font-semibold"}`}>
+        <p className={`text-xs leading-snug ${n.read ? "text-ink-muted" : "text-ink font-semibold"}`}>
           {withoutEmoji(n.title)}
         </p>
-        {n.body && <p className="mt-0.5 text-3xs leading-snug text-neutral-500">{withoutEmoji(n.body)}</p>}
-        <p className="mt-0.5 text-3xs text-neutral-600">{timeAgo(n.created_at)}</p>
+        {n.body && <p className="mt-0.5 text-3xs leading-snug text-ink-faint">{withoutEmoji(n.body)}</p>}
+        <p className="mt-0.5 text-3xs text-ink-dim">{timeAgo(n.created_at)}</p>
       </div>
       {!n.read && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-400" />}
     </div>
@@ -88,7 +88,7 @@ export default function NotificationBell() {
       <button
         onClick={() => setOpen((o) => !o)}
         aria-label={`Notifications${unread > 0 ? ` (${unread} unread)` : ""}`}
-        className="relative flex h-8 w-8 items-center justify-center rounded-full transition hover:bg-neutral-800"
+        className="relative flex h-8 w-8 items-center justify-center rounded-full transition hover:bg-panel-raised"
       >
         <svg
           width="18"
@@ -99,22 +99,22 @@ export default function NotificationBell() {
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="text-neutral-400"
+          className="text-ink-muted"
         >
           <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
           <path d="M13.73 21a2 2 0 0 1-3.46 0" />
         </svg>
         {unread > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-3xs font-bold text-white">
+          <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-3xs font-bold text-ink">
             {unread > 9 ? "9+" : unread}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-2 w-80 overflow-hidden rounded-xl border border-neutral-800 bg-neutral-950 shadow-xl">
-          <div className="flex items-center justify-between border-b border-neutral-800 px-3 py-2">
-            <p className="text-xs font-bold text-neutral-300">Notifications</p>
+        <div className="absolute right-0 top-full mt-2 w-80 overflow-hidden rounded-xl border border-line bg-panel-deep shadow-xl">
+          <div className="flex items-center justify-between border-b border-line px-3 py-2">
+            <p className="text-xs font-bold text-ink-body">Notifications</p>
             {unread > 0 && (
               <button
                 onClick={() => void markRead()}
@@ -127,7 +127,7 @@ export default function NotificationBell() {
 
           <div className="max-h-80 overflow-y-auto">
             {notifications.length === 0 ? (
-              <p className="px-3 py-6 text-center text-xs text-neutral-600">No notifications yet</p>
+              <p className="px-3 py-6 text-center text-xs text-ink-dim">No notifications yet</p>
             ) : (
               notifications.map((n) => (
                 <NotifRow

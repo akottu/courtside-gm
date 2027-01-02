@@ -8,7 +8,7 @@ import type { RuleStep } from "@/domain/modes/groupRules";
 import { modeTrailer, shortLink, trailerLink } from "@/domain/site/trailers";
 
 const watch =
-  "flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-neutral-800 text-sm font-bold text-neutral-300 transition hover:border-neutral-600 hover:text-white";
+  "flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-line text-sm font-bold text-ink-body transition hover:border-line-bold hover:text-ink";
 
 /** How a mode plays, step by step, in a dialog (the Rules button, a mode tile's ⓘ), with its trailer and Short on
  *  YouTube once they're up. */
@@ -30,22 +30,22 @@ export default function ModeRulesModal({
   const short = trailer ? shortLink(trailer, now) : null;
   return (
     <Modal labelledBy="mode-rules-h" onClose={onClose}>
-      <div className="flex max-h-[85vh] flex-col gap-4 overflow-y-auto rounded-2xl border border-neutral-800 bg-neutral-950 p-5">
+      <div className="flex max-h-[85vh] flex-col gap-4 overflow-y-auto rounded-2xl border border-line bg-panel-deep p-5">
         <div>
-          <h2 id="mode-rules-h" className="text-lg font-extrabold text-white">
+          <h2 id="mode-rules-h" className="text-lg font-extrabold text-ink">
             How {name} plays
           </h2>
-          {tagline && <p className="mt-0.5 text-xs text-neutral-400">{tagline}</p>}
+          {tagline && <p className="mt-0.5 text-xs text-ink-muted">{tagline}</p>}
         </div>
         <ol className="flex flex-col gap-3">
           {steps.map((s, i) => (
             <li key={s.title} className="flex gap-3">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-neutral-800 text-xs font-black text-white">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-panel-raised text-xs font-black text-ink">
                 {i + 1}
               </span>
               <div>
-                <p className="text-sm font-bold text-white">{s.title}</p>
-                <p className="text-sm text-neutral-400">{s.text}</p>
+                <p className="text-sm font-bold text-ink">{s.title}</p>
+                <p className="text-sm text-ink-muted">{s.text}</p>
               </div>
             </li>
           ))}
@@ -65,7 +65,7 @@ export default function ModeRulesModal({
         <button
           type="button"
           onClick={onClose}
-          className="min-h-11 rounded-xl border border-neutral-700 text-sm font-bold text-neutral-200 hover:bg-white/5"
+          className="min-h-11 rounded-xl border border-line-strong text-sm font-bold text-ink-soft hover:bg-white/5"
         >
           Got it
         </button>

@@ -93,7 +93,7 @@ export default function FinalLineups({
         onChange={setTab}
         tabs={[
           { id: "user", label: user.label, meta: user.power, activeClass: "bg-brand-500/15 text-brand-400" },
-          { id: "cpu", label: cpu.label, meta: cpu.power, activeClass: "bg-neutral-800 text-neutral-200" },
+          { id: "cpu", label: cpu.label, meta: cpu.power, activeClass: "bg-panel-raised text-ink-soft" },
         ]}
       />
       {/* Kept to a size where the cards read as a lineup, not lost on a page-wide floor. */}
