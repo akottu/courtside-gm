@@ -71,9 +71,10 @@ export function describe(v: Verdict): string {
 }
 
 /**
- * The limits after `--write`: each measure that got better moves to its new value; one that got worse keeps its
- * old limit (writing never lowers the bar); a new measure starts at its current value.
+ * The limits after `--write`: each measure that got better moves to its new value; every other keeps its old limit
+ * (writing never lowers the bar); a new measure starts at its current value.
  */
 export function ratchetLimits(verdicts: Verdict[]): Record<string, number> {
-  return Object.fromEntries(verdicts.map((v) => [v.name, v.status === "worse" ? v.limit : v.next]));
+  // Only an improvement moves a limit: one that's worse, or within its limit (noise), keeps the one it had.
+  return Object.fromEntries(verdicts.map((v) => [v.name, v.status === "better" ? v.next : v.limit]));
 }

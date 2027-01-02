@@ -76,3 +76,9 @@ test("a measure with noise is neither worse nor better within it: coverage can m
   assert.equal(judge(noisy(89.89), 90).status, "worse");
   assert.equal(judge(noisy(90.2), 90).status, "better");
 });
+
+test("writing keeps the limit of a measure that's within it, even when its value rounds below the limit", () => {
+  const noisy: Measure = { ...coverage(88.05), noise: 0.1 };
+  assert.deepEqual(ratchetLimits([judge(noisy, 88.1)]), { "coverage.x.lines": 88.1 });
+  assert.deepEqual(ratchetLimits([judge({ ...clones(237), noise: 0 }, 237)]), { "duplication.clones": 237 });
+});

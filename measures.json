@@ -182,12 +182,12 @@
       "since": "2027-01-02"
     },
     "docs.foldersWithoutDoc": {
-      "ceiling": 26,
+      "ceiling": 0,
       "baseline": 26,
       "since": "2027-01-02"
     },
     "docs.foldersWithPartialDoc": {
-      "ceiling": 3,
+      "ceiling": 0,
       "baseline": 3,
       "since": "2027-01-02"
     },
@@ -212,7 +212,7 @@
       "since": "2027-01-02"
     },
     "lint.layerExceptions": {
-      "ceiling": 30,
+      "ceiling": 29,
       "baseline": 30,
       "since": "2027-01-02"
     },
