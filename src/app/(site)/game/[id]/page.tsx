@@ -1,5 +1,7 @@
 "use client";
 
+import { modeEngine } from "@/domain/modes/modeEngines";
+import { gameMode } from "@/domain/modes/modes";
 import { hasSeriesOdds } from "@/domain/simulation/goingIn";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { wornCourt } from "@/domain/progression/cosmetics";
@@ -160,9 +162,10 @@ export default function GamePage({ params }: { params: { id: string } }) {
     series.winner === "user"
       ? `${subject} WIN${mine ? "" : "S"} THE SERIES ${score}!`
       : `${subject} LOSE${mine ? "" : "S"} THE SERIES ${score}`;
-  if (mode === "blacktop") {
+  const engine = modeEngine(gameMode(mode).id);
+  if (engine.singleGame) {
     const g = series.games[0];
-    seriesTitle = "Game to 21";
+    seriesTitle = engine.seriesTitle ?? seriesTitle;
     resultText = `${subject} ${series.winner === "user" ? (mine ? "WIN" : "WINS") : mine ? "LOSE" : "LOSES"}${g ? ` ${g.userScore}-${g.cpuScore}` : ""}`;
   } else if (mode === "playoff-run") {
     seriesTitle = "Playoff Run";
@@ -188,7 +191,7 @@ export default function GamePage({ params }: { params: { id: string } }) {
       series={series}
       seriesTitle={seriesTitle}
       resultText={resultText}
-      gameLabel={mode === "blacktop" ? () => "Final" : undefined}
+      gameLabel={engine.singleGame ? () => "Final" : undefined}
       userStrength={rebuilt.userStrength}
       cpuStrength={rebuilt.cpuStrength}
       odds={game.resigned || !hasSeriesOdds(game.mode) ? null : undefined}

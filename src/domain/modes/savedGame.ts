@@ -19,6 +19,8 @@ import type { DraftState, HistoryEntry } from "@/domain/draft/draft";
 import type { DraftRulesId } from "@/domain/draft/draftRules";
 import type { GameRecord, SavedDraftRound, SavedRosterSlot, SavedSeriesGame } from "@/domain/gameRecord";
 import type { Player, Roster, RosterEntry, Side } from "@/domain/types";
+import { gameMode } from "./modes";
+import { modeEngine } from "./modeEngines";
 
 const PLAYERS = new Map((playersData as Player[]).map((p) => [p.id, p]));
 const STANDARD_SLOTS = ["PG", "SG", "SF", "PF", "C"];
@@ -35,10 +37,14 @@ export interface RebuiltGame {
   cpuStrength: number;
 }
 
+/**
+ * The rules a saved game is read with: its mode's own (Blacktop's three, Full GM's thirteen), except a mode that
+ * deals pairs (its own createDraft: Package Deal, Give and Take), saved as the five players they became, and any
+ * mode that isn't a rated one (Standard's).
+ */
 export function rulesForMode(mode: string | undefined): DraftRulesId {
-  if (mode === "blacktop") return "blacktop";
-  if (mode === "full-gm") return "full-gm";
-  return "standard";
+  const def = gameMode(mode ?? "standard");
+  return modeEngine(def.id).createDraft ? "standard" : def.rules;
 }
 
 /**
@@ -191,9 +197,7 @@ export function rebuildSavedGame(game: GameRecord): RebuiltGame {
     rules,
     economyBudget,
     // What the results screen shows differently: One-Man Show's ×2 star, Snake Draft's picks (no prices).
-    ...(game.mode === "one-man-show" ? { oneManShow: true } : {}),
-    ...(game.mode === "snake-draft" ? { snake: { order: [] } } : {}),
-    ...(game.mode === "cut-and-choose" ? { cut: { cutter: "user" as const, teamA: [] } } : {}),
+    ...modeEngine(gameMode(game.mode ?? "standard").id).resultsFlags?.(),
   };
 
   const log: SavedSeriesGame[] = Array.isArray(game.series_log) ? game.series_log : [];

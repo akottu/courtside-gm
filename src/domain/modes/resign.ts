@@ -1,6 +1,8 @@
 import { rulesOf, type DraftState } from "@/domain/draft/draft";
 import type { RosterEntry } from "@/domain/types";
 import { historyOf, serializeModeRoster, type ModeRosterSlot } from "./modeRecord";
+import { gameMode } from "./modes";
+import { modeEngine } from "./modeEngines";
 
 /**
  * Resigning a game against the CPU during the draft: it's saved as a loss,
@@ -36,7 +38,7 @@ export function resignedGame(draft: DraftState, mode: string): ResignedGame {
     cpuRoster: serializeModeRoster(draft.cpuRoster, labels),
     userAvgRating: averageOf(draft.userRoster),
     cpuAvgRating: averageOf(draft.cpuRoster),
-    seriesResult: mode === "blacktop" ? "1-0" : "4-0",
+    seriesResult: modeEngine(gameMode(mode).id).singleGame ? "1-0" : "4-0",
     userWon: false,
     draftHistory: historyOf(draft.history),
     seriesLog: [],
