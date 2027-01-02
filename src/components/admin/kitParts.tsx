@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Eyebrow from "@/components/kit/Eyebrow";
 import IconAction from "@/components/kit/IconAction";
+import ModeName from "@/components/kit/ModeName";
 import Title from "@/components/kit/Title";
 import BrandIcon from "@/components/ui/BrandIcon";
 import Icon from "@/components/ui/Icon";
@@ -74,6 +75,69 @@ export const KIT_PARTS: KitPart[] = [
         ),
       },
       { label: "in a mode's colour", node: <Title className="text-lime-200">The Cut</Title> },
+    ],
+  },
+  {
+    name: "ModeName",
+    role: "A mode's or a pool's name in the mode font",
+    examples: [
+      { label: "in a line (default: the line's size)", node: <ModeName className="text-white">Throwback</ModeName> },
+      {
+        label: "a home card's heading (xl, white)",
+        node: (
+          <ModeName as="h2" size="xl" className="text-white">
+            Standard
+          </ModeName>
+        ),
+      },
+      {
+        label: "a big mode tile (lg), 1v1",
+        node: (
+          <ModeName size="lg" kind="1v1">
+            Standard
+          </ModeName>
+        ),
+      },
+      {
+        label: "an opponent choice (md)",
+        node: (
+          <ModeName size="md" className="text-white">
+            vs CPU
+          </ModeName>
+        ),
+      },
+      {
+        label: "a kind's heading (sm)",
+        node: (
+          <ModeName size="sm" className="text-white">
+            Heads up
+          </ModeName>
+        ),
+      },
+      {
+        label: "a small mode tile (xs), Solo",
+        node: (
+          <ModeName size="xs" kind="Solo">
+            Gauntlet
+          </ModeName>
+        ),
+      },
+      {
+        label: "Group",
+        node: (
+          <ModeName size="xs" kind="Group">
+            Playoff Run
+          </ModeName>
+        ),
+      },
+      {
+        label: "Puzzle",
+        node: (
+          <ModeName size="xs" kind="Puzzle">
+            Perfect Team
+          </ModeName>
+        ),
+      },
     ],
   },
   {

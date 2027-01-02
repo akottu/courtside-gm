@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1240 actions: 1125 have all three paths, 115 are missing at least one, 0 are unreviewed.**
+**1241 actions: 1126 have all three paths, 115 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -1433,6 +1433,7 @@ Every action a player or the server can take, read from the code, and the tests 
 |---|---|---|---|---|---|
 | `kit/Eyebrow` | [ui/components/kit/Eyebrow.test.tsx](ui/components/kit/Eyebrow.test.tsx) | yes | n/a: a label has no refused case; it always shows its text | n/a: its props are typed, and `as` is a closed list (p, h2, h3, span) |  |
 | `kit/IconAction` | [ui/components/kit/IconAction.test.tsx](ui/components/kit/IconAction.test.tsx) | yes | n/a: an action has no refused case; a button without a handler does nothing | yes |  |
+| `kit/ModeName` | [ui/components/kit/ModeName.test.tsx](ui/components/kit/ModeName.test.tsx) | yes | n/a: a name has no refused case; it always shows its text | n/a: sizes, kinds and tags are typed |  |
 | `kit/Title` | [ui/components/kit/Title.test.tsx](ui/components/kit/Title.test.tsx) | yes | n/a: a title has no state it can refuse | n/a: sizes and tags are typed |  |
 
 ## Database: 00-setup.sql

@@ -15,6 +15,7 @@ import { NEW_GAME_HREF } from "@/domain/modes/catalog";
 import { isValidPoolId } from "@/domain/players/pools";
 import { supabase } from "@/data/supabase";
 import Eyebrow from "@/components/kit/Eyebrow";
+import ModeName from "@/components/kit/ModeName";
 
 type Setup = Omit<LastSetup, "at">;
 
@@ -75,10 +76,10 @@ export default function PlayCard() {
     >
       <div className="min-w-0 flex-1">
         <Eyebrow className="text-brand-400">{first ? "Your first draft" : "Play again"}</Eyebrow>
-        <h2 id="play-h" className="mt-0.5 flex min-w-0 items-center gap-2 text-xl font-mode font-extrabold text-white">
+        <ModeName as="h2" id="play-h" size="xl" className="mt-0.5 flex min-w-0 items-center gap-2 text-white">
           <Icon name={info.icon} className="shrink-0" style={{ color: info.color }} />
           <span className="truncate">{info.name}</span>
-        </h2>
+        </ModeName>
         <p className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-[13px] text-neutral-300">
           {run ? (
             <span>Picks its own pools and CPUs</span>

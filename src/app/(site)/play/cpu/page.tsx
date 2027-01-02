@@ -34,6 +34,7 @@ import { GAME_MODES } from "@/domain/modes/modes";
 import { modeInfo } from "@/components/home/modeInfo";
 import { DEFAULT_POOL } from "@/domain/types";
 import { poolPlayersNeeded } from "@/domain/modes/poolNeeds";
+import ModeName from "@/components/kit/ModeName";
 
 const CPU_DIFF_KEY = "cgm-cpu-difficulty";
 const CPU_RANDOM_KEY = "cgm-cpu-random";
@@ -558,9 +559,9 @@ export default function CpuPage() {
               <SectionLabel id="quick-h">Quick pick</SectionLabel>
               <div className="grid gap-3 sm:grid-cols-3">
                 <div className={`${playCard} flex min-h-[132px] flex-col justify-between gap-3.5 p-4`}>
-                  <span className="flex items-center gap-2.5 text-xl font-mode font-extrabold text-white">
+                  <ModeName size="xl" className="flex items-center gap-2.5 text-white">
                     <Icon name="casino" className="text-brand-400" /> Random pool
-                  </span>
+                  </ModeName>
                   <button
                     onClick={() => {
                       // Only pools you've unlocked (a locked one would bounce you straight back here).

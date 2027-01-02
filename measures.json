@@ -67,12 +67,12 @@
       "since": "2027-01-02"
     },
     "coverage.components.files": {
-      "floor": 8.1,
+      "floor": 8.3,
       "baseline": 3.2,
       "since": "2027-01-02"
     },
     "coverage.components.functions": {
-      "floor": 2.3,
+      "floor": 2.5,
       "baseline": 0.4,
       "since": "2027-01-02"
     },
@@ -212,7 +212,7 @@
       "since": "2027-01-02"
     },
     "kit.handStyledStrings": {
-      "ceiling": 1540,
+      "ceiling": 1532,
       "baseline": 1757,
       "since": "2027-01-02"
     },
