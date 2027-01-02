@@ -27,7 +27,8 @@
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { CPU_TIER_IDS, generateCpuSealedList, type CpuTier } from "@/domain/cpu/cpu";
-import { duelDraft, ELO_TARGETS } from "@/domain/cpu/cpuArena";
+import { ELO_TARGETS } from "@/domain/cpu/arenaElo";
+import { duelDraft } from "@/domain/cpu/cpuArena";
 import { cpuGroupAction, groupBrainBid } from "@/domain/cpu/groupBrain";
 import { chemistryBoost } from "@/domain/draft/chemistry";
 import { createModeDraft, pickSlotFromOptions } from "@/domain/draft/draft";

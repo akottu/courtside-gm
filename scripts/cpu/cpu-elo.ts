@@ -10,7 +10,8 @@
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { CPU_TIER_IDS } from "@/domain/cpu/cpu";
-import { ARENA_MODES, ELO_TARGETS, arena, type ArenaMode } from "@/domain/cpu/cpuArena";
+import { ELO_TARGETS } from "@/domain/cpu/arenaElo";
+import { ARENA_MODES, arena, type ArenaMode } from "@/domain/cpu/cpuArena";
 import { RATING_SCALE } from "@/domain/pvp/rating";
 
 const games = Number(process.argv[2] ?? 40);

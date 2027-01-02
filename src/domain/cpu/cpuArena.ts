@@ -9,6 +9,7 @@
  * series win probability, not one random series, so the numbers settle with
  * far fewer games.
  */
+import { fitElo } from "./arenaElo";
 import { CPU_TIER_IDS, type CpuTier } from "./cpu";
 import {
   brainHints,
@@ -32,6 +33,7 @@ import {
   startNomination,
   type BidAction,
   type DraftState,
+  type ModeDraftOptions,
 } from "@/domain/draft/draft";
 import { peopleBid, recordedBidder, type RecordedDraft } from "./people";
 import type { Player } from "@/domain/types";
@@ -122,103 +124,120 @@ function actionFor(state: DraftState, side: "user" | "cpu", who: Contender): Bid
   return play(who, (tier) => cpuActionFor({ ...view, difficulty: tier }, tier));
 }
 
-function newDraft(mode: ArenaMode, poolId: string, seed: string): DraftState {
-  const base = { category: poolId, difficulty: "starter" as const, mode };
-  const shuffled = () =>
-    [...getPool(poolId)].sort((a, b) => random(`${seed}:sh:${a.id}`) - random(`${seed}:sh:${b.id}`));
-  let s: DraftState;
-  switch (mode) {
-    case "blacktop":
-      s = createModeDraft({ ...base, pool: shuffled().slice(0, 6), rules: "blacktop", userBudget: 15, cpuBudget: 15 });
-      break;
-    case "full-gm":
-      s = createModeDraft({
+/** What every arena draft starts from: its pool, a Starter's seat, and the mode. */
+interface ArenaBase {
+  category: string;
+  difficulty: "starter";
+  mode: ArenaMode;
+}
+
+/**
+ * How one mode runs in the arena, where it differs from a Standard draft: the draft it deals, who starts, and how
+ * a round of bidding goes. The arena's own numbers and random streams, not the rated modes' (src/domain/modes/
+ * modeEngines): the levels were tuned on these, and the bots' arena games play them.
+ */
+interface ArenaSetup {
+  /** The fresh draft. Standard: the pool's draw. */
+  deal?(base: ArenaBase, poolId: string, seed: string): DraftState;
+  /** Set on the draft once both seats are the CPU's (Nomination's first nominator). */
+  start?(s: DraftState, seed: string): DraftState;
+  /** The whole draft at once, in place of rounds (Sealed List's lists). */
+  whole?(s: DraftState, a: Contender, b: Contender): DraftState;
+  /** Before each round of bidding (Mystery's hints). */
+  beforeRound?(s: DraftState, a: Contender, b: Contender): DraftState;
+  /** One round of bidding. Standard: each side's bid at once. */
+  round?(s: DraftState, a: Contender, b: Contender, seed: string): DraftState;
+}
+
+/** The pool's draw, as a fresh draft with the base options and any more. */
+const drawn = (base: ArenaBase, poolId: string, more: Partial<ModeDraftOptions> = {}) =>
+  createModeDraft({ ...base, pool: drawPool(poolId), ...more });
+
+/** The whole pool in the seed's order. */
+const shuffledPool = (poolId: string, seed: string) =>
+  [...getPool(poolId)].sort((a, b) => random(`${seed}:sh:${a.id}`) - random(`${seed}:sh:${b.id}`));
+
+const coinFlip = (stream: string): "user" | "cpu" => (random(stream) < 0.5 ? "user" : "cpu");
+
+const ARENA_SETUPS: Record<ArenaMode, ArenaSetup> = {
+  standard: {},
+  blacktop: {
+    deal: (base, poolId, seed) =>
+      createModeDraft({
         ...base,
-        pool: shuffled().slice(0, GM_POOL_SIZE),
+        pool: shuffledPool(poolId, seed).slice(0, 6),
+        rules: "blacktop",
+        userBudget: 15,
+        cpuBudget: 15,
+      }),
+  },
+  "full-gm": {
+    deal: (base, poolId, seed) =>
+      createModeDraft({
+        ...base,
+        pool: shuffledPool(poolId, seed).slice(0, GM_POOL_SIZE),
         rules: "full-gm",
         userBudget: GM_BUDGET,
         cpuBudget: GM_BUDGET,
-      });
-      break;
-    case "deficit": {
-      // One side starts $5–15 short; which side alternates with the seed.
+      }),
+  },
+  // One side starts $5–15 short; which side alternates with the seed.
+  deficit: {
+    deal: (base, poolId, seed) => {
       const short = 5 + Math.floor(random(`${seed}:short`) * 11);
       const userShort = random(`${seed}:who`) < 0.5;
-      s = createModeDraft({
-        ...base,
-        pool: drawPool(poolId),
+      return drawn(base, poolId, {
         userBudget: userShort ? 25 - short : 25,
         cpuBudget: userShort ? 25 : 25 - short,
         economyBudget: 25,
       });
-      break;
-    }
-    case "sunk-cost":
-      s = {
-        ...createModeDraft({ ...base, pool: drawPool(poolId), userBudget: 50, cpuBudget: 50, economyBudget: 50 }),
-        allPay: true,
-      };
-      break;
-    case "second-price":
-      s = { ...createModeDraft({ ...base, pool: drawPool(poolId) }), secondPrice: true };
-      break;
-    case "steal":
-      s = { ...createModeDraft({ ...base, pool: drawPool(poolId) }), steal: freshSteals() };
-      break;
-    case "luxury-tax":
-      s = {
-        ...createModeDraft({ ...base, pool: drawPool(poolId), userBudget: 50, cpuBudget: 50, economyBudget: 25 }),
-        luxuryTax: true,
-      };
-      break;
-    case "downhill":
-      s = { ...createModeDraft({ ...base, pool: drawPool(poolId) }), downhill: { user: null, cpu: null } };
-      break;
-    case "one-man-show":
-      s = { ...createModeDraft({ ...base, pool: drawPool(poolId) }), oneManShow: true };
-      break;
-    case "snake-draft":
-      s = startSnakeDraft(
+    },
+  },
+  nomination: { start: (s, seed) => startNomination(s, coinFlip(`${seed}:first`)) },
+  "sunk-cost": {
+    deal: (base, poolId) => ({
+      ...drawn(base, poolId, { userBudget: 50, cpuBudget: 50, economyBudget: 50 }),
+      allPay: true,
+    }),
+  },
+  xfactor: { deal: (base, poolId) => withXFactor(drawn(base, poolId)) },
+  "second-price": { deal: (base, poolId) => ({ ...drawn(base, poolId), secondPrice: true }) },
+  "open-book": {},
+  "luxury-tax": {
+    deal: (base, poolId) => ({
+      ...drawn(base, poolId, { userBudget: 50, cpuBudget: 50, economyBudget: 25 }),
+      luxuryTax: true,
+    }),
+  },
+  steal: { deal: (base, poolId) => ({ ...drawn(base, poolId), steal: freshSteals() }) },
+  "bidding-war": { round: (s, a, b) => warRound(s, a, b) },
+  "sealed-list": { whole: (s, a, b) => settle(resolveSealed(s, sealedList(s, "user", a), sealedList(s, "cpu", b))) },
+  "package-deal": { deal: (base, poolId) => ({ ...createPackageDraft(poolId, "starter"), mode: base.mode }) },
+  "falling-price": { round: (s, a, b, seed) => fallingRound(s, a, b, seed) },
+  downhill: { deal: (base, poolId) => ({ ...drawn(base, poolId), downhill: { user: null, cpu: null } }) },
+  // Each side buys its hints on the player up first, as a person would.
+  mystery: { beforeRound: (s, a, b) => buyHints(s, a, b) },
+  "one-man-show": { deal: (base, poolId) => ({ ...drawn(base, poolId), oneManShow: true }) },
+  "snake-draft": {
+    deal: (base, poolId, seed) =>
+      startSnakeDraft(
         createModeDraft({ ...base, pool: snakeBoard(drawPool(poolId), getPool(poolId)) }),
-        random(`${seed}:first`) < 0.5 ? "user" : "cpu",
-      );
-      break;
-    case "cut-and-choose":
-      s = startCutDraft(
-        createModeDraft({ ...base, pool: drawPool(poolId) }),
-        random(`${seed}:first`) < 0.5 ? "user" : "cpu",
-      );
-      break;
-    case "franchise-tag":
-      s = startTagging(createModeDraft({ ...base, pool: drawPool(poolId) }));
-      break;
-    case "pick-auction":
-      s = startPickAuction(
-        createModeDraft({ ...base, pool: drawPool(poolId) }),
-        random(`${seed}:edge`) < 0.5 ? "user" : "cpu",
-      );
-      break;
-    case "stock-market":
-      s = withMarket(createModeDraft({ ...base, pool: drawPool(poolId) }));
-      break;
-    case "mulligan":
-      s = { ...createModeDraft({ ...base, pool: drawPool(poolId) }), mulligan: freshMulligans() };
-      break;
-    case "package-deal":
-      s = { ...createPackageDraft(poolId, "starter"), mode };
-      break;
-    case "give-and-take":
-      s = createGiveTakeDraft(poolId, "starter");
-      break;
-    case "locker-room":
-      s = { ...createModeDraft({ ...base, pool: drawPool(poolId) }), lockerRoom: true };
-      break;
-    case "xfactor":
-      s = withXFactor(createModeDraft({ ...base, pool: drawPool(poolId) }));
-      break;
-    default:
-      s = createModeDraft({ ...base, pool: drawPool(poolId) });
-  }
+        coinFlip(`${seed}:first`),
+      ),
+  },
+  mulligan: { deal: (base, poolId) => ({ ...drawn(base, poolId), mulligan: freshMulligans() }) },
+  "cut-and-choose": { deal: (base, poolId, seed) => startCutDraft(drawn(base, poolId), coinFlip(`${seed}:first`)) },
+  "stock-market": { deal: (base, poolId) => withMarket(drawn(base, poolId)) },
+  "franchise-tag": { deal: (base, poolId) => startTagging(drawn(base, poolId)) },
+  "pick-auction": { deal: (base, poolId, seed) => startPickAuction(drawn(base, poolId), coinFlip(`${seed}:edge`)) },
+  "give-and-take": { deal: (_base, poolId) => createGiveTakeDraft(poolId, "starter") },
+  "locker-room": { deal: (base, poolId) => ({ ...drawn(base, poolId), lockerRoom: true }) },
+};
+
+function newDraft(mode: ArenaMode, poolId: string, seed: string): DraftState {
+  const base: ArenaBase = { category: poolId, difficulty: "starter", mode };
+  const deal = ARENA_SETUPS[mode].deal;
+  const s = deal ? deal(base, poolId, seed) : drawn(base, poolId);
   // Nobody here is a person: both sides place their own picks.
   return { ...s, humans: [] };
 }
@@ -320,30 +339,22 @@ export function replayDraft(rec: RecordedDraft, cpu: Contender, seed: string): D
 export function duelDraft(mode: ArenaMode, a: Contender, b: Contender, seed: string, pool?: string): DraftState {
   return withSeed(seed, () => {
     const poolId = pool ?? ARENA_POOLS[Math.floor(random(`${seed}:pool`) * ARENA_POOLS.length)];
+    const setup = ARENA_SETUPS[mode];
     let s = newDraft(mode, poolId, seed);
-    if (mode === "sealed-list") {
-      s = settle(resolveSealed(s, sealedList(s, "user", a), sealedList(s, "cpu", b)));
-    } else {
-      if (mode === "nomination") s = startNomination(s, random(`${seed}:first`) < 0.5 ? "user" : "cpu");
-      for (let guard = 0; guard < 400 && s.phase !== "done"; guard++) {
-        if (s.phase === "nominating" && s.nomination) {
-          const side = s.nomination.next;
-          const view = side === "cpu" ? s : flipPerspective(s);
-          const pick = play(side === "user" ? a : b, (tier) => cpuNominationFor(view, tier));
-          s = pick ? nominate(s, side, pick.id) : settle(s);
-        } else if (s.phase === "bidding") {
-          // Mystery: each side buys its hints on the player up first, as a person would.
-          if (mode === "mystery") s = buyHints(s, a, b);
-          s =
-            mode === "falling-price"
-              ? fallingRound(s, a, b, seed)
-              : mode === "bidding-war"
-                ? warRound(s, a, b)
-                : resolveRound(s, actionFor(s, "user", a), actionFor(s, "cpu", b));
-        }
-        s = settle(s);
-        if (s.phase === "placing") break; // shouldn't happen with no humans
+    if (setup.whole) return setup.whole(s, a, b);
+    if (setup.start) s = setup.start(s, seed);
+    for (let guard = 0; guard < 400 && s.phase !== "done"; guard++) {
+      if (s.phase === "nominating" && s.nomination) {
+        const side = s.nomination.next;
+        const view = side === "cpu" ? s : flipPerspective(s);
+        const pick = play(side === "user" ? a : b, (tier) => cpuNominationFor(view, tier));
+        s = pick ? nominate(s, side, pick.id) : settle(s);
+      } else if (s.phase === "bidding") {
+        if (setup.beforeRound) s = setup.beforeRound(s, a, b);
+        s = setup.round ? setup.round(s, a, b, seed) : resolveRound(s, actionFor(s, "user", a), actionFor(s, "cpu", b));
       }
+      s = settle(s);
+      if (s.phase === "placing") break; // shouldn't happen with no humans
     }
     return s;
   });
@@ -367,16 +378,6 @@ export interface ArenaResult {
   elo: number[];
 }
 
-export const ELO_TARGETS: Record<CpuTier, number> = {
-  rookie: 300,
-  pro: 600,
-  starter: 900,
-  "all-star": 1200,
-  superstar: 1500,
-  "hall-of-fame": 1800,
-  legend: 2100,
-};
-
 /** Every pair of tiers, `games` drafts each (half with each tier on each side). */
 export function arena(mode: ArenaMode, games: number, scale: number, seedBase = "arena"): ArenaResult {
   const n = CPU_TIER_IDS.length;
@@ -388,30 +389,4 @@ export function arena(mode: ArenaMode, games: number, scale: number, seedBase = 
     }
   }
   return { mode, p, elo: fitElo(p, scale) };
-}
-
-/** The win chance a rating edge means on a scale (src/domain/pvp/rating: 400 is classic Elo). */
-export const expected = (edge: number, scale: number) => 1 / (1 + Math.pow(10, -edge / scale));
-
-/**
- * Ratings that best explain the head-to-head matrix (Bradley–Terry by
- * gradient ascent on the log-likelihood). Ratings only measure differences,
- * so the mean is pinned to the targets' mean (1200).
- */
-export function fitElo(p: number[][], scale: number): number[] {
-  const n = p.length;
-  const r = new Array(n).fill(0);
-  const clamp = (x: number) => Math.min(1 - 1e-6, Math.max(1e-6, x));
-  for (let it = 0; it < 20000; it++) {
-    const grad = new Array(n).fill(0);
-    for (let i = 0; i < n; i++)
-      for (let j = 0; j < n; j++) {
-        if (i === j) continue;
-        grad[i] += clamp(p[i][j]) - expected(r[i] - r[j], scale);
-      }
-    for (let i = 0; i < n; i++) r[i] += (scale / 10) * grad[i];
-  }
-  const mean = r.reduce((a, b) => a + b, 0) / n;
-  const targetMean = Object.values(ELO_TARGETS).reduce((a, b) => a + b, 0) / n;
-  return r.map((x) => Math.round(x - mean + targetMean));
 }

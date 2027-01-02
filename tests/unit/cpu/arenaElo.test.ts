@@ -5,7 +5,7 @@
 // (One file for the pair: fitElo is defined by expected.)
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { expected, fitElo } from "@/domain/cpu/cpuArena";
+import { expected, fitElo } from "@/domain/cpu/arenaElo";
 
 test("expected: no edge is 50%, a 400-point edge on the classic scale is 10 to 1, and it's symmetric", () => {
   assert.equal(expected(0, 400), 0.5);
