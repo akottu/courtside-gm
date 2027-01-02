@@ -3,6 +3,7 @@
 import Eyebrow from "@/components/kit/Eyebrow";
 import { modeEngine } from "@/domain/modes/modeEngines";
 import { gameMode } from "@/domain/modes/modes";
+import { replayHref, soloModeOf } from "@/domain/modes/replay";
 import { hasSeriesOdds } from "@/domain/simulation/goingIn";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { wornCourt } from "@/domain/progression/cosmetics";
@@ -17,7 +18,6 @@ import { useGmStyle } from "@/hooks/useGmStyle";
 import { rebuildSavedGame } from "@/domain/modes/savedGame";
 import { categoryName } from "@/domain/simulation/stats";
 import { useSavedGame } from "@/hooks/useSavedGame";
-import type { GameRecord } from "@/domain/gameRecord";
 
 function formatDate(iso: string): string {
   const d = new Date(iso);
@@ -66,44 +66,6 @@ const MODE_LABELS: Record<string, string> = {
   "pick-auction": "👆 Pick Auction",
   "stock-market": "📈 Stock Market",
 };
-
-/** Where "Play again" goes for each mode. */
-function playAgainHref(game: GameRecord): string | null {
-  const mode = game.mode ?? "cpu";
-  if (mode === "cpu") return `/draft?category=${game.category}&replay=1`;
-  if (
-    [
-      "blacktop",
-      "full-gm",
-      "mystery",
-      "nomination",
-      "sunk-cost",
-      "second-price",
-      "open-book",
-      "give-and-take",
-      "luxury-tax",
-      "steal",
-      "bidding-war",
-      "sealed-list",
-      "read-the-room",
-      "package-deal",
-      "falling-price",
-      "downhill",
-      "one-man-show",
-      "snake-draft",
-      "mulligan",
-      "locker-room",
-      "pick-auction",
-      "stock-market",
-    ].includes(mode)
-  )
-    return `/${mode}?category=${game.category}`;
-  if (mode === "xfactor") return `/x-factor?category=${game.category}`;
-  if (mode === "gauntlet") return "/gauntlet";
-  if (mode === "cinderella" || mode === "survivor") return `/${mode}`;
-  if (mode === "deficit" || mode === "playoff-run") return `/${mode}`;
-  return null;
-}
 
 /**
  * A saved game, shown with the same recap screen players see right after
@@ -184,7 +146,10 @@ export default function GamePage({ params }: { params: { id: string } }) {
     resultText = game.user_won ? `🏆 CHAMPIONS · ${game.series_result} SEASON` : `SEASON OVER · ${game.series_result}`;
   }
 
-  const again = playAgainHref(game);
+  // Play again: the same set-up vs the CPU (none for a head-to-head game).
+  const again = isPvp
+    ? null
+    : replayHref({ mode: soloModeOf(game.mode), category: game.category }, { savedGame: true });
 
   return (
     <ModeResults

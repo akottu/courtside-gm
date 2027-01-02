@@ -44,7 +44,7 @@ export async function fetchGameById(client: SupabaseClient, id: string): Promise
 | `resignGame.ts` | Resigning an unfinished game against the CPU (saved as a loss, rated, forgotten) |
 | `activeGame.ts` | The unfinished game this browser remembers, so a reload picks it up |
 | `gameHistory.ts` | A player's latest games from this browser's copy plus whatever was played since |
-| `lastSetup.ts` | The setups this browser played last, for "Run it back" and the New game screen |
+| `lastSetup.ts` | The setups this browser played last, for the home page's Play and the New game screen; their links are `replayHref`'s (domain/modes/replay) |
 | `soloRuns.ts` | `runStore`: a solo run kept in this browser between visits, and the best run (Gauntlet, Cinderella, Survivor) |
 | `achievementEvents.ts` | Everything achievements are checked from: games, group games, Franchise centuries, saved unlocks |
 

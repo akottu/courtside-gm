@@ -23,9 +23,20 @@ export interface ModeInfo {
   plays: ("Solo" | "CPU" | "Online" | "Friends" | "Puzzle")[];
   /** Not built yet: shown greyed out with a Soon tag. */
   soon?: boolean;
+  /** How Play again repeats it (a saved game, the home page's Play; src/domain/modes/replay.ts): "pool" plays the same
+   *  pool vs the CPU again, "run" starts the run over (it picks its own pools), none: no Play again. From the kind
+   *  unless set: 1v1 and Group "pool", Solo "run". */
+  replay?: ReplayKind;
 }
 
+/** How a mode is played again: the same pool again, or the run from the start. */
+export type ReplayKind = "pool" | "run";
+
 export const EVERYWHERE: ModeInfo["plays"] = ["CPU", "Online", "Friends"];
+
+/** How each kind of mode is played again, unless its entry says otherwise (puzzles: no Play again; a group mode's
+ *  page sets the next game up). */
+const KIND_REPLAY: Partial<Record<ModeInfo["kind"], ReplayKind>> = { "1v1": "pool", Solo: "run", Group: "pool" };
 
 // 1v1 modes first (vs the CPU any time, rated online), then the solo runs, then the group mode.
 const ENTRIES: Omit<ModeInfo, "color">[] = [
@@ -340,7 +351,11 @@ const ENTRIES: Omit<ModeInfo, "color">[] = [
 ];
 
 /** Every mode, coloured by its kind (src/domain/modes/modes KIND_COLORS). */
-export const MODE_CATALOG: ModeInfo[] = ENTRIES.map((m) => ({ ...m, color: KIND_COLORS[m.kind] }));
+export const MODE_CATALOG: ModeInfo[] = ENTRIES.map((m) => ({
+  ...m,
+  color: KIND_COLORS[m.kind],
+  replay: m.soon ? undefined : (m.replay ?? KIND_REPLAY[m.kind]),
+}));
 
 /** Who a new game is against, on the New game screen ("solo": runs and daily puzzles, no opponent GM). */
 export type Opponent = "solo" | "cpu" | "friend" | "online";
@@ -437,9 +452,12 @@ export function startCopy(opponent: Opponent, mode: ModeInfo): { note: string; c
     : { note: "Joins an open game of this mode, or opens one. A day a move, rated.", cta: "Find a game" };
 }
 
+/** The New game screen, nothing picked. */
+export const NEW_GAME_HREF = "/play/new";
+
 /** New game with `vs` (and `mode`, when given) picked: the "New game" button after a game. */
 export const newGameHref = (vs: Opponent, mode?: string): string =>
-  `/play/new?vs=${vs}${mode ? `&mode=${encodeURIComponent(mode)}` : ""}`;
+  `${NEW_GAME_HREF}?vs=${vs}${mode ? `&mode=${encodeURIComponent(mode)}` : ""}`;
 
 /** New game with Online picked: where "Online" links go. */
 export const ONLINE_HREF = "/play/new?vs=online";
