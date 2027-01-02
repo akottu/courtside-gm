@@ -525,7 +525,6 @@
         "src/components/results/ModeSaveIndicator.tsx",
         "src/components/results/RatingLine.tsx",
         "src/components/results/RatingResult.tsx",
-        "src/components/results/RecapBadge.tsx",
         "src/components/results/ReportCard.tsx",
         "src/components/results/SavedGameCard.tsx",
         "src/components/results/SeriesResult.tsx",

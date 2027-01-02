@@ -1,6 +1,5 @@
 "use client";
 
-import Eyebrow from "@/components/kit/Eyebrow";
 import ShopNudge from "@/components/shop/ShopNudge";
 import { sideCourts, wornCourt } from "@/domain/progression/cosmetics";
 import { seatTag, type SeatTagExtras } from "@/domain/draft/seatTag";
@@ -25,6 +24,7 @@ import { gmImpactNote } from "./gmImpactNote";
 import type { SeriesResult as SimSeries } from "@/domain/simulation/simulation";
 import type { RosterEntry, Side } from "@/domain/types";
 import { lockerRoomSeatAdjustments } from "@/domain/modes/lockerRoom";
+import FinalLineupsSection from "./FinalLineupsSection";
 import FinalLineups, { powerLine, type LineupSide } from "./FinalLineups";
 import { useMyStyle } from "@/hooks/AchievementsContext";
 import { useSeriesRecap } from "@/hooks/useSeriesRecap";
@@ -246,10 +246,7 @@ export default function ModeResults({
         />
       )}
 
-      <section aria-labelledby="lineups-h" className="flex flex-col gap-3">
-        <Eyebrow as="h2" className="text-neutral-400" id="lineups-h">
-          Final lineups
-        </Eyebrow>
+      <FinalLineupsSection>
         <FinalLineups
           user={lineupSide("user")}
           cpu={lineupSide("cpu")}
@@ -260,7 +257,7 @@ export default function ModeResults({
           tagFor={(side, i) => seatTag(draft, side, side === "user" ? draft.userRoster : draft.cpuRoster, i, tagExtras)}
           benchedLabel={benched?.label}
         />
-      </section>
+      </FinalLineupsSection>
 
       {children}
 

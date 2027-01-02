@@ -1,6 +1,5 @@
 "use client";
 
-import Eyebrow from "@/components/kit/Eyebrow";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon from "@/components/ui/Icon";
 import { useEffect, useMemo, useState } from "react";
@@ -15,6 +14,7 @@ import { penaltyForSlot } from "@/domain/draft/positionPenalty";
 import { seatTag } from "@/domain/draft/seatTag";
 import { wornCourt } from "@/domain/progression/cosmetics";
 import { useMyStyle } from "@/hooks/AchievementsContext";
+import FinalLineupsSection from "@/components/draft/FinalLineupsSection";
 import FinalLineups, { powerLine } from "@/components/draft/FinalLineups";
 import { useSeriesRecap } from "@/hooks/useSeriesRecap";
 
@@ -259,10 +259,7 @@ export default function ResultsPage() {
 
       <DraftReportCard draft={draft} series={series} opponent="CPU" />
 
-      <section aria-labelledby="lineups-h" className="flex flex-col gap-3">
-        <Eyebrow as="h2" className="text-neutral-400" id="lineups-h">
-          Final lineups
-        </Eyebrow>
+      <FinalLineupsSection>
         <FinalLineups
           user={{
             label: "Your Squad",
@@ -283,7 +280,7 @@ export default function ResultsPage() {
           penalty={penaltyForSlot}
           tagFor={(side, i) => seatTag(draft, side, side === "user" ? draft.userRoster : draft.cpuRoster, i)}
         />
-      </section>
+      </FinalLineupsSection>
 
       <div>
         <DraftHistory history={draft.history} />
