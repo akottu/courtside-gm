@@ -1,6 +1,11 @@
 import type { Config } from "tailwindcss";
 import colors from "tailwindcss/colors";
 
+/** A colour from the kit's tokens (src/components/kit/theme.css), as RGB channels so an opacity can be added. */
+function token(name: string): string {
+  return `rgb(var(--color-${name}) / <alpha-value>)`;
+}
+
 /** A font-<style> family: its font (a --font-<name> variable from src/app/fonts/siteFonts.ts), then fallbacks. */
 function font(name: string, ...fallbacks: string[]): string[] {
   return [`var(--font-${name})`, ...fallbacks];
@@ -74,24 +79,31 @@ const config: Config = {
         "4xs": "9.5px",
       },
       colors: {
-        /** The page (also --background in globals.css). */
-        background: "#0a0a0a",
+        /** The page. Colours that follow light and dark are the kit's tokens (src/components/kit/theme.css). */
+        background: token("background"),
         /** The wordmark's GM and the favicon (amber, like brand-500). */
         gold: "#f59e0b",
-        foreground: "var(--foreground)",
+        foreground: token("foreground"),
         /** The site's accent: calls to action, highlights, selection. Change the brand here. */
         brand: {
           ...colors.amber,
           /** The play card and other warm panels. */
-          tint: "#1a1305",
+          tint: token("brand-tint"),
           /** A chosen option (chips, toggles). */
-          selected: "#1f1708",
+          selected: token("brand-selected"),
         },
         /** Cards and panels on the page. */
         surface: {
-          DEFAULT: "#121212",
+          DEFAULT: token("surface"),
           /** Inputs and wells, a step darker than a card. */
-          sunken: "#0d0d0d",
+          sunken: token("surface-sunken"),
+        },
+        /** A mode's name by its kind (kit/ModeName): 1v1 amber, Solo rose, Group lime, Puzzle violet. */
+        kind: {
+          "1v1": token("kind-1v1"),
+          solo: token("kind-solo"),
+          group: token("kind-group"),
+          puzzle: token("kind-puzzle"),
         },
       },
       zIndex: {

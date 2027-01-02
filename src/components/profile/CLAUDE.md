@@ -15,6 +15,8 @@ A player's profile (public at `/profile/<id>` and `/u/<username>`, and their own
 | `InviteFriends.tsx` | Your invite link |
 | `NotificationPrefs.tsx` | The daily email setting |
 | `EffectsSetting.tsx` | How much courts and banners move (Full, Moments, Off) |
+| `ThemeSetting.tsx` | Light or dark (System, Light, Dark); shown only where light is allowed (the preview, until the owner opens it) |
+| `DeviceSetting.tsx` | A setting this browser keeps, as a card of choices (the effects and light or dark settings) |
 | `DeleteAccount.tsx` | Deleting the account, confirmed by typing DELETE |
 
 ## The locker

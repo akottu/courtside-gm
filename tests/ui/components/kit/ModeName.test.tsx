@@ -6,11 +6,16 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import ModeName from "@/components/kit/ModeName";
-import { KIND_COLORS } from "@/domain/modes/modes";
 import { render, screen } from "../../../helpers/ui";
 
-/** happy-dom reports a style colour as written; compare hex strings case-blind. */
-const colorOf = (el: HTMLElement) => el.style.color.toLowerCase();
+/** Each kind's colour class: a theme token (kit/theme.css; tests/config/themeTokens.test.ts pins its values). */
+const KIND_CLASS = {
+  "1v1": "text-kind-1v1",
+  Solo: "text-kind-solo",
+  Group: "text-kind-group",
+  Puzzle: "text-kind-puzzle",
+};
+const kindClasses = (el: HTMLElement) => Array.from(el.classList).filter((c) => c.startsWith("text-kind-"));
 
 test("a name is in the mode font and takes its line's size by default", (t) => {
   render(t, <ModeName>Throwback</ModeName>);
@@ -23,16 +28,15 @@ test("a name is in the mode font and takes its line's size by default", (t) => {
   );
 });
 
-test("each kind colours its mode's name, and a name without a kind has no colour of its own", (t) => {
+test("each kind colours its mode's name, and a name without a kind has no kind colour", (t) => {
   const kinds = ["1v1", "Solo", "Group", "Puzzle"] as const;
   for (const kind of kinds) {
     render(t, <ModeName kind={kind}>{`Mode ${kind}`}</ModeName>);
-    assert.equal(colorOf(screen.getByText(`Mode ${kind}`)), KIND_COLORS[kind].toLowerCase(), kind);
+    assert.deepEqual(kindClasses(screen.getByText(`Mode ${kind}`)), [KIND_CLASS[kind]], kind);
   }
-  assert.equal(new Set(kinds.map((k) => KIND_COLORS[k])).size, kinds.length, "every kind has its own colour");
   render(t, <ModeName className="text-white">Play again card</ModeName>);
   const white = screen.getByText("Play again card");
-  assert.equal(white.style.color, "");
+  assert.deepEqual(kindClasses(white), []);
   assert.ok(white.classList.contains("text-white"));
 });
 
@@ -66,5 +70,5 @@ test("a home card's heading is an h2, and the caller's layout and style are adde
     [],
   );
   assert.equal(name.style.opacity, "0.5");
-  assert.equal(colorOf(name), KIND_COLORS.Solo.toLowerCase());
+  assert.deepEqual(kindClasses(name), ["text-kind-solo"]);
 });

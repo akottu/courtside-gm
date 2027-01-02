@@ -478,7 +478,7 @@
         "src/components/profile/BestTeams.tsx",
         "src/components/profile/CourtShop.tsx",
         "src/components/profile/DeleteAccount.tsx",
-        "src/components/profile/EffectsSetting.tsx",
+        "src/components/profile/DeviceSetting.tsx",
         "src/components/profile/FranchiseBestSlide.tsx",
         "src/components/profile/HeaderShop.tsx",
         "src/components/profile/InviteFriends.tsx",
