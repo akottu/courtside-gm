@@ -1,6 +1,6 @@
 /**
- * Journey: the admin pages (/admin/activity, /admin/analytics, /admin/funnel).
- * A player listed in `admins` sees each report; any other signed-in player is
+ * Journey: the admin pages (/admin/activity, /admin/analytics, /admin/funnel, /admin/kit).
+ * A player listed in `admins` sees each report (and the UI kit); any other signed-in player is
  * refused by the API and sees its error, not the report; a visitor is asked to
  * sign in with the admin account.
  *
@@ -94,6 +94,24 @@ test("/admin/funnel shows an admin the funnel report", async () => {
   });
 });
 
+test("/admin/kit shows an admin every UI kit part, each in its own section", async () => {
+  await asAdmin("/admin/kit", async (jp) => {
+    await jp.page.getByRole("heading", { level: 1, name: "UI kit" }).waitFor();
+    await jp.page.getByRole("region", { name: "Eyebrow" }).waitFor();
+    await jp.page.getByRole("region", { name: "IconAction" }).getByRole("button", { name: "Sound on" }).waitFor();
+    assert.equal(await jp.page.getByText("Not an admin.").count(), 0);
+  });
+});
+
+test("/admin/kit tells a signed-in player who isn't an admin, and shows no kit", async () => {
+  const jp = await signedInPage(browser(), `${uniqueTag()} Not Admin`);
+  await jp.page.goto(appUrl("/admin/kit"));
+  await jp.page.getByText("Not an admin.").waitFor();
+  assert.equal(await jp.page.getByRole("region", { name: "Eyebrow" }).count(), 0);
+  assertNoPageErrors(jp, "/admin/kit non-admin");
+  await jp.context.close();
+});
+
 for (const [path, reportText] of [
   ["/admin/activity", null],
   ["/admin/analytics", "Visitors per day"],
@@ -112,7 +130,7 @@ for (const [path, reportText] of [
 }
 
 test("/admin/* asks a visitor to sign in with the admin account", async () => {
-  for (const path of ["/admin/activity", "/admin/analytics", "/admin/funnel"]) {
+  for (const path of ["/admin/activity", "/admin/analytics", "/admin/funnel", "/admin/kit"]) {
     const jp = await visitorOn(browser(), path);
     await jp.page.getByText("Sign in with the admin account to see this.").waitFor();
     assertNoPageErrors(jp, `${path} visitor`);

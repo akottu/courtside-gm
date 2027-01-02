@@ -108,3 +108,4 @@ export function useCoinBalance() {
 | `useOnline.ts`, `usePlayOnline.ts`, `useFriendGame.ts` | Open games and lobbies, starting an online game, setting up a game with friends |
 | `usePoolData.ts`, `usePlayerHonours.ts` | Whether the pool data is here (loading it if not), a player's honours filled in from it |
 | `useAdminActivity.ts`, `useAdminAnalytics.ts` | The admin reports |
+| `useIsAdmin.ts` | Whether the signed-in player is an admin, as the server says (for pages that show admins something extra; routes still check) |

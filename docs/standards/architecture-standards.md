@@ -188,6 +188,7 @@ Each one is measured and has a floor or a ceiling in [`measures.json`](../../mea
 | Components over 250 lines, pages over 300, files over 400 (`size.*`) | ceiling | line counts (react-standards §1, coding-standards §4) | 16, 12, 46 |
 | Duplication: clones and % of lines (`duplication.*`) | ceiling | jscpd 4 with `.jscpd.json` (TypeScript in `src/`, generated files left out) | 237 clones, 3.01% of lines (ceiling 3.1) |
 | Layer exceptions in `.eslintrc.json` (`lint.layerExceptions`) and `eslint-disable` comments (`lint.disableComments`) | ceiling | files named one by one in an override; comments in `src/` | 30; 20 |
+| Files not yet on the UI kit (`kit.exceptionFiles`) and the strings in them that set a font or size (`kit.handStyledStrings`) | ceiling | the kit's lint rule in `.eslintrc.json` and its exceptions list (react-standards §12) | 251; 1,757 |
 | Open violations (`violations.open`) | ceiling | unticked items in [violations.md](violations.md) | 27 |
 | Folders without a doc, or with one that misses files (`docs.*`) | ceiling | section 9 (`scripts/measures/folderDocs.ts`) | 26; 3 |
 | Mutation score for `domain/` | floor | a test that passes with the code broken isn't a test; run by hand (refactor phase 0c) | — |

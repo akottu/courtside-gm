@@ -9,6 +9,7 @@ The measures of architecture-standards §10, and the ratchet that keeps each one
 | `coverage.ts` | Coverage per layer (`api`, `app`, `components`, `hooks`, `data`, `server`, `domain`, `content`) over every measured file in `src/`; a file no test reached counts in full, uncovered |
 | `codePoints.ts` | What coverage counts in a file, from its TypeScript: functions with a body, branch arms, statement lines |
 | `v8Coverage.ts` | Reads the raw V8 coverage `scripts/test/run.ts --coverage` leaves in `coverage/v8` and says whether any test process ran a code point, through the source map |
-| `codeMeasures.ts` | The measures read from the code: oversized files, duplication (jscpd, `.jscpd.json`), layer exceptions and `eslint-disable` comments, open violations, inventory gaps, folder docs, mode branches |
+| `codeMeasures.ts` | The measures read from the code: oversized files, duplication (jscpd, `.jscpd.json`), layer and kit exceptions, `eslint-disable` comments, open violations, inventory gaps, folder docs, mode branches |
+| `kitClasses.ts` | The kit's lint rule read from `.eslintrc.json` (its pattern, its font list, its exceptions), the layer exceptions, and counting the strings that set a font or size; shared with `tests/config/kitLint.test.ts` |
 | `modeBranches.ts` | Branches on a game's mode outside that mode's own files (architecture-standards §8) |
 | `folderDocs.ts` | Which folders must carry a CLAUDE.md, the file names a doc mentions and the files it leaves out; shared with `tests/config/folderDocs.test.ts` |

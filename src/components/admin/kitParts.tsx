@@ -1,0 +1,73 @@
+import type { ReactNode } from "react";
+import Eyebrow from "@/components/kit/Eyebrow";
+import IconAction from "@/components/kit/IconAction";
+import BrandIcon from "@/components/ui/BrandIcon";
+import Icon from "@/components/ui/Icon";
+
+/** One way a kit part can look, as the kit page shows it. */
+export interface KitExample {
+  label: string;
+  node: ReactNode;
+}
+
+/** A kit part on the kit page: its file, the role it plays, and every variant it has. */
+export interface KitPart {
+  name: string;
+  role: string;
+  examples: KitExample[];
+}
+
+/**
+ * Every part in src/components/kit, in every variant, for the kit page (/admin/kit). A new part, or a new variant,
+ * goes here too (tests/config/kitPage.test.ts checks every part is listed).
+ */
+export const KIT_PARTS: KitPart[] = [
+  {
+    name: "Eyebrow",
+    role: "The small capitals label over a card or section",
+    examples: [
+      { label: "as a paragraph (default)", node: <Eyebrow>Daily draft</Eyebrow> },
+      { label: "as a heading (h2)", node: <Eyebrow as="h2">Today&apos;s puzzles</Eyebrow> },
+      { label: "in the brand colour", node: <Eyebrow className="text-brand-400">Your move</Eyebrow> },
+      {
+        label: "sharing its line",
+        node: (
+          <Eyebrow className="flex w-full justify-between text-neutral-400">
+            <span>Weekly challenge</span>
+            <span>2d 4h</span>
+          </Eyebrow>
+        ),
+      },
+    ],
+  },
+  {
+    name: "IconAction",
+    role: "An action that is only an icon, with a 36px tap area",
+    examples: [
+      {
+        label: "a button",
+        node: (
+          <IconAction label="Sound on" onClick={() => undefined}>
+            <Icon name="volume_up" />
+          </IconAction>
+        ),
+      },
+      {
+        label: "a link to a page of the site",
+        node: (
+          <IconAction label="Dev Notes" href="/dev-notes">
+            <Icon name="edit_note" />
+          </IconAction>
+        ),
+      },
+      {
+        label: "a link to another site (new tab)",
+        node: (
+          <IconAction label="YouTube" href="https://www.youtube.com" external>
+            <BrandIcon name="youtube" />
+          </IconAction>
+        ),
+      },
+    ],
+  },
+];

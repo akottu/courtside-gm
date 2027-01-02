@@ -5,6 +5,7 @@ import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { isMeasuredSource } from "./coverage";
+import { handStyledStrings, inKitRuleScope, kitExceptionFiles, kitRuleRegex, layerExceptionFiles } from "./kitClasses";
 import { undocumentedFolders } from "./folderDocs";
 import { modeBranchesIn } from "./modeBranches";
 import type { Measure } from "./ratchet";
@@ -36,15 +37,6 @@ export function oversizedFiles(sources: { path: string; text: string }[]): {
     pages: over(SIZE_LIMITS.page, (p) => p.startsWith("src/app/") && /\/page\.tsx$/.test(p)),
     files: over(SIZE_LIMITS.file, () => true),
   };
-}
-
-/**
- * Files named one by one in `.eslintrc.json` overrides: each is an exception to a layer rule, listed until it's
- * fixed (architecture-standards §1). Globs (`src/data/**`) are the rules themselves, not exceptions.
- */
-export function lintExceptionFiles(eslintrc: string): string[] {
-  const config = JSON.parse(eslintrc) as { overrides?: { files?: string[] }[] };
-  return (config.overrides ?? []).flatMap((o) => (o.files ?? []).filter((f) => !f.includes("*")));
 }
 
 /** `eslint-disable` comments in the source: each turns a rule off for a line or a file. */
@@ -83,6 +75,8 @@ export function codeMeasures(root: string): { measures: Measure[]; details: Code
     .filter(isMeasuredSource)
     .map((path) => ({ path, text: read(path) }));
   const sizes = oversizedFiles(sources);
+  const eslintrc = read(".eslintrc.json");
+  const kitRe = kitRuleRegex(eslintrc);
   const docsLeft = undocumentedFolders(root);
   const dup = duplication(root);
   const branches = sources.map((s) => [s.path, modeBranchesIn(s.path, s.text).length] as [string, number]);
@@ -96,7 +90,12 @@ export function codeMeasures(root: string): { measures: Measure[]; details: Code
     count("size.filesOver400", sizes.files.length),
     count("duplication.clones", dup.clones),
     { name: "duplication.percentLines", current: dup.percentage, direction: "ceiling", unit: "percent" },
-    count("lint.layerExceptions", lintExceptionFiles(read(".eslintrc.json")).length),
+    count("lint.layerExceptions", layerExceptionFiles(eslintrc).length),
+    count("kit.exceptionFiles", kitExceptionFiles(eslintrc).length),
+    count(
+      "kit.handStyledStrings",
+      sources.filter((s) => inKitRuleScope(s.path)).reduce((n, s) => n + handStyledStrings(s.path, s.text, kitRe), 0),
+    ),
     count(
       "lint.disableComments",
       sources.reduce((n, s) => n + disableComments(s.text), 0),
