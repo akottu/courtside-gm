@@ -16,12 +16,46 @@ export const UPSET_ODDS = 0.35;
  * luckWinProbability's).
  */
 export function seriesOddsGoingIn(userRoster: Roster, cpuRoster: Roster, category?: string): number {
-  const gap =
-    teamStrength(userRoster) +
-    chemistryBoost(userRoster, category) -
-    (teamStrength(cpuRoster) + chemistryBoost(cpuRoster, category));
-  return luckWinProbability(gap, standardSpread(userRoster, cpuRoster));
+  return oddsFromPowers(
+    teamStrength(userRoster) + chemistryBoost(userRoster, category),
+    teamStrength(cpuRoster) + chemistryBoost(cpuRoster, category),
+    userRoster,
+    cpuRoster,
+  );
 }
+
+/**
+ * The same chance from each side's power as a mode plays it (chemistry and the mode's own adjustments already in,
+ * as simulateSeries's `adjust` adds them): a best-of-7 with these rosters' luck.
+ */
+export function oddsFromPowers(userPower: number, cpuPower: number, userRoster: Roster, cpuRoster: Roster): number {
+  return luckWinProbability(userPower - cpuPower, standardSpread(userRoster, cpuRoster));
+}
+
+/**
+ * Saved games (games.mode) that aren't one best-of-7 played by simulateSeries, so a series' odds would say the wrong
+ * thing: one game to 21 (Blacktop), Full GM's and X-Factor's own games, Cinderella's single game, the Gauntlet
+ * (power alone), runs saved as a whole (Survivor, Playoff Run, the group Gauntlet, Story Mode's season) and the group
+ * modes. Their results show no odds. (A live run's page shows each round's own series, so it gets odds.)
+ */
+export const NO_SERIES_ODDS_MODES: readonly string[] = [
+  "blacktop",
+  "full-gm",
+  "xfactor",
+  "cinderella",
+  "gauntlet",
+  "survivor",
+  "playoff-run",
+  "group-gauntlet",
+  "career",
+  "group",
+  "sealed-list",
+  "read-the-room",
+  "tag-team",
+];
+
+/** Whether a saved game's mode (games.mode, null for Standard) was a best-of-7 that odds describe. */
+export const hasSeriesOdds = (mode: string | null | undefined): boolean => !NO_SERIES_ODDS_MODES.includes(mode ?? "");
 
 /** Whether a result beat the odds: won with under UPSET_ODDS, or lost with over 1 - UPSET_ODDS. */
 export function isUpset(odds: number, won: boolean): boolean {

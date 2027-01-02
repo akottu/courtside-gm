@@ -1,5 +1,6 @@
 "use client";
 
+import { hasSeriesOdds } from "@/domain/simulation/goingIn";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { wornCourt } from "@/domain/progression/cosmetics";
 import Icon, { IconText } from "@/components/ui/Icon";
@@ -190,6 +191,7 @@ export default function GamePage({ params }: { params: { id: string } }) {
       gameLabel={mode === "blacktop" ? () => "Final" : undefined}
       userStrength={rebuilt.userStrength}
       cpuStrength={rebuilt.cpuStrength}
+      odds={game.resigned || !hasSeriesOdds(game.mode) ? null : undefined}
       opponent={opponent}
       userLabel={mine ? "Your Squad" : `${ownerName}'s Squad`}
       selfName={mine ? "You" : ownerName}

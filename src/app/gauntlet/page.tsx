@@ -484,6 +484,8 @@ function GauntletInner() {
 
   return (
     <ModeResults
+      // Not a best-of-7 (NO_SERIES_ODDS_MODES, domain/simulation/goingIn.ts): no odds going in.
+      odds={null}
       // Remount per round so each round saves (and pays out) on its own.
       key={run.round}
       draft={draft}

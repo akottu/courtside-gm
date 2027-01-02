@@ -107,6 +107,8 @@ function XFactorInner() {
   return (
     <XFactorProvider value={draft.xfactor}>
       <ModeResults
+        // Not a best-of-7 (NO_SERIES_ODDS_MODES, domain/simulation/goingIn.ts): no odds going in.
+        odds={null}
         draft={draft}
         series={series}
         userStrength={userStrength}
