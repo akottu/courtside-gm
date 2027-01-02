@@ -1,0 +1,75 @@
+name: CI (full)
+
+# The slow half of CI, only on pull requests labelled full-ci (and on every later push while the label stays),
+# or by hand: the API tests and the browser journeys, each against a local Supabase stack built from db/schema/
+# inside the job (never the dev or production projects). Label a PR that touches the server, the database or a
+# player's flow through the site; anything else needs only ci.yml. Locally: `supabase start`, then
+# `npm run test:api` and `npm run test:journeys`.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+  workflow_dispatch: {}
+
+# Only a run that will test shares the group (a newer one cancels it). A run that skips (opened before the label
+# went on, or another label added) gets a group of its own, so it can't cancel the real one.
+concurrency:
+  group: >-
+    ci-full-${{ github.ref }}-${{ (github.event_name == 'workflow_dispatch' ||
+    (contains(github.event.pull_request.labels.*.name, 'full-ci') &&
+    (github.event.action != 'labeled' || github.event.label.name == 'full-ci'))) && 'run' || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  api:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (contains(github.event.pull_request.labels.*.name, 'full-ci') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'full-ci'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - id: modules
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: modules-${{ runner.os }}-${{ hashFiles('.nvmrc', 'package-lock.json') }}
+      - if: steps.modules.outputs.cache-hit != 'true'
+        run: npm ci
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.5.0
+      - run: supabase start -x studio
+      - run: npm run test:api
+
+  journeys:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (contains(github.event.pull_request.labels.*.name, 'full-ci') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'full-ci'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - id: modules
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: modules-${{ runner.os }}-${{ hashFiles('.nvmrc', 'package-lock.json') }}
+      - if: steps.modules.outputs.cache-hit != 'true'
+        run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.5.0
+      - run: supabase start -x studio
+      - run: npm run test:journeys
+      - name: The app's log, if a journey failed
+        if: failure()
+        run: tail -n 300 /tmp/courtside-gm-journeys-*.log || true

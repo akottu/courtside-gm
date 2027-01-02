@@ -1,12 +1,17 @@
 name: CI
 
-# Pull requests only: the merge to main was already tested as the PR (CLAUDE.md "Free-plan limits").
+# The quick check, on every pull request push: lint, format, types, the test inventory and the unit, config and
+# database tests. Pull requests only (the merge to main was already tested as the PR). Kept short on purpose: the
+# repo may go private, where GitHub Free includes about 2,000 Actions minutes a month and the bots use ~720 of
+# them (CLAUDE.md, "Free-plan limits"). The build isn't here: Vercel builds every pull request already (its
+# "Vercel Preview Comments" check). The API tests and browser journeys are in ci-full.yml, on the full-ci label.
 on:
   pull_request:
     paths-ignore:
       - "**/*.md"
   workflow_dispatch: {}
 
+# A new push cancels the run still going for the one before it.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -14,56 +19,22 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
+      # node_modules itself, keyed by the lockfile: most pushes skip npm ci entirely.
+      - id: modules
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: modules-${{ runner.os }}-${{ hashFiles('.nvmrc', 'package-lock.json') }}
+      - if: steps.modules.outputs.cache-hit != 'true'
+        run: npm ci
       - run: npm run lint
       - run: npm run format:check
       - run: npm run typecheck
       - run: npm run test:inventory
-      # One process per test file, so a test can't pass on another file's leftovers.
-      - run: npm run test:isolated
-      - run: npm run build
-
-  # API tests run the real routes against a local Supabase stack built from
-  # db/schema/, inside this job only (never the dev or production projects).
-  api:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - uses: supabase/setup-cli@v1
-        with:
-          version: 3.5.0
-      - run: npm ci
-      - run: supabase start -x studio
-      - run: npm run test:api
-
-  # Browser journeys (Playwright) against the app on the same kind of local
-  # stack, on pull requests only: pushes to main stay as fast as before.
-  journeys:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - uses: supabase/setup-cli@v1
-        with:
-          version: 3.5.0
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: supabase start -x studio
-      - run: npm run test:journeys
-      - name: The app's log, if a journey failed
-        if: failure()
-        run: tail -n 300 /tmp/courtside-gm-journeys-*.log || true
+      - run: npm test

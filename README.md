@@ -40,7 +40,7 @@ Neither is needed to run the game or `npm test`.
 | `npm run test:e2e` | Browser smoke test against a running app (`BASE_URL`) |
 | `npm run test:journeys` | Browser journeys: starts the app on the local Supabase stack (`supabase start` first) |
 
-CI runs lint, the Prettier check, typecheck, tests, the build, the API tests and the browser journeys on every pull request.
+CI runs the quick check (lint, the Prettier check, typecheck, the inventory and the unit tests) on every pull request; the API tests and browser journeys run on pull requests labelled `full-ci`. Vercel builds every pull request.
 
 ## Configuration
 

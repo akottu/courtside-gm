@@ -27,12 +27,12 @@ npm run test:e2e      # browser smoke test against a running app (BASE_URL, defa
 npm run test:journeys # browser journeys: starts the app on the local Supabase stack (supabase start first)
 ```
 
-CI (`.github/workflows/ci.yml`) runs lint, format check, typecheck, tests, build, the API tests and the browser journeys on pull requests (not again on the merge to main).
+CI runs on pull requests only (not again on the merge to main), kept short because a private repo gets about 2,000 Actions minutes a month: `.github/workflows/ci.yml` is the quick check on every push (lint, format check, typecheck, inventory, unit/config/database tests; Vercel builds every PR itself). `.github/workflows/ci-full.yml` runs the API tests and the browser journeys only on PRs labelled `full-ci`: add the label (`gh api repos/akottu/courtside-gm/issues/<N>/labels -f "labels[]=full-ci"`) to any PR that touches `src/server/`, `src/app/api/`, `src/data/`, `db/` or a player's flow through the site. A PR merges when `check`, `Vercel Preview Comments` and, with the label, `api` and `journeys` have passed.
 
 ## What to run before pushing
 
-- **Always:** `npm run check`. Also `npm run build` when pages or routes changed.
-- **Journeys:** only the files for the flows you changed (`npm run test:journeys -- --dev <file>`), never the full suite: CI runs every journey on pull requests. Run one locally with `HEADED=1` to debug a journey that failed in CI.
+- **Always:** `npm run check`. Also `npm run build` when pages or routes changed: CI doesn't build (Vercel does, after the push, so a broken build is found late).
+- **Journeys:** only the files for the flows you changed (`npm run test:journeys -- --dev <file>`), never the full suite: CI runs every journey on `full-ci` PRs. Run one locally with `HEADED=1` to debug a journey that failed in CI. (The API tests and journeys need Docker: the owner's Mac has it; the Claude sessions don't, so they label the PR instead.)
 - **Mutation-check a journey** only when you've just written a new one.
 
 After changing any `src/content/pools/*.json`, run `npx tsx scripts/data/build-pool-data.ts` to regenerate the pool data: `src/domain/players/poolData.generated.ts` (server), `public/data/pools-<hash>.json` (browsers) and `poolIndex.generated.ts` (ids and sizes). Never edit them by hand; a test fails if they're stale. The pool data isn't in pages' JavaScript: a page that uses players waits for it in `<PoolDataGate>` (its layout); counting or listing pools uses the index and needs no data.
