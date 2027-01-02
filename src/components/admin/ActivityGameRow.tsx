@@ -1,3 +1,4 @@
+import Eyebrow from "@/components/kit/Eyebrow";
 import Link from "next/link";
 import Avatar from "@/components/ui/Avatar";
 import { parseStyle } from "@/domain/progression/cosmetics";
@@ -48,14 +49,14 @@ export default function ActivityGameRow({ game, now }: { game: ActivityGame; now
             </span>
           )}
           {game.weekly && (
-            <span className="rounded-full border border-sky-500/40 px-1.5 text-2xs font-bold uppercase tracking-wide text-sky-300">
+            <Eyebrow as="span" size="sm" className="rounded-full border border-sky-500/40 px-1.5 text-sky-300">
               Weekly
-            </span>
+            </Eyebrow>
           )}
           {game.daily && (
-            <span className="rounded-full border border-brand-500/40 px-1.5 text-2xs font-bold uppercase tracking-wide text-brand-300">
+            <Eyebrow as="span" size="sm" className="rounded-full border border-brand-500/40 px-1.5 text-brand-300">
               Daily
-            </span>
+            </Eyebrow>
           )}
         </div>
         <p className="mt-0.5 text-sm text-neutral-300">

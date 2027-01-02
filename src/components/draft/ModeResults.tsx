@@ -24,6 +24,7 @@ import { gmImpactNote } from "./gmImpactNote";
 import type { SeriesResult as SimSeries } from "@/domain/simulation/simulation";
 import type { RosterEntry, Side } from "@/domain/types";
 import { lockerRoomSeatAdjustments } from "@/domain/modes/lockerRoom";
+import FinalLineupsSection from "./FinalLineupsSection";
 import FinalLineups, { powerLine, type LineupSide } from "./FinalLineups";
 import { useMyStyle } from "@/hooks/AchievementsContext";
 import { useSeriesRecap } from "@/hooks/useSeriesRecap";
@@ -245,10 +246,7 @@ export default function ModeResults({
         />
       )}
 
-      <section aria-labelledby="lineups-h" className="flex flex-col gap-3">
-        <h2 id="lineups-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
-          Final lineups
-        </h2>
+      <FinalLineupsSection>
         <FinalLineups
           user={lineupSide("user")}
           cpu={lineupSide("cpu")}
@@ -259,7 +257,7 @@ export default function ModeResults({
           tagFor={(side, i) => seatTag(draft, side, side === "user" ? draft.userRoster : draft.cpuRoster, i, tagExtras)}
           benchedLabel={benched?.label}
         />
-      </section>
+      </FinalLineupsSection>
 
       {children}
 

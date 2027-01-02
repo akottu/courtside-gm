@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import Icon from "@/components/ui/Icon";
 import PlayerCard from "./PlayerCard";
 import type { DraftState } from "@/domain/draft/draft";
@@ -53,7 +54,9 @@ export default function SnakePicker({
                     : "border-neutral-800 bg-neutral-900/60"
               } ${done ? "opacity-70" : ""}`}
             >
-              <span className="text-3xs font-bold uppercase tracking-wider text-neutral-500">{i + 1}</span>
+              <Eyebrow as="span" size="xs" className="text-neutral-500">
+                {i + 1}
+              </Eyebrow>
               <span className={`text-2xs font-bold ${side === "user" ? "text-brand-400" : "text-neutral-300"}`}>
                 {side === "user" ? "You" : opponent}
               </span>
@@ -115,9 +118,9 @@ export default function SnakePicker({
         )}
       </div>
       {leftOver > 0 && (
-        <p className="text-center text-3xs font-bold uppercase tracking-widest text-neutral-600">
+        <Eyebrow size="xs" className="text-center text-neutral-600">
           {SNAKE_POOL_SIZE} on the board · {leftOver} won&rsquo;t get picked
-        </p>
+        </Eyebrow>
       )}
     </div>
   );

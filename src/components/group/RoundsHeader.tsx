@@ -1,3 +1,4 @@
+import Eyebrow from "@/components/kit/Eyebrow";
 import { IconText } from "@/components/ui/Icon";
 
 /**
@@ -27,7 +28,9 @@ export default function RoundsHeader({
         ))}
       </div>
       <div className="flex items-center gap-3 border-t border-brand-400/15 px-3 py-2.5 sm:px-4">
-        <span className="shrink-0 text-3xs font-bold uppercase tracking-widest text-neutral-500">Draft</span>
+        <Eyebrow as="span" size="xs" className="shrink-0 text-neutral-500">
+          Draft
+        </Eyebrow>
         <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-neutral-800">
           <div className="h-full rounded-full bg-brand-400 transition-all" style={{ width: `${pct}%` }} />
         </div>

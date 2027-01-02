@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { trackDraftFinished, trackShare } from "@/data/track";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon, { IconText } from "@/components/ui/Icon";
@@ -145,7 +146,9 @@ function GuestRejoinCode({ code }: { code: string }) {
       className="fixed bottom-3 left-3 z-float rounded-xl border border-neutral-700 bg-neutral-900/95 px-3 py-2 text-left shadow-lg"
       title="To rejoin from another device, enter your name and this code"
     >
-      <p className="text-3xs font-bold uppercase tracking-widest text-neutral-500">Rejoin code</p>
+      <Eyebrow size="xs" className="text-neutral-500">
+        Rejoin code
+      </Eyebrow>
       <p className="font-num text-sm font-bold tracking-[0.2em] text-lime-300">{code}</p>
     </div>
   );
@@ -492,7 +495,9 @@ function GroupPageInner({
                       {/* The host picks the level beside the name, so it isn't repeated in it. */}
                       {m.cpu && runs ? m.name.replace(/\s*\(.*\)$/, "") : m.name}
                       {m.user_id === effectiveUserId && (
-                        <span className="ml-1.5 text-3xs font-bold uppercase text-brand-400">you</span>
+                        <Eyebrow as="span" size="xs" className="ml-1.5 text-brand-400">
+                          you
+                        </Eyebrow>
                       )}
                     </span>
                     <span className="flex shrink-0 items-center gap-2">
@@ -658,10 +663,10 @@ function GroupPageInner({
     return (
       <Shell wide>
         <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-lime-400">
+          <Eyebrow className="text-lime-400">
             Group draft &middot; <PoolLabel id={match.category} name={cat} /> &middot; {match.size} GMs &middot;
             you&rsquo;re hosting
-          </p>
+          </Eyebrow>
           <h1 className="mt-1 text-2xl font-title font-extrabold text-white">
             {sealed ? `${members.length - waiting.length} of ${members.length} lists in` : "Draft in progress"}
           </h1>
@@ -764,9 +769,9 @@ function GroupPageInner({
   return (
     <Shell>
       <div className="text-center">
-        <p className="text-xs font-bold uppercase tracking-widest text-lime-400">
+        <Eyebrow className="text-lime-400">
           Group draft &middot; <PoolLabel id={match.category} name={cat} /> &middot; {match.size} GMs
-        </p>
+        </Eyebrow>
         <h1 className="mt-1 text-2xl font-title font-extrabold text-white">Submit your sealed list</h1>
       </div>
       {!live && match.list_deadline && (
@@ -914,7 +919,9 @@ function HostBidView({ matchId }: { matchId: string }) {
   return (
     <section className="rounded-2xl border border-neutral-800 bg-neutral-900/60">
       <button onClick={handleToggle} className="flex w-full items-center justify-between px-5 py-4 text-left">
-        <span className="text-sm font-bold uppercase tracking-widest text-lime-400">Commissioner View</span>
+        <Eyebrow as="span" size="lg" className="text-lime-400">
+          Commissioner View
+        </Eyebrow>
         <div className="flex items-center gap-2">
           <button
             onClick={(e) => {
@@ -1053,17 +1060,17 @@ function GroupResultsView({
   return (
     <Shell wide>
       <div className="text-center">
-        <p className="text-xs font-bold uppercase tracking-widest text-lime-400">
+        <Eyebrow className="text-lime-400">
           Group draft &middot; <PoolLabel id={match.category} name={categoryName(match.category)} /> &middot;{" "}
           {state.seats.length} GMs
-        </p>
+        </Eyebrow>
         <section
           aria-labelledby="champion-h"
           className="mx-auto mt-3 max-w-md rounded-2xl border-2 border-lime-400 bg-lime-400/10 px-6 py-5"
         >
-          <p id="champion-h" className="text-xs uppercase tracking-widest text-neutral-400">
+          <Eyebrow className="text-neutral-400" id="champion-h">
             Champion
-          </p>
+          </Eyebrow>
           <p className="mt-1 text-3xl font-title font-extrabold text-lime-300">
             {state.teams
               ? // Tag Team: the winning team, and who was on it.
@@ -1118,7 +1125,9 @@ function GroupResultsView({
 
       {playoffs.length > 0 && (
         <section>
-          <h2 className="mb-1 text-center text-sm font-bold uppercase tracking-widest text-lime-400">Playoffs</h2>
+          <Eyebrow as="h2" size="lg" className="mb-1 text-center text-lime-400">
+            Playoffs
+          </Eyebrow>
           <p className="mb-3 text-center text-xs text-neutral-500">
             The round robin&apos;s top four · tap a series to see its games
           </p>
@@ -1133,9 +1142,9 @@ function GroupResultsView({
       )}
 
       <section>
-        <h2 className="mb-1 text-center text-sm font-bold uppercase tracking-widest text-lime-400">
+        <Eyebrow as="h2" size="lg" className="mb-1 text-center text-lime-400">
           {results.table ? "Round robin" : "Bracket"}
-        </h2>
+        </Eyebrow>
         {results.table && (
           <p className="mb-3 text-center text-xs text-neutral-500">
             Every series is its own best-of-7 · tap one to see its games and box scores
@@ -1149,7 +1158,9 @@ function GroupResultsView({
       </section>
 
       <section>
-        <h2 className="mb-1 text-center text-sm font-bold uppercase tracking-widest text-lime-400">Standings</h2>
+        <Eyebrow as="h2" size="lg" className="mb-1 text-center text-lime-400">
+          Standings
+        </Eyebrow>
         <PrizeLine
           prizes={groupPrizeLines(standings.length)}
           note="CPU seats don't collect."
@@ -1198,7 +1209,9 @@ function GroupResultsView({
       </section>
 
       <section>
-        <h2 className="mb-3 text-center text-sm font-bold uppercase tracking-widest text-lime-400">Teams</h2>
+        <Eyebrow as="h2" size="lg" className="mb-3 text-center text-lime-400">
+          Teams
+        </Eyebrow>
         <div className="grid gap-5 overflow-hidden sm:grid-cols-2">
           {[...standings]
             .sort((a, b) => (a.seat === me ? -1 : b.seat === me ? 1 : 0))
@@ -1212,7 +1225,7 @@ function GroupResultsView({
               return (
                 <div key={s.seat}>
                   <div className="mb-2 flex items-baseline justify-between pl-10">
-                    <p className="text-sm font-semibold uppercase tracking-wide text-neutral-400">
+                    <Eyebrow size="lg" className="text-neutral-400">
                       {s.seat === me ? "Your team" : s.name}
                       <span className="text-neutral-500"> — {base.toFixed(1)}</span>
                       {changed && (
@@ -1224,7 +1237,7 @@ function GroupResultsView({
                           <span className={final > base ? "text-emerald-400" : "text-red-400"}>{final.toFixed(1)}</span>
                         </>
                       )}
-                    </p>
+                    </Eyebrow>
                     <span className="font-money text-xs text-neutral-500 pr-0.5">${s.budget} left</span>
                   </div>
                   <div className="flex flex-col gap-1.5">
@@ -1276,7 +1289,9 @@ function DraftHistorySection({ state, me }: { state: GroupState; me: number }) {
         onClick={() => setOpen((v) => !v)}
         className="flex w-full items-center justify-between px-5 py-4 text-left"
       >
-        <span className="text-sm font-bold uppercase tracking-widest text-lime-400">Draft history</span>
+        <Eyebrow as="span" size="lg" className="text-lime-400">
+          Draft history
+        </Eyebrow>
         <span className="text-neutral-500">
           <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
         </span>

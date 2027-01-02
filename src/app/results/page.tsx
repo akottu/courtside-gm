@@ -14,6 +14,7 @@ import { penaltyForSlot } from "@/domain/draft/positionPenalty";
 import { seatTag } from "@/domain/draft/seatTag";
 import { wornCourt } from "@/domain/progression/cosmetics";
 import { useMyStyle } from "@/hooks/AchievementsContext";
+import FinalLineupsSection from "@/components/draft/FinalLineupsSection";
 import FinalLineups, { powerLine } from "@/components/draft/FinalLineups";
 import { useSeriesRecap } from "@/hooks/useSeriesRecap";
 
@@ -258,10 +259,7 @@ export default function ResultsPage() {
 
       <DraftReportCard draft={draft} series={series} opponent="CPU" />
 
-      <section aria-labelledby="lineups-h" className="flex flex-col gap-3">
-        <h2 id="lineups-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
-          Final lineups
-        </h2>
+      <FinalLineupsSection>
         <FinalLineups
           user={{
             label: "Your Squad",
@@ -282,7 +280,7 @@ export default function ResultsPage() {
           penalty={penaltyForSlot}
           tagFor={(side, i) => seatTag(draft, side, side === "user" ? draft.userRoster : draft.cpuRoster, i)}
         />
-      </section>
+      </FinalLineupsSection>
 
       <div>
         <DraftHistory history={draft.history} />

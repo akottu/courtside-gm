@@ -1,3 +1,4 @@
+import Eyebrow from "@/components/kit/Eyebrow";
 import type { Metadata } from "next";
 import MarkDevNotesSeen from "@/components/site/MarkDevNotesSeen";
 import { DEV_NOTES, type NoteItem } from "@/content/devNotes";
@@ -32,7 +33,9 @@ export default function DevNotesPage() {
       <MarkDevNotesSeen />
       <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-8 px-4 py-10">
         <header className="text-center">
-          <p className="text-3xs font-bold uppercase tracking-widest text-brand-400">Dev Notes</p>
+          <Eyebrow size="xs" className="text-brand-400">
+            Dev Notes
+          </Eyebrow>
           <h1 className="mt-1 text-3xl font-title font-extrabold text-white" style={{ textWrap: "balance" }}>
             What&apos;s new in Courtside GM
           </h1>
@@ -44,9 +47,13 @@ export default function DevNotesPage() {
             <div className="flex items-center justify-between gap-3">
               <p className="font-num text-xs font-semibold text-neutral-500">{note.range}</p>
               {i === 0 && (
-                <span className="rounded-full border border-brand-500/40 bg-brand-500/10 px-2.5 py-0.5 text-3xs font-bold uppercase tracking-wider text-brand-400">
+                <Eyebrow
+                  as="span"
+                  size="xs"
+                  className="rounded-full border border-brand-500/40 bg-brand-500/10 px-2.5 py-0.5 text-brand-400"
+                >
                   Latest
-                </span>
+                </Eyebrow>
               )}
             </div>
             <h2 className="mt-2 text-lg font-bold leading-snug text-white" style={{ textWrap: "balance" }}>

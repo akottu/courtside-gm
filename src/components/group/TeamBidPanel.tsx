@@ -1,3 +1,4 @@
+import Eyebrow from "@/components/kit/Eyebrow";
 import type { RoundBid } from "@/hooks/groupClient";
 import { groupBidders, type GroupState } from "@/domain/pvp/groupDraft";
 import { teamMoney, teamSeats } from "@/domain/pvp/tagTeam";
@@ -33,7 +34,9 @@ export default function TeamBidPanel({
       aria-label="Your team's bid"
       className="w-full rounded-xl border border-brand-500/30 bg-brand-500/5 px-3 py-2.5 text-left"
     >
-      <p className="text-3xs font-bold uppercase tracking-wider text-brand-300">Team {team + 1}&rsquo;s bid</p>
+      <Eyebrow size="xs" className="text-brand-300">
+        Team {team + 1}&rsquo;s bid
+      </Eyebrow>
       <ul className="mt-1 flex flex-col gap-0.5 text-xs">
         {seats.map((seat) => {
           const b = bidOf(seat);

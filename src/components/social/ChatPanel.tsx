@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import Icon from "@/components/ui/Icon";
 import { useEffect, useRef, useState } from "react";
 import { useChat, filterProfanity, type ChatMessage } from "@/hooks/useChat";
@@ -64,9 +65,9 @@ export default function ChatPanel({
         <div className="flex h-80 w-72 flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900/95 shadow-2xl backdrop-blur sm:w-80">
           {/* Header */}
           <div className="flex items-center justify-between border-b border-neutral-800 px-4 py-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-brand-400">
+            <Eyebrow as="span" className="text-brand-400">
               {team === null ? "Chat" : "Team chat"}
-            </span>
+            </Eyebrow>
             <button onClick={() => setOpen(false)} className="text-neutral-500 hover:text-white" aria-label="Close">
               <Icon name="close" />
             </button>

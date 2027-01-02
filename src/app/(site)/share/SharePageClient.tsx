@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -61,9 +62,9 @@ export default function SharePageClient({ params }: Props) {
     return (
       <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center gap-6 px-5 py-10 text-center">
         <div className="w-full rounded-2xl border border-neutral-800 bg-neutral-900/40 p-6">
-          <p className="text-xs font-bold uppercase tracking-widest text-brand-400">
+          <Eyebrow className="text-brand-400">
             {catLabel} &middot; vs {opponent}
-          </p>
+          </Eyebrow>
           <p className={`mt-2 text-4xl font-title font-extrabold ${won ? "text-emerald-400" : "text-red-400"}`}>
             {won ? "Won" : "Lost"} {score}
           </p>

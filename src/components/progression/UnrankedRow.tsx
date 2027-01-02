@@ -1,3 +1,4 @@
+import Eyebrow from "@/components/kit/Eyebrow";
 import Avatar from "@/components/ui/Avatar";
 import { BOARD_ROW } from "./StandingsBoard";
 
@@ -12,7 +13,9 @@ export default function UnrankedRow({ name, avatar, note }: { name: string; avat
       <Avatar name={name} url={avatar} size={26} />
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="truncate text-sm font-semibold text-white">{name}</span>
-        <span className="truncate text-3xs font-bold uppercase tracking-wide text-neutral-500">{note}</span>
+        <Eyebrow as="span" size="xs" className="truncate text-neutral-500">
+          {note}
+        </Eyebrow>
       </span>
     </li>
   );

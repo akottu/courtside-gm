@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import Link from "next/link";
 import Avatar from "@/components/ui/Avatar";
 import Icon from "@/components/ui/Icon";
@@ -26,7 +27,9 @@ const nobody: FeaturedPerson = { name: "GM", avatarUrl: null, title: null };
 /** A pick's category, over its main line. */
 function Category({ children }: { children: string }) {
   return (
-    <span className="block truncate font-label text-3xs uppercase tracking-[0.12em] text-neutral-500">{children}</span>
+    <Eyebrow as="span" size="xs" className="block truncate text-neutral-500">
+      {children}
+    </Eyebrow>
   );
 }
 

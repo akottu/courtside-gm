@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import Coins from "@/components/ui/Coins";
 import Link from "next/link";
 import Icon, { EmojiIcon } from "@/components/ui/Icon";
@@ -61,7 +62,9 @@ export default function MissionSheet({
 
         {counts.length > 0 && (
           <div>
-            <p className="mb-1.5 text-2xs font-bold uppercase tracking-widest text-neutral-500">Counts in</p>
+            <Eyebrow size="sm" className="mb-1.5 text-neutral-500">
+              Counts in
+            </Eyebrow>
             <ul className="flex flex-wrap gap-1.5">
               {counts.map((c) => (
                 <li

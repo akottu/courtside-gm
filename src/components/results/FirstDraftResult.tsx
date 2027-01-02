@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { firstDraftHeadline } from "@/domain/draft/firstDraft";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
 import type { SeriesResult } from "@/domain/simulation/simulation";
@@ -27,7 +28,9 @@ export default function FirstDraftResult({
       aria-labelledby="first-draft-h"
       className="mx-auto w-full max-w-md rounded-3xl border border-brand-500/40 bg-brand-500/10 p-5 text-center"
     >
-      <p className="text-2xs font-bold uppercase tracking-widest text-brand-400">Your first draft</p>
+      <Eyebrow size="sm" className="text-brand-400">
+        Your first draft
+      </Eyebrow>
       <h2 id="first-draft-h" className="mt-1 text-3xl font-title font-black text-white">
         {firstDraftHeadline(series.userWins, series.cpuWins)} · {series.userWins}-{series.cpuWins}
       </h2>

@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { soloRunStore } from "@/hooks/soloRuns";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon from "@/components/ui/Icon";
@@ -201,9 +202,9 @@ function GauntletHub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => v
       <PageMain className="max-w-[1040px]">
         <section className="flex flex-wrap items-center gap-5 rounded-[24px] border border-rose-900 bg-[#110b1a] p-6">
           <div className="min-w-0 flex-[1_1_380px]">
-            <p className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-rose-300">
+            <Eyebrow size="lg" className="inline-flex items-center gap-2 text-rose-300">
               <Icon name="local_fire_department" className="text-rose-400" /> Gauntlet{streak > 0 ? " · your run" : ""}
-            </p>
+            </Eyebrow>
             <h1 className="mt-2 text-[34px] font-title font-extrabold tracking-tight text-white sm:text-[40px]">
               {streak > 0 ? (
                 <>
@@ -447,7 +448,9 @@ function GauntletInner() {
       </div>
       {tierUp && (
         <div className="flex items-center justify-center gap-2 rounded-[18px] border border-rose-400/40 bg-[#140f1f] px-4 py-3 text-sm font-bold">
-          <span className="text-xs uppercase tracking-[0.16em] text-rose-300">Tier up</span>
+          <Eyebrow as="span" className="text-rose-300">
+            Tier up
+          </Eyebrow>
           <span style={{ color: TIER_HEX[tier.name] }}>{tier.name}</span>
           <Icon name="arrow_forward" className="text-neutral-400" />
           <span style={{ color: TIER_HEX[nextTier.name] }}>{nextTier.name}</span>

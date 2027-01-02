@@ -1,3 +1,4 @@
+import Eyebrow from "@/components/kit/Eyebrow";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FRANCHISE_COLOR } from "@/components/franchise/franchiseColors";
@@ -120,9 +121,9 @@ export default function BestTeams({
 
   return (
     <section aria-labelledby="best-teams-h" className="flex flex-col gap-3">
-      <h2 id="best-teams-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
+      <Eyebrow as="h2" className="text-neutral-400" id="best-teams-h">
         Best teams
-      </h2>
+      </Eyebrow>
       <div className="flex items-center gap-2">
         {tabs.length > 1 && (
           <button

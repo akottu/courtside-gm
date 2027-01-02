@@ -1,3 +1,4 @@
+import Eyebrow from "@/components/kit/Eyebrow";
 import { tierText } from "@/components/ui/tierStyle";
 import type { DraftState } from "@/domain/draft/draft";
 import { giveTakeBoard, giveTakeToCome, pairGap, type PairOutcome } from "@/domain/modes/giveAndTake";
@@ -14,9 +15,9 @@ export default function GiveTakeBoard({ draft, opponent = "CPU" }: { draft: Draf
   if (rows.length === 0) return null;
   return (
     <section aria-labelledby="give-take-h" className="flex w-full flex-col gap-1.5">
-      <h2 id="give-take-h" className="text-2xs font-bold uppercase tracking-[0.14em] text-neutral-400">
+      <Eyebrow as="h2" size="sm" className="text-neutral-400" id="give-take-h">
         Pairs so far
-      </h2>
+      </Eyebrow>
       <ol className="flex flex-col gap-1.5">
         {rows.map(({ pair, outcome, current }) => (
           <li

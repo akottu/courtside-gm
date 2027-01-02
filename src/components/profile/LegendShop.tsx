@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { useMemo, useState } from "react";
 import Icon from "@/components/ui/Icon";
 import JerseyArt from "@/components/ui/JerseyArt";
@@ -84,13 +85,13 @@ export default function LegendShop({
         {groups.map(({ group, label, ratings, jerseys }) =>
           jerseys.length === 0 ? null : (
             <section key={group} className="mb-3">
-              <h3 className="mb-1.5 text-3xs font-bold uppercase tracking-widest text-neutral-400">
+              <Eyebrow as="h3" size="xs" className="mb-1.5 text-neutral-400">
                 {label}{" "}
                 <span className="font-normal normal-case tracking-normal text-neutral-600">· rated {ratings} ·</span>{" "}
                 <span className="font-coins">
                   <Icon name="toll" /> {COINS.JERSEY_COSTS[group].toLocaleString()}
                 </span>
-              </h3>
+              </Eyebrow>
               <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
                 {jerseys.map(({ key, player: p }) => {
                   const isEarned = earned.has(p.id) || worn === key;

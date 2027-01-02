@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { useEffect, useState } from "react";
 import { card, PageHeader, PageMain, SectionLabel } from "@/components/ui";
 import { useAuth } from "@/hooks/AuthContext";
@@ -85,7 +86,7 @@ export default function FunnelPage() {
               ["Events", report.events],
             ].map(([label, n]) => (
               <div key={label} className={`${card} p-4`}>
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">{label}</p>
+                <Eyebrow className="text-neutral-400">{label}</Eyebrow>
                 <p className="mt-1 font-bignum text-3xl font-extrabold text-white">{n}</p>
               </div>
             ))}
@@ -133,11 +134,11 @@ export default function FunnelPage() {
                 rows={report.referrers.map((r) => [r.host, r.visitors])}
                 empty="No new visitors yet."
               />
-              <p className="mt-4 text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">Devices</p>
+              <Eyebrow className="mt-4 text-neutral-400">Devices</Eyebrow>
               <p className="mt-1 text-sm text-neutral-300">
                 {report.devices.map((d) => `${d.device} ${d.visitors}`).join(" · ") || "–"}
               </p>
-              <p className="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">Shares</p>
+              <Eyebrow className="mt-3 text-neutral-400">Shares</Eyebrow>
               <p className="mt-1 text-sm text-neutral-300">
                 {report.shares.map((s) => `${s.what} ${s.count}`).join(" · ") || "–"}
               </p>

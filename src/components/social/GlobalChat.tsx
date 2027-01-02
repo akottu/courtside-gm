@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import Icon from "@/components/ui/Icon";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useAuth } from "@/hooks/AuthContext";
@@ -158,7 +159,9 @@ export default function GlobalChat() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
               </span>
-              <span className="text-xs font-bold uppercase tracking-widest text-brand-400">Global Chat</span>
+              <Eyebrow as="span" className="text-brand-400">
+                Global Chat
+              </Eyebrow>
               <span className="text-3xs text-neutral-600">{messages.length}</span>
             </div>
             <button onClick={() => setOpen(false)} className="text-neutral-500 hover:text-white" aria-label="Close">

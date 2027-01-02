@@ -1,3 +1,4 @@
+import Eyebrow from "@/components/kit/Eyebrow";
 import { IconText } from "@/components/ui/Icon";
 import Link from "next/link";
 
@@ -32,7 +33,9 @@ export default function Header({
     <div className="sticky top-0 z-sticky border-b border-neutral-900 bg-surface-sunken/95 backdrop-blur">
       <div className="mx-auto grid max-w-[1180px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-2.5 sm:px-6 sm:py-3">
         <div className="min-w-0">
-          <p className="text-2xs font-bold uppercase tracking-[0.14em] text-neutral-400">You</p>
+          <Eyebrow size="sm" className="text-neutral-400">
+            You
+          </Eyebrow>
           <p className="font-money text-lg font-bold leading-tight text-brand-400 sm:text-xl">
             {userFigure ?? `$${userBudget}`}
           </p>
@@ -54,7 +57,9 @@ export default function Header({
         </div>
 
         <div className="min-w-0 text-right">
-          <p className="truncate text-2xs font-bold uppercase tracking-[0.14em] text-neutral-400">{opponent}</p>
+          <Eyebrow size="sm" className="truncate text-neutral-400">
+            {opponent}
+          </Eyebrow>
           <p className="font-money text-lg font-bold leading-tight text-neutral-100 sm:text-xl">
             {cpuFigure ?? `$${cpuBudget}`}
           </p>

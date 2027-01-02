@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import Link from "next/link";
 import Icon, { EmojiIcon } from "@/components/ui/Icon";
 import { KIND_ORDER, MODE_CATALOG } from "@/domain/modes/catalog";
@@ -29,9 +30,9 @@ export default function ModesTab() {
   return (
     <section aria-labelledby="modes-h" className="flex w-full flex-col gap-3">
       <div>
-        <h2 id="modes-h" className="text-xs font-bold uppercase tracking-widest text-neutral-500">
+        <Eyebrow as="h2" className="text-neutral-500" id="modes-h">
           Modes · {open} of {shown.length} open
-        </h2>
+        </Eyebrow>
         <p className="mt-1 text-sm text-neutral-400">
           A mode goes on sale after {MODE_UNLOCK_GAMES} games of the one before it in its group, then it&rsquo;s yours
           for coins. Games against the CPU, online and in groups all count (a Gauntlet counts whole runs). The daily

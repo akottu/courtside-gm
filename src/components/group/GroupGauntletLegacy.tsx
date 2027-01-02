@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon, { EmojiIcon, IconText } from "@/components/ui/Icon";
 import RatingLine from "@/components/results/RatingLine";
@@ -304,17 +305,17 @@ function Hub({
       <SiteHeader />
       <main className="mx-auto flex min-h-[70vh] max-w-xl flex-col gap-5 px-4 py-10">
         <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-lime-400">
+          <Eyebrow className="text-lime-400">
             <Icon name="content_cut" /> The Cut &middot; {g.players.length} GMs &middot;{" "}
             {new Set(g.rounds.map((r) => r.category)).size > 1 ? (
               "a new pool each round"
             ) : (
               <PoolLabel id={g.rounds[0].category} />
             )}
-          </p>
+          </Eyebrow>
           {done ? (
             <div className="mx-auto mt-3 max-w-md rounded-2xl border-2 border-lime-400/60 bg-lime-400/10 px-6 py-5">
-              <p className="text-xs uppercase tracking-widest text-neutral-400">Last one standing</p>
+              <Eyebrow className="text-neutral-400">Last one standing</Eyebrow>
               <p className="mt-1 text-3xl font-title font-extrabold text-lime-300">
                 {winner?.userId === userId ? "You!" : winner?.name}
               </p>
@@ -365,7 +366,9 @@ function Hub({
         {error && <p className="text-center text-sm text-lime-400">{error}</p>}
 
         <section>
-          <h2 className="mb-2 text-center text-sm font-bold uppercase tracking-widest text-red-400">Standings</h2>
+          <Eyebrow as="h2" size="lg" className="mb-2 text-center text-red-400">
+            Standings
+          </Eyebrow>
           <ol className="flex flex-col gap-1.5">
             <li className="flex items-center gap-2 px-3 text-4xs font-bold uppercase tracking-wider text-neutral-600">
               <span className="w-8 shrink-0">Place</span>
@@ -384,7 +387,11 @@ function Hub({
                     <span className="w-8 shrink-0 font-num text-xs font-bold text-neutral-500">{ordinal(s.place)}</span>
                     <span className="min-w-0 flex-1 truncate text-sm font-semibold text-white">
                       {s.userId === userId ? "You" : s.name}
-                      {s.cpu && <span className="ml-1.5 text-3xs font-bold uppercase text-neutral-500">cpu</span>}
+                      {s.cpu && (
+                        <Eyebrow as="span" size="xs" className="ml-1.5 text-neutral-500">
+                          cpu
+                        </Eyebrow>
+                      )}
                     </span>
                     <span className="shrink-0 text-2xs text-neutral-400">{statusLine(s)}</span>
                     {done && (
@@ -484,9 +491,9 @@ function RoundDetail({ matchId, userId, round }: { matchId: string; userId: stri
   const tier = tierOf(round);
   const side = (label: string, roster: DraftState["userRoster"], strength: number) => (
     <div className="min-w-0">
-      <p className="mb-1 truncate text-2xs font-semibold uppercase tracking-wide text-neutral-400">
+      <Eyebrow size="sm" className="mb-1 truncate text-neutral-400">
         {label} <span className="text-neutral-600">· {strength.toFixed(1)}</span>
-      </p>
+      </Eyebrow>
       <div className="flex flex-col gap-1">
         {roster.map((e, i) =>
           e ? <PlayerCard key={i} player={e.player} showRating yourBid={e.paid} slotIndex={i} size="row" /> : null,

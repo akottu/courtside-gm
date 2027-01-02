@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { useEffect, useState } from "react";
 import RowHeader from "@/components/ui/RowHeader";
 import GmLabel from "@/components/ui/GmLabel";
@@ -115,7 +116,9 @@ export default function FriendsLeaderboard() {
 
   return (
     <section className="w-full">
-      <h2 className="text-sm font-bold uppercase tracking-widest text-brand-400">Friends Leaderboard</h2>
+      <Eyebrow as="h2" size="lg" className="text-brand-400">
+        Friends Leaderboard
+      </Eyebrow>
       <PrizeLine note="Just bragging rights between you and your friends." className="mb-2 mt-1" />
       <div className="space-y-1.5">
         {stats.map((s, i) => {

@@ -1,3 +1,4 @@
+import Eyebrow from "@/components/kit/Eyebrow";
 import { isUpset, oddsPercent } from "@/domain/simulation/goingIn";
 
 /**
@@ -14,7 +15,9 @@ export default function WinChanceBar({ odds, won }: { odds: number; won: boolean
         role="img"
         aria-label={`Going in, you had a ${pct}% chance of winning the series`}
       >
-        <span className="shrink-0 font-label text-2xs uppercase tracking-[0.14em] text-neutral-500">Going in</span>
+        <Eyebrow as="span" size="sm" className="shrink-0 text-neutral-500">
+          Going in
+        </Eyebrow>
         <span className="flex h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-red-900/70">
           <span className="h-full rounded-full bg-emerald-400" style={{ width: `${pct}%` }} />
         </span>

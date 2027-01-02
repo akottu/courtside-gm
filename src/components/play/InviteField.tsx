@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import Avatar from "@/components/ui/Avatar";
 import Icon from "@/components/ui/Icon";
 import PlayerSearch from "@/components/social/PlayerSearch";
@@ -35,9 +36,7 @@ export default function InviteField({
   const quick = friends.filter((f) => !picked.has(f.friend_id)).slice(0, QUICK_FRIENDS);
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
-        {max === 1 ? "Who are you challenging?" : "Who are you inviting?"}
-      </p>
+      <Eyebrow className="text-neutral-400">{max === 1 ? "Who are you challenging?" : "Who are you inviting?"}</Eyebrow>
       {invitees.length > 0 && (
         <ul className="flex flex-wrap gap-1.5" aria-label="Invited">
           {invitees.map((p) => (

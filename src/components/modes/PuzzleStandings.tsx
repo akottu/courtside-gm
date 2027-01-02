@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import Link from "next/link";
 import { useState } from "react";
 import ModeStandings from "@/components/play/ModeStandings";
@@ -37,9 +38,9 @@ export default function PuzzleStandings({
       className="flex flex-col gap-3 rounded-2xl border border-neutral-800 bg-surface p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id={`${format}-standings-h`} className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
+        <Eyebrow as="h2" className="text-neutral-400" id={`${format}-standings-h`}>
           Standings
-        </h2>
+        </Eyebrow>
         <div className="flex gap-1.5" role="tablist" aria-label="Standings">
           <button
             type="button"
@@ -73,9 +74,9 @@ function TodayBoard({ format, day, refresh }: { format: DayBoardFormat; day: str
   const mine = rows?.findIndex((r) => r.userId === meId) ?? -1;
   return (
     <div className="flex flex-col gap-1">
-      <p className="text-3xs font-bold uppercase tracking-widest text-neutral-500">
+      <Eyebrow size="xs" className="text-neutral-500">
         Today&apos;s puzzle · {DAY_BOARD_RULE[format]}
-      </p>
+      </Eyebrow>
       {rows === null ? (
         <div className="flex flex-col gap-1.5">
           {[0, 1, 2].map((i) => (

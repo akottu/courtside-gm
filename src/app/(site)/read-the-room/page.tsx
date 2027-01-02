@@ -1,3 +1,4 @@
+import Eyebrow from "@/components/kit/Eyebrow";
 import Link from "next/link";
 import { FRIEND_HREF } from "@/domain/modes/catalog";
 import Icon from "@/components/ui/Icon";
@@ -26,9 +27,9 @@ export default function ReadTheRoomPage() {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 pb-16 pt-6">
       <header className="flex flex-col gap-2">
-        <p className="text-3xs font-bold uppercase tracking-widest" style={{ color: GROUP_MODE_COLOR }}>
+        <Eyebrow size="xs" style={{ color: GROUP_MODE_COLOR }}>
           Group game · {ROOM_MIN}–{GROUP_MAX} GMs
-        </p>
+        </Eyebrow>
         <h1 className="flex items-center gap-2 text-3xl font-title font-extrabold text-white">
           <Icon name="my_location" style={{ color: GROUP_MODE_COLOR }} /> Read the Room
         </h1>
@@ -71,12 +72,9 @@ export default function ReadTheRoomPage() {
                 <span className="font-money text-lg font-extrabold text-white">${bid}</span>
                 <span className="text-2xs text-neutral-400">{who}</span>
                 {middle && (
-                  <span
-                    className="mt-1 text-4xs font-bold uppercase tracking-wider"
-                    style={{ color: GROUP_MODE_COLOR }}
-                  >
+                  <Eyebrow as="span" size="xs" className="mt-1" style={{ color: GROUP_MODE_COLOR }}>
                     Middle · wins
-                  </span>
+                  </Eyebrow>
                 )}
               </li>
             );

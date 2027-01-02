@@ -1,3 +1,4 @@
+import Eyebrow from "@/components/kit/Eyebrow";
 import type { GroupHistoryEntry } from "@/domain/pvp/groupDraft";
 
 /**
@@ -32,9 +33,9 @@ export default function BidLadder({
           return (
             <li key={b.seat} className="relative">
               {median && i === winAt && i > 0 && (
-                <p className="py-0.5 text-right text-4xs font-bold uppercase tracking-widest text-neutral-600">
+                <Eyebrow size="xs" className="py-0.5 text-right text-neutral-600">
                   ↑ too high
-                </p>
+                </Eyebrow>
               )}
               <div
                 className={`grid grid-cols-[minmax(0,6.5rem)_1fr_2.5rem] items-center gap-2 rounded-lg px-2 py-1 ${
@@ -59,16 +60,16 @@ export default function BidLadder({
                 </span>
               </div>
               {won && (
-                <p className="pb-0.5 pt-0.5 text-center text-4xs font-bold uppercase tracking-widest text-brand-300">
+                <Eyebrow size="xs" className="pb-0.5 pt-0.5 text-center text-brand-300">
                   {median
                     ? `Middle of ${live.length}${live.length % 2 === 0 && live.length > 1 ? " (lower of the two)" : ""} · wins`
                     : "Top bid · wins"}
-                </p>
+                </Eyebrow>
               )}
               {median && i === winAt && i < live.length - 1 && (
-                <p className="py-0.5 text-right text-4xs font-bold uppercase tracking-widest text-neutral-600">
+                <Eyebrow size="xs" className="py-0.5 text-right text-neutral-600">
                   ↓ too low
-                </p>
+                </Eyebrow>
               )}
             </li>
           );

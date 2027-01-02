@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import ModeResults, { ResultActions } from "@/components/draft/ModeResults";
 import RatingLine from "@/components/results/RatingLine";
 import Coins from "@/components/ui/Coins";
@@ -98,9 +99,9 @@ export default function TagTeamResults({
         <div
           className={`rounded-2xl border px-6 py-4 text-center ${won ? "border-brand-500/40 bg-brand-500/5" : "border-red-500/40 bg-red-500/5"}`}
         >
-          <p className="text-xs font-bold uppercase tracking-widest text-neutral-400">
+          <Eyebrow className="text-neutral-400">
             <Icon name="group" /> Tag Team · {gms(mine)}
-          </p>
+          </Eyebrow>
           <p className={`mt-1 text-xl font-title font-extrabold ${won ? "text-brand-400" : "text-red-400"}`}>
             {won ? "Your team won the series!" : "Your team lost the series"}
           </p>

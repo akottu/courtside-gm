@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { useState } from "react";
 import Icon from "@/components/ui/Icon";
 import { btnPrimary } from "@/components/ui";
@@ -149,7 +150,7 @@ function TeamColumn({
         filled ? "border-brand-500/30 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/40"
       }`}
     >
-      <h3 className="flex items-center justify-between px-1 text-2xs font-bold uppercase tracking-widest text-neutral-400">
+      <Eyebrow as="h3" size="sm" className="flex items-center justify-between px-1 text-neutral-400">
         <span>
           {label} <span className="font-num normal-case tracking-normal text-neutral-500">{players.length}</span>
         </span>
@@ -158,7 +159,7 @@ function TeamColumn({
             Team {cutTeamScore(draft, players).toFixed(1)}
           </span>
         )}
-      </h3>
+      </Eyebrow>
       {sorted.map((p) =>
         onTap ? (
           <button

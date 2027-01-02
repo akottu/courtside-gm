@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import Icon from "@/components/ui/Icon";
 
 import Link from "next/link";
@@ -89,7 +90,9 @@ export default function AchievementToasts() {
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-sm animate-pop rounded-2xl border border-brand-500/50 bg-neutral-950/95 p-4 shadow-2xl backdrop-blur"
           >
-            <p className="text-2xs font-bold uppercase tracking-widest text-brand-400">Achievements are here</p>
+            <Eyebrow size="sm" className="text-brand-400">
+              Achievements are here
+            </Eyebrow>
             <p className="mt-1 text-sm font-semibold text-white">
               Your past games already unlocked {summary} of {ACHIEVEMENT_COUNT}.
             </p>
@@ -126,7 +129,9 @@ export default function AchievementToasts() {
               </span>
             )}
             <div className="min-w-0 flex-1 text-left">
-              <p className="text-2xs font-bold uppercase tracking-widest text-brand-400">Unlocked</p>
+              <Eyebrow size="sm" className="text-brand-400">
+                Unlocked
+              </Eyebrow>
               <p className="text-sm font-bold text-white">{a.name}</p>
             </div>
             <span className="shrink-0 text-xs text-neutral-500">✕</span>

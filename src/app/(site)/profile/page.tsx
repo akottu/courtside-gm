@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon from "@/components/ui/Icon";
 import { CPU_TIER_IDS, DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
@@ -34,7 +35,7 @@ const NO_RATINGS: ModeRatingRow[] = [];
 function StatTile({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
     <div className="rounded-[18px] border border-neutral-800 bg-surface px-4 py-3.5">
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">{label}</p>
+      <Eyebrow className="text-neutral-400">{label}</Eyebrow>
       <p className="mt-1.5 font-bignum text-[26px] font-bold text-white">{value}</p>
       {sub && <p className="truncate text-[13px] text-neutral-400">{sub}</p>}
     </div>
@@ -233,9 +234,9 @@ export default function ProfilePage() {
                 <>
                   {pvpRatings.length > 0 && (
                     <section className="flex flex-col gap-2.5">
-                      <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
+                      <Eyebrow as="h2" className="text-neutral-400">
                         Ratings by mode
-                      </h2>
+                      </Eyebrow>
                       <ModeRatings ratings={pvpRatings} />
                     </section>
                   )}
@@ -299,7 +300,9 @@ export default function ProfilePage() {
                   </section>
 
                   <section className="rounded-[18px] border border-neutral-800 bg-surface p-4 sm:p-[18px]">
-                    <h2 className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">By pool</h2>
+                    <Eyebrow as="h2" className="mb-2 text-neutral-400">
+                      By pool
+                    </Eyebrow>
                     <ul className="flex flex-col">
                       {(showAllCategories ? stats.byCategory : stats.byCategory.slice(0, LIST_CAP)).map((rec) => (
                         <li
@@ -330,9 +333,9 @@ export default function ProfilePage() {
 
                   {(pvpGames.length > 0 || pvpRatings.length > 0) && (
                     <section className="rounded-[18px] border border-neutral-800 bg-surface p-4 sm:p-[18px]">
-                      <h2 className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
+                      <Eyebrow as="h2" className="mb-2 text-neutral-400">
                         Head-to-head
-                      </h2>
+                      </Eyebrow>
                       <ul className="flex flex-col gap-2">
                         {(showAllH2H ? headToHead : headToHead.slice(0, LIST_CAP)).map((rec) => (
                           <li
@@ -370,12 +373,12 @@ export default function ProfilePage() {
               </p>
             ) : (
               <section>
-                <h2 className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
+                <Eyebrow as="h2" className="mb-3 text-neutral-400">
                   Game history
                   <span className="ml-2 font-normal normal-case tracking-normal text-neutral-400">
                     tap to see the lineups
                   </span>
-                </h2>
+                </Eyebrow>
                 <ul className="flex flex-col gap-2">
                   {(games ?? []).slice(0, showAllGames ? undefined : 20).map((game) => (
                     <SavedGameCard key={game.id} game={game} />

@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import Icon from "@/components/ui/Icon";
 import { useState } from "react";
 import Link from "next/link";
@@ -87,14 +88,14 @@ export default function FriendsList({ defaultExpanded = false }: { defaultExpand
   return (
     <section className="w-full">
       <button onClick={() => setExpanded(!expanded)} className="flex w-full items-center justify-between">
-        <h2 className="text-sm font-bold uppercase tracking-widest text-brand-400">
+        <Eyebrow as="h2" size="lg" className="text-brand-400">
           Friends{friends.length > 0 ? ` (${friends.length})` : ""}
           {incoming.length > 0 && (
             <span className="ml-2 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-3xs font-bold text-white align-middle">
               {incoming.length}
             </span>
           )}
-        </h2>
+        </Eyebrow>
         <span className="text-xs text-neutral-600">
           <Icon name={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
         </span>
@@ -134,7 +135,9 @@ export default function FriendsList({ defaultExpanded = false }: { defaultExpand
           {/* Incoming requests */}
           {incoming.length > 0 && (
             <div>
-              <p className="mb-1.5 text-3xs font-bold uppercase tracking-widest text-neutral-500">Friend requests</p>
+              <Eyebrow size="xs" className="mb-1.5 text-neutral-500">
+                Friend requests
+              </Eyebrow>
               <div className="space-y-1.5">
                 {incoming.map((f) => (
                   <FriendCard
@@ -182,7 +185,9 @@ export default function FriendsList({ defaultExpanded = false }: { defaultExpand
           {/* Outgoing requests */}
           {outgoing.length > 0 && (
             <div>
-              <p className="mb-1.5 text-3xs font-bold uppercase tracking-widest text-neutral-500">Sent requests</p>
+              <Eyebrow size="xs" className="mb-1.5 text-neutral-500">
+                Sent requests
+              </Eyebrow>
               <div className="space-y-1">
                 {outgoing.map((f) => (
                   <div key={f.friendship_id} className="flex items-center gap-2 rounded-lg bg-neutral-900/30 px-3 py-2">

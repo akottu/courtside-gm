@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { soloRunStore } from "@/hooks/soloRuns";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon from "@/components/ui/Icon";
@@ -207,10 +208,10 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => void; onN
       <PageMain className="max-w-[1040px]">
         <section className="flex flex-wrap items-center gap-5 rounded-[24px] border border-amber-900/70 bg-[#151005] p-6">
           <div className="min-w-0 flex-[1_1_380px]">
-            <p className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-amber-300">
+            <Eyebrow size="lg" className="inline-flex items-center gap-2 text-amber-300">
               <Icon name="wand_stars" className="text-base" /> Cinderella · {REGIONS[bracket.region]} region
               {won > 0 ? " · your run" : ""}
-            </p>
+            </Eyebrow>
             <h1 className="mt-2 text-[34px] font-title font-extrabold tracking-tight text-white sm:text-[40px]">
               {won > 0 ? `Into the ${next.name}` : "Can the 16 seed go all the way?"}
             </h1>

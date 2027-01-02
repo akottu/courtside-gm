@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import Icon, { EmojiIcon, IconText } from "@/components/ui/Icon";
 import { useEffect, useState } from "react";
 import { trackDraftFinished } from "@/data/track";
@@ -55,7 +56,9 @@ function XFactorSide({ label, events }: { label: string; events: XEvent[] }) {
   return (
     // On phones the sides stack, so an empty one is left out.
     <div className={`min-w-0 ${events.length === 0 ? "hidden sm:block" : ""}`}>
-      <p className="mb-1 truncate text-3xs font-bold uppercase tracking-wider text-neutral-500">{label}</p>
+      <Eyebrow size="xs" className="mb-1 truncate text-neutral-500">
+        {label}
+      </Eyebrow>
       {events.length === 0 ? (
         <p className="text-[12px] text-neutral-600">Nothing fired</p>
       ) : (
@@ -146,7 +149,7 @@ function Recap({
       <div className="px-5 py-5 sm:px-7 sm:py-6">
         <div className="mb-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Recap</p>
+            <Eyebrow className="text-neutral-400">Recap</Eyebrow>
             {source === "ai" && <RecapBadge source={source} />}
           </div>
           {onRequestAI && source !== "ai" && (
@@ -232,7 +235,9 @@ export default function SeriesResult({
         <Recap text={narrative} source={recapSource} loading={recapLoading} onRequestAI={onRequestAIRecap} />
       )}
       {gamesTitle && (
-        <h2 className="-mb-3 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">{gamesTitle}</h2>
+        <Eyebrow as="h2" className="-mb-3 text-neutral-400">
+          {gamesTitle}
+        </Eyebrow>
       )}
       {single && singleBox ? (
         <>

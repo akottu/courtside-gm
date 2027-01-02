@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import PuzzleClock from "./PuzzleClock";
 import { usePuzzleTimer } from "@/hooks/usePuzzleTimer";
 import GameInfoButtons from "@/components/play/GameInfoButtons";
@@ -39,9 +40,7 @@ export default function BeatTheNumber() {
       <GameInfoButtons mode="beat-the-number" poolId={puzzle.pool} className="-mb-3" />
       <div className="flex flex-col gap-1">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-violet-300">
-            {g.daily ? "Today's puzzle" : "Practice puzzle · rated"}
-          </p>
+          <Eyebrow className="text-violet-300">{g.daily ? "Today's puzzle" : "Practice puzzle · rated"}</Eyebrow>
           {!g.reopened && <PuzzleClock seconds={seconds} done={!!result} />}
         </div>
         <h1 className="text-2xl font-title font-extrabold text-white">

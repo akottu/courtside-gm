@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon, { IconText } from "@/components/ui/Icon";
 import RosterTabs from "@/components/draft/RosterTabs";
@@ -159,7 +160,9 @@ function PlayoffHeader({
         ))}
       </div>
       <div className="flex items-center gap-3 border-t border-rose-400/15 px-3 py-2.5 sm:px-4">
-        <span className="shrink-0 text-3xs font-bold uppercase tracking-widest text-neutral-500">Draft</span>
+        <Eyebrow as="span" size="xs" className="shrink-0 text-neutral-500">
+          Draft
+        </Eyebrow>
         <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-neutral-800">
           <div className="h-full rounded-full bg-rose-400 transition-all" style={{ width: `${pct}%` }} />
         </div>
@@ -288,7 +291,9 @@ function GroupHistory({ state, defaultOpen = true }: { state: GroupState; defaul
         className="flex w-full items-center justify-between px-5 py-4 text-left"
         aria-expanded={open}
       >
-        <span className="text-sm font-bold uppercase tracking-widest text-rose-400">Draft History</span>
+        <Eyebrow as="span" size="lg" className="text-rose-400">
+          Draft History
+        </Eyebrow>
         <span className="text-neutral-500">
           <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
         </span>
@@ -379,9 +384,9 @@ function FieldPanel({ state }: { state: GroupState }) {
           <div key={gm.name} className="rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2">
             <div className="flex items-center justify-between gap-2">
               <span className="truncate text-sm font-semibold text-white">{gm.name}</span>
-              <span className="shrink-0 text-3xs font-bold uppercase" style={{ color: cpuTierColor(gm.difficulty) }}>
+              <Eyebrow as="span" size="xs" className="shrink-0" style={{ color: cpuTierColor(gm.difficulty) }}>
                 {DIFFICULTY_LABELS[gm.difficulty]}
-              </span>
+              </Eyebrow>
             </div>
             <div className="mt-0.5 flex items-center justify-between text-2xs text-neutral-500">
               <span className="font-money text-brand-400">${seat.budget}</span>
@@ -706,9 +711,9 @@ function PlayoffRunInner() {
               champion ? "border-brand-500/40 bg-brand-500/5" : "border-red-500/40 bg-red-500/5"
             }`}
           >
-            <p className="text-xs font-bold uppercase tracking-widest text-neutral-400">
+            <Eyebrow className="text-neutral-400">
               <Icon name="trophy" /> Playoff Run · #{mySeed} seed
-            </p>
+            </Eyebrow>
             <p className={`mt-1 text-xl font-title font-extrabold ${champion ? "text-brand-400" : "text-red-400"}`}>
               {champion ? "You won the bracket!" : `Eliminated in the ${roundName} by ${oppName}`}
             </p>
