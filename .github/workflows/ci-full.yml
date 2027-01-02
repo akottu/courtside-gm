@@ -10,8 +10,13 @@ on:
     types: [opened, synchronize, reopened, labeled]
   workflow_dispatch: {}
 
+# Only a run that will test shares the group (a newer one cancels it). A run that skips (opened before the label
+# went on, or another label added) gets a group of its own, so it can't cancel the real one.
 concurrency:
-  group: ci-full-${{ github.ref }}
+  group: >-
+    ci-full-${{ github.ref }}-${{ (github.event_name == 'workflow_dispatch' ||
+    (contains(github.event.pull_request.labels.*.name, 'full-ci') &&
+    (github.event.action != 'labeled' || github.event.label.name == 'full-ci'))) && 'run' || github.run_id }}
   cancel-in-progress: true
 
 jobs:
