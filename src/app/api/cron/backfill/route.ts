@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { cronAuthError } from "@/server/apiServer";
-import { createServiceClient } from "@/server/supabaseServer";
+import { getAdminClient } from "@/server/supabaseAdmin";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { currentChallenge } from "@/domain/progression/weeklyChallenge";
 import { BOT_MODES } from "@/domain/pvp/botModeKinds";
@@ -37,7 +37,7 @@ export async function GET(request: Request) {
   const denied = cronAuthError(request);
   if (denied) return denied;
 
-  const sb = createServiceClient();
+  const sb = getAdminClient();
   if (!sb) return NextResponse.json({ error: "No service client" }, { status: 500 });
 
   const results: string[] = [];

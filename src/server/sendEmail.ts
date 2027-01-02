@@ -1,6 +1,6 @@
 import "server-only";
 import { Resend } from "resend";
-import { createServiceClient } from "./supabaseServer";
+import { getAdminClient } from "./supabaseAdmin";
 import { unsubscribeHeaders } from "./unsubscribe";
 
 let resendInstance: Resend | null = null;
@@ -25,7 +25,7 @@ export async function sendEmailToUser(
     const resend = getResend();
     if (!resend) return false;
 
-    const supabase = createServiceClient();
+    const supabase = getAdminClient();
     if (!supabase) return false;
 
     // Check user has notifications on and get their email

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { cronAuthError } from "@/server/apiServer";
 import { unsubscribeHeaders } from "@/server/unsubscribe";
 import { Resend } from "resend";
-import { createServiceClient } from "@/server/supabaseServer";
+import { getAdminClient } from "@/server/supabaseAdmin";
 import { streakReminderEmail } from "@/server/emailTemplates";
 
 // Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
@@ -23,7 +23,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "RESEND_API_KEY not set" }, { status: 500 });
   }
 
-  const supabase = createServiceClient();
+  const supabase = getAdminClient();
   if (!supabase) {
     return NextResponse.json({ error: "Supabase not configured" }, { status: 500 });
   }
