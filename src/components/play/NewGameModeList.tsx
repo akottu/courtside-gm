@@ -7,6 +7,7 @@ import { modeRules } from "@/domain/modes/modeRules";
 import ModeRulesModal from "./ModeRulesModal";
 import { KIND_ORDER, modesFor, type ModeInfo, type Opponent } from "@/domain/modes/catalog";
 import { useLoadStandingsAhead } from "@/hooks/useModeStandings";
+import ModeName from "@/components/kit/ModeName";
 
 /** Step 2 of a new game: the modes this opponent can play, under Solo, Heads up and Group. */
 export default function NewGameModeList({
@@ -34,7 +35,9 @@ export default function NewGameModeList({
         return (
           <div key={group.kind} role="radiogroup" aria-label={group.name}>
             <p className="mb-2 flex flex-wrap items-baseline gap-x-2">
-              <span className="font-mode text-sm text-white">{group.name}</span>
+              <ModeName size="sm" className="text-white">
+                {group.name}
+              </ModeName>
               <span className="text-xs text-neutral-500">{group.sub[opponent]}</span>
             </p>
             {/* Two columns at every width (Standard spans the top, bigger); a tile is the mode's
@@ -104,12 +107,14 @@ function ModeTile({
           style={{ color: mode.color }}
         />
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span
-            className={`flex min-w-0 items-center gap-1 font-mode leading-tight text-white ${
-              wide ? "text-lg" : "text-[13px]"
-            }`}
-          >
-            <span className={wide ? "" : "line-clamp-2"}>{mode.name}</span>
+          <span className="flex min-w-0 items-center gap-1">
+            <ModeName
+              size={wide ? "lg" : "xs"}
+              kind={mode.kind}
+              className={`leading-tight ${wide ? "" : "line-clamp-2"}`}
+            >
+              {mode.name}
+            </ModeName>
             {lock && <Icon name="lock" className="shrink-0 text-[13px] text-neutral-500" aria-label="Locked" />}
           </span>
           {lock?.forSale && (

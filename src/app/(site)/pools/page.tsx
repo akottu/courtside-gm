@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { poolPages } from "@/domain/players/poolPages";
 import { pageMeta } from "@/app/_shared/seo";
+import ModeName from "@/components/kit/ModeName";
 
 export const metadata: Metadata = pageMeta({
   path: "/pools",
@@ -40,7 +41,7 @@ export default function PoolsPage() {
                     className="flex h-full flex-col gap-1 rounded-xl border border-neutral-800 bg-surface p-3.5 transition hover:border-neutral-600"
                   >
                     <span className="flex items-baseline justify-between gap-2">
-                      <span className="font-mode text-white">{p.name}</span>
+                      <ModeName className="text-white">{p.name}</ModeName>
                       <span className="shrink-0 text-2xs font-semibold text-neutral-500">
                         {p.playerCount} players{p.unlock.free ? " · free" : ""}
                       </span>

@@ -4,12 +4,13 @@ One component per role on screen, and the only place that role's look is set: it
 shape. Screens use these and pass only a colour or a layout class, never a font or a size. See react-standards §12 (the kit) and §11 (the design details).
 
 **May import:** `ui/` (Icon), `domain/` types and pure helpers.
-**Never:** hooks with data, `data/`, anything sport- or mode-specific. A kit part draws; it doesn't fetch.
+**Never:** hooks with data, `data/`, anything sport- or mode-specific (a mode kind's colour is a look, so `ModeName` owns it). A kit part draws; it doesn't fetch.
 
 | Component | Role | Used for |
 |---|---|---|
 | `Eyebrow` | The small capitals label over a card or section | "Daily draft", "Play again", "Today's puzzles", "Your move" |
 | `Title` | A page's or a screen's title, in the title font (three sizes: hero, page, message) | Every page's h1, a run's header (Gauntlet, The Cut), "Match not found" |
+| `ModeName` | A mode's or a pool's name in the mode font (Bungee Inline); with `kind`, in its kind's colour (`KIND_COLORS`: 1v1 amber, Solo rose, Group lime, Puzzle violet) | Mode tiles on New game (kind colour), the home Play again card (white), pool names (`PoolLabel`, the pools page: never a kind colour), the opponent choices |
 | `IconAction` | An action that is only an icon: no circle, a 36px tap area | The footer's Instagram, YouTube, sound and Dev Notes |
 
 Adding a role: add its component and its row here, add it in every variant to `admin/kitParts.tsx` (the kit page,

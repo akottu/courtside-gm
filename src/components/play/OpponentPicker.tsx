@@ -4,6 +4,7 @@ import Icon from "@/components/ui/Icon";
 import type { IconName } from "@/components/ui/Icon";
 import type { Opponent } from "@/domain/modes/catalog";
 import { OPPONENT_TONE } from "./opponentTone";
+import ModeName from "@/components/kit/ModeName";
 
 const OPPONENTS: { id: Opponent; name: string; sub: string; icon: IconName }[] = [
   { id: "solo", name: "Solo", sub: "Runs · daily puzzles", icon: "person" },
@@ -29,10 +30,10 @@ export default function OpponentPicker({ value, onChange }: { value: Opponent; o
               on ? tone.picked : "border-neutral-800 bg-surface hover:border-neutral-600"
             }`}
           >
-            <span className="flex items-center gap-2 font-mode text-[15px] text-white sm:text-base">
+            <ModeName size="md" className="flex items-center gap-2 text-white">
               <Icon name={o.icon} className={on ? tone.text : "text-neutral-400"} />
               {o.name}
-            </span>
+            </ModeName>
             <span className="font-small text-xs leading-snug text-neutral-400">{o.sub}</span>
           </button>
         );

@@ -6,6 +6,7 @@ import Icon from "./Icon";
 import type { DailyTheme } from "@/domain/progression/dailyThemes";
 import { poolMark } from "./poolMarks";
 import { poolName } from "@/domain/players/pools";
+import ModeName from "@/components/kit/ModeName";
 
 const SHIELD = "M50 5 L89 17 L89 49 Q89 79 50 95 Q11 79 11 49 L11 17 Z";
 
@@ -179,7 +180,7 @@ export function PoolLabel({
   return (
     <span className={`inline-flex min-w-0 max-w-full items-center gap-1.5 align-bottom ${className}`}>
       <PoolMark id={id} className={markClassName} />
-      <span className="min-w-0 truncate font-mode">{label}</span>
+      <ModeName className="min-w-0 truncate">{label}</ModeName>
     </span>
   );
 }
