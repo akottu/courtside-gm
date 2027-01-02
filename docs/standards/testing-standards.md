@@ -119,7 +119,7 @@ tests/
 | API, browser journeys | Docker (Docker Desktop or OrbStack) and the Supabase CLI, for the local Supabase stack |
 | browser smoke test | A running build of the app and Playwright's Chromium (or the installed Google Chrome) |
 
-CI (GitHub Actions) has Docker: the API tests run there on every push and pull request, and the full journey suite on every pull request. Locally, run only the journeys for the flows you changed (see CLAUDE.md, "What to run before pushing").
+CI (GitHub Actions) has Docker: the API tests and the full journey suite run there on pull requests labelled `full-ci` (`.github/workflows/ci-full.yml`); every other push gets only the quick check (`ci.yml`). Label any PR that touches the server, the API routes, the data layer, the database or a player's flow. Locally, run only the journeys for the flows you changed (see CLAUDE.md, "What to run before pushing").
 
 ## 11. Pull requests
 

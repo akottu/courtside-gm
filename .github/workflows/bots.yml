@@ -35,8 +35,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci --ignore-scripts
+      # node_modules itself, keyed by the lockfile, so a pass skips the ~40 s install and bills one minute
+      # (ci.yml keeps its own copy: that one is installed with scripts).
+      - id: modules
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: bot-modules-${{ runner.os }}-${{ hashFiles('.nvmrc', 'package-lock.json') }}
+      - if: steps.modules.outputs.cache-hit != 'true'
+        run: npm ci --ignore-scripts
       - name: Nightly backfill
         if: github.event.schedule == '50 4 * * *' || inputs.job == 'backfill'
         run: npx tsx --conditions=react-server scripts/bots/backfill.ts
