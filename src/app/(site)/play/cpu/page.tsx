@@ -165,7 +165,7 @@ function PoolCard(props: Parameters<typeof PoolCardBody>[0]) {
       <button
         onClick={() => setShowPlayers(true)}
         aria-label={`Players in ${poolDisplayInfo(props.poolId).name}`}
-        className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-ink-faint transition hover:bg-panel-raised hover:text-brand-400"
+        className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-ink-faint transition hover:bg-panel-raised hover:text-accent"
       >
         <Icon name="info" />
       </button>
@@ -228,7 +228,7 @@ function PoolCardBody({
         disabled={!canAfford}
         className={`flex min-h-[76px] flex-col items-start gap-1.5 rounded-[18px] border border-dashed p-3.5 pr-10 text-left transition ${
           canAfford
-            ? "cursor-pointer border-brand-700 bg-[#140f05] hover:border-brand-500"
+            ? "cursor-pointer border-accent-line-deep bg-[#140f05] hover:border-accent-line"
             : "cursor-not-allowed border-line bg-surface-sunken"
         } ${fw}`}
       >
@@ -237,9 +237,7 @@ function PoolCardBody({
           name={info.name}
           className={`text-[15px] font-bold ${canAfford ? "text-ink" : "text-ink-muted"}`}
         />
-        <span
-          className={`flex items-center gap-1.5 text-xs font-bold ${canAfford ? "text-brand-400" : "text-ink-muted"}`}
-        >
+        <span className={`flex items-center gap-1.5 text-xs font-bold ${canAfford ? "text-accent" : "text-ink-muted"}`}>
           <Icon name="toll" /> {canAfford ? "Unlock for " : ""}
           <span className="font-coins">{cost.toLocaleString()}</span>
           {canAfford ? "" : " to unlock"}
@@ -266,12 +264,12 @@ function PoolCardBody({
   return (
     <Link
       href={hrefFor(poolId)}
-      className={`group flex min-h-[76px] flex-col gap-1.5 rounded-[18px] border border-line bg-surface p-3.5 pr-10 transition hover:border-brand-500 ${fw}`}
+      className={`group flex min-h-[76px] flex-col gap-1.5 rounded-[18px] border border-line bg-surface p-3.5 pr-10 transition hover:border-accent-line ${fw}`}
     >
       <PoolLabel
         id={poolId}
         name={info.name}
-        className={`text-[15px] font-bold text-ink group-hover:text-brand-300 ${fullWidth ? "text-base" : ""}`}
+        className={`text-[15px] font-bold text-ink group-hover:text-accent-soft ${fullWidth ? "text-base" : ""}`}
       />
       <span className="text-xs text-ink-muted">
         {fullWidth && info.description ? info.description : `${poolSize(poolId)} players`}
@@ -554,7 +552,7 @@ export default function CpuPage() {
               <div className="grid gap-3 sm:grid-cols-3">
                 <div className={`${playCard} flex min-h-[132px] flex-col justify-between gap-3.5 p-4`}>
                   <ModeName size="xl" className="flex items-center gap-2.5 text-ink">
-                    <Icon name="casino" className="text-brand-400" /> Random pool
+                    <Icon name="casino" className="text-accent" /> Random pool
                   </ModeName>
                   <button
                     onClick={() => {
@@ -572,7 +570,7 @@ export default function CpuPage() {
                 {daily && (
                   <Link
                     href={`/draft?daily=${daily.dateLabel}`}
-                    className={`${card} flex min-h-[132px] flex-col justify-between gap-2 p-4 transition hover:border-brand-500`}
+                    className={`${card} flex min-h-[132px] flex-col justify-between gap-2 p-4 transition hover:border-accent-line`}
                   >
                     <SectionLabel as="p">Today&rsquo;s daily</SectionLabel>
                     <PoolLabel
@@ -586,7 +584,7 @@ export default function CpuPage() {
                 {lastPlayed ? (
                   <Link
                     href={hrefFor(lastPlayed)}
-                    className={`${card} flex min-h-[132px] flex-col justify-between gap-2 p-4 transition hover:border-brand-500`}
+                    className={`${card} flex min-h-[132px] flex-col justify-between gap-2 p-4 transition hover:border-accent-line`}
                   >
                     <SectionLabel as="p">Last played</SectionLabel>
                     <PoolLabel
@@ -599,7 +597,7 @@ export default function CpuPage() {
                 ) : (
                   <Link
                     href={hrefFor(starterPool)}
-                    className={`${card} flex min-h-[132px] flex-col justify-between gap-2 p-4 transition hover:border-brand-500`}
+                    className={`${card} flex min-h-[132px] flex-col justify-between gap-2 p-4 transition hover:border-accent-line`}
                   >
                     <SectionLabel as="p">Good place to start</SectionLabel>
                     <PoolLabel
@@ -621,7 +619,7 @@ export default function CpuPage() {
               <SectionLabel id="pools-h">
                 All pools · {unlockedCount} of {POOL_CONDITIONS.length} unlocked
               </SectionLabel>
-              <label className="flex min-h-11 flex-[0_1_300px] items-center gap-2 rounded-xl border border-line bg-surface-sunken px-3.5 text-ink-muted focus-within:border-brand-500/60">
+              <label className="flex min-h-11 flex-[0_1_300px] items-center gap-2 rounded-xl border border-line bg-surface-sunken px-3.5 text-ink-muted focus-within:border-accent-line/60">
                 <Icon name="search" />
                 <span className="sr-only">Search pools or players</span>
                 <input
@@ -644,7 +642,7 @@ export default function CpuPage() {
                     onClick={() => pickGroup(g.label)}
                     className={`min-h-10 whitespace-nowrap rounded-full border px-2 text-[13px] font-semibold transition sm:px-3.5 ${
                       g.label === group
-                        ? "border-brand-500 bg-brand-selected text-brand-400"
+                        ? "border-accent-line bg-brand-selected text-accent"
                         : "border-line text-ink-body hover:border-line-bold"
                     }`}
                   >
@@ -683,7 +681,7 @@ export default function CpuPage() {
             )}
             <p className="text-xs text-ink-faint">
               Tap <Icon name="info" /> on a pool to see who&apos;s in it, or{" "}
-              <Link href="/pools" className="font-semibold text-ink-body underline hover:text-brand-400">
+              <Link href="/pools" className="font-semibold text-ink-body underline hover:text-accent">
                 browse every pool&apos;s players
               </Link>
               .

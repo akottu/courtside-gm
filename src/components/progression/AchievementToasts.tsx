@@ -88,9 +88,9 @@ export default function AchievementToasts() {
         {summary !== null && (
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-sm animate-pop rounded-2xl border border-brand-500/50 bg-panel-deep/95 p-4 shadow-2xl backdrop-blur"
+            className="w-full max-w-sm animate-pop rounded-2xl border border-accent-line/50 bg-panel-deep/95 p-4 shadow-2xl backdrop-blur"
           >
-            <Eyebrow size="sm" className="text-brand-400">
+            <Eyebrow size="sm" className="text-accent">
               Achievements are here
             </Eyebrow>
             <p className="mt-1 text-sm font-semibold text-ink">
@@ -100,7 +100,7 @@ export default function AchievementToasts() {
               <Link
                 href="/profile#achievements"
                 onClick={onDismissAll}
-                className="font-button rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-bold text-black"
+                className="font-button rounded-lg bg-accent-fill px-3 py-1.5 text-xs font-bold text-black"
               >
                 See them &amp; equip
               </Link>
@@ -117,19 +117,19 @@ export default function AchievementToasts() {
               e.stopPropagation();
               onDismiss(a.id);
             }}
-            className="flex w-full max-w-sm animate-pop items-center gap-3 rounded-2xl border border-brand-500/50 bg-panel-deep/95 p-4 shadow-2xl backdrop-blur transition active:scale-[0.98] hover:border-brand-500"
+            className="flex w-full max-w-sm animate-pop items-center gap-3 rounded-2xl border border-accent-line/50 bg-panel-deep/95 p-4 shadow-2xl backdrop-blur transition active:scale-[0.98] hover:border-accent-line"
           >
             {a.reward ? (
               <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden">
                 <RewardPreview reward={a.reward} size={36} />
               </span>
             ) : (
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-xl text-brand-400">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-fill/15 text-xl text-accent">
                 <Icon name="trophy" />
               </span>
             )}
             <div className="min-w-0 flex-1 text-left">
-              <Eyebrow size="sm" className="text-brand-400">
+              <Eyebrow size="sm" className="text-accent">
                 Unlocked
               </Eyebrow>
               <p className="text-sm font-bold text-ink">{a.name}</p>
@@ -140,7 +140,7 @@ export default function AchievementToasts() {
         {(more > 0 || shown.length > 0) && (
           <button
             onClick={onDismissAll}
-            className="rounded-full bg-panel-raised px-5 py-2.5 text-sm font-semibold text-ink-body shadow-lg transition active:scale-95 hover:text-brand-400"
+            className="rounded-full bg-panel-raised px-5 py-2.5 text-sm font-semibold text-ink-body shadow-lg transition active:scale-95 hover:text-accent"
           >
             {more > 0 ? `Dismiss all (+${more} more)` : "Dismiss"}
           </button>

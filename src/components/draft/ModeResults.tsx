@@ -304,9 +304,9 @@ export function ResultButton({
 }) {
   const cls =
     variant === "primary"
-      ? "min-h-14 bg-brand-500 text-[17px] font-extrabold text-neutral-950 hover:bg-brand-400"
+      ? "min-h-14 bg-accent-fill text-[17px] font-extrabold text-neutral-950 hover:bg-accent-fill-bright"
       : variant === "secondary"
-        ? "min-h-14 border border-brand-700 font-bold text-brand-300 hover:border-brand-500"
+        ? "min-h-14 border border-accent-line-deep font-bold text-accent-soft hover:border-accent-line"
         : "min-h-12 border border-line-strong text-sm font-semibold text-ink-soft hover:border-line-loud";
   return (
     <button
@@ -355,7 +355,7 @@ export function ResultActions({
           <button
             onClick={onRunItBack}
             disabled={off}
-            className={`${base} bg-brand-500 font-extrabold text-neutral-950 hover:bg-brand-400`}
+            className={`${base} bg-accent-fill font-extrabold text-neutral-950 hover:bg-accent-fill-bright`}
           >
             <Icon name="replay" /> Run it back
           </button>

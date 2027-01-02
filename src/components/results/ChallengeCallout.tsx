@@ -32,7 +32,7 @@ export default function ChallengeCallout({
   return (
     <section
       aria-labelledby="challenge-callout-h"
-      className="mx-auto flex w-full max-w-md flex-col items-center gap-3 rounded-2xl border border-brand-500/40 bg-brand-500/5 p-5 text-center"
+      className="mx-auto flex w-full max-w-md flex-col items-center gap-3 rounded-2xl border border-accent-line/40 bg-accent-fill/5 p-5 text-center"
     >
       <h2 id="challenge-callout-h" className="text-balance text-lg text-ink">
         Can your friends beat this five?
@@ -42,7 +42,9 @@ export default function ChallengeCallout({
         onClick={onChallenge}
         disabled={state === "creating"}
         className={`flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-base font-bold transition active:scale-[0.98] disabled:opacity-60 ${
-          done ? "bg-emerald-500 text-black hover:bg-emerald-400" : "bg-brand-500 text-black hover:bg-brand-400"
+          done
+            ? "bg-emerald-500 text-black hover:bg-emerald-400"
+            : "bg-accent-fill text-black hover:bg-accent-fill-bright"
         }`}
       >
         <Icon name={done ? "check" : "swords"} />

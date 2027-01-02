@@ -70,7 +70,7 @@ export default function FallingMatchClock({
     <div className="flex w-full flex-col gap-3 rounded-2xl border border-line bg-panel p-4">
       <div className="flex items-baseline justify-between">
         <span className="text-sm text-ink-muted">{count === null || count > 0 ? "Opens at" : "Price now"}</span>
-        <span className="font-money text-5xl font-extrabold text-brand-400" aria-live="polite">
+        <span className="font-money text-5xl font-extrabold text-accent" aria-live="polite">
           ${price}
         </span>
       </div>
@@ -101,7 +101,7 @@ export default function FallingMatchClock({
       <button
         onClick={grab}
         disabled={!canGrab}
-        className="min-h-14 rounded-[14px] bg-brand-500 text-lg font-extrabold text-neutral-950 transition hover:bg-brand-400 active:scale-[0.98] disabled:opacity-40"
+        className="min-h-14 rounded-[14px] bg-accent-fill text-lg font-extrabold text-neutral-950 transition hover:bg-accent-fill-bright active:scale-[0.98] disabled:opacity-40"
       >
         {price > myBudget ? `You have $${myBudget}: wait for it` : `Grab him for $${price}`}
       </button>

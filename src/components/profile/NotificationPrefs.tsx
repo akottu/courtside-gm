@@ -24,7 +24,7 @@ export default function NotificationPrefs() {
         onClick={() => void toggle()}
         disabled={saving}
         className={`relative ml-3 inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors ${
-          enabled ? "bg-brand-500" : "bg-panel-strong"
+          enabled ? "bg-accent-fill" : "bg-panel-strong"
         } ${saving ? "opacity-50" : ""}`}
         role="switch"
         aria-checked={enabled}

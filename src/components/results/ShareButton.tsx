@@ -46,7 +46,7 @@ export default function ShareButton({
   return (
     <button
       onClick={() => void share()}
-      className={`rounded-xl border border-brand-500/50 bg-brand-500/10 px-4 py-2.5 text-sm font-bold text-brand-300 transition hover:bg-brand-500/20 ${className}`}
+      className={`rounded-xl border border-accent-line/50 bg-accent-fill/10 px-4 py-2.5 text-sm font-bold text-accent-soft transition hover:bg-accent-fill/20 ${className}`}
     >
       {copied ? "Copied! Paste it in the chat" : label}
     </button>

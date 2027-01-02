@@ -71,7 +71,7 @@ export default function InviteByName({
         action={(p) => (
           <button
             onClick={() => handleInvite(p.id)}
-            className="rounded-lg bg-brand-500/10 px-2.5 py-1 text-2xs font-bold text-brand-400 transition hover:bg-brand-500/20"
+            className="rounded-lg bg-accent-fill/10 px-2.5 py-1 text-2xs font-bold text-accent transition hover:bg-accent-fill/20"
           >
             {invited.has(p.id) ? "Invited!" : "Invite"}
           </button>

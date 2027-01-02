@@ -159,7 +159,7 @@ export default function GlobalChat() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
               </span>
-              <Eyebrow as="span" className="text-brand-400">
+              <Eyebrow as="span" className="text-accent">
                 Global Chat
               </Eyebrow>
               <span className="text-3xs text-ink-dim">{messages.length}</span>
@@ -189,7 +189,7 @@ export default function GlobalChat() {
                       {isMe && <span className="mb-0.5 text-4xs text-ink-off">{formatTime(msg.created_at)}</span>}
                       <div
                         className={`max-w-[85%] rounded-xl px-3 py-1.5 text-sm ${
-                          isMe ? "bg-brand-500/20 text-brand-200" : "bg-panel-raised text-ink-body"
+                          isMe ? "bg-accent-fill/20 text-accent-pale" : "bg-panel-raised text-ink-body"
                         }`}
                       >
                         {msg.message}
@@ -218,12 +218,12 @@ export default function GlobalChat() {
                   placeholder="Say something…"
                   aria-label="Message"
                   maxLength={MAX_MSG_LENGTH}
-                  className="min-w-0 flex-1 rounded-lg bg-panel-raised px-3 py-1.5 text-[16px] text-ink placeholder-ink-dim outline-none focus:ring-1 focus:ring-brand-500/50"
+                  className="min-w-0 flex-1 rounded-lg bg-panel-raised px-3 py-1.5 text-[16px] text-ink placeholder-ink-dim outline-none focus:ring-1 focus:ring-accent-line/50"
                 />
                 <button
                   type="submit"
                   disabled={sending || !input.trim()}
-                  className="shrink-0 rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-bold text-black transition hover:bg-brand-400 disabled:opacity-40"
+                  className="shrink-0 rounded-lg bg-accent-fill px-3 py-1.5 text-xs font-bold text-black transition hover:bg-accent-fill-bright disabled:opacity-40"
                 >
                   Send
                 </button>
@@ -243,7 +243,7 @@ export default function GlobalChat() {
       {/* Floating bubble */}
       <button
         onClick={() => setOpen((v) => !v)}
-        className="relative flex h-12 w-12 items-center justify-center rounded-full bg-brand-500 text-xl shadow-lg transition hover:bg-brand-400 active:scale-95"
+        className="relative flex h-12 w-12 items-center justify-center rounded-full bg-accent-fill text-xl shadow-lg transition hover:bg-accent-fill-bright active:scale-95"
       >
         <Icon name={open ? "close" : "chat"} />
         {!open && unread > 0 && (

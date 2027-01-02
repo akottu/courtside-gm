@@ -69,13 +69,13 @@ export default function GroupBidArea({
           your seat back.
         </p>
       ) : (myMember?.misses ?? 0) > 0 ? (
-        <p className="w-full rounded-xl border border-brand-500/40 bg-brand-500/10 px-4 py-2.5 text-center text-xs text-brand-200">
+        <p className="w-full rounded-xl border border-accent-line/40 bg-accent-fill/10 px-4 py-2.5 text-center text-xs text-accent-pale">
           You ran out of time {myMember!.misses === 1 ? "once" : `${myMember!.misses} times`} in a row. Miss{" "}
           {missesToTakeover(match.format) - myMember!.misses} more and the CPU bids for you.
         </p>
       ) : null}
       {toPlace && (
-        <p className="animate-pop w-full rounded-xl border border-brand-500/40 bg-brand-500/10 px-4 py-2.5 text-center text-sm font-semibold text-brand-300">
+        <p className="animate-pop w-full rounded-xl border border-accent-line/40 bg-accent-fill/10 px-4 py-2.5 text-center text-sm font-semibold text-accent-soft">
           You won {toPlace.player.name} for ${toPlace.paid}!{" "}
           {penaltyMode ? "No open slot is a natural fit, so pick one (penalty shown)" : "Pick his roster slot"}
           <span className="md:hidden"> below</span>
@@ -114,8 +114,8 @@ export default function GroupBidArea({
           ) : iOwe && toPlace ? (
             <p className={note}>Place {toPlace.player.name} to unlock your bid.</p>
           ) : !iOwe ? (
-            <div className="w-full rounded-xl border border-brand-500/40 bg-brand-500/5 px-4 py-3 text-center">
-              <p className="text-sm font-semibold text-brand-300">
+            <div className="w-full rounded-xl border border-accent-line/40 bg-accent-fill/5 px-4 py-3 text-center">
+              <p className="text-sm font-semibold text-accent-soft">
                 Locked in: {myBid ? (myBid.passed ? "pass" : `$${myBid.amount}`) : "your bid"}
               </p>
               <p className="mt-1 text-xs text-ink-faint">

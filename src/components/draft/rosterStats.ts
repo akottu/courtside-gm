@@ -31,7 +31,7 @@ export function rosterTabStats({
             {
               label: "Left",
               value: `$${money}`,
-              valueClass: `font-money font-bold ${mine ? "text-brand-400" : "text-ink-bright"}`,
+              valueClass: `font-money font-bold ${mine ? "text-accent" : "text-ink-bright"}`,
             },
           ];
   return [

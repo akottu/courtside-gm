@@ -66,7 +66,7 @@ export default function RoundReveal({
             <Eyebrow as="span" size="xs" className="block text-ink-faint">
               Last player
             </Eyebrow>
-            <span className={`block truncate text-sm font-semibold ${mine ? "text-brand-300" : "text-ink-soft"}`}>
+            <span className={`block truncate text-sm font-semibold ${mine ? "text-accent-soft" : "text-ink-soft"}`}>
               {headline}
             </span>
           </span>
@@ -99,7 +99,7 @@ export default function RoundReveal({
           name={entry.player.name}
           className="h-10 w-10"
         />
-        <p className={`text-base font-bold ${mine ? "text-brand-300" : "text-ink"}`}>{headline}</p>
+        <p className={`text-base font-bold ${mine ? "text-accent-soft" : "text-ink"}`}>{headline}</p>
       </div>
       {bids}
       <Sidelines entry={entry} name={name} />

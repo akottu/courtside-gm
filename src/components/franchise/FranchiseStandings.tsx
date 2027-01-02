@@ -25,18 +25,18 @@ export default function FranchiseStandings({ result, meId }: { result: MonthResu
               type="button"
               onClick={() => setOpen(isOpen ? null : t.userId)}
               aria-expanded={isOpen}
-              className={`relative flex min-h-12 w-full items-center gap-3 overflow-hidden rounded-lg py-2 pr-1 text-left ${t.userId === meId ? "text-brand-300" : "text-ink"}`}
+              className={`relative flex min-h-12 w-full items-center gap-3 overflow-hidden rounded-lg py-2 pr-1 text-left ${t.userId === meId ? "text-accent-soft" : "text-ink"}`}
             >
               <RowHeader style={t.avatar} />
               <span
-                className={`relative w-7 text-right font-num text-sm ${t.rank <= FRANCHISE_PLAYOFF_TEAMS ? "font-bold text-brand-400" : "text-ink-faint"}`}
+                className={`relative w-7 text-right font-num text-sm ${t.rank <= FRANCHISE_PLAYOFF_TEAMS ? "font-bold text-accent" : "text-ink-faint"}`}
               >
                 {t.rank}
               </span>
               <Avatar name={t.name} url={t.avatar ?? null} size={28} className="relative" />
               <span className="relative min-w-0 flex-1 truncate text-sm font-semibold">
                 {t.name}
-                {t.userId === result.champion && <Icon name="trophy" className="ml-1.5 text-brand-400" />}
+                {t.userId === result.champion && <Icon name="trophy" className="ml-1.5 text-accent" />}
               </span>
               {typeof t.money === "number" && (
                 <span className="relative text-right text-xs text-ink-muted">

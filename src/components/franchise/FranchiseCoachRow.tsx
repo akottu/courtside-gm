@@ -55,7 +55,7 @@ export default function FranchiseCoachRow({
       </div>
       <div className="flex shrink-0 items-center gap-1 sm:gap-2.5">
         {coach.paid !== undefined && (
-          <span className="font-money w-7 text-right text-3xs font-bold text-brand-400 sm:w-8 sm:text-2xs">
+          <span className="font-money w-7 text-right text-3xs font-bold text-accent sm:w-8 sm:text-2xs">
             ${coach.paid}
           </span>
         )}

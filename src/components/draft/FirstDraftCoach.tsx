@@ -6,7 +6,7 @@ import { firstDraftCoach, type CoachLine } from "@/domain/draft/firstDraft";
 import type { DraftState } from "@/domain/draft/draft";
 
 const TONE: Record<CoachLine["tone"], { box: string; title: string }> = {
-  start: { box: "border-brand-500/40 bg-brand-500/10", title: "text-brand-400" },
+  start: { box: "border-accent-line/40 bg-accent-fill/10", title: "text-accent" },
   won: { box: "border-emerald-500/40 bg-emerald-500/10", title: "text-emerald-400" },
   lost: { box: "border-red-500/40 bg-red-500/10", title: "text-red-300" },
   even: { box: "border-line-strong bg-panel", title: "text-ink-body" },

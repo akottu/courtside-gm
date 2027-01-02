@@ -25,7 +25,7 @@ export default function BoxScore({ box, userLabel, oppLabel }: { box: GameBox; u
             <tbody>
               {(
                 [
-                  [userLabel, box.user, "text-brand-300"],
+                  [userLabel, box.user, "text-accent-soft"],
                   [oppLabel, box.cpu, "text-ink-body"],
                 ] as const
               ).map(([label, team, color]) => (
@@ -45,7 +45,7 @@ export default function BoxScore({ box, userLabel, oppLabel }: { box: GameBox; u
       )}
 
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-        <TeamTable label={userLabel} team={box.user} accent="text-brand-400" />
+        <TeamTable label={userLabel} team={box.user} accent="text-accent" />
         <TeamTable label={oppLabel} team={box.cpu} accent="text-ink-body" />
       </div>
     </div>

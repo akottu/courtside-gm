@@ -154,6 +154,23 @@ const config: Config = {
           /** A chosen option (chips, toggles). */
           selected: token("brand-selected"),
         },
+        /**
+         * The accent as tokens (kit/theme.css), by use: text (`text-accent`, brand-400 in dark; `-pale`, `-soft`,
+         * `-strong` for 200, 300, 500), fills (`bg-accent-fill`, brand-500; `-fill-bright` 400) and borders and rings
+         * (`border-accent-line`, brand-500; `-line-bright` 400, `-line-deep` 700). Right after `brand`, each use running
+         * in the brand steps' order, so class order is what it was.
+         */
+        accent: {
+          pale: token("accent-pale"),
+          soft: token("accent-soft"),
+          DEFAULT: token("accent"),
+          strong: token("accent-strong"),
+          "fill-bright": token("accent-fill-bright"),
+          fill: token("accent-fill"),
+          "line-bright": token("accent-line-bright"),
+          line: token("accent-line"),
+          "line-deep": token("accent-line-deep"),
+        },
         /** Cards and panels on the page. */
         surface: {
           DEFAULT: token("surface"),

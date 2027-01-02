@@ -13,7 +13,7 @@ const ICONS: Record<ReportLine["kind"], { name: IconName; className: string }> =
 function styled(text: string, kind: ReportLine["kind"]): ReactNode {
   return text.split(/(\$\d+|(?<=, a )\d+$)/).map((part, i) =>
     /^\$\d+$/.test(part) ? (
-      <span key={i} className="font-money font-bold text-brand-400">
+      <span key={i} className="font-money font-bold text-accent">
         {part}
       </span>
     ) : kind === "best-buy" && /^\d+$/.test(part) ? (
@@ -36,7 +36,7 @@ export default function ReportCard({ card, share }: { card: Card; share?: ReactN
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <Eyebrow className="text-ink-faint">Your draft</Eyebrow>
-          <h2 id="report-card-h" className="mt-1 font-nickname text-3xl leading-tight text-brand-400">
+          <h2 id="report-card-h" className="mt-1 font-nickname text-3xl leading-tight text-accent">
             {card.label.name}
           </h2>
         </div>

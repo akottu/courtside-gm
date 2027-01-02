@@ -37,15 +37,15 @@ export interface BracketViewProps {
 
 function TeamRow({ side, plain }: { side: BracketSide; plain: boolean }) {
   const nameCls = `min-w-0 flex-1 truncate text-left text-sm font-semibold ${
-    side.me ? "text-brand-300" : side.won ? "text-ink" : "text-ink-faint"
+    side.me ? "text-accent-soft" : side.won ? "text-ink" : "text-ink-faint"
   }`;
   return (
-    <div className={`flex items-center gap-1.5 px-3 py-1.5 ${side.won ? "bg-brand-500/10" : ""}`}>
+    <div className={`flex items-center gap-1.5 px-3 py-1.5 ${side.won ? "bg-accent-fill/10" : ""}`}>
       <span className="w-5 shrink-0 text-center font-num text-3xs font-bold text-ink-dim">{side.seed}</span>
       {plain || !side.href ? (
         <span className={nameCls}>{side.name}</span>
       ) : (
-        <Link href={side.href} className={`${nameCls} transition hover:text-brand-300`}>
+        <Link href={side.href} className={`${nameCls} transition hover:text-accent-soft`}>
           {side.name}
         </Link>
       )}
@@ -57,7 +57,7 @@ function TeamRow({ side, plain }: { side: BracketSide; plain: boolean }) {
         </span>
       )}
       {side.wins !== null && (
-        <span className={`shrink-0 font-num text-sm font-bold ${side.won ? "text-brand-400" : "text-ink-dim"}`}>
+        <span className={`shrink-0 font-num text-sm font-bold ${side.won ? "text-accent" : "text-ink-dim"}`}>
           {side.wins}
         </span>
       )}
@@ -77,7 +77,11 @@ function MatchupCard({
   const clickable = !!onSelect && match.b !== null;
   const mine = match.a.me || !!match.b?.me;
   const cls = `block w-full overflow-hidden rounded-lg border bg-panel/70 text-left transition ${
-    isSelected ? "border-brand-400 ring-2 ring-brand-400/40" : mine ? "border-brand-500/60" : "border-line"
+    isSelected
+      ? "border-accent-line-bright ring-2 ring-accent-line-bright/40"
+      : mine
+        ? "border-accent-line/60"
+        : "border-line"
   } ${clickable ? "cursor-pointer hover:border-line-loud" : ""}`;
   const body = (
     <>
@@ -177,7 +181,7 @@ function MobileBracket({ rounds, selected, onSelect }: BracketViewProps) {
             // Every tab the same width (basis 0), whatever its name.
             className={`min-w-0 flex-1 basis-0 truncate px-1 py-2.5 text-center text-2xs font-bold uppercase tracking-wider transition ${
               i === active
-                ? "border-b-2 border-brand-500 bg-brand-500/15 text-brand-400"
+                ? "border-b-2 border-accent-line bg-accent-fill/15 text-accent"
                 : "text-ink-faint hover:text-ink-body"
             }`}
           >

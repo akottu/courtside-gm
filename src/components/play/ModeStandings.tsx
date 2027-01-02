@@ -94,8 +94,8 @@ export default function ModeStandings({ modeId }: { modeId: string }) {
               <li key={row.user_id}>
                 <Link
                   href={`/profile/${row.user_id}`}
-                  className={`relative flex items-center gap-2.5 overflow-hidden rounded-lg border px-3 py-1.5 transition hover:border-brand-500/50 ${
-                    isMe ? "border-brand-500/40 bg-brand-500/5" : "border-line/60 bg-panel/30"
+                  className={`relative flex items-center gap-2.5 overflow-hidden rounded-lg border px-3 py-1.5 transition hover:border-accent-line/50 ${
+                    isMe ? "border-accent-line/40 bg-accent-fill/5" : "border-line/60 bg-panel/30"
                   }`}
                 >
                   <RowHeader style={row.avatar_url} />
@@ -111,20 +111,20 @@ export default function ModeStandings({ modeId }: { modeId: string }) {
                       <span
                         key={ci}
                         className={`w-12 shrink-0 whitespace-nowrap text-center font-num text-2xs font-bold sm:w-14 sm:text-xs ${
-                          cell.empty ? "text-ink-dim" : (cell.main ?? ci === 0) ? "text-brand-400" : "text-ink-body"
+                          cell.empty ? "text-ink-dim" : (cell.main ?? ci === 0) ? "text-accent" : "text-ink-body"
                         }`}
                       >
                         <IconText text={cell.text} />
                       </span>
                     ))
                   ) : modeStanding(mode.id).ranksBy === "streak" && row.best_streak != null ? (
-                    <span className="w-12 shrink-0 text-center font-num text-xs font-bold text-brand-400 sm:w-14">
+                    <span className="w-12 shrink-0 text-center font-num text-xs font-bold text-accent sm:w-14">
                       <Icon name="local_fire_department" /> {row.best_streak}
                     </span>
                   ) : (
                     <span
                       className={`w-12 shrink-0 text-center font-num text-xs font-bold sm:w-14 ${
-                        row.net_wins > 0 ? "text-brand-400" : row.net_wins === 0 ? "text-ink-muted" : "text-red-400"
+                        row.net_wins > 0 ? "text-accent" : row.net_wins === 0 ? "text-ink-muted" : "text-red-400"
                       }`}
                     >
                       {row.net_wins > 0 ? "+" : ""}
@@ -171,14 +171,14 @@ function MyStandingRow({
   return (
     <div className="mt-1 flex flex-col gap-1">
       {below && <p className="text-center text-xs text-ink-off">&middot; &middot; &middot;</p>}
-      <div className="flex items-center gap-2.5 rounded-lg border border-brand-500/40 bg-brand-500/5 px-3 py-1.5">
+      <div className="flex items-center gap-2.5 rounded-lg border border-accent-line/40 bg-accent-fill/5 px-3 py-1.5">
         <span className="w-4 shrink-0 text-center font-num text-3xs font-bold text-ink-faint">{mine.place ?? "–"}</span>
         <Avatar name={name} url={avatar} size={22} />
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="truncate text-xs font-semibold text-ink">{name}</span>
           {note && <span className="truncate text-4xs text-ink-faint">{note}</span>}
         </span>
-        <span className="w-12 shrink-0 text-center font-num text-xs font-bold text-brand-400 sm:w-14">
+        <span className="w-12 shrink-0 text-center font-num text-xs font-bold text-accent sm:w-14">
           {mine.rating ?? "–"}
         </span>
         <span className="w-14 shrink-0" />

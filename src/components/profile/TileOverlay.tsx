@@ -41,7 +41,7 @@ export default function TileOverlay({
         <Icon name="lock" className="text-3xl text-ink drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]" />
       ) : (
         <span
-          className={`inline-flex items-center gap-1 rounded-md bg-black/70 px-1.5 py-0.5 font-coins font-bold ${small ? "text-3xs" : "text-xs"} ${affordable ? "text-brand-300" : "text-ink-muted"}`}
+          className={`inline-flex items-center gap-1 rounded-md bg-black/70 px-1.5 py-0.5 font-coins font-bold ${small ? "text-3xs" : "text-xs"} ${affordable ? "text-accent-soft" : "text-ink-muted"}`}
         >
           <Icon name="toll" />
           {price?.toLocaleString()}

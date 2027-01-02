@@ -247,7 +247,7 @@ function RoundReveal({ h, state }: { h: GroupHistoryEntry; state: GroupState }) 
             key={b.seat}
             className={`flex items-center justify-between rounded-md px-2 py-0.5 ${
               b.seat === h.winner
-                ? "bg-brand-500/10 font-bold text-brand-300"
+                ? "bg-accent-fill/10 font-bold text-accent-soft"
                 : b.seat === ME
                   ? "text-ink"
                   : "text-ink-muted"
@@ -260,7 +260,7 @@ function RoundReveal({ h, state }: { h: GroupHistoryEntry; state: GroupState }) 
       </div>
       <p
         className={`text-base font-bold ${
-          h.winner === ME ? "text-brand-400" : h.winner === null ? "text-ink-muted" : "text-red-400"
+          h.winner === ME ? "text-accent" : h.winner === null ? "text-ink-muted" : "text-red-400"
         }`}
       >
         <IconText text={outcome} />
@@ -279,7 +279,7 @@ function GroupHistory({ state, defaultOpen = true }: { state: GroupState; defaul
   if (state.history.length === 0) return null;
   const badge = (text: string, tone: "amber" | "grey") => (
     <span
-      className={`rounded-full px-1.5 py-0.5 text-xs ${tone === "amber" ? "bg-brand-900/40 font-semibold text-brand-300" : "bg-panel-strong/60 text-ink-muted"}`}
+      className={`rounded-full px-1.5 py-0.5 text-xs ${tone === "amber" ? "bg-brand-900/40 font-semibold text-accent-soft" : "bg-panel-strong/60 text-ink-muted"}`}
     >
       {text}
     </span>
@@ -387,7 +387,7 @@ function FieldPanel({ state }: { state: GroupState }) {
               </Eyebrow>
             </div>
             <div className="mt-0.5 flex items-center justify-between text-2xs text-ink-faint">
-              <span className="font-money text-brand-400">${seat.budget}</span>
+              <span className="font-money text-accent">${seat.budget}</span>
               <span>{players.length}/5</span>
             </div>
             {players.length > 0 && (
@@ -503,11 +503,11 @@ function PlayoffRunInner() {
           <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
             <div className="flex flex-col">
               <span className="text-xs text-ink-faint">You</span>
-              <span className="font-money text-lg font-bold text-brand-400">${me.budget}</span>
+              <span className="font-money text-lg font-bold text-accent">${me.budget}</span>
               <span className="text-2xs text-ink-faint">{groupOpenSlots(state, ME)} slots left</span>
             </div>
             <div className="text-center">
-              <Link href="/" className="text-sm font-bold tracking-wide text-ink transition hover:text-brand-400">
+              <Link href="/" className="text-sm font-bold tracking-wide text-ink transition hover:text-accent">
                 Courtside GM
               </Link>
               <p className="text-2xs text-ink-faint">
@@ -516,7 +516,7 @@ function PlayoffRunInner() {
             </div>
             <div className="flex flex-col items-end">
               <span className="text-xs text-ink-faint">{CPU_GMS.length} CPU GMs</span>
-              <span className="font-money text-lg font-bold text-brand-400">${richest}</span>
+              <span className="font-money text-lg font-bold text-accent">${richest}</span>
               <span className="text-2xs text-ink-faint">richest rival</span>
             </div>
           </div>
@@ -555,7 +555,7 @@ function PlayoffRunInner() {
                     id: "mine",
                     label: "Your Roster",
                     meta: `${me.roster.filter(Boolean).length}/${me.roster.length}`,
-                    activeClass: "bg-brand-500/15 text-brand-400",
+                    activeClass: "bg-accent-fill/15 text-accent",
                   },
                   {
                     id: "field",
@@ -706,13 +706,13 @@ function PlayoffRunInner() {
         <>
           <div
             className={`rounded-2xl border px-6 py-4 text-center ${
-              champion ? "border-brand-500/40 bg-brand-500/5" : "border-red-500/40 bg-red-500/5"
+              champion ? "border-accent-line/40 bg-accent-fill/5" : "border-red-500/40 bg-red-500/5"
             }`}
           >
             <Eyebrow className="text-ink-muted">
               <Icon name="trophy" /> Playoff Run · #{mySeed} seed
             </Eyebrow>
-            <p className={`mt-1 text-xl font-title font-extrabold ${champion ? "text-brand-400" : "text-red-400"}`}>
+            <p className={`mt-1 text-xl font-title font-extrabold ${champion ? "text-accent" : "text-red-400"}`}>
               {champion ? "You won the bracket!" : `Eliminated in the ${roundName} by ${oppName}`}
             </p>
             <p className="mt-1 text-xs text-ink-faint">

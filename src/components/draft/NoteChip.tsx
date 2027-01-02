@@ -8,9 +8,9 @@ export default function NoteChip({ note }: { note: PlayerNote }) {
     <span
       className={`shrink-0 rounded px-1 py-px font-num text-4xs font-bold leading-none ${
         note.tone === "star"
-          ? "bg-brand-400/20 text-brand-300"
+          ? "bg-accent-fill-bright/20 text-accent-soft"
           : note.tone === "costar"
-            ? "bg-brand-400/10 text-brand-400/90"
+            ? "bg-accent-fill-bright/10 text-accent/90"
             : note.tone === "plain"
               ? "bg-panel-strong/60 text-ink-body"
               : "bg-panel-raised text-ink-faint"

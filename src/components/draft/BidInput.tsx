@@ -141,8 +141,8 @@ export default function BidInput({
       <div className="mb-3 flex items-baseline justify-between">
         <span className="text-sm text-ink-muted">Your bid</span>
         <div className="flex items-baseline gap-0.5">
-          <span className="font-money text-4xl font-bold text-brand-400">${amount}</span>
-          <span className="h-6 w-0.5 animate-pulse bg-brand-400/60" />
+          <span className="font-money text-4xl font-bold text-accent">${amount}</span>
+          <span className="h-6 w-0.5 animate-pulse bg-accent-fill-bright/60" />
         </div>
       </div>
 
@@ -176,7 +176,7 @@ export default function BidInput({
         <button
           type="button"
           onClick={tapMax}
-          className={`${numpadBtn} h-12 bg-brand-selected text-base font-extrabold text-brand-400 hover:bg-[#2a1f0a] md:h-11`}
+          className={`${numpadBtn} h-12 bg-brand-selected text-base font-extrabold text-accent hover:bg-[#2a1f0a] md:h-11`}
           title={`Bid $${maxBid}, enough to guarantee the win`}
         >
           Max
@@ -206,7 +206,7 @@ export default function BidInput({
             playTap();
             onSubmit(amount);
           }}
-          className="min-h-14 w-2/3 rounded-[14px] font-money bg-brand-500 text-lg font-extrabold text-neutral-950 transition hover:bg-brand-400 active:scale-[0.98]"
+          className="min-h-14 w-2/3 rounded-[14px] font-money bg-accent-fill text-lg font-extrabold text-neutral-950 transition hover:bg-accent-fill-bright active:scale-[0.98]"
         >
           Bid ${amount}
         </button>

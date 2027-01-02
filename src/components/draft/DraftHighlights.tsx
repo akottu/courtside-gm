@@ -76,7 +76,7 @@ export default function DraftHighlights({ roster, budget = 25, winnerRoster, win
         {tile(
           "MVP",
           lastName(mvp.player.name) ?? "",
-          "text-brand-400",
+          "text-accent",
           `${mvp.player.rating} OVR · $${mvp.paid}${mvpIsTheirs ? ` · ${winnerName ?? "CPU"}` : ""}`,
         )}
         {spentNothing

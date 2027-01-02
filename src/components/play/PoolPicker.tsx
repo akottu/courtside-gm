@@ -67,7 +67,7 @@ export default function PoolPicker({
         onClick={() => setOpen(!open)}
         className={`flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-sm font-semibold transition ${
           open
-            ? "border-brand-500 bg-brand-500/5 text-brand-300"
+            ? "border-accent-line bg-accent-fill/5 text-accent-soft"
             : "border-line bg-panel/60 text-ink-body hover:border-line-strong"
         }`}
       >
@@ -80,7 +80,7 @@ export default function PoolPicker({
         <button
           type="button"
           onClick={() => setShowPlayers(true)}
-          className="mt-1.5 flex min-h-8 items-center gap-1 text-xs font-semibold text-ink-muted transition hover:text-brand-400"
+          className="mt-1.5 flex min-h-8 items-center gap-1 text-xs font-semibold text-ink-muted transition hover:text-accent"
         >
           <Icon name="groups" /> See the {poolSize(category)} players in {poolDisplayInfo(category).name}
         </button>
@@ -95,11 +95,11 @@ export default function PoolPicker({
               onClick={() => pick("random")}
               className={`mb-3 flex w-full flex-col items-center rounded-xl border px-4 py-3 text-center transition ${
                 category === "random"
-                  ? "border-brand-500 bg-brand-500/10"
-                  : "border-brand-500/30 bg-brand-500/5 hover:border-brand-500 hover:bg-brand-500/10"
+                  ? "border-accent-line bg-accent-fill/10"
+                  : "border-accent-line/30 bg-accent-fill/5 hover:border-accent-line hover:bg-accent-fill/10"
               }`}
             >
-              <span className="text-sm font-bold text-brand-400">
+              <span className="text-sm font-bold text-accent">
                 <Icon name="casino" /> Random Pool
               </span>
               <span className="text-3xs text-ink-faint">{randomNote}</span>
@@ -113,7 +113,7 @@ export default function PoolPicker({
             aria-label="Search pools"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="mb-2 w-full rounded-lg border border-line-strong bg-panel-deep px-3 py-1.5 text-[16px] text-ink placeholder-ink-faint outline-none focus:border-brand-500/50"
+            className="mb-2 w-full rounded-lg border border-line-strong bg-panel-deep px-3 py-1.5 text-[16px] text-ink placeholder-ink-faint outline-none focus:border-accent-line/50"
             autoFocus
           />
 
@@ -138,7 +138,7 @@ export default function PoolPicker({
                       onClick={() => pick(id)}
                       className={`flex min-w-0 items-center justify-center rounded-lg border px-2 py-1.5 text-2xs font-semibold transition ${
                         category === id
-                          ? "border-brand-500 bg-brand-500/10 text-brand-300"
+                          ? "border-accent-line bg-accent-fill/10 text-accent-soft"
                           : "border-line-strong text-ink-muted hover:text-ink-soft"
                       }`}
                     >
@@ -169,7 +169,7 @@ export default function PoolPicker({
                       key={p.poolId}
                       onClick={() => setForSale(p)}
                       aria-label={`${p.name}: unlock for ${p.cost} coins`}
-                      className="flex min-w-0 flex-col items-center gap-0.5 rounded-lg border border-dashed border-brand-700 px-2 py-1.5 text-2xs font-semibold text-ink-body transition hover:border-brand-500"
+                      className="flex min-w-0 flex-col items-center gap-0.5 rounded-lg border border-dashed border-accent-line-deep px-2 py-1.5 text-2xs font-semibold text-ink-body transition hover:border-accent-line"
                     >
                       <PoolLabel id={p.poolId} name={p.name} className="gap-1" />
                       <Coins amount={p.cost} className="text-3xs" />
@@ -182,7 +182,7 @@ export default function PoolPicker({
 
           <Link
             href={shopHref("pools")}
-            className="mt-1 flex min-h-9 items-center justify-center gap-1 text-xs font-semibold text-brand-400 hover:text-brand-300"
+            className="mt-1 flex min-h-9 items-center justify-center gap-1 text-xs font-semibold text-accent hover:text-accent-soft"
           >
             Every pool, and how to earn the rest, in the Shop <Icon name="chevron_right" />
           </Link>

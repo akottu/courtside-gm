@@ -140,7 +140,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
 
   if (!open) {
     return (
-      <button onClick={() => setOpen(true)} className="text-xs font-semibold text-brand-400 hover:text-brand-300">
+      <button onClick={() => setOpen(true)} className="text-xs font-semibold text-accent hover:text-accent-soft">
         Customize your look
       </button>
     );
@@ -152,7 +152,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
    */
   const tile = (selected: boolean, state: TileState = "owned") =>
     `relative flex flex-col items-center gap-1 rounded-xl border p-1.5 transition ${
-      selected ? "border-brand-500 bg-brand-500/10" : "border-line bg-panel/60 hover:border-line-bold"
+      selected ? "border-accent-line bg-accent-fill/10" : "border-line bg-panel/60 hover:border-line-bold"
     } ${state === "owned" ? "" : "[&>:not(.tile-lock)]:opacity-40"}`;
   const preview = (patch: Partial<ProfileStyle>) => buildStyle({ ...style, ...patch });
   // Each category's items as the locker shows them (Colors: the solids, then the gradients on rows of their own).
@@ -181,7 +181,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
           <button
             type="button"
             onClick={() => setPeek(null)}
-            className="absolute right-2 top-2 flex items-center gap-1 rounded-full bg-panel-deep/85 px-2.5 py-1 text-2xs font-bold text-brand-300 ring-1 ring-brand-500/60"
+            className="absolute right-2 top-2 flex items-center gap-1 rounded-full bg-panel-deep/85 px-2.5 py-1 text-2xs font-bold text-accent-soft ring-1 ring-accent-line/60"
           >
             Trying on {SLOT_LABELS[peek.slot]} {TIER_NAMES[peek.tier]} <Icon name="close" />
           </button>
@@ -231,7 +231,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
             key={c}
             onClick={() => setCategory(c)}
             aria-pressed={category === c}
-            className={`truncate rounded-full border px-1 py-1 text-center text-2xs font-semibold ${category === c ? "border-brand-500 bg-brand-500/10 text-brand-300" : "border-line text-ink-muted hover:border-line-bold"}`}
+            className={`truncate rounded-full border px-1 py-1 text-center text-2xs font-semibold ${category === c ? "border-accent-line bg-accent-fill/10 text-accent-soft" : "border-line text-ink-muted hover:border-line-bold"}`}
           >
             {CATEGORY_LABELS[c]}
           </button>

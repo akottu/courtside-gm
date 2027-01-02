@@ -57,7 +57,7 @@ export default function GroupFieldPanel({
               </span>
             </div>
             <div className="mt-0.5 flex items-center justify-between text-2xs text-ink-faint">
-              <span className="font-money text-brand-400">${seat.budget}</span>
+              <span className="font-money text-accent">${seat.budget}</span>
               <span>
                 {players.length + (seat.pending?.length ?? 0)}/{seat.roster.length}
               </span>

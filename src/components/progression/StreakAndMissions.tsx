@@ -68,9 +68,9 @@ export default function StreakAndMissions() {
           Missions
         </Eyebrow>
         {streak > 0 ? (
-          <span className="inline-flex items-center gap-2 rounded-full bg-brand-selected px-3 py-1.5 text-sm font-bold text-brand-400">
+          <span className="inline-flex items-center gap-2 rounded-full bg-brand-selected px-3 py-1.5 text-sm font-bold text-accent">
             <Icon name="local_fire_department" /> {streak}-day streak
-            <span className="font-normal text-brand-500/70">
+            <span className="font-normal text-accent-strong/70">
               {playedToday ? "· safe for today" : "· play today to keep it"}
               {bestStreak > streak && ` · best ${bestStreak}`}
             </span>

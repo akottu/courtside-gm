@@ -3,7 +3,7 @@ import type { GroupHistoryEntry, GroupState } from "@/domain/pvp/groupDraft";
 import { teamSeats } from "@/domain/pvp/tagTeam";
 
 /** Each GM's colour in their team's bar: first GM, second, and so on. */
-const SEGMENTS = ["bg-brand-400", "bg-sky-400", "bg-emerald-400", "bg-fuchsia-400"];
+const SEGMENTS = ["bg-accent-fill-bright", "bg-sky-400", "bg-emerald-400", "bg-fuchsia-400"];
 
 /**
  * Tag Team's bids on one player: a bar per team, as long as its total and
@@ -37,18 +37,18 @@ export default function TeamBidBars({
         return (
           <div
             key={team}
-            className={`rounded-xl px-3 py-2 text-left ${won ? "bg-brand-500/10 ring-1 ring-brand-400" : "bg-panel-deep/40"}`}
+            className={`rounded-xl px-3 py-2 text-left ${won ? "bg-accent-fill/10 ring-1 ring-accent-line-bright" : "bg-panel-deep/40"}`}
           >
             <div className="flex items-baseline justify-between gap-2">
-              <span className={`text-xs font-bold ${won ? "text-brand-200" : "text-ink-body"}`}>
+              <span className={`text-xs font-bold ${won ? "text-accent-pale" : "text-ink-body"}`}>
                 {me >= 0 && teams[me] === team ? "Your team" : `Team ${team + 1}`}
                 {won && (
-                  <Eyebrow as="span" size="xs" className="ml-1.5 text-brand-300">
+                  <Eyebrow as="span" size="xs" className="ml-1.5 text-accent-soft">
                     wins
                   </Eyebrow>
                 )}
               </span>
-              <span className={`font-money text-sm font-bold ${won ? "text-brand-200" : "text-ink-soft"}`}>
+              <span className={`font-money text-sm font-bold ${won ? "text-accent-pale" : "text-ink-soft"}`}>
                 ${totals[team]}
               </span>
             </div>

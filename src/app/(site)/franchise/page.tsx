@@ -220,9 +220,9 @@ export default function FranchisePage() {
             <button
               type="button"
               onClick={() => setPast(data.months[0].month)}
-              className={`${card} flex items-center gap-3 border-brand-700 bg-brand-tint p-4 text-left hover:border-brand-500`}
+              className={`${card} flex items-center gap-3 border-accent-line-deep bg-brand-tint p-4 text-left hover:border-accent-line`}
             >
-              <Icon name="trophy" className="text-2xl text-brand-400" />
+              <Icon name="trophy" className="text-2xl text-accent" />
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-bold text-ink">
                   {data.months[0].champion
@@ -247,7 +247,7 @@ export default function FranchisePage() {
                 </p>
                 <button
                   onClick={() => void signInWithGoogle()}
-                  className="min-h-11 rounded-xl bg-brand-500 px-4 text-sm font-bold text-neutral-950 hover:bg-brand-400"
+                  className="min-h-11 rounded-xl bg-accent-fill px-4 text-sm font-bold text-neutral-950 hover:bg-accent-fill-bright"
                 >
                   Sign in with Google
                 </button>
@@ -363,11 +363,11 @@ export default function FranchisePage() {
                   <button
                     onClick={() => setOpen(open === t.userId ? null : t.userId)}
                     aria-expanded={open === t.userId}
-                    className={`relative flex min-h-12 w-full items-center gap-3 overflow-hidden rounded-lg py-2 pr-1 text-left ${t.userId === user?.id ? "text-brand-300" : "text-ink"}`}
+                    className={`relative flex min-h-12 w-full items-center gap-3 overflow-hidden rounded-lg py-2 pr-1 text-left ${t.userId === user?.id ? "text-accent-soft" : "text-ink"}`}
                   >
                     <RowHeader style={t.avatar} />
                     <span
-                      className={`relative w-7 text-right font-num text-sm ${i < FRANCHISE_PLAYOFF_TEAMS ? "font-bold text-brand-400" : "text-ink-faint"}`}
+                      className={`relative w-7 text-right font-num text-sm ${i < FRANCHISE_PLAYOFF_TEAMS ? "font-bold text-accent" : "text-ink-faint"}`}
                     >
                       {i + 1}
                     </span>
@@ -412,7 +412,7 @@ export default function FranchisePage() {
         <ol className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
           {HOW_IT_WORKS.map((rule, i) => (
             <li key={rule.title} className="flex gap-3">
-              <span className="w-5 shrink-0 pt-0.5 font-num text-xs font-bold text-brand-400">
+              <span className="w-5 shrink-0 pt-0.5 font-num text-xs font-bold text-accent">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="min-w-0">
@@ -513,7 +513,7 @@ function MonthTabs({
 }) {
   const tab = (on: boolean) =>
     `inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl border px-3.5 text-sm font-bold transition ${
-      on ? "border-brand-500 bg-brand-selected text-ink" : "border-line text-ink-muted hover:border-line-bold"
+      on ? "border-accent-line bg-brand-selected text-ink" : "border-line text-ink-muted hover:border-line-bold"
     }`;
   return (
     <div role="group" aria-label="Month" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
@@ -533,7 +533,7 @@ function MonthTabs({
           onClick={() => onChange(m.month)}
           className={tab(value === m.month)}
         >
-          <Icon name="trophy" className="text-brand-400" /> {monthLabel(m.month)}
+          <Icon name="trophy" className="text-accent" /> {monthLabel(m.month)}
         </button>
       ))}
     </div>

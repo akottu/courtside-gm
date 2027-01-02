@@ -8,7 +8,7 @@ export default function KitShowcase({ parts }: { parts: KitPart[] }) {
     <div className="flex flex-col gap-4">
       {parts.map((part) => (
         <section key={part.name} aria-labelledby={`kit-${part.name}`} className={`${card} p-5`}>
-          <Eyebrow as="h2" id={`kit-${part.name}`} className="text-brand-400">
+          <Eyebrow as="h2" id={`kit-${part.name}`} className="text-accent">
             {part.name}
           </Eyebrow>
           <p className="mt-1 text-ink-muted">{part.role}</p>

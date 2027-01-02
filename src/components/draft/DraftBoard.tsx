@@ -299,7 +299,7 @@ export default function DraftBoard({
                     power: liveTeamScore(draft, "user"),
                     mine: true,
                   }),
-                  activeClass: "bg-brand-500/15 text-brand-400",
+                  activeClass: "bg-accent-fill/15 text-accent",
                 },
                 {
                   id: "opp",
@@ -431,7 +431,7 @@ export default function DraftBoard({
 
             {draft.phase === "placing" && draft.pendingEntry && draft.placementOptions && (
               <div className="flex w-full flex-col items-center gap-3">
-                <p className="animate-pop rounded-xl border border-brand-500/40 bg-brand-500/10 px-4 py-2 text-center text-sm font-semibold text-brand-300">
+                <p className="animate-pop rounded-xl border border-accent-line/40 bg-accent-fill/10 px-4 py-2 text-center text-sm font-semibold text-accent-soft">
                   {isPenaltyMode
                     ? `You won ${draft.pendingEntry.player.name}! No open slot is a natural fit — pick one (penalty shown, press 1-5).`
                     : `You won ${draft.pendingEntry.player.name}! Choose a roster slot (press 1-5).`}
@@ -473,7 +473,7 @@ export function FreeAwardPanel({
       <p
         className={`animate-pop rounded-xl border px-4 py-2 text-center text-sm font-semibold ${
           youReceive
-            ? "border-brand-500/40 bg-brand-500/10 text-brand-300"
+            ? "border-accent-line/40 bg-accent-fill/10 text-accent-soft"
             : "border-line-strong bg-panel text-ink-muted"
         }`}
       >
@@ -534,7 +534,7 @@ export function RevealPanel({
       </div>
 
       {compact ? (
-        <p className={`text-sm font-bold ${reveal.winner === "user" ? "text-brand-400" : "text-red-400"}`}>
+        <p className={`text-sm font-bold ${reveal.winner === "user" ? "text-accent" : "text-red-400"}`}>
           {winnerText}
           {reveal.coinFlip ? " (coin flip)" : ""}
         </p>
@@ -545,7 +545,7 @@ export function RevealPanel({
         </>
       ) : (
         <>
-          {reveal.tie && <p className="text-xs text-brand-400">No decision — back of the queue.</p>}
+          {reveal.tie && <p className="text-xs text-accent">No decision — back of the queue.</p>}
           {reveal.winner && reveal.amountPaid !== (reveal.winner === "user" ? reveal.userBid : reveal.cpuBid) ? (
             <p className="text-xs font-semibold text-amber-300">
               {reveal.winner === "user" ? "You pay" : `${opponent} pays`} ${reveal.amountPaid}
@@ -562,7 +562,7 @@ export function RevealPanel({
           ) : null}
           <p
             className={`text-lg font-bold ${
-              reveal.winner === "user" ? "text-brand-400" : reveal.winner === "cpu" ? "text-red-400" : "text-ink-muted"
+              reveal.winner === "user" ? "text-accent" : reveal.winner === "cpu" ? "text-red-400" : "text-ink-muted"
             }`}
           >
             {winnerText}

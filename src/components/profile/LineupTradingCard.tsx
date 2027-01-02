@@ -53,7 +53,7 @@ export default function LineupTradingCard({ seat }: { seat: LineupSeat }) {
         <p className="text-2xs leading-tight text-ink-muted">{playerLine(p)}</p>
         {note && <NoteChip note={note} />}
         <div className="mt-auto flex w-full justify-around border-t border-white/10 pt-1.5 font-num text-xs font-bold">
-          <span className="text-brand-400" title="Paid">
+          <span className="text-accent" title="Paid">
             ${paid}
           </span>
           <NetAdjustment

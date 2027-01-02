@@ -35,7 +35,7 @@ export default function AnalyticsDashboard() {
                   setDay(null);
                 }}
                 aria-pressed={days === d}
-                className={`min-h-10 rounded-full border px-3.5 text-sm font-semibold ${days === d ? "border-brand-500 bg-brand-500/10 text-brand-300" : "border-line-strong text-ink-body hover:border-line-loud"}`}
+                className={`min-h-10 rounded-full border px-3.5 text-sm font-semibold ${days === d ? "border-accent-line bg-accent-fill/10 text-accent-soft" : "border-line-strong text-ink-body hover:border-line-loud"}`}
               >
                 {d}d
               </button>

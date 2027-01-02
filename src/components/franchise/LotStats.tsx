@@ -38,7 +38,7 @@ export default function LotStats({
         <Stat
           label="Facilities"
           value={plan ? (plan.facilities > 0 ? `−${plan.facilities}` : "0") : "–"}
-          className={plan && plan.facilities > 0 ? "text-brand-400" : "text-ink-faint"}
+          className={plan && plan.facilities > 0 ? "text-accent" : "text-ink-faint"}
         />
         <Stat
           label="Net"

@@ -147,7 +147,7 @@ function TeamColumn({
     <section
       aria-label={label}
       className={`flex min-w-0 flex-col gap-1.5 rounded-xl border p-2 ${
-        filled ? "border-brand-500/30 bg-brand-500/5" : "border-line bg-panel/40"
+        filled ? "border-accent-line/30 bg-accent-fill/5" : "border-line bg-panel/40"
       }`}
     >
       <Eyebrow as="h3" size="sm" className="flex items-center justify-between px-1 text-ink-muted">

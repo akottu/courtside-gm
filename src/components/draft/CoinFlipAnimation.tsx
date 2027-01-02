@@ -44,7 +44,7 @@ export default function CoinFlipAnimation({ winner }: CoinFlipAnimationProps) {
         </div>
       </div>
       <p
-        className={`text-sm font-bold ${landed ? (winner === "user" ? "text-brand-400" : "text-sky-400") : "text-ink-muted"}`}
+        className={`text-sm font-bold ${landed ? (winner === "user" ? "text-accent" : "text-sky-400") : "text-ink-muted"}`}
       >
         {landed ? (winner === "user" ? "You win the coin flip!" : "CPU wins the coin flip!") : "Flipping for it…"}
       </p>

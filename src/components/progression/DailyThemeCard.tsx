@@ -280,7 +280,7 @@ export default function DailyThemeCard({
                       {resultFromSide(e.seriesResult, e.userWon)}
                     </span>
                     <span className="flex w-14 shrink-0 flex-col items-end leading-tight">
-                      <span className="font-power text-sm font-bold text-brand-400">{e.avgRating.toFixed(1)}</span>
+                      <span className="font-power text-sm font-bold text-accent">{e.avgRating.toFixed(1)}</span>
                       {i < PAID && <Coins amount={REWARDS[i]} className="text-3xs" />}
                     </span>
                   </StandingsRow>

@@ -65,10 +65,10 @@ export default function MarketMoves({
     <div className="rounded-2xl border border-line bg-panel/60">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center justify-between rounded-2xl px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50"
+        className="flex w-full items-center justify-between rounded-2xl px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-line/50"
         aria-expanded={open}
       >
-        <Eyebrow as="span" size="lg" className="text-brand-400">
+        <Eyebrow as="span" size="lg" className="text-accent">
           <Icon name="trending_up" /> {closed ? "Closing bell" : "Market"}
         </Eyebrow>
         <span className="flex items-center gap-2 text-2xs text-ink-faint">
@@ -100,14 +100,14 @@ export default function MarketMoves({
               return (
                 <li
                   key={p.id}
-                  className={`${cols} rounded-lg px-1.5 py-1.5 text-xs ${onBlock ? "bg-brand-500/10" : ""}`}
+                  className={`${cols} rounded-lg px-1.5 py-1.5 text-xs ${onBlock ? "bg-accent-fill/10" : ""}`}
                 >
                   <span className="min-w-0 truncate text-ink-soft">
                     {p.name} <span className="text-3xs text-ink-faint">{p.positions.join("/")}</span>
                   </span>
                   <span
                     className={`truncate text-3xs font-bold ${
-                      whose === "You" ? "text-brand-400" : whose ? "text-ink-body" : "text-ink-off"
+                      whose === "You" ? "text-accent" : whose ? "text-ink-body" : "text-ink-off"
                     }`}
                   >
                     {whose || (onBlock ? "Up" : "–")}

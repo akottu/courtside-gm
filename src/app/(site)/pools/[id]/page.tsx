@@ -47,7 +47,7 @@ export default function PoolDetailPage({ params }: { params: { id: string } }) {
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 pb-16 pt-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav className="text-sm font-semibold text-ink-faint">
-        <Link href="/pools" className="hover:text-brand-400">
+        <Link href="/pools" className="hover:text-accent">
           Player pools
         </Link>{" "}
         · {pool.group}
@@ -110,13 +110,13 @@ export default function PoolDetailPage({ params }: { params: { id: string } }) {
       </section>
 
       <nav className="flex flex-wrap gap-4 border-t border-line pt-5 text-sm font-semibold text-ink-muted">
-        <Link href="/pools" className="hover:text-brand-400">
+        <Link href="/pools" className="hover:text-accent">
           All player pools
         </Link>
-        <Link href={RULES_HREF} className="hover:text-brand-400">
+        <Link href={RULES_HREF} className="hover:text-accent">
           Rules
         </Link>
-        <Link href="/" className="hover:text-brand-400">
+        <Link href="/" className="hover:text-accent">
           Home
         </Link>
       </nav>

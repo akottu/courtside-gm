@@ -21,7 +21,7 @@ export default function AdminTabs() {
             key={t.href}
             href={t.href}
             aria-current={on ? "page" : undefined}
-            className={`-mb-px border-b-2 pb-2.5 font-tab text-sm font-semibold ${on ? "border-brand-500 text-ink" : "border-transparent text-ink-muted hover:text-ink"}`}
+            className={`-mb-px border-b-2 pb-2.5 font-tab text-sm font-semibold ${on ? "border-accent-line text-ink" : "border-transparent text-ink-muted hover:text-ink"}`}
           >
             {t.label}
           </Link>

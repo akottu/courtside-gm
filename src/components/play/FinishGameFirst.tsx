@@ -71,7 +71,7 @@ export default function FinishGameFirst({
             <button
               type="button"
               onClick={onResume}
-              className="min-h-11 rounded-xl bg-brand-500 text-sm font-bold text-neutral-950 transition hover:bg-brand-400"
+              className="min-h-11 rounded-xl bg-accent-fill text-sm font-bold text-neutral-950 transition hover:bg-accent-fill-bright"
             >
               <Icon name="play_arrow" /> Resume {name}
             </button>

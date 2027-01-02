@@ -35,16 +35,14 @@ export default function CoachCard({
   return (
     <div className="relative flex items-stretch rounded-xl border border-white/15 bg-panel-deep/80 backdrop-blur-sm">
       <span className={`${corner} -left-1.5 font-badge text-ink`}>HC</span>
-      {coach.paid !== undefined && (
-        <span className={`${corner} -right-1.5 font-money text-brand-400`}>${coach.paid}</span>
-      )}
+      {coach.paid !== undefined && <span className={`${corner} -right-1.5 font-money text-accent`}>${coach.paid}</span>}
       <div className="flex min-w-0 flex-1 items-center gap-2 px-3 py-2.5 md:gap-3 md:py-3">
         <CoachBadge team={coach.team} className="h-10 w-10 shrink-0 md:h-12 md:w-12" />
         <div className="min-w-0 flex-1">
           <p className="truncate font-player text-base leading-tight text-ink md:text-lg">{coach.name}</p>
           <p className="truncate font-badge text-3xs text-ink-muted md:text-2xs">
-            {coach.team} · {coach.styleLabel} ·{" "}
-            <span className="font-rating text-brand-400">{signed(coach.boost)}</span> to {lifts}
+            {coach.team} · {coach.styleLabel} · <span className="font-rating text-accent">{signed(coach.boost)}</span>{" "}
+            to {lifts}
           </p>
         </div>
       </div>

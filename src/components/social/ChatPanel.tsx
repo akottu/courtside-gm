@@ -65,7 +65,7 @@ export default function ChatPanel({
         <div className="flex h-80 w-72 flex-col overflow-hidden rounded-2xl border border-line bg-panel/95 shadow-2xl backdrop-blur sm:w-80">
           {/* Header */}
           <div className="flex items-center justify-between border-b border-line px-4 py-2">
-            <Eyebrow as="span" className="text-brand-400">
+            <Eyebrow as="span" className="text-accent">
               {team === null ? "Chat" : "Team chat"}
             </Eyebrow>
             <button onClick={() => setOpen(false)} className="text-ink-faint hover:text-ink" aria-label="Close">
@@ -88,7 +88,7 @@ export default function ChatPanel({
                       )}
                       <div
                         className={`max-w-[85%] rounded-xl px-3 py-1.5 text-sm ${
-                          isMe ? "bg-brand-500/20 text-brand-200" : "bg-panel-raised text-ink-body"
+                          isMe ? "bg-accent-fill/20 text-accent-pale" : "bg-panel-raised text-ink-body"
                         }`}
                       >
                         {renderBody(msg)}
@@ -116,12 +116,12 @@ export default function ChatPanel({
               placeholder="Say something…"
               aria-label="Message"
               maxLength={500}
-              className="min-w-0 flex-1 rounded-lg bg-panel-raised px-3 py-1.5 text-[16px] text-ink placeholder-ink-dim outline-none focus:ring-1 focus:ring-brand-500/50"
+              className="min-w-0 flex-1 rounded-lg bg-panel-raised px-3 py-1.5 text-[16px] text-ink placeholder-ink-dim outline-none focus:ring-1 focus:ring-accent-line/50"
             />
             <button
               type="submit"
               disabled={sending || !input.trim()}
-              className="shrink-0 rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-bold text-black transition hover:bg-brand-400 disabled:opacity-40"
+              className="shrink-0 rounded-lg bg-accent-fill px-3 py-1.5 text-xs font-bold text-black transition hover:bg-accent-fill-bright disabled:opacity-40"
             >
               Send
             </button>
@@ -132,7 +132,7 @@ export default function ChatPanel({
       {/* Toggle button */}
       <button
         onClick={() => setOpen((v) => !v)}
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-500 text-xl font-bold text-black shadow-lg transition hover:bg-brand-400 active:scale-95"
+        className="flex h-12 w-12 items-center justify-center rounded-full bg-accent-fill text-xl font-bold text-black shadow-lg transition hover:bg-accent-fill-bright active:scale-95"
       >
         <Icon name={open ? "close" : "chat"} />
         {!open && unread > 0 && (

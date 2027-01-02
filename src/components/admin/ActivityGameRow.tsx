@@ -54,7 +54,7 @@ export default function ActivityGameRow({ game, now }: { game: ActivityGame; now
             </Eyebrow>
           )}
           {game.daily && (
-            <Eyebrow as="span" size="sm" className="rounded-full border border-brand-500/40 px-1.5 text-brand-300">
+            <Eyebrow as="span" size="sm" className="rounded-full border border-accent-line/40 px-1.5 text-accent-soft">
               Daily
             </Eyebrow>
           )}

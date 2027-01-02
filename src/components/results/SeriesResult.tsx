@@ -156,7 +156,7 @@ function Recap({
             <button
               onClick={onRequestAI}
               disabled={loading}
-              className="shrink-0 rounded-full border border-line-strong px-3 py-1 text-2xs font-semibold text-ink-muted transition hover:border-brand-500/50 hover:text-brand-300 disabled:opacity-60"
+              className="shrink-0 rounded-full border border-line-strong px-3 py-1 text-2xs font-semibold text-ink-muted transition hover:border-accent-line/50 hover:text-accent-soft disabled:opacity-60"
             >
               <IconText text={loading ? "Writing…" : "✨ Rewrite with AI"} />
             </button>
@@ -216,11 +216,11 @@ export default function SeriesResult({
   const banner = (
     <section
       className={`animate-pop flex flex-col items-center gap-2.5 rounded-3xl border p-6 text-center sm:p-7 ${
-        userWonSeries ? "border-brand-700 bg-brand-tint" : "border-line bg-surface"
+        userWonSeries ? "border-accent-line-deep bg-brand-tint" : "border-line bg-surface"
       }`}
     >
       <h1
-        className={`font-title text-[32px] font-black uppercase italic leading-tight sm:text-[44px] ${userWonSeries ? "text-brand-400" : "text-ink-soft"}`}
+        className={`font-title text-[32px] font-black uppercase italic leading-tight sm:text-[44px] ${userWonSeries ? "text-accent" : "text-ink-soft"}`}
       >
         <IconText text={headline.replace(/!$/, "")} />
       </h1>
@@ -286,7 +286,7 @@ export default function SeriesResult({
                     <div className="mt-1 flex items-center justify-between gap-2 text-2xs text-ink-faint">
                       <span className="min-w-0 truncate">
                         Top scorers:{" "}
-                        <span className="text-brand-300/90">
+                        <span className="text-accent-soft/90">
                           {lastName(uTop.name)} {uTop.pts}
                         </span>
                         {" · "}
@@ -309,14 +309,14 @@ export default function SeriesResult({
                   key={g.game}
                   style={{ animationDelay: `${i * 90}ms` }}
                   className={`animate-slide-in overflow-hidden rounded-xl border ${
-                    g.userWin ? "border-brand-500/40 bg-brand-500/5" : "border-line bg-panel/40"
+                    g.userWin ? "border-accent-line/40 bg-accent-fill/5" : "border-line bg-panel/40"
                   }`}
                 >
                   {box ? (
                     <button
                       onClick={() => setOpenGame(open ? null : g.game)}
                       aria-expanded={open}
-                      className="w-full px-4 py-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50"
+                      className="w-full px-4 py-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-line/50"
                     >
                       {row}
                     </button>

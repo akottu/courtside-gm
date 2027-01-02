@@ -47,7 +47,7 @@ export default function LockerShowcase({
               tier={style.colorTier}
               className="truncate text-base font-bold"
             />
-            {nickname && <p className="truncate font-nickname text-base text-brand-200">&ldquo;{nickname}&rdquo;</p>}
+            {nickname && <p className="truncate font-nickname text-base text-accent-pale">&ldquo;{nickname}&rdquo;</p>}
           </div>
         </div>
       </div>

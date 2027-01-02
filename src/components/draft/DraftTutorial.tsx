@@ -35,8 +35,8 @@ export default function DraftTutorial() {
 
   return (
     <Modal labelledBy="draft-tutorial-title" onClose={dismiss}>
-      <div className="w-full animate-pop rounded-2xl border border-brand-500/50 bg-panel-deep p-6 shadow-2xl">
-        <Eyebrow as="h2" className="text-center text-brand-400" id="draft-tutorial-title">
+      <div className="w-full animate-pop rounded-2xl border border-accent-line/50 bg-panel-deep p-6 shadow-2xl">
+        <Eyebrow as="h2" className="text-center text-accent" id="draft-tutorial-title">
           How to Play
         </Eyebrow>
 
@@ -56,7 +56,7 @@ export default function DraftTutorial() {
 
         <button
           onClick={dismiss}
-          className="mt-6 w-full rounded-xl bg-brand-500 py-3 text-base font-bold text-black transition hover:bg-brand-400 active:scale-[0.98]"
+          className="mt-6 w-full rounded-xl bg-accent-fill py-3 text-base font-bold text-black transition hover:bg-accent-fill-bright active:scale-[0.98]"
         >
           Got it — start drafting
         </button>
@@ -68,8 +68,8 @@ export default function DraftTutorial() {
 function Step({ emoji, title, children }: { num?: number; emoji: string; title: string; children: React.ReactNode }) {
   return (
     <div className="flex gap-3">
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-base">
-        <EmojiIcon emoji={emoji} className="text-brand-400" />
+      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-fill/15 text-base">
+        <EmojiIcon emoji={emoji} className="text-accent" />
       </div>
       <div>
         <p className="text-sm font-bold text-ink">{title}</p>

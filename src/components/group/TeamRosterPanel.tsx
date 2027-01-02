@@ -32,11 +32,11 @@ export default function TeamRosterPanel({
           <li
             key={seat}
             className={`rounded-full border px-2.5 py-0.5 text-2xs ${
-              seat === me ? "border-brand-500/50 text-brand-200" : "border-line text-ink-body"
+              seat === me ? "border-accent-line/50 text-accent-pale" : "border-line text-ink-body"
             }`}
           >
             {seat === me ? "You" : state.seats[seat].name}{" "}
-            <span className="font-money text-brand-400">${state.seats[seat].budget}</span>
+            <span className="font-money text-accent">${state.seats[seat].budget}</span>
           </li>
         ))}
       </ul>

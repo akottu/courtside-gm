@@ -15,7 +15,7 @@ interface Props {
 }
 
 const button =
-  "inline-flex min-h-12 shrink-0 items-center justify-center rounded-[14px] bg-brand-500 px-5 text-[15px] font-extrabold text-neutral-950 transition hover:bg-brand-400";
+  "inline-flex min-h-12 shrink-0 items-center justify-center rounded-[14px] bg-accent-fill px-5 text-[15px] font-extrabold text-neutral-950 transition hover:bg-accent-fill-bright";
 
 /**
  * The pool page's play box. The page itself is the same for everyone (search engines read it),
@@ -59,7 +59,7 @@ export default function PoolPlayCallout({ poolId, name, how, free }: Props) {
   }
 
   return (
-    <section className="flex flex-col gap-3 rounded-[18px] border border-brand-700 bg-brand-tint p-4 sm:flex-row sm:items-center sm:justify-between">
+    <section className="flex flex-col gap-3 rounded-[18px] border border-accent-line-deep bg-brand-tint p-4 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-sm text-ink-soft">{text}</p>
       <Link href={action.href} className={button}>
         {action.label}

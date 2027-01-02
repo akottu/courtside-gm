@@ -7,7 +7,7 @@ export default function ShopLink({ tab, label }: { tab: ShopTab; label: string }
   return (
     <Link
       href={shopHref(tab)}
-      className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-brand-500/30 bg-brand-500/5 px-4 py-2.5 text-sm font-semibold text-brand-300 transition hover:border-brand-500"
+      className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-accent-line/30 bg-accent-fill/5 px-4 py-2.5 text-sm font-semibold text-accent-soft transition hover:border-accent-line"
     >
       <span>{label}</span>
       <Icon name="chevron_right" />

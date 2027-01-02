@@ -116,7 +116,7 @@ export default function FriendsLeaderboard() {
 
   return (
     <section className="w-full">
-      <Eyebrow as="h2" size="lg" className="text-brand-400">
+      <Eyebrow as="h2" size="lg" className="text-accent">
         Friends Leaderboard
       </Eyebrow>
       <PrizeLine note="Just bragging rights between you and your friends." className="mb-2 mt-1" />
@@ -127,13 +127,13 @@ export default function FriendsLeaderboard() {
             <div
               key={s.userId}
               className={`relative flex items-center gap-3 overflow-hidden rounded-xl border px-3 py-2 ${
-                isMe ? "border-brand-500/30 bg-brand-500/5" : "border-line bg-panel/50"
+                isMe ? "border-accent-line/30 bg-accent-fill/5" : "border-line bg-panel/50"
               }`}
             >
               <RowHeader style={s.avatarUrl} />
               <span className="relative w-5 text-center text-xs font-bold text-ink-faint">{i + 1}</span>
               {isMe ? (
-                <span className="relative text-sm font-bold text-brand-400">You</span>
+                <span className="relative text-sm font-bold text-accent">You</span>
               ) : (
                 <Link href={`/profile/${s.userId}`} className="relative flex min-w-0 items-center gap-2">
                   <Avatar name={s.displayName} url={s.avatarUrl} size={24} />
@@ -143,7 +143,7 @@ export default function FriendsLeaderboard() {
               <div className="ml-auto flex items-center gap-3 text-xs">
                 <span className="text-emerald-400 font-semibold">{s.wins}W</span>
                 <span className="text-ink-faint">{s.losses}L</span>
-                <span className="font-power font-bold text-brand-400">{s.avgRating.toFixed(1)}</span>
+                <span className="font-power font-bold text-accent">{s.avgRating.toFixed(1)}</span>
               </div>
             </div>
           );

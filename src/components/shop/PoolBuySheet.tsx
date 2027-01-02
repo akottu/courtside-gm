@@ -67,7 +67,7 @@ export default function PoolBuySheet({
             type="button"
             onClick={() => void unlock()}
             disabled={busy || short}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-brand-500 px-5 font-extrabold text-neutral-950 transition hover:bg-brand-400 disabled:opacity-50"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-accent-fill px-5 font-extrabold text-neutral-950 transition hover:bg-accent-fill-bright disabled:opacity-50"
           >
             {busy ? "Unlocking…" : "Unlock"}
           </button>
@@ -78,7 +78,7 @@ export default function PoolBuySheet({
           >
             Not now
           </button>
-          <Link href={shopHref("pools")} className="ml-auto text-xs font-semibold text-brand-400 hover:text-brand-300">
+          <Link href={shopHref("pools")} className="ml-auto text-xs font-semibold text-accent hover:text-accent-soft">
             All pools in the Shop
           </Link>
         </div>

@@ -427,7 +427,7 @@ function Hub({
                                 ? "bg-green-500/20 text-green-300"
                                 : "bg-red-500/20 text-red-300"
                               : live
-                                ? "animate-pulse bg-brand-500/20 text-brand-300"
+                                ? "animate-pulse bg-accent-fill/20 text-accent-soft"
                                 : "bg-panel-raised/60 text-ink-off"
                           } ${open ? "ring-1 ring-transparent hover:ring-neutral-500" : ""} ${
                             detail?.userId === s.userId && detail.round === round ? "ring-neutral-300" : ""

@@ -75,7 +75,7 @@ export default function PlayCard() {
       className={`${playCard} flex w-full min-w-0 flex-col gap-3 p-4 sm:flex-row sm:items-center sm:gap-4 sm:px-5 sm:py-4`}
     >
       <div className="min-w-0 flex-1">
-        <Eyebrow className="text-brand-400">{first ? "Your first draft" : "Play again"}</Eyebrow>
+        <Eyebrow className="text-accent">{first ? "Your first draft" : "Play again"}</Eyebrow>
         <ModeName as="h2" id="play-h" size="xl" className="mt-0.5 flex min-w-0 items-center gap-2 text-ink">
           <Icon name={info.icon} className="shrink-0" style={{ color: info.color }} />
           <span className="truncate">{info.name}</span>
@@ -96,7 +96,7 @@ export default function PlayCard() {
         <Link
           href={ready ? setupHref(s) : "#"}
           aria-disabled={!ready}
-          className="font-button flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-500 px-7 text-lg font-extrabold text-neutral-950 transition hover:bg-brand-400 active:scale-[0.99]"
+          className="font-button flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent-fill px-7 text-lg font-extrabold text-neutral-950 transition hover:bg-accent-fill-bright active:scale-[0.99]"
         >
           <Icon name="play_arrow" /> Play
         </Link>

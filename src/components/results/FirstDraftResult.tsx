@@ -26,9 +26,9 @@ export default function FirstDraftResult({
   return (
     <section
       aria-labelledby="first-draft-h"
-      className="mx-auto w-full max-w-md rounded-3xl border border-brand-500/40 bg-brand-500/10 p-5 text-center"
+      className="mx-auto w-full max-w-md rounded-3xl border border-accent-line/40 bg-accent-fill/10 p-5 text-center"
     >
-      <Eyebrow size="sm" className="text-brand-400">
+      <Eyebrow size="sm" className="text-accent">
         Your first draft
       </Eyebrow>
       <h2 id="first-draft-h" className="mt-1 text-3xl font-title font-black text-ink">
@@ -50,7 +50,7 @@ export default function FirstDraftResult({
       <div className="mt-4 grid grid-cols-2 gap-2">
         <button
           onClick={onRunItBack}
-          className="h-12 rounded-xl bg-brand-500 font-bold text-black transition hover:bg-brand-400"
+          className="h-12 rounded-xl bg-accent-fill font-bold text-black transition hover:bg-accent-fill-bright"
         >
           Run it back
         </button>
@@ -68,7 +68,7 @@ export default function FirstDraftResult({
       {!user && (
         <button
           onClick={() => void signInWithGoogle()}
-          className="mt-3 text-sm font-semibold text-brand-300 underline-offset-2 hover:underline"
+          className="mt-3 text-sm font-semibold text-accent-soft underline-offset-2 hover:underline"
         >
           Sign in with Google to keep this team and your record
         </button>

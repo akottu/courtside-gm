@@ -19,7 +19,7 @@ export default function DevNotesLink() {
     <IconAction label="Dev Notes" href="/dev-notes">
       <Icon name="edit_note" />
       {unread && (
-        <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-brand-400 ring-2 ring-neutral-950">
+        <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-accent-fill-bright ring-2 ring-neutral-950">
           <span className="sr-only">New update</span>
         </span>
       )}

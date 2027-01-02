@@ -496,7 +496,7 @@ function GroupPageInner({
                       {/* The host picks the level beside the name, so it isn't repeated in it. */}
                       {m.cpu && runs ? m.name.replace(/\s*\(.*\)$/, "") : m.name}
                       {m.user_id === effectiveUserId && (
-                        <Eyebrow as="span" size="xs" className="ml-1.5 text-brand-400">
+                        <Eyebrow as="span" size="xs" className="ml-1.5 text-accent">
                           you
                         </Eyebrow>
                       )}
@@ -968,7 +968,7 @@ function HostBidView({ matchId }: { matchId: string }) {
                                 {playerBids.map((b, i) => (
                                   <span key={i}>
                                     {i > 0 && <span className="text-ink-off">, </span>}
-                                    <span className="font-money text-brand-400">${b.amount}</span>
+                                    <span className="font-money text-accent">${b.amount}</span>
                                     <span className="text-ink-faint"> {b.name}</span>
                                   </span>
                                 ))}
@@ -1180,7 +1180,7 @@ function GroupResultsView({
             return (
               <li
                 key={s.seat}
-                className={`flex items-center gap-3 rounded-xl border px-4 py-2.5 ${s.seat === me ? "border-brand-500/50 bg-brand-500/5" : "border-line bg-panel/40"}`}
+                className={`flex items-center gap-3 rounded-xl border px-4 py-2.5 ${s.seat === me ? "border-accent-line/50 bg-accent-fill/5" : "border-line bg-panel/40"}`}
               >
                 <span className="w-9 shrink-0 font-num text-xs font-bold text-ink-faint">{ordinal(s.place)}</span>
                 <Link
@@ -1198,7 +1198,7 @@ function GroupResultsView({
                     : `#${results.seeds.indexOf(s.seat) + 1}`}
                 </span>
                 {rated && <RatingMove member={members.find((m) => m.user_id === s.userId)} />}
-                <span className="w-14 shrink-0 text-right font-num text-2xs text-brand-400">
+                <span className="w-14 shrink-0 text-right font-num text-2xs text-accent">
                   {isCpu ? <span className="text-ink-dim">–</span> : <Coins amount={coins} />}
                 </span>
               </li>
@@ -1318,10 +1318,10 @@ function DraftHistorySection({ state, me }: { state: GroupState; me: number }) {
                     <>
                       {" "}
                       <Icon name="arrow_forward" />{" "}
-                      <span className={h.winner === me ? "font-bold text-brand-400" : "text-ink"}>
+                      <span className={h.winner === me ? "font-bold text-accent" : "text-ink"}>
                         {h.winner === me ? "You" : state.seats[h.winner!].name}
                       </span>
-                      <span className="font-money text-brand-500"> ${h.amountPaid}</span>
+                      <span className="font-money text-accent-strong"> ${h.amountPaid}</span>
                       {h.how === "priority" && <span className="text-ink-dim"> (tiebreak)</span>}
                       {h.how === "free" && <span className="text-ink-dim"> (free)</span>}
                       {h.bids.length > 1 &&

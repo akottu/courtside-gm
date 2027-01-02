@@ -100,7 +100,9 @@ export default function FeatureRotator({
                   onClick={() => setShown(i)}
                   className="flex h-4 w-5 items-center"
                 >
-                  <span className={`h-[3px] w-full rounded-full ${i === at ? "bg-brand-400" : "bg-panel-strong"}`} />
+                  <span
+                    className={`h-[3px] w-full rounded-full ${i === at ? "bg-accent-fill-bright" : "bg-panel-strong"}`}
+                  />
                 </button>
               ))}
             </div>

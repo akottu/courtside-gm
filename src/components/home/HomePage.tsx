@@ -77,7 +77,7 @@ export default function HomePage({
               <h1 className="font-title text-[28px] leading-[1.05] text-ink sm:text-[44px]">
                 Draft your squad.
                 <br />
-                <span className="text-brand-500">Outsmart the market.</span>
+                <span className="text-accent-strong">Outsmart the market.</span>
               </h1>
               <p className="max-w-[60ch] text-base text-ink-body">
                 Blind-bid on NBA legends with a ${STARTING_BUDGET} budget, build a {ROSTER_SIZE}-man roster, then sim a
@@ -87,7 +87,7 @@ export default function HomePage({
                 {STEPS.map(([title, text], i) => (
                   <li key={title} className="rounded-2xl border border-line bg-surface px-4 py-3">
                     <p className="text-sm font-bold text-ink">
-                      <span className="font-num text-brand-400">{i + 1}</span> · {title}
+                      <span className="font-num text-accent">{i + 1}</span> · {title}
                     </p>
                     <p className="mt-0.5 text-[13px] text-ink-muted">{text}</p>
                   </li>
@@ -98,7 +98,7 @@ export default function HomePage({
             // One small centered line at every width: the line is about 24em wide in the title face (Bungee), so the
             // size is the page's width (less its padding) over 25, up to 26px on wide screens.
             <h1 className="whitespace-nowrap text-center text-[clamp(12px,calc((100vw-40px)/25),26px)] leading-tight text-ink">
-              Draft your squad. <span className="text-brand-500">Outsmart the market.</span>
+              Draft your squad. <span className="text-accent-strong">Outsmart the market.</span>
             </h1>
           )}
 
@@ -133,10 +133,10 @@ export default function HomePage({
 
           <footer className="flex flex-wrap items-center justify-between gap-3 text-[13px] text-ink-muted">
             <nav aria-label="About" className="flex flex-wrap items-center gap-x-4 gap-y-1 font-tab font-semibold">
-              <Link href={RULES_HREF} className="transition hover:text-brand-400">
+              <Link href={RULES_HREF} className="transition hover:text-accent">
                 Rules
               </Link>
-              <Link href={TERMS_HREF} className="transition hover:text-brand-400">
+              <Link href={TERMS_HREF} className="transition hover:text-accent">
                 Privacy &amp; Terms
               </Link>
             </nav>

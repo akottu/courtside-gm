@@ -65,12 +65,12 @@ function Loaded({ result }: { result: MonthResult }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <section className={`${card} flex flex-col gap-1 border-brand-700 bg-brand-tint p-4 sm:p-5`}>
-        <Eyebrow size="sm" className="text-brand-400">
+      <section className={`${card} flex flex-col gap-1 border-accent-line-deep bg-brand-tint p-4 sm:p-5`}>
+        <Eyebrow size="sm" className="text-accent">
           {monthLabel(result.month)} · final
         </Eyebrow>
         <p className="flex items-center gap-2 text-2xl font-cardtitle font-extrabold text-ink">
-          <Icon name="trophy" className="text-brand-400" />
+          <Icon name="trophy" className="text-accent" />
           {champ ? `${champ.name} won the title` : "No champion"}
         </p>
         <p className="text-sm text-ink-body">

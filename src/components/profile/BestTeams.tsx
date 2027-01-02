@@ -59,7 +59,7 @@ function GameSlide({ court, lineup }: { court: string | undefined; lineup: BestL
         result={{ text: resultLine(g), won: g.user_won }}
         vsPool={vsPoolLine(lineup)}
         link={
-          <Link href={`/game/${g.id}`} className="text-xs font-semibold text-brand-400 hover:text-brand-300">
+          <Link href={`/game/${g.id}`} className="text-xs font-semibold text-accent hover:text-accent-soft">
             {modeIdOf(g) === "blacktop" ? "View game" : "View series"} <Icon name="arrow_forward" />
           </Link>
         }
@@ -150,7 +150,7 @@ export default function BestTeams({
               onClick={() => setKey(t.key)}
               className={`min-h-9 shrink-0 rounded-full border px-3.5 text-sm font-semibold transition ${
                 t.key === current.key
-                  ? "border-brand-500 bg-brand-selected text-brand-400"
+                  ? "border-accent-line bg-brand-selected text-accent"
                   : "border-line text-ink-body hover:border-line-bold"
               }`}
             >

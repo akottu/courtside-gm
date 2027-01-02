@@ -40,7 +40,7 @@ export default function GroupDraftHistory({ state, me }: { state: GroupState; me
         className="flex w-full items-center justify-between px-5 py-4 text-left"
         aria-expanded={open}
       >
-        <Eyebrow as="span" size="lg" className="text-brand-400">
+        <Eyebrow as="span" size="lg" className="text-accent">
           Draft history
         </Eyebrow>
         <span className="text-ink-faint">
@@ -120,9 +120,7 @@ function TeamBids({ state, me, h }: { state: GroupState; me: number; h: GroupHis
         const label = me >= 0 ? (team === myTeam ? "Your team" : "Their team") : `Team ${team + 1}`;
         return (
           <p key={team} className="flex flex-wrap items-baseline gap-x-2 text-ink-muted">
-            <span
-              className={`w-24 shrink-0 font-bold ${team === myTeam && me >= 0 ? "text-brand-400" : "text-ink-body"}`}
-            >
+            <span className={`w-24 shrink-0 font-bold ${team === myTeam && me >= 0 ? "text-accent" : "text-ink-body"}`}>
               {label} <span className="font-money">${total}</span>
             </span>
             {bids.map(({ seat, b }) => (

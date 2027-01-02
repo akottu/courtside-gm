@@ -43,7 +43,7 @@ export default function FranchiseBestSlide({
         century
         result={null}
         link={
-          <Link href="/franchise" className="text-xs font-semibold text-brand-400 hover:text-brand-300">
+          <Link href="/franchise" className="text-xs font-semibold text-accent hover:text-accent-soft">
             View the league <Icon name="arrow_forward" />
           </Link>
         }

@@ -26,8 +26,8 @@ function LeaderboardRow({ row, rank, isMe }: { row: LBRow; rank: number; isMe: b
     <li>
       <Link
         href={`/profile/${row.user_id}`}
-        className={`relative flex items-center gap-3 overflow-hidden rounded-xl border px-3 py-2 transition hover:border-brand-500/50 ${
-          isMe ? "border-brand-500/50 bg-brand-500/5" : "border-line bg-panel/40"
+        className={`relative flex items-center gap-3 overflow-hidden rounded-xl border px-3 py-2 transition hover:border-accent-line/50 ${
+          isMe ? "border-accent-line/50 bg-accent-fill/5" : "border-line bg-panel/40"
         }`}
       >
         <RowHeader style={row.avatar_url} />
@@ -40,7 +40,7 @@ function LeaderboardRow({ row, rank, isMe }: { row: LBRow; rank: number; isMe: b
           {row.gm_title && <GmTitle title={row.gm_title} />}
         </span>
         <span
-          className={`shrink-0 font-num text-sm font-bold ${row.net_wins > 0 ? "text-brand-400" : row.net_wins === 0 ? "text-ink-muted" : "text-red-400"}`}
+          className={`shrink-0 font-num text-sm font-bold ${row.net_wins > 0 ? "text-accent" : row.net_wins === 0 ? "text-ink-muted" : "text-red-400"}`}
         >
           {row.net_wins > 0 ? "+" : ""}
           {row.net_wins}

@@ -92,7 +92,7 @@ export default function FinalLineups({
         value={tab}
         onChange={setTab}
         tabs={[
-          { id: "user", label: user.label, meta: user.power, activeClass: "bg-brand-500/15 text-brand-400" },
+          { id: "user", label: user.label, meta: user.power, activeClass: "bg-accent-fill/15 text-accent" },
           { id: "cpu", label: cpu.label, meta: cpu.power, activeClass: "bg-panel-raised text-ink-soft" },
         ]}
       />

@@ -22,7 +22,7 @@ export default function LegalPage({
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-8 px-4 pb-16 pt-8">
       <header>
-        {eyebrow && <Eyebrow className="text-brand-400">{eyebrow}</Eyebrow>}
+        {eyebrow && <Eyebrow className="text-accent">{eyebrow}</Eyebrow>}
         <Title className="mt-1 text-ink" style={{ textWrap: "balance" }}>
           {title}
         </Title>
@@ -31,13 +31,13 @@ export default function LegalPage({
       </header>
       <div className="legal flex flex-col gap-7">{children}</div>
       <nav className="flex flex-wrap gap-4 border-t border-line pt-5 text-sm font-semibold text-ink-muted">
-        <Link href="/" className="hover:text-brand-400">
+        <Link href="/" className="hover:text-accent">
           Home
         </Link>
-        <Link href={RULES_HREF} className="hover:text-brand-400">
+        <Link href={RULES_HREF} className="hover:text-accent">
           Rules
         </Link>
-        <Link href={TERMS_HREF} className="hover:text-brand-400">
+        <Link href={TERMS_HREF} className="hover:text-accent">
           Privacy &amp; Terms
         </Link>
       </nav>
@@ -57,7 +57,7 @@ export function LegalSection({
 }) {
   const Heading = level === 2 ? "h2" : "h3";
   return (
-    <section className="flex flex-col gap-2.5 text-[15px] leading-relaxed text-ink-body [&_a]:font-semibold [&_a]:text-brand-400 [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-ink">
+    <section className="flex flex-col gap-2.5 text-[15px] leading-relaxed text-ink-body [&_a]:font-semibold [&_a]:text-accent [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-ink">
       <Heading className="text-lg font-extrabold text-ink">{title}</Heading>
       {children}
     </section>
