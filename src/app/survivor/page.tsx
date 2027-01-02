@@ -122,9 +122,9 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun | null; onPlay: () => vo
     <>
       <SiteHeader />
       <PageMain className="max-w-[1040px]">
-        <section className="flex flex-wrap items-center gap-5 rounded-[24px] border border-emerald-900/70 bg-[#06130e] p-6">
+        <section className="flex flex-wrap items-center gap-5 rounded-[24px] border border-success-line-deep/70 bg-[#06130e] p-6">
           <div className="min-w-0 flex-[1_1_380px]">
-            <Eyebrow size="lg" className="inline-flex items-center gap-2 text-emerald-300">
+            <Eyebrow size="lg" className="inline-flex items-center gap-2 text-success-soft">
               <Icon name="candle" className="text-base" /> Survivor{streak > 0 ? " · your run" : ""}
             </Eyebrow>
             <Title size="hero" className="mt-2 text-ink">
@@ -183,7 +183,7 @@ function Replace({ run, onSign }: { run: SavedRun; onSign: (player: Player | nul
       <PageMain className="max-w-[720px]">
         <GameInfoButtons mode="survivor" poolId={run.poolId} className="-mb-3" />
         <section className={`${card} flex flex-col gap-2 p-5 text-center`}>
-          <Eyebrow className="text-emerald-300">
+          <Eyebrow className="text-success-soft">
             {wins(run.round - 1)} · round {run.round} next
           </Eyebrow>
           <Title size="message" className="text-ink">
@@ -206,13 +206,13 @@ function Replace({ run, onSign }: { run: SavedRun; onSign: (player: Player | nul
                   <li key={p.id}>
                     <button
                       onClick={() => onSign(p)}
-                      className="flex w-full items-center gap-3 rounded-xl border border-line bg-surface px-4 py-2.5 text-left transition hover:border-emerald-400/60"
+                      className="flex w-full items-center gap-3 rounded-xl border border-line bg-surface px-4 py-2.5 text-left transition hover:border-success-line-bright/60"
                     >
                       <span className="font-player min-w-0 flex-1 truncate font-semibold text-ink">{p.name}</span>
                       <span className="text-2xs text-ink-faint">{p.positions.join("/")}</span>
                       <span className="w-20 text-right font-num text-sm text-ink-body">
                         {p.rating}
-                        {here !== p.rating && <span className="text-red-300"> → {Math.round(here)}</span>}
+                        {here !== p.rating && <span className="text-danger-soft"> → {Math.round(here)}</span>}
                       </span>
                     </button>
                   </li>
@@ -506,7 +506,7 @@ function SurvivorInner() {
                   {r.retired ? `${r.retired} out${r.signed ? `, ${r.signed} in` : ""}` : ""}
                 </span>
                 <span
-                  className={`w-10 text-right font-num font-bold ${r.series.winner === "user" ? "text-green-300" : "text-red-300"}`}
+                  className={`w-10 text-right font-num font-bold ${r.series.winner === "user" ? "text-green-300" : "text-danger-soft"}`}
                 >
                   {r.series.userWins}-{r.series.cpuWins}
                 </span>

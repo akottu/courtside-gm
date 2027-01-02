@@ -237,7 +237,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
           </button>
         ))}
       </div>
-      {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
+      {error && <p className="mt-2 text-xs text-danger">{error}</p>}
       {unlocked === null && <p className="mt-3 text-xs text-ink-dim">Checking your games&hellip;</p>}
 
       {tab === "jersey" && category === "default" && (

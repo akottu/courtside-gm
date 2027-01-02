@@ -124,7 +124,7 @@ export default function ModeStandings({ modeId }: { modeId: string }) {
                   ) : (
                     <span
                       className={`w-12 shrink-0 text-center font-num text-xs font-bold sm:w-14 ${
-                        row.net_wins > 0 ? "text-accent" : row.net_wins === 0 ? "text-ink-muted" : "text-red-400"
+                        row.net_wins > 0 ? "text-accent" : row.net_wins === 0 ? "text-ink-muted" : "text-danger"
                       }`}
                     >
                       {row.net_wins > 0 ? "+" : ""}

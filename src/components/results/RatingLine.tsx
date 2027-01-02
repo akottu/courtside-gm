@@ -20,7 +20,7 @@ export default function RatingLine({
 }) {
   const before = after == null ? null : after - change;
   const shown = useCountTo(before, after ?? null);
-  const tone = change > 0 ? "text-emerald-400" : change < 0 ? "text-red-400" : "text-ink-muted";
+  const tone = change > 0 ? "text-success" : change < 0 ? "text-danger" : "text-ink-muted";
   const diff = `(${change > 0 ? "+" : change < 0 ? "−" : "±"}${Math.abs(change)})`;
   return (
     <p className="mx-auto mt-2 grid w-fit grid-cols-[auto_4ch_1.25rem_4ch_6ch] items-baseline gap-x-2 text-sm font-num">

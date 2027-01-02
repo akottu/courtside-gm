@@ -78,7 +78,7 @@ function XFactorSide({ label, events }: { label: string; events: XEvent[] }) {
                   <span className={`text-ink-faint ${e.cancelled ? "line-through" : ""}`}>{def?.name}</span>
                 </span>
                 <span
-                  className={`ml-auto shrink-0 text-right font-semibold ${e.cancelled ? "text-ink-faint" : good ? "text-emerald-400" : "text-red-400"}`}
+                  className={`ml-auto shrink-0 text-right font-semibold ${e.cancelled ? "text-ink-faint" : good ? "text-success" : "text-danger"}`}
                 >
                   {e.cancelled ? "cancelled" : effectText(e)}
                 </span>
@@ -122,10 +122,10 @@ function XFactorSummary({ games }: { games: XEvent[][] }) {
         <Icon name="star_shine" /> X-Factor this series
       </span>
       <span>
-        <strong className="text-emerald-400">{good}</strong> helped you
+        <strong className="text-success">{good}</strong> helped you
       </span>
       <span>
-        <strong className="text-red-400">{bad}</strong> hurt you
+        <strong className="text-danger">{bad}</strong> hurt you
       </span>
     </p>
   );
@@ -278,7 +278,7 @@ export default function SeriesResult({
                         <strong className="font-num text-base">{g.cpuScore}</strong>
                       </span>
                     </span>
-                    <span className={`shrink-0 text-lg font-bold ${g.userWin ? "text-emerald-400" : "text-red-500"}`}>
+                    <span className={`shrink-0 text-lg font-bold ${g.userWin ? "text-success" : "text-red-500"}`}>
                       <Icon name={g.userWin ? "check" : "close"} />
                     </span>
                   </div>

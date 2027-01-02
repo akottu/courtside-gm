@@ -203,7 +203,7 @@ function EliminationGauntlet({ match, members, userId, refresh }: Props) {
         top={
           <div className="flex flex-col gap-2">
             <RoundBanner g={g} round={playing.round} />
-            {error && <p className="text-center text-xs text-red-400">{error}</p>}
+            {error && <p className="text-center text-xs text-danger">{error}</p>}
           </div>
         }
       />
@@ -460,7 +460,7 @@ function Hub({
                 onRunItBack={rerun.run}
                 disabled={rerun.busy}
               />
-              {rerun.error && <p className="mt-2 text-center text-sm text-red-400">{rerun.error}</p>}
+              {rerun.error && <p className="mt-2 text-center text-sm text-danger">{rerun.error}</p>}
             </div>
           )}
           {!done && (
@@ -502,7 +502,7 @@ function Hub({
             </div>
           )}
         </section>
-        {error && <p className="text-center text-sm text-red-400">{error}</p>}
+        {error && <p className="text-center text-sm text-danger">{error}</p>}
 
         <section aria-labelledby="st-h" className="flex flex-col gap-2.5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -533,13 +533,13 @@ function Hub({
                       {s.cpu && <span className="ml-1.5 text-2xs font-bold text-ink-muted">CPU</span>}
                     </span>
                     <span
-                      className={`shrink-0 text-[13px] ${s.status === "out" ? "text-red-300" : s.status === "cleared" ? "font-bold text-lime-300" : "text-ink-body"}`}
+                      className={`shrink-0 text-[13px] ${s.status === "out" ? "text-danger-soft" : s.status === "cleared" ? "font-bold text-lime-300" : "text-ink-body"}`}
                     >
                       {isMe && toPlay !== null && !done ? "Your turn" : statusLine(g, s)}
                     </span>
                     {done && (
                       <span
-                        className={`w-10 shrink-0 text-right font-num text-[13px] font-bold ${delta === null ? "" : delta >= 0 ? "text-emerald-400" : "text-red-400"}`}
+                        className={`w-10 shrink-0 text-right font-num text-[13px] font-bold ${delta === null ? "" : delta >= 0 ? "text-success" : "text-danger"}`}
                       >
                         {delta === null ? "" : `${delta >= 0 ? "+" : ""}${delta}`}
                       </span>
@@ -567,7 +567,7 @@ function Hub({
                           className: `${
                             l
                               ? wentOut
-                                ? "bg-[#3a1212] text-red-300"
+                                ? "bg-[#3a1212] text-danger-soft"
                                 : roundOver(round) && !l.forfeit && visible
                                   ? "bg-[#1c1530] text-lime-100"
                                   : "bg-panel-raised text-ink-body"
@@ -674,7 +674,7 @@ function RoundDetail({
     };
   }, [matchId, userId, round]);
 
-  if (error) return <p className="mt-2 text-center text-xs text-red-400">{error}</p>;
+  if (error) return <p className="mt-2 text-center text-xs text-danger">{error}</p>;
   if (!data) return <p className="mt-2 text-center text-xs text-ink-faint">Loading round {round}…</p>;
   const { draft } = data;
   const tier = eliminationRoundTier(g, round);

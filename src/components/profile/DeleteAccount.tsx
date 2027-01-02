@@ -46,7 +46,7 @@ export default function DeleteAccount() {
           </div>
           <button
             onClick={() => setOpen(true)}
-            className="min-h-9 shrink-0 rounded-lg border border-red-500/40 px-3 text-xs font-bold text-red-300 transition hover:bg-red-500/10"
+            className="min-h-9 shrink-0 rounded-lg border border-danger-line/40 px-3 text-xs font-bold text-danger-soft transition hover:bg-danger-fill/10"
           >
             Delete…
           </button>
@@ -70,7 +70,7 @@ export default function DeleteAccount() {
             <button
               onClick={() => void remove()}
               disabled={typed.trim() !== "DELETE" || busy}
-              className="min-h-10 flex-1 rounded-lg bg-red-500 text-sm font-bold text-ink transition hover:bg-red-400 disabled:opacity-40"
+              className="min-h-10 flex-1 rounded-lg bg-danger-fill text-sm font-bold text-ink transition hover:bg-danger-fill-bright disabled:opacity-40"
             >
               {busy ? "Deleting…" : "Delete my account"}
             </button>
@@ -86,7 +86,7 @@ export default function DeleteAccount() {
               Cancel
             </button>
           </div>
-          {error && <p className="text-xs text-red-400">{error}</p>}
+          {error && <p className="text-xs text-danger">{error}</p>}
         </div>
       )}
     </div>

@@ -19,7 +19,7 @@ const CLOSED_COLS =
 /** A move as "+3", "−2" or "±0" (or "–" for no move at all), with its color. */
 function Move({ delta, none = "–" }: { delta: number | null; none?: string }) {
   if (delta === null) return <span className="text-right font-rating text-2xs text-ink-off">{none}</span>;
-  const cls = delta > 0 ? "text-emerald-400" : delta < 0 ? "text-red-400" : "text-ink-faint";
+  const cls = delta > 0 ? "text-success" : delta < 0 ? "text-danger" : "text-ink-faint";
   return (
     <span className={`text-right font-rating text-2xs font-bold ${cls}`}>
       {delta > 0 ? `+${delta}` : delta < 0 ? `−${-delta}` : "±0"}
@@ -125,7 +125,7 @@ export default function MarketMoves({
                   {closed ? null : (
                     <Icon
                       name={up ? "trending_up" : "trending_down"}
-                      className={up ? "text-emerald-400" : "text-red-400"}
+                      className={up ? "text-success" : "text-danger"}
                       title={up ? "Trending up" : "Trending down"}
                     />
                   )}

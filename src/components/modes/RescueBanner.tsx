@@ -8,7 +8,7 @@ export default function RescueBanner({ puzzle }: { puzzle: RescuePuzzle }) {
   return (
     <div className="rounded-xl border border-violet-400/25 bg-violet-400/5 px-4 py-2.5 text-center text-xs text-violet-100">
       <Icon name="ambulance" /> You took over halfway. The GM before you spent{" "}
-      <span className="font-money font-bold text-red-300">${spent}</span> on {names.join(", ")}. You have{" "}
+      <span className="font-money font-bold text-danger-soft">${spent}</span> on {names.join(", ")}. You have{" "}
       <span className="font-money font-bold text-ink">${userBudget}</span> left; the CPU has{" "}
       <span className="font-money font-bold text-ink-body">${cpuBudget}</span> and a stronger start.
       <span className="mt-0.5 block text-violet-300/80">

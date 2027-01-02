@@ -16,7 +16,12 @@ interface Props {
 /** One side of Higher or Lower: who he is, and his rating once it's known. */
 export default function HlPlayerCard({ player, revealed, verdict = null, label }: Props) {
   const rating = tierText(player.rating, true);
-  const ring = verdict === "right" ? "border-emerald-400" : verdict === "wrong" ? "border-red-400" : "border-line";
+  const ring =
+    verdict === "right"
+      ? "border-success-line-bright"
+      : verdict === "wrong"
+        ? "border-danger-line-bright"
+        : "border-line";
   return (
     <div
       className={`flex min-w-0 flex-1 flex-row items-center gap-3 rounded-3xl border-2 bg-surface px-4 py-4 text-left transition sm:flex-col sm:py-6 sm:text-center ${ring}`}

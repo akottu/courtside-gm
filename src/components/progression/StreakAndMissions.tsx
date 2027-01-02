@@ -26,7 +26,7 @@ const LABEL: Record<Period, string> = { daily: "Daily", weekly: "Weekly", monthl
 
 /** Each period's accent: done rows, the count and the check. */
 const ACCENT: Record<Period, { text: string; bg: string; bar: string }> = {
-  daily: { text: "text-emerald-400", bg: "bg-emerald-500/10", bar: "bg-emerald-400" },
+  daily: { text: "text-success", bg: "bg-success-fill/10", bar: "bg-success-fill-bright" },
   weekly: { text: "text-sky-400", bg: "bg-sky-500/10", bar: "bg-sky-400" },
   monthly: { text: "text-orange-400", bg: "bg-orange-500/10", bar: "bg-orange-400" },
 };

@@ -46,7 +46,7 @@ function FriendCard({
           <button
             onClick={onDecline}
             disabled={busy}
-            className="rounded-lg bg-panel-raised px-2.5 py-1 text-2xs font-semibold text-ink-faint transition hover:text-red-400"
+            className="rounded-lg bg-panel-raised px-2.5 py-1 text-2xs font-semibold text-ink-faint transition hover:text-danger"
           >
             Decline
           </button>
@@ -55,7 +55,7 @@ function FriendCard({
           <button
             onClick={onRemove}
             disabled={busy}
-            className="text-3xs text-ink-dim hover:text-red-400 transition"
+            className="text-3xs text-ink-dim hover:text-danger transition"
             aria-label="Remove"
           >
             <Icon name="close" />
@@ -91,7 +91,7 @@ export default function FriendsList({ defaultExpanded = false }: { defaultExpand
         <Eyebrow as="h2" size="lg" className="text-accent">
           Friends{friends.length > 0 ? ` (${friends.length})` : ""}
           {incoming.length > 0 && (
-            <span className="ml-2 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-3xs font-bold text-ink align-middle">
+            <span className="ml-2 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-danger-fill px-1 text-3xs font-bold text-ink align-middle">
               {incoming.length}
             </span>
           )}
@@ -114,7 +114,7 @@ export default function FriendsList({ defaultExpanded = false }: { defaultExpand
                 const alreadyPending =
                   outgoing.some((f) => f.friend_id === r.id) || incoming.some((f) => f.friend_id === r.id);
                 return alreadyFriend ? (
-                  <span className="text-3xs font-semibold text-emerald-400">
+                  <span className="text-3xs font-semibold text-success">
                     Friends <Icon name="check" />
                   </span>
                 ) : alreadyPending ? (

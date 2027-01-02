@@ -75,12 +75,12 @@ export default function YourMoveCard({ moves }: { moves: Move[] }) {
   return (
     <section
       aria-labelledby="move-h"
-      className="flex flex-wrap items-center gap-3 rounded-[18px] border border-red-500/40 bg-[#1a0b0b] p-4 sm:p-5"
+      className="flex flex-wrap items-center gap-3 rounded-[18px] border border-danger-line/40 bg-[#1a0b0b] p-4 sm:p-5"
     >
       <Icon name={info.icon} className="shrink-0 text-[28px]" style={{ color: info.color }} />
       <div className="min-w-0 flex-1">
-        <Eyebrow as="h2" id="move-h" className="text-red-300">
-          {top.live && <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-red-500 align-middle" />}
+        <Eyebrow as="h2" id="move-h" className="text-danger-soft">
+          {top.live && <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-danger-fill align-middle" />}
           Your move{moves.length > 1 ? ` · ${moves.length} games` : ""}
         </Eyebrow>
         <p className="mt-1 truncate text-lg font-extrabold text-ink">{top.title}</p>
@@ -97,7 +97,7 @@ export default function YourMoveCard({ moves }: { moves: Move[] }) {
         )}
         <Link
           href={top.href}
-          className="font-button inline-flex min-h-12 items-center rounded-[14px] bg-red-500 px-5 text-[15px] font-extrabold text-ink transition hover:bg-red-400"
+          className="font-button inline-flex min-h-12 items-center rounded-[14px] bg-danger-fill px-5 text-[15px] font-extrabold text-ink transition hover:bg-danger-fill-bright"
         >
           Continue
         </Link>

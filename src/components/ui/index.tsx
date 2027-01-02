@@ -102,8 +102,8 @@ export function PageMain({
 /** A green dot and a line, for live counts. */
 export function LiveDot({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2 text-sm font-semibold text-emerald-300 ${className}`}>
-      <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden />
+    <span className={`inline-flex items-center gap-2 text-sm font-semibold text-success-soft ${className}`}>
+      <span className="h-2 w-2 rounded-full bg-success-fill-bright" aria-hidden />
       {children}
     </span>
   );

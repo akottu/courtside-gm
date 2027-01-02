@@ -3,7 +3,7 @@ import type { GroupHistoryEntry, GroupState } from "@/domain/pvp/groupDraft";
 import { teamSeats } from "@/domain/pvp/tagTeam";
 
 /** Each GM's colour in their team's bar: first GM, second, and so on. */
-const SEGMENTS = ["bg-accent-fill-bright", "bg-sky-400", "bg-emerald-400", "bg-fuchsia-400"];
+const SEGMENTS = ["bg-accent-fill-bright", "bg-sky-400", "bg-success-fill-bright", "bg-fuchsia-400"];
 
 /**
  * Tag Team's bids on one player: a bar per team, as long as its total and

@@ -83,7 +83,7 @@ export default function MissionSheet({
 
         <p className="text-sm text-ink-muted">
           {m.completed ? (
-            <span className="font-semibold text-emerald-400">Done</span>
+            <span className="font-semibold text-success">Done</span>
           ) : (
             <>
               Progress <span className="font-num text-ink-soft">{missionProgressLabel(m)}</span> · worth{" "}

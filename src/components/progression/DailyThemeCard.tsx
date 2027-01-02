@@ -185,7 +185,7 @@ export default function DailyThemeCard({
         <RankLine
           past={past}
           rank={myRank}
-          rankClass="text-emerald-300"
+          rankClass="text-success-soft"
           seriesResult={mine.seriesResult}
           won={mine.userWon}
           power={mine.avgRating}
@@ -274,7 +274,7 @@ export default function DailyThemeCard({
                   >
                     <span
                       className={`w-14 shrink-0 text-right font-num text-xs font-bold ${
-                        e.userWon ? "text-emerald-400" : "text-red-400"
+                        e.userWon ? "text-success" : "text-danger"
                       }`}
                     >
                       {resultFromSide(e.seriesResult, e.userWon)}

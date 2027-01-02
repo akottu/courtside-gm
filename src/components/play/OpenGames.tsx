@@ -79,7 +79,7 @@ export default function OpenGames() {
           ))}
         </ul>
       )}
-      {error && <p className="text-xs text-red-400">{error}</p>}
+      {error && <p className="text-xs text-danger">{error}</p>}
     </section>
   );
 }

@@ -217,7 +217,7 @@ export default function PlayerCard({
               <span
                 className={`${chip} ${
                   penalty > 0
-                    ? "border-red-400/40 px-2 text-2xs text-red-400"
+                    ? "border-danger-line-bright/40 px-2 text-2xs text-danger"
                     : "border-accent-line-bright/40 text-accent"
                 }`}
               >
@@ -255,7 +255,7 @@ export default function PlayerCard({
         <div className="flex items-center justify-between gap-1.5">
           {yourBid !== undefined ? (
             <span
-              className={`${chip} border-emerald-400/40 font-money text-emerald-400`}
+              className={`${chip} border-success-line-bright/40 font-money text-success`}
               title={autoAssigned ? "Assigned automatically — no bids" : "Your bid"}
             >
               {autoAssigned ? "–" : youPassed ? "Pass" : `$${yourBid}`}

@@ -46,6 +46,24 @@
   --color-accent-line-bright: 251 191 36;
   --color-accent-line: 245 158 11;
   --color-accent-line-deep: 180 83 9;
+  /* Status: danger (red: losses, errors) and success (emerald: wins, gains), by use. */
+  --color-danger-soft: 252 165 165;
+  --color-danger: 248 113 113;
+  --color-danger-fill-bright: 248 113 113;
+  --color-danger-fill: 239 68 68;
+  --color-danger-wash-strong: 127 29 29;
+  --color-danger-wash: 69 10 10;
+  --color-danger-line-bright: 248 113 113;
+  --color-danger-line: 239 68 68;
+  --color-danger-line-deep: 127 29 29;
+  --color-success-soft: 110 231 183;
+  --color-success: 52 211 153;
+  --color-success-fill-bright: 52 211 153;
+  --color-success-fill: 16 185 129;
+  --color-success-wash: 2 44 34;
+  --color-success-line-bright: 52 211 153;
+  --color-success-line: 16 185 129;
+  --color-success-line-deep: 6 78 59;
   /* A mode's name by its kind (ModeName; domain/modes/modes KIND_COLORS holds the same dark values). */
   --color-kind-1v1: 245 158 11;
   --color-kind-solo: 251 113 133;
@@ -87,6 +105,23 @@
   --color-accent-line-bright: 245 158 11;
   --color-accent-line: 217 119 6;
   --color-accent-line-deep: 146 64 14;
+  --color-danger-soft: 185 28 28;
+  --color-danger: 220 38 38;
+  --color-danger-fill-bright: 248 113 113;
+  --color-danger-fill: 239 68 68;
+  --color-danger-wash-strong: 254 202 202;
+  --color-danger-wash: 254 226 226;
+  --color-danger-line-bright: 248 113 113;
+  --color-danger-line: 220 38 38;
+  --color-danger-line-deep: 252 165 165;
+  --color-success-soft: 4 120 87;
+  --color-success: 5 150 105;
+  --color-success-fill-bright: 52 211 153;
+  --color-success-fill: 16 185 129;
+  --color-success-wash: 209 250 229;
+  --color-success-line-bright: 52 211 153;
+  --color-success-line: 5 150 105;
+  --color-success-line-deep: 110 231 183;
   /* Darker steps of the same hues, to read on white. */
   --color-kind-1v1: 180 83 9;
   --color-kind-solo: 225 29 72;

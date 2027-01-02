@@ -27,12 +27,12 @@ export default function TodaysPuzzles() {
               <Icon name={p.icon as IconName} className="text-2xl" style={{ color: PUZZLE_MODE_COLOR }} />
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate font-cardtitle text-ink">{p.name}</span>
-                <span className={`truncate text-xs ${result ? "text-emerald-400" : "text-ink-muted"}`}>
+                <span className={`truncate text-xs ${result ? "text-success" : "text-ink-muted"}`}>
                   {result ? `Played today · ${result}` : p.tagline}
                 </span>
               </span>
               {result ? (
-                <Icon name="check" className="text-emerald-400" />
+                <Icon name="check" className="text-success" />
               ) : (
                 <Icon name="arrow_forward" className="text-ink-faint transition group-hover:text-ink" />
               )}

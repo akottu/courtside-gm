@@ -43,7 +43,7 @@ export default function ChallengeCallout({
         disabled={state === "creating"}
         className={`flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-base font-bold transition active:scale-[0.98] disabled:opacity-60 ${
           done
-            ? "bg-emerald-500 text-black hover:bg-emerald-400"
+            ? "bg-success-fill text-black hover:bg-success-fill-bright"
             : "bg-accent-fill text-black hover:bg-accent-fill-bright"
         }`}
       >

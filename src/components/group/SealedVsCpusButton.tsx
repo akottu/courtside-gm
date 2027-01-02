@@ -36,7 +36,7 @@ export default function SealedVsCpusButton({ mode = "sealed-list" }: { mode?: "s
       >
         {busy ? "Starting…" : user ? "Play vs CPUs" : "Sign in to play"}
       </button>
-      {error && <p className="text-xs text-red-400">{error}</p>}
+      {error && <p className="text-xs text-danger">{error}</p>}
     </div>
   );
 }

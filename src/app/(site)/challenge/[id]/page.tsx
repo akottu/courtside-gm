@@ -81,7 +81,7 @@ export default function ChallengePage({ params }: { params: { id: string } }) {
             <StandingsRow key={e.id} rank={i + 1} userId={e.userId} name={e.name} avatar={e.avatar} isMe={isMine(e)}>
               <span
                 className={`w-14 shrink-0 text-right font-num text-xs font-bold ${
-                  e.series.winner === "user" ? "text-emerald-400" : "text-red-400"
+                  e.series.winner === "user" ? "text-success" : "text-danger"
                 }`}
               >
                 {e.series.winner === "user" ? "W" : "L"} {e.series.userWins}-{e.series.cpuWins}

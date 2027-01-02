@@ -55,7 +55,7 @@ export default function ModeWeekStandings({
           >
             <span
               className={`w-14 shrink-0 text-right font-num text-xs font-bold ${
-                row.user_won ? "text-emerald-400" : "text-red-400"
+                row.user_won ? "text-success" : "text-danger"
               }`}
             >
               {resultFromSide(row.series_result, row.user_won)}

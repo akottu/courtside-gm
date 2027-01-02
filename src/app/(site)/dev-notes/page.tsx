@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const SECTIONS = [
-  { key: "added", label: "New", dot: "bg-emerald-400", text: "text-emerald-400" },
+  { key: "added", label: "New", dot: "bg-success-fill-bright", text: "text-success" },
   { key: "changed", label: "Changes", dot: "bg-accent-fill-bright", text: "text-accent" },
   { key: "fixed", label: "Fixes", dot: "bg-sky-400", text: "text-sky-400" },
 ] as const;

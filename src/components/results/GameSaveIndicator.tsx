@@ -192,11 +192,11 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
 
   if (status === "error") {
     return (
-      <div className={`${base} text-red-400`}>
+      <div className={`${base} text-danger`}>
         <span>Couldn&rsquo;t save this game{message ? `: ${message}` : ""}</span>
         <button
           onClick={retry}
-          className="rounded-full border border-red-500/40 px-3 py-1 font-semibold text-red-300 transition hover:border-red-400 hover:text-red-200"
+          className="rounded-full border border-danger-line/40 px-3 py-1 font-semibold text-danger-soft transition hover:border-danger-line-bright hover:text-red-200"
         >
           Retry
         </button>
@@ -218,7 +218,7 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
             </p>
           </>
         ) : (
-          <p className="text-sm text-emerald-400">&#10003; Run saved</p>
+          <p className="text-sm text-success">&#10003; Run saved</p>
         )}
         {standing && (
           <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
@@ -256,7 +256,7 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
 
   return (
     <div className="flex flex-col items-center gap-1 text-center text-xs">
-      <div className={`${base} text-emerald-400`}>
+      <div className={`${base} text-success`}>
         <span>&#10003; Game saved to your profile</span>
         <Link
           href="/profile"

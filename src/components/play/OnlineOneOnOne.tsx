@@ -35,7 +35,7 @@ export default function OnlineOneOnOne({ mode }: { mode: ModeInfo }) {
           {busy ? "Opening…" : "Open a new game instead"}
         </button>
       </p>
-      {error && <p className="text-xs text-red-400">{error}</p>}
+      {error && <p className="text-xs text-danger">{error}</p>}
     </div>
   );
 }

@@ -58,7 +58,7 @@ export default function GmName({ prompt = "You appear as" }: { prompt?: string }
           </button>
         </>
       )}
-      {error && <p className="mt-1 text-red-400">{error}</p>}
+      {error && <p className="mt-1 text-danger">{error}</p>}
     </div>
   );
 }

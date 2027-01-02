@@ -4,8 +4,8 @@ import Icon, { type IconName } from "@/components/ui/Icon";
 import type { ReportCard as Card, ReportLine } from "@/domain/recap/reportCard";
 
 const ICONS: Record<ReportLine["kind"], { name: IconName; className: string }> = {
-  "best-buy": { name: "sell", className: "text-emerald-400" },
-  overpaid: { name: "trending_up", className: "text-red-400" },
+  "best-buy": { name: "sell", className: "text-success" },
+  overpaid: { name: "trending_up", className: "text-danger" },
   "money-left": { name: "savings", className: "text-ink-muted" },
 };
 

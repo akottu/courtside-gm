@@ -25,7 +25,7 @@ export default function SavedGameCard({ game }: { game: GameRecord }) {
       >
         <span
           className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-extrabold ${
-            won ? "bg-emerald-500/15 text-emerald-400" : "bg-red-500/15 text-red-400"
+            won ? "bg-success-fill/15 text-success" : "bg-danger-fill/15 text-danger"
           }`}
         >
           {won ? "W" : "L"}

@@ -34,7 +34,7 @@ export default function LotStats({
     <div className="flex flex-col gap-1.5">
       <p className="h-4 truncate text-2xs leading-4 text-ink-body">{line}</p>
       <div className="flex justify-between gap-1.5">
-        <Stat label="Lineup" value={plan ? signed(plan.talent) : "–"} className="text-emerald-400" />
+        <Stat label="Lineup" value={plan ? signed(plan.talent) : "–"} className="text-success" />
         <Stat
           label="Facilities"
           value={plan ? (plan.facilities > 0 ? `−${plan.facilities}` : "0") : "–"}
@@ -43,7 +43,7 @@ export default function LotStats({
         <Stat
           label="Net"
           value={plan ? signed(net) : "–"}
-          className={!plan ? "text-ink-faint" : net >= 0 ? "text-emerald-300" : "text-red-400"}
+          className={!plan ? "text-ink-faint" : net >= 0 ? "text-success-soft" : "text-danger"}
         />
       </div>
     </div>

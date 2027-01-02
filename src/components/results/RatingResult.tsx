@@ -15,7 +15,7 @@ export default function RatingResult({ rating }: { rating: CpuRatingResult }) {
       {/* The arrow as an icon, centered on the numbers' line (a text "→" sits low in the condensed face). */}
       <Icon name="arrow_forward" className="text-ink-faint" />
       <span className="font-num font-bold text-ink">{rating.after}</span>
-      <span className={`font-num font-bold ${up ? "text-emerald-400" : "text-red-400"}`}>
+      <span className={`font-num font-bold ${up ? "text-success" : "text-danger"}`}>
         ({up ? "+" : "−"}
         {Math.abs(rating.change)})
       </span>

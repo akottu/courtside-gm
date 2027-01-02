@@ -260,7 +260,7 @@ function RoundReveal({ h, state }: { h: GroupHistoryEntry; state: GroupState }) 
       </div>
       <p
         className={`text-base font-bold ${
-          h.winner === ME ? "text-accent" : h.winner === null ? "text-ink-muted" : "text-red-400"
+          h.winner === ME ? "text-accent" : h.winner === null ? "text-ink-muted" : "text-danger"
         }`}
       >
         <IconText text={outcome} />
@@ -324,7 +324,7 @@ function GroupHistory({ state, defaultOpen = true }: { state: GroupState; defaul
                       : h.how === "requeued"
                         ? "border border-yellow-900/30 bg-yellow-950/20"
                         : iLost
-                          ? "border border-red-900/30 bg-red-950/20"
+                          ? "border border-danger-line-deep/30 bg-danger-wash/20"
                           : "bg-panel-raised/30"
                   }`}
                 >
@@ -706,13 +706,13 @@ function PlayoffRunInner() {
         <>
           <div
             className={`rounded-2xl border px-6 py-4 text-center ${
-              champion ? "border-accent-line/40 bg-accent-fill/5" : "border-red-500/40 bg-red-500/5"
+              champion ? "border-accent-line/40 bg-accent-fill/5" : "border-danger-line/40 bg-danger-fill/5"
             }`}
           >
             <Eyebrow className="text-ink-muted">
               <Icon name="trophy" /> Playoff Run · #{mySeed} seed
             </Eyebrow>
-            <p className={`mt-1 text-xl font-title font-extrabold ${champion ? "text-accent" : "text-red-400"}`}>
+            <p className={`mt-1 text-xl font-title font-extrabold ${champion ? "text-accent" : "text-danger"}`}>
               {champion ? "You won the bracket!" : `Eliminated in the ${roundName} by ${oppName}`}
             </p>
             <p className="mt-1 text-xs text-ink-faint">

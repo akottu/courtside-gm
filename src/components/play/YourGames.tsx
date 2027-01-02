@@ -227,7 +227,7 @@ export default function YourGames({
                     className={`block truncate text-sm font-semibold ${i.urgent ? "text-accent-soft" : "text-ink-soft"}`}
                   >
                     {i.live && i.active && (
-                      <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-red-500 align-middle" />
+                      <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-danger-fill align-middle" />
                     )}
                     {i.text}
                   </span>

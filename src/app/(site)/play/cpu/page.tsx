@@ -652,7 +652,7 @@ export default function CpuPage() {
               </div>
             )}
             {purchaseError && (
-              <p role="alert" className="text-sm text-red-400">
+              <p role="alert" className="text-sm text-danger">
                 {purchaseError}
               </p>
             )}

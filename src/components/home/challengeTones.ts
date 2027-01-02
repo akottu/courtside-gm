@@ -9,9 +9,9 @@ export type ChallengeTone = "daily" | "weekly" | "mode" | "franchise";
 
 export const TONES: Record<ChallengeTone, { card: string; label: string; button: string }> = {
   daily: {
-    card: "border-emerald-900/60 bg-[#08140f]",
-    label: "text-emerald-300",
-    button: "bg-emerald-400 text-emerald-950 hover:bg-emerald-300",
+    card: "border-success-line-deep/60 bg-[#08140f]",
+    label: "text-success-soft",
+    button: "bg-success-fill-bright text-emerald-950 hover:bg-emerald-300",
   },
   weekly: {
     card: "border-sky-900/60 bg-[#08121a]",

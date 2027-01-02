@@ -78,7 +78,7 @@ export default function SeatCard({
         {slotNote && <span className="font-num text-4xs md:text-3xs lg:text-2xs">{slotNote}</span>}
         <span className="text-4xs font-bold md:text-3xs lg:text-2xs">Place here</span>
         {placePenalty ? (
-          <span className="text-4xs font-bold text-red-300 md:text-3xs lg:text-2xs">-{placePenalty}</span>
+          <span className="text-4xs font-bold text-danger-soft md:text-3xs lg:text-2xs">-{placePenalty}</span>
         ) : null}
       </button>
     ) : (

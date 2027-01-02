@@ -534,7 +534,7 @@ export function RevealPanel({
       </div>
 
       {compact ? (
-        <p className={`text-sm font-bold ${reveal.winner === "user" ? "text-accent" : "text-red-400"}`}>
+        <p className={`text-sm font-bold ${reveal.winner === "user" ? "text-accent" : "text-danger"}`}>
           {winnerText}
           {reveal.coinFlip ? " (coin flip)" : ""}
         </p>
@@ -562,7 +562,7 @@ export function RevealPanel({
           ) : null}
           <p
             className={`text-lg font-bold ${
-              reveal.winner === "user" ? "text-accent" : reveal.winner === "cpu" ? "text-red-400" : "text-ink-muted"
+              reveal.winner === "user" ? "text-accent" : reveal.winner === "cpu" ? "text-danger" : "text-ink-muted"
             }`}
           >
             {winnerText}

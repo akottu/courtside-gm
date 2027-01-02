@@ -126,14 +126,14 @@ export default function HigherLowerBoard({ daily }: { daily: boolean }) {
           <button
             onClick={() => hl.guess("higher")}
             disabled={hl.phase !== "guess"}
-            className={`${btn} bg-emerald-500 text-neutral-950 hover:bg-emerald-400`}
+            className={`${btn} bg-success-fill text-neutral-950 hover:bg-success-fill-bright`}
           >
             <Icon name="keyboard_arrow_up" /> Higher
           </button>
           <button
             onClick={() => hl.guess("lower")}
             disabled={hl.phase !== "guess"}
-            className={`${btn} bg-red-500 text-ink hover:bg-red-400`}
+            className={`${btn} bg-danger-fill text-ink hover:bg-danger-fill-bright`}
           >
             <Icon name="keyboard_arrow_down" /> Lower
           </button>

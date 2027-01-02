@@ -38,7 +38,7 @@ export default function RoundRobinTable({ results, state, mySeat, selected, onSe
                   {row.wins}–{row.losses}
                 </td>
                 <td
-                  className={`px-3 py-2 text-right font-num ${row.pointDiff > 0 ? "text-emerald-400" : row.pointDiff < 0 ? "text-red-400" : "text-ink-muted"}`}
+                  className={`px-3 py-2 text-right font-num ${row.pointDiff > 0 ? "text-success" : row.pointDiff < 0 ? "text-danger" : "text-ink-muted"}`}
                 >
                   {row.pointDiff > 0 ? "+" : ""}
                   {row.pointDiff}

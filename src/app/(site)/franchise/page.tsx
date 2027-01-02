@@ -205,7 +205,9 @@ export default function FranchisePage() {
       />
 
       {error && (
-        <p className="rounded-xl border border-red-900/60 bg-red-950/30 px-4 py-3 text-sm text-red-300">{error}</p>
+        <p className="rounded-xl border border-danger-line-deep/60 bg-danger-wash/30 px-4 py-3 text-sm text-danger-soft">
+          {error}
+        </p>
       )}
 
       {data && data.months.length > 0 && (
@@ -288,7 +290,7 @@ export default function FranchisePage() {
             {toast && (
               <p
                 role="status"
-                className={`rounded-lg px-3 py-2 text-sm ${toast.good ? "bg-emerald-950/40 text-emerald-300" : "bg-red-950/40 text-red-300"}`}
+                className={`rounded-lg px-3 py-2 text-sm ${toast.good ? "bg-success-wash/40 text-success-soft" : "bg-danger-wash/40 text-danger-soft"}`}
               >
                 {toast.text}
               </p>
@@ -377,7 +379,7 @@ export default function FranchisePage() {
                     </span>
                     <span className="relative text-right text-xs text-ink-muted">
                       <span className="hidden sm:inline">{t.roster.length} of 13 · </span>
-                      <span className="font-money text-emerald-400">${t.money ?? 0}</span>
+                      <span className="font-money text-success">${t.money ?? 0}</span>
                       <span className="hidden sm:inline"> left</span>
                     </span>
                     <CenturyPower power={t.score} className="relative w-14 text-right font-power text-sm font-bold" />
@@ -523,7 +525,7 @@ function MonthTabs({
         onClick={() => onChange(null)}
         className={tab(value === null)}
       >
-        <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden /> {live} · live
+        <span className="h-2 w-2 rounded-full bg-success-fill-bright" aria-hidden /> {live} · live
       </button>
       {months.map((m) => (
         <button

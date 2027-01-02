@@ -46,9 +46,7 @@ export default function LineupHeader({
             <span className="font-power text-2xl font-extrabold text-ink">{rating.toFixed(1)}</span>
           ))}
         {result && (
-          <span className={`text-xs font-semibold ${result.won ? "text-emerald-400" : "text-red-400"}`}>
-            {result.text}
-          </span>
+          <span className={`text-xs font-semibold ${result.won ? "text-success" : "text-danger"}`}>{result.text}</span>
         )}
         {link}
       </div>

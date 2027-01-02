@@ -66,7 +66,7 @@ export default function LiveClock({
       <span
         className={`mt-1 rounded-full border font-num font-bold ${small ? "px-3 py-0.5 text-sm" : "px-4 py-1 text-xl"} ${
           warn
-            ? "animate-pulse border-red-500/60 bg-red-500/10 text-red-300"
+            ? "animate-pulse border-danger-line/60 bg-danger-fill/10 text-danger-soft"
             : "border-accent-line/50 bg-accent-fill/10 text-accent-soft"
         }`}
       >

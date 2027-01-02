@@ -50,9 +50,7 @@ function TeamRow({ side, plain }: { side: BracketSide; plain: boolean }) {
         </Link>
       )}
       {side.rating !== undefined && (
-        <span
-          className={`shrink-0 font-num text-3xs font-bold ${side.favorite ? "text-emerald-400" : "text-red-400/60"}`}
-        >
+        <span className={`shrink-0 font-num text-3xs font-bold ${side.favorite ? "text-success" : "text-danger/60"}`}>
           {side.rating.toFixed(1)}
         </span>
       )}

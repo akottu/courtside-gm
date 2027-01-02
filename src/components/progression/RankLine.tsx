@@ -27,7 +27,7 @@ export default function RankLine({
       {past ? "Finished" : "Ranked"} <span className={`font-num font-bold ${rankClass}`}>{ordinal(rank)}</span>
       <span className="text-ink-faint"> &middot; </span>
       Result{" "}
-      <span className={`font-num font-bold ${won ? "text-emerald-400" : "text-red-400"}`}>
+      <span className={`font-num font-bold ${won ? "text-success" : "text-danger"}`}>
         {resultFromSide(seriesResult, won)}
       </span>
       <span className="text-ink-faint"> &middot; </span>

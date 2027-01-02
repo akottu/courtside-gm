@@ -248,7 +248,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
 
   const cat = `${gameMode(matchMode(match)).name} · ${categoryName(match.category)}`;
   const isHost = match.host_id === user.id;
-  const errorLine = actionError && <p className="text-sm text-red-400">{actionError}</p>;
+  const errorLine = actionError && <p className="text-sm text-danger">{actionError}</p>;
 
   if (match.status === "cancelled") {
     return (
@@ -434,12 +434,12 @@ function MatchPageInner({ params }: { params: { id: string } }) {
           ].map((p, i) => (
             <div
               key={p.who}
-              className={`flex flex-col items-center gap-1.5 rounded-[18px] border px-2.5 py-4 ${p.ready ? "border-emerald-900 bg-[#0b1a10]" : i === 0 ? "border-accent-line-deep bg-brand-tint" : "border-line bg-surface"}`}
+              className={`flex flex-col items-center gap-1.5 rounded-[18px] border px-2.5 py-4 ${p.ready ? "border-success-line-deep bg-[#0b1a10]" : i === 0 ? "border-accent-line-deep bg-brand-tint" : "border-line bg-surface"}`}
               style={{ order: i === 0 ? 0 : 2 }}
             >
               <span className="max-w-full truncate text-[15px] font-bold text-ink">{p.who}</span>
               <span
-                className={`inline-flex items-center gap-1 text-xs font-bold ${p.ready ? "text-emerald-300" : p.present ? "text-ink-muted" : "text-ink-faint"}`}
+                className={`inline-flex items-center gap-1 text-xs font-bold ${p.ready ? "text-success-soft" : p.present ? "text-ink-muted" : "text-ink-faint"}`}
               >
                 <IconText text={p.ready ? "✓ Ready" : p.present ? "Not ready" : "Not on the page"} />
               </span>
@@ -995,7 +995,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                     {match.format === "live" && (
                       <span className="ml-2">
                         {here.size > 1 ? (
-                          <IconText className="text-emerald-400" text={`● ${opp} is here`} />
+                          <IconText className="text-success" text={`● ${opp} is here`} />
                         ) : (
                           <IconText className="text-ink-dim" text={`○ ${opp} isn’t on the page`} />
                         )}
