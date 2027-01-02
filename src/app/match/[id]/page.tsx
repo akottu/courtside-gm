@@ -10,7 +10,8 @@ import BackButton, { backTargetOf } from "@/components/play/BackButton";
 import GameNav from "@/components/play/GameNav";
 import RatingLine from "@/components/results/RatingLine";
 import BotWait from "@/components/play/BotWait";
-import { FullGmDraftPanel, FullGmFrontOffice } from "@/components/draft/FullGmPanels";
+import { modeEngine } from "@/domain/modes/modeEngines";
+import { MATCH_MODE_PANELS } from "@/components/draft/matchModePanels";
 import NominationPicker, { NominatedBy, NominationWaiting } from "@/components/draft/NominationPicker";
 import { isBot } from "@/domain/pvp/bots";
 import { ROSTER_SIZE } from "@/domain/types";
@@ -26,12 +27,10 @@ import GameInfoButtons from "@/components/play/GameInfoButtons";
 import { takenFrom } from "@/components/draft/PoolPlayersSheet";
 import ChemistryOffNote from "@/components/draft/ChemistryOffNote";
 import FallingMatchClock from "@/components/draft/FallingMatchClock";
-import UpNext from "@/components/draft/UpNext";
 import LockerRoomPanel from "@/components/draft/LockerRoomPanel";
 import GiveTakePairCard from "@/components/draft/GiveTakePairCard";
 import GiveTakeBoard from "@/components/draft/GiveTakeBoard";
 import { giveTakePairOf } from "@/domain/modes/giveAndTake";
-import LuxuryTaxMeter from "@/components/draft/LuxuryTaxMeter";
 import SnakePicker from "@/components/draft/SnakePicker";
 import PickAuctionBoard from "@/components/draft/PickAuctionBoard";
 import CutChoosePanel from "@/components/draft/CutChoosePanel";
@@ -170,7 +169,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   // Who has this match open: shown in live games so you know they're there.
   const here = usePresence(params.id, user?.id ?? null);
   // Mystery: what your own hints revealed about the hidden player up for bid.
-  const mystery = match?.mode === "mystery";
+  const mystery = Boolean(match && modeEngine(matchMode(match)).hiddenPlayers);
   const hints = useMatchHints(
     mystery ? params.id : null,
     user?.id ?? null,
@@ -475,7 +474,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   // The mode's roster rules: slot names (and Full GM's weights), penalties.
   const rules = rulesOf(s);
   // Falling Price: a live Dutch auction, grabbed on the server's clock (src/domain/modes/fallingPrice).
-  const falling = matchMode(match) === "falling-price";
+  const falling = modeEngine(matchMode(match)).bidding === "falling";
   const slotLabelOf = (i: number) =>
     rules.slotNotes ? `${rules.slotLabels[i]} · ${rules.slotNotes[i]}` : rules.slotLabels[i];
   const last = lastResolved(s.history);
@@ -560,7 +559,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
             ])}
             className="-mb-3"
           />
-          {matchMode(match) === "full-gm" && <FullGmDraftPanel moneyLeft={s.userBudget} />}
+          {MATCH_MODE_PANELS[matchMode(match)]?.top?.({ draft: s, opponent: opp })}
           <ModeRuleNote state={s} />
           {s.steal && <StealStatus draft={s} opponent={opp} />}
           {s.mulligan && <MulliganStatus draft={s} opponent={opp} />}
@@ -938,11 +937,9 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                   ) : (
                     <PlayerCard key={s.currentPlayer.id} player={s.currentPlayer} showRating size="md" />
                   )}
-                  {/* Open Book (matches from before Dec 20 2026): both GMs see every player still to come, in order. */}
-                  {matchMode(match) === "open-book" && <UpNext draft={s} />}
+                  {MATCH_MODE_PANELS[matchMode(match)]?.board?.({ draft: s, opponent: opp })}
                   {/* Locker Room: what the player up would do for each side, and each side's bonuses. */}
                   {s.lockerRoom && <LockerRoomPanel draft={s} opponent={opp} />}
-                  {matchMode(match) === "luxury-tax" && <LuxuryTaxMeter draft={s} opponent={opp} />}
                   {s.war ? (
                     // Bidding War: raise $1 or drop out on your turn, on the server's clock.
                     <BiddingWarPanel
@@ -1147,7 +1144,8 @@ function FinishedMatch({
   }, [match.id, match.status, match.series]);
 
   const mode = matchMode(match);
-  const moneyLeft = (side: "user" | "cpu") => (mode === "full-gm" ? (side === "user" ? s.userBudget : s.cpuBudget) : 0);
+  // Money left only counts where the mode's strength reads it (Full GM's facilities).
+  const moneyLeft = (side: "user" | "cpu") => (side === "user" ? s.userBudget : s.cpuBudget);
   const userStrength = modeStrength(mode, s.userRoster, match.category, moneyLeft("user"), s.packages);
   const oppStrength = modeStrength(mode, s.cpuRoster, match.category, moneyLeft("cpu"), s.packages);
   // Package Deal: show each side's best five, the lineup that played (its weakest fit cut).
@@ -1202,7 +1200,7 @@ function FinishedMatch({
               )}
             </div>
             {shown.market && <MarketMoves draft={shown} opponent={opp} />}
-            {mode === "full-gm" && <FullGmFrontOffice draft={s} opponent={opp} />}
+            {MATCH_MODE_PANELS[mode]?.results?.({ draft: s, opponent: opp })}
           </div>
         }
         actions={

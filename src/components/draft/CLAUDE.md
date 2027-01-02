@@ -32,6 +32,7 @@ The draft every mode plays on (`DraftBoard`), its bid pad and rosters, the piece
 | `SeatCardZoom.tsx` | A seat card blown up as a trading card |
 | `SeatTagMark.tsx` | The mark for a seat's tag, with its tip |
 | `BenchGrid.tsx` | The bench as cards, four to a row (Full GM's and the Franchise's 6th to 13th) |
+| `matchModePanels.tsx` | `MATCH_MODE_PANELS`: the panels a rated mode adds to the head-to-head match screen, by where they go (Full GM's rules and front office, Open Book's players to come, Luxury Tax's meter) |
 | `FinalLineups.tsx` | A game's final lineups, one side at a time |
 | `gmImpactNote.ts`, `oneManNote.ts`, `marketNote.ts` | A seat's note in Full GM (its weight), One-Man Show (×2 or ×0.5) and Stock Market (how he's moved) |
 

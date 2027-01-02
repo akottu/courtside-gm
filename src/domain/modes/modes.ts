@@ -410,8 +410,8 @@ export const GAME_MODES: GameModeDef[] = [
   },
 ];
 
-/** Modes played live only head-to-head (both GMs there at once). */
-export const LIVE_ONLY_MODES: GameModeId[] = ["falling-price", "bidding-war"];
+/** Modes played live only head-to-head (both GMs there at once): those with their own bidding (modeEngines). */
+export const LIVE_ONLY_MODES: GameModeId[] = GAME_MODES.filter((m) => modeEngine(m.id).bidding).map((m) => m.id);
 
 export const RATED_MODE_IDS = GAME_MODES.map((m) => m.id);
 

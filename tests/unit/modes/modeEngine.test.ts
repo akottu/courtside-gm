@@ -5,7 +5,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { MODE_ENGINES, modeEngine, standardSeries, standardStrength } from "@/domain/modes/modeEngines";
-import { createMatchDraft } from "@/domain/modes/modes";
+import { createMatchDraft, LIVE_ONLY_MODES } from "@/domain/modes/modes";
 import { chemistryBoost } from "@/domain/draft/chemistry";
 import { teamStrength } from "@/domain/simulation/simulation";
 import { withSeed } from "@/domain/rng";
@@ -56,4 +56,29 @@ test("Standard's series with a big edge for one side goes that side's way, which
       return standardSeries({ ...draft, userRoster: five(0), cpuRoster: five(5) }, adjust).winner;
     });
   assert.deepEqual([play({ user: 50, cpu: -50 }), play({ user: -50, cpu: 50 })], ["user", "cpu"]);
+});
+
+test("only Mystery hides its players, and only Falling Price and Bidding War bid their own way (so live only)", () => {
+  const ids = Object.keys(MODE_ENGINES) as (keyof typeof MODE_ENGINES)[];
+  assert.deepEqual(
+    ids.filter((id) => modeEngine(id).hiddenPlayers),
+    ["mystery"],
+  );
+  assert.deepEqual(
+    ids.filter((id) => modeEngine(id).bidding).map((id) => [id, modeEngine(id).bidding]),
+    [
+      ["bidding-war", "war"],
+      ["falling-price", "falling"],
+    ],
+  );
+  assert.deepEqual([...LIVE_ONLY_MODES].sort(), ["bidding-war", "falling-price"]);
+});
+
+test("the series of Luxury Tax, One-Man Show and Locker Room carries their adjustment; other modes have none", () => {
+  const ids = Object.keys(MODE_ENGINES) as (keyof typeof MODE_ENGINES)[];
+  assert.deepEqual(ids.filter((id) => modeEngine(id).seriesAdjust).sort(), [
+    "locker-room",
+    "luxury-tax",
+    "one-man-show",
+  ]);
 });
