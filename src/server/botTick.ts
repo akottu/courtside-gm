@@ -35,7 +35,8 @@ import {
 import { closeExpiredGroups } from "./groupCron";
 import { playBotRun } from "./groupGauntletServer";
 import { botSubmitList, handleGroup, openOnlineLobbies, openOnlineLobby } from "./groupOps";
-import type { GroupMode, GroupRow } from "./groupServer";
+import type { GroupMode } from "@/domain/pvp/groupModes";
+import type { GroupRow } from "./groupServer";
 import {
   botJoinIfWaiting,
   botJoinMatch,

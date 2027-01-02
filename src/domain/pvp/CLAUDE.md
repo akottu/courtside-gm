@@ -15,6 +15,8 @@ The rules for games between people: head-to-head matches (live, async, sealed li
 
 | File | Holds |
 |---|---|
+| `groupModes.ts` | The group modes, one `GroupModeDef` each in `GROUP_MODE_DEFS`: names and the lobby's words, who can play and how many, the format, how places and ratings settle, starting one against CPUs; what the server, the group screen and New game read instead of asking which mode it is |
+| `groupActions.ts` | The group actions (`/api/group`) the browser and the server type alike (`SharedGroupAction`) |
 | `groupDraft.ts` | A group draft (up to eight GMs, one pool): seats, bids, the queue, placing players, sealed lists, the finish (bracket or round robin) |
 | `groupRoundRobin.ts` | Sealed List's finish: the round robin, then its top four's bracket |
 | `groupGauntlet.ts` | Group Gauntlet: everyone drafts against the same CPU each round and the lowest power goes out |

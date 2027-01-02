@@ -74,8 +74,10 @@ export function layerCoverage(
     const reached = covered(path);
     const counts = reached ?? unreached(path, readSource(path));
     files.push({ path, reached: !!reached, ...counts });
+    // A file of types alone has nothing to run, and its imports are erased, so no test can load it: it isn't counted.
+    const runs = counts.lines.total + counts.functions.total + counts.branches.total > 0;
     for (const target of [row, total]) {
-      target.files = plus(target.files, { hit: reached ? 1 : 0, total: 1 });
+      target.files = plus(target.files, { hit: reached ? 1 : 0, total: runs || reached ? 1 : 0 });
       target.lines = plus(target.lines, counts.lines);
       target.functions = plus(target.functions, counts.functions);
       target.branches = plus(target.branches, counts.branches);

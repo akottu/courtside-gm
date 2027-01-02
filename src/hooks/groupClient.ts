@@ -1,5 +1,7 @@
 "use client";
 
+import type { SharedGroupAction } from "@/domain/pvp/groupActions";
+import { groupModeDef, groupModeForUnlock } from "@/domain/pvp/groupModes";
 import type { GroupLobbyMode } from "@/domain/modes/modes";
 
 import { pollWhileVisible, refreshOnReturn } from "./pollWhileVisible";
@@ -10,7 +12,6 @@ import { useRouter } from "next/navigation";
 import { groupOwing, type GroupLine, type GroupResults, type GroupState } from "@/domain/pvp/groupDraft";
 import { isUuid } from "@/domain/ids";
 import { roundToPlay, type GauntletMove, type GauntletState } from "@/domain/pvp/groupGauntlet";
-import type { CpuTier } from "@/domain/cpu/cpu";
 import type { MatchFormat } from "@/domain/pvp/pvp";
 import { supabase } from "@/data/supabase";
 import type { CategoryId } from "@/domain/types";
@@ -81,28 +82,9 @@ export type GroupActionBody =
       inviteeIds?: string[];
     }
   | { op: "online_lobby"; mode: GroupLobbyMode; join?: boolean }
-  | { op: "join"; id: string; team?: number }
-  | { op: "invite"; id: string; userIds: string[] }
-  | { op: "decline_invite"; id: string }
-  | { op: "leave"; id: string }
-  | { op: "start"; id: string }
-  | { op: "cancel"; id: string }
-  | { op: "kick"; id: string; userId: string }
-  | { op: "add_cpu"; id: string; difficulty?: CpuTier; team?: number }
-  | { op: "team"; id: string; team: number; userId?: string }
-  | { op: "tag_vs_cpus"; category?: string | null; difficulty?: CpuTier }
-  | { op: "cut_vs_cpus"; category?: string | null }
-  | { op: "sealed_vs_cpus"; category?: string | null; mode?: "sealed-list" | "read-the-room" }
-  | { op: "set_cpu_difficulty"; id: string; userId: string; difficulty: CpuTier }
   | { op: "list"; id: string; bids: GroupLine[] }
-  | { op: "force"; id: string }
-  | { op: "bid"; id: string; passed: boolean; amount?: number }
-  | { op: "timeout"; id: string }
-  | { op: "place"; id: string; slot: number }
-  | { op: "gauntlet_play"; id: string }
   | { op: "gauntlet_move"; id: string; round: number; version: number; move: GauntletMove }
-  | { op: "gauntlet_close"; id: string }
-  | { op: "gauntlet_round"; id: string; userId: string; round: number };
+  | SharedGroupAction;
 
 /** The round in play in a round-by-round group (its draft history length). */
 export const groupTurn = (g: Pick<GroupMatchRow, "state">) => g.state?.history.length ?? 0;
@@ -114,7 +96,7 @@ export function owesMove(
 ): boolean {
   if (g.status !== "active") return false;
   if (member.cpu) return false; // the CPU bids for them
-  if (g.mode === "gauntlet") {
+  if (groupModeDef(g.mode).kind === "elimination") {
     const entry = g.gauntlet?.players.find((p) => p.userId === member.user_id);
     return Boolean(g.gauntlet && entry && roundToPlay(g.gauntlet, entry) !== null);
   }
@@ -153,11 +135,11 @@ export function saveGuestSession(matchId: string, session: { guestId: string; gu
  * game's Play vs the CPU), or null for a mode that isn't a group game.
  */
 export function vsCpusAction(modeId: string): GroupActionBody | null {
-  if (modeId === "group-gauntlet") return { op: "cut_vs_cpus", category: null };
-  if (modeId === "tag-team") return { op: "tag_vs_cpus", category: null };
-  if (modeId === "sealed-list" || modeId === "read-the-room")
-    return { op: "sealed_vs_cpus", category: null, mode: modeId };
-  return null;
+  const def = groupModeForUnlock(modeId);
+  if (!def?.vsCpus) return null;
+  const { op, withMode } = def.vsCpus;
+  // The def's op and mode are one of the bodies above (src/domain/pvp/groupModes GROUP_MODE_DEFS).
+  return (withMode ? { op, category: null, mode: def.id } : { op, category: null }) as GroupActionBody;
 }
 
 /**
