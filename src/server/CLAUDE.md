@@ -90,7 +90,7 @@ export async function claimLot(db: SupabaseClient, userId: string, lotId: string
 | File | Holds |
 |---|---|
 | `botTick.ts` | One pass of the bots' activity: whatever is due and not done (`scripts/bots/tick.ts`) |
-| `botGames.ts` | A bot playing a mode for real: its draft, the series, the saved row |
+| `botGames.ts` | Saving and rating a bot's game of a mode, as its entry in `BOT_MODE_PLAYS` (`domain/pvp/botModes.ts`) plays it; the bots' Daily Draft, Weekly Challenge and Daily Mode tries |
 | `botDailies.ts` | A bot's daily rounds: the Daily Draft and the Weekly Challenge |
 | `botWardrobe.ts` | A bot's shopping errand: buying and wearing what it picked |
 | `botBackpay.ts` | Paying the bots for games played before bots were paid |

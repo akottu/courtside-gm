@@ -2,7 +2,7 @@
 
 Each alternative mode's own rules, the catalog that lists every mode, and how mode games are saved and rebuilt. A mode runs on the shared draft engine (`domain/draft/`) and adds only what's its own. Pure, like all of `domain/` (see `src/domain/CLAUDE.md`).
 
-**Adding a mode** means a file here with its rules, its entry in `catalog.ts`, its steps in `modeRules.ts`, and a `games_mode_valid` entry in `db/schema` before it ships; a rated head-to-head mode also gets its `GAME_MODES` entry in `modes.ts` and its `ModeEngine` in `modeEngines.ts` (a type error until it has one). No screen should need to branch on the new mode's id (architecture-standards §8; refactor phase 2 moves the remaining branches onto the mode interfaces here).
+**Adding a mode** means a file here with its rules, its entry in `catalog.ts`, its steps in `modeRules.ts`, and a `games_mode_valid` entry in `db/schema` before it ships; a rated head-to-head mode also gets its `GAME_MODES` entry in `modes.ts` and its `ModeEngine` in `modeEngines.ts` (a type error until it has one); a mode the AI GMs play gets its entry in `BOT_MODE_PLAYS` (`domain/pvp/botModes.ts`, the same). No screen should need to branch on the new mode's id (architecture-standards §8; refactor phase 2 moves the remaining branches onto the mode interfaces here).
 
 ## The lists every screen reads
 

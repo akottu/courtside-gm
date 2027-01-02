@@ -8,7 +8,8 @@
  */
 import "server-only";
 import { finishLastMonthIfNeeded, franchiseBots } from "./franchiseServer";
-import { BOT_MODES, botPlayModeWeek, playAndSaveBotGame, type BotMode } from "./botGames";
+import { BOT_MODES, type BotMode } from "@/domain/pvp/botModeKinds";
+import { botPlayModeWeek, playAndSaveBotGame } from "./botGames";
 import { keepEarnedModes, keepPlayedModes, modeStatusFor } from "./modeUnlocks";
 import { openModeFor } from "@/domain/progression/modeUnlocks";
 import { botShop } from "./botWardrobe";

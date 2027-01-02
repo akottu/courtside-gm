@@ -7,17 +7,17 @@
       "since": "2027-01-02"
     },
     "coverage.all.files": {
-      "floor": 25.2,
+      "floor": 25.4,
       "baseline": 24.2,
       "since": "2027-01-02"
     },
     "coverage.all.functions": {
-      "floor": 44.5,
+      "floor": 44.8,
       "baseline": 44.1,
       "since": "2027-01-02"
     },
     "coverage.all.lines": {
-      "floor": 38.4,
+      "floor": 38.6,
       "baseline": 38.1,
       "since": "2027-01-02"
     },
@@ -162,7 +162,7 @@
       "since": "2027-01-02"
     },
     "coverage.server.branches": {
-      "floor": 1.4,
+      "floor": 0.2,
       "baseline": 1.4,
       "since": "2027-01-02"
     },
@@ -172,12 +172,12 @@
       "since": "2027-01-02"
     },
     "coverage.server.functions": {
-      "floor": 2.7,
+      "floor": 1,
       "baseline": 2.7,
       "since": "2027-01-02"
     },
     "coverage.server.lines": {
-      "floor": 2.8,
+      "floor": 0.7,
       "baseline": 2.8,
       "since": "2027-01-02"
     },
@@ -192,7 +192,7 @@
       "since": "2027-01-02"
     },
     "duplication.clones": {
-      "ceiling": 237,
+      "ceiling": 236,
       "baseline": 237,
       "since": "2027-01-02"
     },
@@ -227,7 +227,7 @@
       "since": "2027-01-02"
     },
     "modeBranches": {
-      "ceiling": 240,
+      "ceiling": 208,
       "baseline": 311,
       "since": "2027-01-02"
     },
@@ -242,7 +242,7 @@
       "since": "2027-01-02"
     },
     "size.filesOver400": {
-      "ceiling": 46,
+      "ceiling": 45,
       "baseline": 46,
       "since": "2027-01-02"
     },

@@ -55,7 +55,7 @@ import { createTagTeamDraft, playTeamSeries, teamCpuBid } from "@/domain/pvp/tag
 import { random, withSeed } from "@/domain/rng";
 import { simulateSeries, teamStrength } from "@/domain/simulation/simulation";
 import type { CategoryId, Roster } from "@/domain/types";
-import { playBotDraft } from "@/server/botGames";
+import { playBotDraft } from "@/domain/pvp/botPlay";
 
 const N = Number(process.env.N ?? 40);
 const REPORT = process.env.CPU_REPORT ?? "scripts/cpu/tuning/report.json";
