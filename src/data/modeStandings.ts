@@ -4,6 +4,7 @@
  * (the boards those two pay by). Shown by the modes list and the New game screen.
  */
 import {
+  modeStanding,
   bestStreak,
   gauntletStreakBoard,
   placeOn,
@@ -53,11 +54,10 @@ export interface StatCell {
  */
 export async function fetchModeLeaderboard(modeId: string): Promise<ModeLeaderRow[]> {
   if (!supabase) return [];
-  if (modeId === "gauntlet") return fetchGauntletStreaks();
-  // Playoff Run: titles, then rating
-  if (modeId === "playoff-run") return fetchPlayoffStandings();
-  // The Cut is rated as "gauntlet" (group_matches.mode); the rest by their own id.
-  return fetchRatingStandings(modeId === "group-gauntlet" ? "gauntlet" : modeId);
+  const standing = modeStanding(modeId);
+  if (standing.ranksBy === "streak") return fetchGauntletStreaks();
+  if (standing.ranksBy === "titles") return fetchPlayoffStandings();
+  return fetchRatingStandings(standing.ratingFormat);
 }
 
 /** Everyone's rating in a format, as a lookup (0 for none): Gauntlet and Playoff Run rank by it second. */
@@ -174,8 +174,9 @@ export interface MyStanding {
  * Null for the boards that aren't ratings (Gauntlet's streak, Playoff Run's titles).
  */
 export async function fetchMyStanding(modeId: string, userId: string): Promise<MyStanding | null> {
-  if (!supabase || modeId === "gauntlet" || modeId === "playoff-run") return null;
-  const format = modeId === "group-gauntlet" ? "gauntlet" : modeId;
+  const standing = modeStanding(modeId);
+  if (!supabase || standing.ranksBy !== "rating") return null;
+  const format = standing.ratingFormat;
   const { data: mine, error } = await supabase
     .from("ratings")
     .select("user_id, format, rating, wins, losses, updated_at")

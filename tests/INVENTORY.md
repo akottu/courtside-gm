@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1232 actions: 1117 have all three paths, 115 are missing at least one, 0 are unreviewed.**
+**1233 actions: 1118 have all three paths, 115 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -970,6 +970,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `progression/modeBoards.ts bestStreak` | [unit/progression/gauntletStreakBoard.test.ts](unit/progression/gauntletStreakBoard.test.ts) | yes | yes | n/a: the server's own saved games |  |
 | `progression/modeBoards.ts compareRank` | [unit/progression/compareRank.test.ts](unit/progression/compareRank.test.ts) | yes | yes | n/a: both ranks come from the same board's fold, same columns, whole numbers | unit/progression/compareRank: higher first column first whatever later columns say, ties decided by the next column, sort puts the board best first; sad: equal ranks are 0. |
 | `progression/modeBoards.ts gauntletStreakBoard` | [unit/progression/gauntletStreakBoard.test.ts](unit/progression/gauntletStreakBoard.test.ts) | yes | yes | n/a: the games are the server's own saved rows (test header) | unit/progression/gauntletStreakBoard: ranked by longest straight-win run, played-at order, ties to more wins; sad: under RATING_BOARD_MIN_GAMES off, no game in RATING_ACTIVE_DAYS off, only top RATING_PAY_PLACES. |
+| `progression/modeBoards.ts modeStanding` | [unit/progression/modeStanding.test.ts](unit/progression/modeStanding.test.ts) | yes | n/a: every mode id has a standing (by rating unless it has its own board) | yes | unit/progression/modeStanding: Gauntlet by streak and Playoff Run by titles, each its own board; 1v1 and group modes by their rating, The Cut's as gauntlet; invalid: a prototype name is an unknown mode, ranked by rating. |
 | `progression/modeBoards.ts placeOn` | [unit/progression/gauntletStreakBoard.test.ts](unit/progression/gauntletStreakBoard.test.ts) | yes | yes | n/a: takes a board and an id |  |
 | `progression/modeBoards.ts playoffRoundsWon` | [unit/progression/playoffRoundsWon.test.ts](unit/progression/playoffRoundsWon.test.ts) | yes | yes | yes | unit/progression/playoffRoundsWon: title = 3 whatever the score, lost runs 0/1/2 from roundsWon-lost; sad: old 7-game scores on a lost run = 0, a lost '3-0' capped at 2 (never a title); invalid: null, empty, unreadable or one-number scores = 0. |
 | `progression/modeBoards.ts playoffRunBoard` | [unit/progression/playoffRunBoard.test.ts](unit/progression/playoffRunBoard.test.ts) | yes | yes | yes | unit/progression/playoffRunBoard: a title beats any Finals, then Finals then semis, legacy 7-game scores; sad: fewer than five runs off, inactive off; invalid: null or non-numeric result counts as out in round 1. |
