@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1233 actions: 1118 have all three paths, 115 are missing at least one, 0 are unreviewed.**
+**1236 actions: 1121 have all three paths, 115 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -722,6 +722,9 @@ Every action a player or the server can take, read from the code, and the tests 
 | `modes/puzzleIds.ts isDailyPuzzleId` | [unit/modes/puzzleIds.test.ts](unit/modes/puzzleIds.test.ts) | yes | yes | n/a: any string in | daily vs practice |
 | `modes/puzzleIds.ts isPuzzleId` | [unit/modes/puzzleIds.test.ts](unit/modes/puzzleIds.test.ts) | yes | yes | yes | today, earlier, practice; a future day; malformed ids |
 | `modes/puzzleIds.ts practicePuzzleId` | [api/rescue-job/record.test.ts](api/rescue-job/record.test.ts), [unit/modes/practiceRatedId.test.ts](unit/modes/practiceRatedId.test.ts), [unit/modes/puzzleIds.test.ts](unit/modes/puzzleIds.test.ts) | yes | n/a: every number in [0, 1) makes an id | n/a: typed input | 8 characters at both ends of the range |
+| `modes/replay.ts replayHref` | [unit/modes/replayHref.test.ts](unit/modes/replayHref.test.ts) | yes | yes | yes |  |
+| `modes/replay.ts replayMode` | [unit/modes/replayHref.test.ts](unit/modes/replayHref.test.ts) | yes | yes | yes |  |
+| `modes/replay.ts soloModeOf` | [unit/modes/replayHref.test.ts](unit/modes/replayHref.test.ts) | yes | n/a: every stored mode maps to a solo mode | yes |  |
 | `modes/rescueJob.ts canMove` | [unit/modes/rescueJobPlay.test.ts](unit/modes/rescueJobPlay.test.ts) | yes | yes | yes | affordable bid and pass; over budget, negative, fraction, NaN |
 | `modes/rescueJob.ts makeRescuePuzzle` | [api/rescue-job/record.test.ts](api/rescue-job/record.test.ts), [unit/modes/rescueJobMake.test.ts](unit/modes/rescueJobMake.test.ts), [unit/modes/rescueJobPlay.test.ts](unit/modes/rescueJobPlay.test.ts), [unit/pvp/botPuzzles.test.ts](unit/pvp/botPuzzles.test.ts) | yes | n/a: every id makes a puzzle | n/a: ids checked by isPuzzleId first | same id same rescue; weak start and few dollars for you, stronger CPU; exactly enough players left |
 | `modes/rescueJob.ts rescueAdvance` | [unit/modes/rescueJobPlay.test.ts](unit/modes/rescueJobPlay.test.ts) | yes | n/a: nothing to advance returns the state as is | n/a: typed input | step-by-step play matches the server's replay |

@@ -8,13 +8,12 @@ import { btnOutline, playCard } from "@/components/ui";
 import { modeInfo } from "./modeInfo";
 import { useAuth } from "@/hooks/AuthContext";
 import { DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
-import { isReplayableMode, loadLastSetup, setupHref, soloModeOf, type LastSetup } from "@/data/lastSetup";
+import { isReplayableMode, loadLastSetup, setupHref, type LastSetup } from "@/data/lastSetup";
+import { replayMode, soloModeOf } from "@/domain/modes/replay";
+import { NEW_GAME_HREF } from "@/domain/modes/catalog";
 import { isValidPoolId } from "@/domain/players/pools";
 import { supabase } from "@/data/supabase";
 import Eyebrow from "@/components/kit/Eyebrow";
-
-/** Runs that pick their own pools and CPUs each round. */
-const RUNS = new Set(["gauntlet", "playoff-run", "cinderella", "survivor"]);
 
 type Setup = Omit<LastSetup, "at">;
 
@@ -64,7 +63,8 @@ export default function PlayCard() {
 
   const s = setup ?? { mode: "standard", category: null, difficulty: "starter" as const };
   const info = modeInfo(s.mode);
-  const run = RUNS.has(s.mode);
+  // Runs pick their own pools and CPUs each round.
+  const run = replayMode(s.mode)?.replay === "run";
   const ready = setup !== null || first;
 
   return (
@@ -99,7 +99,7 @@ export default function PlayCard() {
           <Icon name="play_arrow" /> Play
         </Link>
         {/* Every other way to play (another mode, a friend, online) starts on the New game screen. */}
-        <Link href="/play/new" className={`${btnOutline} min-h-12 whitespace-nowrap px-4`}>
+        <Link href={NEW_GAME_HREF} className={`${btnOutline} min-h-12 whitespace-nowrap px-4`}>
           <Icon name="add" /> New game
         </Link>
       </div>

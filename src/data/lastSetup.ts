@@ -2,6 +2,8 @@
 
 import { parseDifficulty, type CpuDifficulty } from "@/domain/cpu/cpu";
 import { isValidPoolId } from "@/domain/players/pools";
+import { replayHref, replayMode } from "@/domain/modes/replay";
+import { NEW_GAME_HREF } from "@/domain/modes/catalog";
 
 /**
  * The last game set-up this browser played, so the home page's Play button
@@ -22,9 +24,8 @@ const KEY = "cgm:last-setup";
 const RECENT_KEY = "cgm:recent-setups";
 const RECENT_MAX = 6;
 
-/** Modes that no longer have a page (Story Mode's /career, removed 2026-12-04): a set-up in one isn't offered again. */
-const REMOVED_MODES: ReadonlySet<string> = new Set(["career"]);
-export const isReplayableMode = (mode: string) => !REMOVED_MODES.has(mode);
+/** Whether a set-up's mode can be played again (not a removed mode, a group mode or a puzzle). */
+export const isReplayableMode = (mode: string) => replayMode(mode) !== null;
 
 export const sameSetup = (a: Omit<LastSetup, "at">, b: Omit<LastSetup, "at">) =>
   a.mode === b.mode && (a.category ?? null) === (b.category ?? null) && a.difficulty === b.difficulty;
@@ -72,32 +73,7 @@ export function loadLastSetup(): LastSetup | null {
   }
 }
 
-/** Saved games' modes (games.mode) as the solo mode they'd replay as. */
-export function soloModeOf(savedMode: string | undefined | null): string {
-  if (!savedMode || savedMode === "cpu" || savedMode === "pvp_async" || savedMode === "pvp_live") return "standard";
-  return savedMode;
-}
-
-/** Where a set-up plays. Modes that pick their own pools ignore `category`. */
+/** Where a set-up plays (src/domain/modes/replay.ts). One whose mode has no Play again opens the New game screen. */
 export function setupHref(s: Pick<LastSetup, "mode" | "category" | "difficulty">): string {
-  const q = new URLSearchParams();
-  if (s.category) q.set("category", s.category);
-  if (s.difficulty !== "starter") q.set("diff", s.difficulty);
-  const qs = q.toString() ? `?${q.toString()}` : "";
-  switch (s.mode) {
-    case "standard":
-      // No pool chosen: the draft page picks one you've unlocked.
-      return s.category
-        ? `/draft${qs}`
-        : `/draft?category=random${s.difficulty !== "starter" ? `&diff=${s.difficulty}` : ""}`;
-    case "xfactor":
-      return `/x-factor${qs}`;
-    case "gauntlet":
-    case "playoff-run":
-    case "cinderella":
-    case "survivor":
-      return `/${s.mode}`;
-    default:
-      return `/${s.mode}${qs}`;
-  }
+  return replayHref(s) ?? NEW_GAME_HREF;
 }
