@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1237 actions: 1122 have all three paths, 115 are missing at least one, 0 are unreviewed.**
+**1240 actions: 1125 have all three paths, 115 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -724,7 +724,6 @@ Every action a player or the server can take, read from the code, and the tests 
 | `modes/puzzleIds.ts practicePuzzleId` | [api/rescue-job/record.test.ts](api/rescue-job/record.test.ts), [unit/modes/practiceRatedId.test.ts](unit/modes/practiceRatedId.test.ts), [unit/modes/puzzleIds.test.ts](unit/modes/puzzleIds.test.ts) | yes | n/a: every number in [0, 1) makes an id | n/a: typed input | 8 characters at both ends of the range |
 | `modes/replay.ts replayHref` | [unit/modes/replayHref.test.ts](unit/modes/replayHref.test.ts) | yes | yes | yes |  |
 | `modes/replay.ts replayMode` | [unit/modes/replayHref.test.ts](unit/modes/replayHref.test.ts) | yes | yes | yes |  |
-| `modes/replay.ts soloModeOf` | [unit/modes/replayHref.test.ts](unit/modes/replayHref.test.ts) | yes | n/a: every stored mode maps to a solo mode | yes |  |
 | `modes/rescueJob.ts canMove` | [unit/modes/rescueJobPlay.test.ts](unit/modes/rescueJobPlay.test.ts) | yes | yes | yes | affordable bid and pass; over budget, negative, fraction, NaN |
 | `modes/rescueJob.ts makeRescuePuzzle` | [api/rescue-job/record.test.ts](api/rescue-job/record.test.ts), [unit/modes/rescueJobMake.test.ts](unit/modes/rescueJobMake.test.ts), [unit/modes/rescueJobPlay.test.ts](unit/modes/rescueJobPlay.test.ts), [unit/pvp/botPuzzles.test.ts](unit/pvp/botPuzzles.test.ts) | yes | n/a: every id makes a puzzle | n/a: ids checked by isPuzzleId first | same id same rescue; weak start and few dollars for you, stronger CPU; exactly enough players left |
 | `modes/rescueJob.ts rescueAdvance` | [unit/modes/rescueJobPlay.test.ts](unit/modes/rescueJobPlay.test.ts) | yes | n/a: nothing to advance returns the state as is | n/a: typed input | step-by-step play matches the server's replay |
@@ -757,6 +756,11 @@ Every action a player or the server can take, read from the code, and the tests 
 | `modes/stockMarket.ts ratingByRound` | [unit/modes/stockMarket.test.ts](unit/modes/stockMarket.test.ts) | yes | n/a: a player who never moved is a flat line | yes | stockMarket.test: a point per sale, open first, now last; no market -> []. |
 | `modes/stockMarket.ts ratingPath` | [unit/modes/stockMarket.test.ts](unit/modes/stockMarket.test.ts) | yes | n/a: an unmoved player's path is his open | yes | stockMarket.test: open then each move; no market -> []. |
 | `modes/stockMarket.ts withMarket` | [unit/modes/stockMarket.test.ts](unit/modes/stockMarket.test.ts) | yes | n/a: opens any draft | n/a: takes a fresh draft | stockMarket.test: opens on the board's ratings with an arrow each. |
+| `modes/storedModes.ts isCpuGame` | [unit/modes/modeIdOfSave.test.ts](unit/modes/modeIdOfSave.test.ts) | yes | yes | yes |  |
+| `modes/storedModes.ts isHeadToHead` | [unit/modes/isHeadToHead.test.ts](unit/modes/isHeadToHead.test.ts) | yes | yes | yes | isHeadToHead.test.ts: pvp_async and pvp_live; sad: CPU modes; invalid: null/undefined/''/wrong case/'pvp'/trailing space |
+| `modes/storedModes.ts modeIdOfSave` | [unit/modes/modeIdOfSave.test.ts](unit/modes/modeIdOfSave.test.ts) | yes | yes | yes |  |
+| `modes/storedModes.ts soloModeOf` | [unit/modes/replayHref.test.ts](unit/modes/replayHref.test.ts) | yes | n/a: every stored mode maps to a solo mode | yes |  |
+| `modes/storedModes.ts storedMatchMode` | [unit/modes/storedMatchMode.test.ts](unit/modes/storedMatchMode.test.ts) | yes | n/a: every mode id is stored | yes |  |
 | `modes/survivor.ts replacementChoices` | [unit/modes/survivor.test.ts](unit/modes/survivor.test.ts) | yes | yes | yes | unit/modes/survivor: untaken players best first; sad: nobody left |
 | `modes/survivor.ts retiringSlot` | [unit/modes/survivor.test.ts](unit/modes/survivor.test.ts) | yes | yes | yes | unit/modes/survivor: highest rated; sad: ties go to the earliest slot; invalid: empty roster -1 |
 | `modes/survivor.ts signReplacement` | [unit/modes/survivor.test.ts](unit/modes/survivor.test.ts) | yes | yes | yes | unit/modes/survivor: same slot, free, others unchanged; invalid: slot off the roster |
@@ -1260,7 +1264,6 @@ Every action a player or the server can take, read from the code, and the tests 
 | `simulation/simulation.ts teamStrength` | [unit/bots/botPlay.test.ts](unit/bots/botPlay.test.ts), [unit/group/cpuSeats.test.ts](unit/group/cpuSeats.test.ts), [unit/group/gauntletStrength.test.ts](unit/group/gauntletStrength.test.ts), [unit/modes/liveTeamScore.test.ts](unit/modes/liveTeamScore.test.ts), [unit/modes/modeEngine.test.ts](unit/modes/modeEngine.test.ts), [unit/modes/modeStrength.test.ts](unit/modes/modeStrength.test.ts), [unit/modes/oneManShow.test.ts](unit/modes/oneManShow.test.ts), [unit/modes/perfectScore.test.ts](unit/modes/perfectScore.test.ts), [unit/modes/rosterLiveScore.test.ts](unit/modes/rosterLiveScore.test.ts), [unit/pvp/lineupChallenge.test.ts](unit/pvp/lineupChallenge.test.ts), [unit/recap/reportCard.test.ts](unit/recap/reportCard.test.ts), [unit/simulation/goingIn.test.ts](unit/simulation/goingIn.test.ts), [unit/simulation/scoredSeries.test.ts](unit/simulation/scoredSeries.test.ts), [unit/simulation/teamStrength.test.ts](unit/simulation/teamStrength.test.ts) | yes | yes | yes | teamStrength.test.ts: average of natural five; sad: out-of-position penalty (centre at PG -12), empty slots count 0, penalty floors at 0; invalid: all-empty roster = 0 (an empty array gives NaN; no caller passes one) |
 | `simulation/stats.ts categoryName` | [e2e/journeys/pages/headToHead.test.ts](e2e/journeys/pages/headToHead.test.ts), [e2e/journeys/pages/modes.test.ts](e2e/journeys/pages/modes.test.ts), [e2e/journeys/pages/site.test.ts](e2e/journeys/pages/site.test.ts), [unit/progression/categoryName.test.ts](unit/progression/categoryName.test.ts) | yes | n/a: a name lookup; unknown ids are the invalid path | yes | invalid: an unknown pool id is title-cased |
 | `simulation/stats.ts computeProfileStats` | [unit/progression/profileStats.test.ts](unit/progression/profileStats.test.ts) | yes | yes | yes | sad: no games, oldest-first order; invalid: ratings stored as strings |
-| `simulation/stats.ts isHeadToHead` | [unit/simulation/isHeadToHead.test.ts](unit/simulation/isHeadToHead.test.ts) | yes | yes | yes | isHeadToHead.test.ts: pvp_async and pvp_live; sad: CPU modes; invalid: null/undefined/''/wrong case/'pvp'/trailing space |
 
 ## Game rules: site
 

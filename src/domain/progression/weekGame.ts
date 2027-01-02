@@ -7,6 +7,7 @@ import type { GameRecord } from "@/domain/gameRecord";
 import { rebuildSavedGame } from "@/domain/modes/savedGame";
 import { draftBoxScores } from "@/domain/simulation/draftBoxScores";
 import type { WeekGame } from "./weeklyFeatures";
+import { isHeadToHead, modeIdOfSave } from "@/domain/modes/storedModes";
 
 /** A saved row with the columns the features read beyond the game itself. */
 export type WeekGameRecord = GameRecord & {
@@ -14,14 +15,13 @@ export type WeekGameRecord = GameRecord & {
   start_budget?: number | null;
 };
 
-const H2H = new Set(["pvp_async", "pvp_live"]);
 /** Full GM's reserves (src/domain/modes/fullGm GM_POSITION_LABELS): not on the floor. */
 const BENCH = /^(\d+th Man|Bench)$/;
 
 export function weekGameFromRecord(r: WeekGameRecord): WeekGame {
-  const h2h = H2H.has(r.mode ?? "");
+  const h2h = isHeadToHead(r);
   // A head-to-head game's own mode is its match_mode; a CPU game's is its mode ("cpu" is Standard).
-  const mode = h2h ? (r.match_mode ?? "standard") : r.mode === "cpu" || !r.mode ? "standard" : r.mode;
+  const mode = h2h ? (r.match_mode ?? "standard") : modeIdOfSave(r.mode);
   const rebuilt = rebuildSavedGame({ ...r, mode });
   const { draft, series } = rebuilt;
   const spent = (r.user_roster ?? []).reduce((sum, s) => sum + (Number(s.bid_amount) || 0), 0);

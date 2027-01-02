@@ -9,6 +9,7 @@ import { dailyTheme } from "./dailyThemes";
 import type { GameRecord } from "@/domain/gameRecord";
 import { MODE_CATALOG } from "@/domain/modes/catalog";
 import { inPoolGroup, POOL_GROUPS, poolGroupNames } from "./missionGoals";
+import { isHeadToHead, soloModeOf } from "@/domain/modes/storedModes";
 
 /** The only game columns missions read: select just these (rosters and logs are most of a row). */
 export const MISSION_COLUMNS =
@@ -124,8 +125,7 @@ function finish(def: MissionDef): Mission {
 
 // ── What plays are ───────────────────────────────────────────────────────────
 
-const H2H = new Set(["pvp_async", "pvp_live"]);
-const isPvp = (g: MissionPlay) => g.kind === "draft" && H2H.has(g.mode ?? "");
+const isPvp = (g: MissionPlay) => g.kind === "draft" && isHeadToHead(g);
 const won = (g: MissionPlay) => g.user_won === true;
 /**
  * The mode a play counts as, by the catalog's ids: Standard for plain CPU and
@@ -133,7 +133,7 @@ const won = (g: MissionPlay) => g.user_won === true;
  * mode added later counts as itself with no change here.
  */
 export function modeOf(g: MissionPlay): string {
-  if (g.kind === "draft") return !g.mode || g.mode === "cpu" || H2H.has(g.mode) ? "standard" : g.mode;
+  if (g.kind === "draft") return soloModeOf(g.mode);
   if (g.kind === "group") return g.mode === "gauntlet" ? "group-gauntlet" : (g.mode ?? "playoff-run");
   return g.mode ?? "puzzle";
 }

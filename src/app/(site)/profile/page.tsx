@@ -29,7 +29,8 @@ import { shopHref } from "@/domain/progression/shop";
 
 import { useModeRatings, type ModeRatingRow } from "@/hooks/useModeRatings";
 import { useMyGames } from "@/hooks/useMyGames";
-import { computeProfileStats, isHeadToHead } from "@/domain/simulation/stats";
+import { computeProfileStats } from "@/domain/simulation/stats";
+import { isHeadToHead } from "@/domain/modes/storedModes";
 
 const LIST_CAP = 5;
 const NO_RATINGS: ModeRatingRow[] = [];

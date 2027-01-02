@@ -5,7 +5,8 @@
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { replayHref, replayMode, soloModeOf } from "@/domain/modes/replay";
+import { replayHref, replayMode } from "@/domain/modes/replay";
+import { soloModeOf } from "@/domain/modes/storedModes";
 import { MODE_CATALOG } from "@/domain/modes/catalog";
 
 const POOL = "all-star";

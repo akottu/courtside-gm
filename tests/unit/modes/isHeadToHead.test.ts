@@ -1,11 +1,11 @@
 /**
- * isHeadToHead (src/domain/simulation/stats.ts): whether a saved game was
+ * isHeadToHead (src/domain/modes/storedModes.ts): whether a saved game was
  * against another GM (online, async or live), which splits CPU and
  * head-to-head records on the profile.
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { isHeadToHead } from "@/domain/simulation/stats";
+import { isHeadToHead } from "@/domain/modes/storedModes";
 
 // ── Happy ────────────────────────────────────────────────────────────
 

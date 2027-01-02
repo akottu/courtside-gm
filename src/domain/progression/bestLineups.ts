@@ -7,7 +7,8 @@ import { ceilingOf } from "@/domain/players/poolCeiling";
 import { POOL_CEILINGS } from "@/domain/players/poolIndex.generated";
 import { playerFor } from "@/domain/modes/savedGame";
 import { isDailyDraft } from "@/domain/site/activityFeed";
-import { categoryName, isHeadToHead } from "@/domain/simulation/stats";
+import { categoryName } from "@/domain/simulation/stats";
+import { isHeadToHead, modeIdOfSave } from "@/domain/modes/storedModes";
 import type { Player, RosterEntry } from "@/domain/types";
 import { GROUP_GAME_MODE } from "@/domain/pvp/groupGames";
 import { currentModeWeek, easternDay, modeWeekDay } from "./modeOfTheWeek";
@@ -43,7 +44,7 @@ export interface BestLineup {
 export const modeIdOf = (g: Pick<GameRecord, "mode" | "match_mode">): string => {
   if (isHeadToHead(g)) return g.match_mode ?? "standard";
   if (isGroupGameRow(g)) return g.match_mode ?? "playoff-run";
-  return !g.mode || g.mode === "cpu" ? "standard" : g.mode;
+  return modeIdOfSave(g.mode);
 };
 
 /** A group game's series saved as the player's own game (src/domain/pvp/groupGames). */
