@@ -38,7 +38,6 @@ Follows `src/components/CLAUDE.md`.
 | `emojiIcons.ts` | The icon that stands in for an emoji |
 | `BrandIcon.tsx` | Instagram's and YouTube's marks (Material Symbols has none) |
 | `FlickerFlame.tsx` | A flickering flame, sized like an icon |
-| `Glints.tsx` | Twinkling stars over a tier IV ring, court or banner |
 | `Avatar.tsx` | A profile picture: a legend's jersey or a practice pinny in the ring worn round it, or initials |
 | `PlayerSilhouette.tsx` | A team-coloured jersey with the player's number, in place of a photo |
 | `PracticePinny.tsx` | A practice kit's pinny in the same frame |

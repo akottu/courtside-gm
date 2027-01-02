@@ -1,6 +1,6 @@
 # src/components/home/: the home page
 
-Everything on `/`: the Play row, today's challenges (Daily draft, Weekly challenge, Daily Mode, the Franchise) in one card shell, the puzzles, the poll, the trailer and last week's features. The page is cached and may have been built earlier, so cards that work out "today" take it from `useHomeNow` (`HomeSeed.tsx`). Follows `src/components/CLAUDE.md`.
+Everything on `/`: the Play row, today's challenges (Daily draft, Weekly challenge, Daily Mode, the Franchise) in one card shell, the puzzles, the trailer and last week's features. The page is cached and may have been built earlier, so cards that work out "today" take it from `useHomeNow` (`HomeSeed.tsx`). Follows `src/components/CLAUDE.md`.
 
 | File | Holds |
 |---|---|
@@ -18,7 +18,6 @@ Everything on `/`: the Play row, today's challenges (Daily draft, Weekly challen
 | `FranchiseCard.tsx` | The Franchise's card: the month, your rank, the way in, your team |
 | `FranchiseMyTeam.tsx` | That card's "Your team": the starting five on their court |
 | `TodaysPuzzles.tsx` | Today's puzzles, one tile each, marked once played |
-| `DailyPoll.tsx` | The daily poll: tap the mode you like better, then see the split |
 | `TrailerSlot.tsx` | The newest mode trailer in YouTube's own player, loaded as it scrolls near |
 | `WeeklyFeatures.tsx` | Last week's featured GMs, teams and games |
 | `FeatureRotator.tsx` | One features card, rotating through its picks |

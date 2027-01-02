@@ -2,7 +2,7 @@
   "$comment": "The numbers the code is held to (docs/standards/architecture-standards.md §10). A floor may only rise and a ceiling only fall: `npm run measures` fails when one gets worse, and when one gets better without its limit being moved (`npm run measures -- --write`). baseline is the value when the measure was first recorded.",
   "measures": {
     "coverage.all.branches": {
-      "floor": 29.4,
+      "floor": 29.6,
       "baseline": 29.4,
       "since": "2027-01-02"
     },
@@ -12,12 +12,12 @@
       "since": "2027-01-02"
     },
     "coverage.all.functions": {
-      "floor": 44.1,
+      "floor": 44.3,
       "baseline": 44.1,
       "since": "2027-01-02"
     },
     "coverage.all.lines": {
-      "floor": 38.1,
+      "floor": 38.4,
       "baseline": 38.1,
       "since": "2027-01-02"
     },
@@ -207,12 +207,12 @@
       "since": "2027-01-02"
     },
     "kit.exceptionFiles": {
-      "ceiling": 251,
+      "ceiling": 249,
       "baseline": 251,
       "since": "2027-01-02"
     },
     "kit.handStyledStrings": {
-      "ceiling": 1757,
+      "ceiling": 1749,
       "baseline": 1757,
       "since": "2027-01-02"
     },
@@ -222,17 +222,17 @@
       "since": "2027-01-02"
     },
     "lint.layerExceptions": {
-      "ceiling": 29,
+      "ceiling": 27,
       "baseline": 30,
       "since": "2027-01-02"
     },
     "modeBranches": {
-      "ceiling": 265,
+      "ceiling": 228,
       "baseline": 265,
       "since": "2027-01-02"
     },
     "size.componentsOver250": {
-      "ceiling": 16,
+      "ceiling": 15,
       "baseline": 16,
       "since": "2027-01-02"
     },

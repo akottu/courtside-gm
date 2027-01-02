@@ -216,7 +216,6 @@
     },
     {
       "files": [
-        "src/components/home/DailyPoll.tsx",
         "src/components/home/GmOfTheDay.tsx",
         "src/components/home/HomePage.tsx",
         "src/components/home/HomeSeed.tsx",
@@ -233,7 +232,6 @@
         "src/components/results/GameSaveIndicator.tsx",
         "src/components/results/ModeSaveIndicator.tsx",
         "src/components/site/GaInternalTag.tsx",
-        "src/components/social/ActivityFeed.tsx",
         "src/components/social/FriendsLeaderboard.tsx",
         "src/components/social/GlobalChat.tsx"
       ],
@@ -424,7 +422,6 @@
         "src/components/group/TeamBidPanel.tsx",
         "src/components/group/TeamRosterPanel.tsx",
         "src/components/home/ChallengeHeading.tsx",
-        "src/components/home/DailyPoll.tsx",
         "src/components/home/EventInfo.tsx",
         "src/components/home/FeatureRotator.tsx",
         "src/components/home/FranchiseCard.tsx",
@@ -547,7 +544,6 @@
         "src/components/site/LegalPage.tsx",
         "src/components/site/NotificationBell.tsx",
         "src/components/site/SiteHeader.tsx",
-        "src/components/social/ActivityFeed.tsx",
         "src/components/social/ChatPanel.tsx",
         "src/components/social/FriendButton.tsx",
         "src/components/social/FriendsLeaderboard.tsx",
