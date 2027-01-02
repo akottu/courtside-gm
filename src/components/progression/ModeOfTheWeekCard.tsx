@@ -151,14 +151,9 @@ export default function ModeOfTheWeekCard({ expanded, onToggle }: { expanded: bo
                 meId={user?.id ?? null}
                 prizes={prizes}
                 emptyNote={past ? "Nobody played yesterday." : "No tries yet today. Be the first on the board."}
-                after={
+                you={
                   rows && user && !me && !past ? (
-                    <UnrankedRow
-                      name={displayName ?? "You"}
-                      avatar={avatarUrl}
-                      note="No finished game yet today"
-                      below
-                    />
+                    <UnrankedRow name={displayName ?? "You"} avatar={avatarUrl} note="No finished game yet today" />
                   ) : undefined
                 }
               />

@@ -16,8 +16,8 @@ interface ChallengeStandingsProps {
   limit?: number;
   /** Said on an empty board. */
   emptyNote: string;
-  /** Under the board: the viewer's row when they have no try yet. */
-  after?: ReactNode;
+  /** The viewer's own row when they have no try yet: the board's last row, after a gap. */
+  you?: ReactNode;
 }
 
 const COLUMNS: BoardColumn[] = [
@@ -26,7 +26,7 @@ const COLUMNS: BoardColumn[] = [
   { label: "Team" },
 ];
 
-export default function ChallengeStandings({ rows, meId, limit = 10, emptyNote, after }: ChallengeStandingsProps) {
+export default function ChallengeStandings({ rows, meId, limit = 10, emptyNote, you }: ChallengeStandingsProps) {
   const myIndex = meId && rows ? rows.findIndex((r) => r.user_id === meId) : -1;
   return (
     <StandingsBoard
@@ -35,7 +35,7 @@ export default function ChallengeStandings({ rows, meId, limit = 10, emptyNote, 
       myIndex={myIndex}
       limit={limit}
       emptyNote={emptyNote}
-      after={after}
+      you={you}
       renderRow={(i) => {
         const row = rows![i];
         const rank = i + 1;

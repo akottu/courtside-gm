@@ -38,3 +38,15 @@ test("nonsense sizes show nothing, and a place past the board's end is ignored",
   assert.deepEqual(boardSlots(6, 9, 5), [0, 1, 2, 3, 4]);
   assert.deepEqual(boardSlots(10, 2, 2, true), [], "fill can't rescue a nonsense size");
 });
+
+test("a viewer with no place yet sees the top three, a gap and their own row, five rows in all", () => {
+  assert.deepEqual(boardSlots(12, -1, 5, true, true), [0, 1, 2, "gap", "you"]);
+  assert.deepEqual(boardSlots(4, -1, 5, true, true), [0, 1, 2, "gap", "you"], "even when everyone would fit");
+  assert.deepEqual(boardSlots(1, -1, 5, true, true), [0, "open", "open", "gap", "you"]);
+  assert.deepEqual(boardSlots(0, -1, 5, true, true), ["open", "open", "open", "gap", "you"]);
+});
+
+test("a viewer who has a place is shown at it, even when asked for their own row", () => {
+  assert.deepEqual(boardSlots(12, 2, 5, true, true), [0, 1, 2, 3, 4]);
+  assert.deepEqual(boardSlots(12, 8, 5, true, true), [0, 1, 2, "gap", 8]);
+});

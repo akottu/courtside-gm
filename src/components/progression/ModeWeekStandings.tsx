@@ -19,7 +19,7 @@ export default function ModeWeekStandings({
   prizes,
   limit = 5,
   emptyNote,
-  after,
+  you,
 }: {
   /** The day's board, or null while it loads. */
   rows: ModeWeekRow[] | null;
@@ -29,8 +29,8 @@ export default function ModeWeekStandings({
   limit?: number;
   /** Said on an empty board. */
   emptyNote: string;
-  /** Under the board: the viewer's row when they have no game yet. */
-  after?: ReactNode;
+  /** The viewer's own row when they have no game yet: the board's last row, after a gap. */
+  you?: ReactNode;
 }) {
   const myIndex = meId && rows ? rows.findIndex((r) => r.user_id === meId) : -1;
   return (
@@ -40,7 +40,7 @@ export default function ModeWeekStandings({
       myIndex={myIndex}
       limit={limit}
       emptyNote={emptyNote}
-      after={after}
+      you={you}
       renderRow={(i) => {
         const row = rows![i];
         return (

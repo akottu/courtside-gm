@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { boardSlots } from "@/domain/progression/boardSlots";
 
 /** A column on the right of a board's rows: its header, a tooltip, and whether it hides on a phone. */
@@ -15,8 +15,9 @@ export const BOARD_ROW = "h-[54px]";
 
 /**
  * A home card's short standings: the header, then `limit` rows, always. The top places, or the top ones less two,
- * a gap and the viewer when they're further down; a board shorter than that is topped up with open places, so an
- * empty board is as tall as a full one and the card beside it still lines up. `rows === null` is still loading.
+ * a gap and the viewer when they're further down or not on the board yet (`you`, their own row, in the last row);
+ * a board shorter than that is topped up with open places, so an empty board is as tall as a full one and the card
+ * beside it still lines up. `rows === null` is still loading.
  * Each board draws its own rows (`renderRow`, usually a StandingsRow); this owns everything around them.
  */
 export default function StandingsBoard({
@@ -26,7 +27,7 @@ export default function StandingsBoard({
   limit,
   renderRow,
   emptyNote,
-  after,
+  you,
 }: {
   columns: BoardColumn[];
   /** How many places the board has, or null while it loads. */
@@ -37,10 +38,10 @@ export default function StandingsBoard({
   renderRow: (index: number) => ReactNode;
   /** Said in the first open row of an empty board ("Be the first on the board."). */
   emptyNote: string;
-  /** Rows under the board (the viewer's own row when they have no place yet). */
-  after?: ReactNode;
+  /** The viewer's own row when they have no place yet (an UnrankedRow): it takes the last row, after a gap. */
+  you?: ReactNode;
 }) {
-  const slots = rows === null ? [] : boardSlots(rows, myIndex, limit, true);
+  const slots = rows === null ? [] : boardSlots(rows, myIndex, limit, true, you !== undefined);
   return (
     <ol className="flex min-w-0 flex-col gap-1.5" aria-busy={rows === null || undefined}>
       <li
@@ -72,13 +73,14 @@ export default function StandingsBoard({
               >
                 &middot;&middot;&middot;
               </li>
+            ) : s === "you" ? (
+              <Fragment key="you">{you}</Fragment>
             ) : s === "open" ? (
               <OpenRow key={`open-${i}`} rank={i + 1} note={rows === 0 && i === 0 ? emptyNote : undefined} />
             ) : (
               renderRow(s)
             ),
           )}
-      {after}
     </ol>
   );
 }
