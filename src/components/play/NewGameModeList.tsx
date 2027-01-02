@@ -108,11 +108,7 @@ function ModeTile({
         />
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="flex min-w-0 items-center gap-1">
-            <ModeName
-              size={wide ? "lg" : "xs"}
-              kind={mode.kind}
-              className={`leading-tight ${wide ? "" : "line-clamp-2"}`}
-            >
+            <ModeName size={wide ? "lg" : "xs"} className={`leading-tight text-ink ${wide ? "" : "line-clamp-2"}`}>
               {mode.name}
             </ModeName>
             {lock && <Icon name="lock" className="shrink-0 text-[13px] text-ink-faint" aria-label="Locked" />}
