@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { useProfileSummary } from "@/hooks/usePublicProfile";
 import { wornCourt } from "@/domain/progression/cosmetics";
 import { trackShare } from "@/data/track";
@@ -258,7 +259,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
       const link = typeof window !== "undefined" ? window.location.href : "";
       return (
         <Shell>
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Head-to-head &middot; {cat}</p>
+          <Eyebrow className="text-neutral-400">Head-to-head &middot; {cat}</Eyebrow>
           <h1 className="text-[28px] font-title font-extrabold tracking-tight text-white">Waiting for an opponent</h1>
           <BotWait match={match} />
           {match.invitee_id && <ChallengeSent inviteeId={match.invitee_id} />}
@@ -298,7 +299,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
     }
     return (
       <Shell>
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Head-to-head &middot; {cat}</p>
+        <Eyebrow className="text-neutral-400">Head-to-head &middot; {cat}</Eyebrow>
         <h1 className="text-[28px] font-title font-extrabold tracking-tight text-white">
           {match.visibility === "public" ? `${match.host_name}'s open game` : `${match.host_name} challenged you`}
         </h1>
@@ -368,7 +369,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
         <SiteHeader />
         <main className="mx-auto flex min-h-screen max-w-xl flex-col gap-4 px-4 py-8">
           <div className="text-center">
-            <p className="text-xs font-bold uppercase tracking-widest text-brand-400">Sealed list &middot; {cat}</p>
+            <Eyebrow className="text-brand-400">Sealed list &middot; {cat}</Eyebrow>
             <h1 className="mt-1 text-2xl font-title font-extrabold text-white">You vs {opp}</h1>
             <p className="mt-1 text-xs text-neutral-500">
               <IconText
@@ -411,7 +412,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
     const oppHere = here.size > 1;
     return (
       <Shell>
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Live &middot; {cat}</p>
+        <Eyebrow className="text-neutral-400">Live &middot; {cat}</Eyebrow>
         <h1 className="text-[28px] font-title font-extrabold tracking-tight text-white">
           {oppHere ? `${opp} is here` : `You vs ${opp}`}
         </h1>
@@ -1182,7 +1183,7 @@ function FinishedMatch({
         status={
           <div className="flex flex-col gap-3">
             <div className="text-center">
-              <p className="text-xs font-bold uppercase tracking-widest text-brand-400">
+              <Eyebrow className="text-brand-400">
                 Head-to-head &middot; {gameMode(mode).name}
                 {match.xfactor ? (
                   <>
@@ -1193,7 +1194,7 @@ function FinishedMatch({
                   ""
                 )}{" "}
                 &middot; <PoolLabel id={match.category} name={categoryName(match.category)} />
-              </p>
+              </Eyebrow>
               {match.xfactor && <p className="mt-1 text-2xs text-neutral-500">X-Factor games aren&rsquo;t rated.</p>}
               {change !== null && (
                 <RatingLine label={`${gameMode(mode).name} rating`} change={change} after={view.myRatingAfter} />

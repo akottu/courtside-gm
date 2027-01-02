@@ -1,3 +1,4 @@
+import Eyebrow from "@/components/kit/Eyebrow";
 import NoteChip, { type PlayerNote } from "./NoteChip";
 import type { SeatTag } from "@/domain/draft/seatTag";
 import SeatCard from "./SeatCard";
@@ -182,9 +183,13 @@ export default function RosterSlot({
 
   return (
     <div className="flex flex-col gap-1">
-      <span className="pl-1 text-2xs font-bold uppercase tracking-wider text-neutral-400 [.on-court_&]:self-start [.on-court_&]:rounded-md [.on-court_&]:px-1.5 [.on-court_&]:py-0.5 [.on-court_&]:text-neutral-200 [.on-court_&]:bg-neutral-950/60 [.on-court_&]:backdrop-blur-sm">
+      <Eyebrow
+        as="span"
+        size="sm"
+        className="pl-1 text-neutral-400 [.on-court_&]:self-start [.on-court_&]:rounded-md [.on-court_&]:px-1.5 [.on-court_&]:py-0.5 [.on-court_&]:text-neutral-200 [.on-court_&]:bg-neutral-950/60 [.on-court_&]:backdrop-blur-sm"
+      >
         {positionLabel}
-      </span>
+      </Eyebrow>
       {slot}
     </div>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import CenteredMessage from "@/components/ui/CenteredMessage";
 import Icon from "@/components/ui/Icon";
 import { card, SectionLabel } from "@/components/ui";
@@ -65,9 +66,9 @@ function Loaded({ result }: { result: MonthResult }) {
   return (
     <div className="flex flex-col gap-4">
       <section className={`${card} flex flex-col gap-1 border-brand-700 bg-brand-tint p-4 sm:p-5`}>
-        <p className="text-2xs font-bold uppercase tracking-[0.14em] text-brand-400">
+        <Eyebrow size="sm" className="text-brand-400">
           {monthLabel(result.month)} · final
-        </p>
+        </Eyebrow>
         <p className="flex items-center gap-2 text-2xl font-cardtitle font-extrabold text-white">
           <Icon name="trophy" className="text-brand-400" />
           {champ ? `${champ.name} won the title` : "No champion"}

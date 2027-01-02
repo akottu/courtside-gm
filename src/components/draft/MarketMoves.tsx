@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { useState } from "react";
 import Icon from "@/components/ui/Icon";
 import TierRating from "@/components/ui/TierRating";
@@ -67,9 +68,9 @@ export default function MarketMoves({
         className="flex w-full items-center justify-between rounded-2xl px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50"
         aria-expanded={open}
       >
-        <span className="text-sm font-bold uppercase tracking-widest text-brand-400">
+        <Eyebrow as="span" size="lg" className="text-brand-400">
           <Icon name="trending_up" /> {closed ? "Closing bell" : "Market"}
-        </span>
+        </Eyebrow>
         <span className="flex items-center gap-2 text-2xs text-neutral-500">
           {m.ticks.length === 0 ? "No moves yet" : `${movers} moved`}
           <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} />

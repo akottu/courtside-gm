@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import GameInfoButtons from "@/components/play/GameInfoButtons";
 import { Suspense } from "react";
 import Link from "next/link";
@@ -32,7 +33,7 @@ function HigherLowerInner() {
         {/* Rules only: a list of the pool's ratings would give the game away. */}
         <GameInfoButtons mode="higher-lower" className="-mb-3" />
         <div className="flex flex-col gap-1">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-violet-300">Puzzle</p>
+          <Eyebrow className="text-violet-300">Puzzle</Eyebrow>
           <h1 className="text-2xl font-title font-extrabold text-white">Higher or Lower</h1>
           <p className="text-sm text-neutral-400">
             Is the next player rated higher or lower? One wrong guess ends the run, and the ratings get closer the

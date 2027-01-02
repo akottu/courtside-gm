@@ -1,3 +1,4 @@
+import Eyebrow from "@/components/kit/Eyebrow";
 import type { RosterEntry } from "@/domain/types";
 import { surname } from "@/domain/players/names";
 
@@ -52,7 +53,9 @@ export default function DraftHighlights({ roster, budget = 25, winnerRoster, win
 
   const tile = (label: string, name: string, nameClass: string, detail: string) => (
     <div className="rounded-xl border border-neutral-800 bg-neutral-900/50 px-2 py-2.5 text-center">
-      <p className="text-3xs font-semibold uppercase text-neutral-500">{label}</p>
+      <Eyebrow size="xs" className="text-neutral-500">
+        {label}
+      </Eyebrow>
       <p className={`mt-1 truncate font-player text-base ${nameClass}`}>{name}</p>
       <p className="text-2xs text-neutral-500">{detail}</p>
     </div>
@@ -60,9 +63,9 @@ export default function DraftHighlights({ roster, budget = 25, winnerRoster, win
 
   return (
     <div className="mx-auto w-full max-w-md">
-      <h3 className="mb-2 text-center text-xs font-bold uppercase tracking-widest text-neutral-500">
+      <Eyebrow as="h3" className="mb-2 text-center text-neutral-500">
         Draft Highlights
-      </h3>
+      </Eyebrow>
       <div className="grid grid-cols-3 gap-2">
         {tile(
           "Biggest Steal",

@@ -1,3 +1,4 @@
+import Eyebrow from "@/components/kit/Eyebrow";
 import Icon from "@/components/ui/Icon";
 import type { DraftState } from "@/domain/draft/draft";
 import type { MarketTick } from "@/domain/modes/stockMarket";
@@ -24,9 +25,9 @@ export default function MarketTicker({ draft }: { draft: DraftState }) {
   const recent = [...draft.market.ticks].reverse().slice(0, 12);
   return (
     <div className="flex items-center gap-3 overflow-hidden rounded-xl border border-neutral-800 bg-neutral-950 py-2 pl-3 font-rating text-xs">
-      <span className="z-10 shrink-0 bg-neutral-950 pr-1 font-label text-3xs font-bold uppercase tracking-widest text-neutral-500">
+      <Eyebrow as="span" size="xs" className="z-10 shrink-0 bg-neutral-950 pr-1 text-neutral-500">
         {draft.phase === "done" ? "Closing bell" : "Market"}
-      </span>
+      </Eyebrow>
       {recent.length === 0 ? (
         <span className="text-neutral-500">No moves yet: the market moves after every sale.</span>
       ) : (

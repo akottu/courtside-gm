@@ -1,3 +1,4 @@
+import Eyebrow from "@/components/kit/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { poolPages } from "@/domain/players/poolPages";
@@ -25,9 +26,9 @@ export default function PoolsPage() {
       </header>
       {groups.map((g) => (
         <section key={g} aria-labelledby={`g-${g}`} className="flex flex-col gap-2.5">
-          <h2 id={`g-${g}`} className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
+          <Eyebrow as="h2" className="text-neutral-400" id={`g-${g}`}>
             {g}
-          </h2>
+          </Eyebrow>
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {pools
               .filter((p) => p.group === g)

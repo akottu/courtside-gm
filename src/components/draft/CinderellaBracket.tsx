@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import Icon from "@/components/ui/Icon";
 
 import { useState } from "react";
@@ -65,7 +66,9 @@ function Columns({ columns }: { columns: { title: string; games: (BracketGame | 
       <div className="flex min-w-max gap-2">
         {columns.map((c) => (
           <div key={c.title} className="flex w-40 flex-col">
-            <p className="mb-1.5 text-center text-3xs font-bold uppercase tracking-wide text-neutral-500">{c.title}</p>
+            <Eyebrow size="xs" className="mb-1.5 text-center text-neutral-500">
+              {c.title}
+            </Eyebrow>
             <div className="flex flex-1 flex-col justify-around gap-1.5">
               {c.games.map((g, i) => (
                 <Game key={i} game={g} />

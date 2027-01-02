@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { useEffect, useState } from "react";
 import Icon from "@/components/ui/Icon";
 import { btnOutline, btnPrimary } from "@/components/ui";
@@ -46,9 +47,9 @@ export default function BiddingWarPanel({
 
   return (
     <div className="flex w-full flex-col items-center gap-3 rounded-xl border border-amber-400/30 bg-amber-400/5 px-4 py-4 text-center">
-      <p className="text-2xs font-bold uppercase tracking-[0.16em] text-amber-300">
+      <Eyebrow size="sm" className="text-amber-300">
         <Icon name="gavel" /> Bidding war
-      </p>
+      </Eyebrow>
       <p className="font-money text-4xl font-extrabold text-white" aria-live="polite">
         ${war.price}
       </p>

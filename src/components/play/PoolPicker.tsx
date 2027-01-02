@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import Icon from "@/components/ui/Icon";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { useState } from "react";
@@ -59,7 +60,9 @@ export default function PoolPicker({
 
   return (
     <div>
-      <p className="mb-1.5 text-2xs font-bold uppercase tracking-widest text-neutral-500">Player pool</p>
+      <Eyebrow size="sm" className="mb-1.5 text-neutral-500">
+        Player pool
+      </Eyebrow>
       <button
         onClick={() => setOpen(!open)}
         className={`flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-sm font-semibold transition ${
@@ -125,7 +128,9 @@ export default function PoolPicker({
             if (available.length === 0) return null;
             return (
               <div key={group.label} className="mb-2">
-                <p className="mb-1 text-3xs font-bold uppercase tracking-widest text-neutral-600">{group.label}</p>
+                <Eyebrow size="xs" className="mb-1 text-neutral-600">
+                  {group.label}
+                </Eyebrow>
                 <div className="grid grid-cols-3 gap-1.5">
                   {available.map((id) => (
                     <button
@@ -155,7 +160,9 @@ export default function PoolPicker({
             if (sale.length === 0) return null;
             return (
               <div className="mb-2">
-                <p className="mb-1 text-3xs font-bold uppercase tracking-widest text-neutral-600">For sale</p>
+                <Eyebrow size="xs" className="mb-1 text-neutral-600">
+                  For sale
+                </Eyebrow>
                 <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
                   {sale.map((p) => (
                     <button

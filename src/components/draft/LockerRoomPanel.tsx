@@ -1,3 +1,4 @@
+import Eyebrow from "@/components/kit/Eyebrow";
 import type { DraftState } from "@/domain/draft/draft";
 import { lockerRoomGain } from "@/domain/modes/lockerRoom";
 import type { Player, Roster } from "@/domain/types";
@@ -21,9 +22,9 @@ export default function LockerRoomPanel({
   if (!up) return null;
   return (
     <section aria-labelledby="locker-h" className="flex w-full flex-col gap-1.5">
-      <h2 id="locker-h" className="text-2xs font-bold uppercase tracking-[0.14em] text-neutral-400">
+      <Eyebrow as="h2" size="sm" className="text-neutral-400" id="locker-h">
         Locker room
-      </h2>
+      </Eyebrow>
       <div className="flex flex-col gap-1 rounded-lg border border-amber-400/40 bg-amber-400/5 px-3 py-2 text-xs">
         <Gain who="you" roster={draft.userRoster} player={up} category={draft.category} />
         <Gain who={opponent} roster={draft.cpuRoster} player={up} category={draft.category} />

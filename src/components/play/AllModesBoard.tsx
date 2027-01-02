@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import Avatar from "@/components/ui/Avatar";
 import { EmojiIcon, IconText } from "@/components/ui/Icon";
 import { KIND_ORDER, type ModeInfo } from "@/domain/modes/catalog";
@@ -27,7 +28,9 @@ export default function AllModesBoard({ modes, onPick }: { modes: ModeInfo[]; on
           if (inGroup.length === 0) return null;
           return (
             <section key={group.kind} aria-label={group.name}>
-              <h3 className="mb-1 px-2 text-3xs font-bold uppercase tracking-widest text-neutral-500">{group.name}</h3>
+              <Eyebrow as="h3" size="xs" className="mb-1 px-2 text-neutral-500">
+                {group.name}
+              </Eyebrow>
               <ul className="flex flex-col gap-1">
                 {inGroup.map((m) => {
                   const top = leaders?.[m.id];

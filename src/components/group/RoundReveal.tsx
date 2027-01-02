@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { useState } from "react";
 import Icon from "@/components/ui/Icon";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
@@ -62,7 +63,9 @@ export default function RoundReveal({
           className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left"
         >
           <span className="min-w-0">
-            <span className="block text-4xs font-bold uppercase tracking-widest text-neutral-500">Last player</span>
+            <Eyebrow as="span" size="xs" className="block text-neutral-500">
+              Last player
+            </Eyebrow>
             <span className={`block truncate text-sm font-semibold ${mine ? "text-brand-300" : "text-neutral-200"}`}>
               {headline}
             </span>

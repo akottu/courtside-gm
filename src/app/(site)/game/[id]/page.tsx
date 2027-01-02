@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { modeEngine } from "@/domain/modes/modeEngines";
 import { gameMode } from "@/domain/modes/modes";
 import { hasSeriesOdds } from "@/domain/simulation/goingIn";
@@ -202,10 +203,10 @@ export default function GamePage({ params }: { params: { id: string } }) {
       savedRecap={game.recap_text ? { text: game.recap_text, source: game.recap_source } : null}
       status={
         <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-neutral-500">
+          <Eyebrow className="text-neutral-500">
             <PoolLabel id={game.category} name={categoryName(game.category)} /> ·{" "}
             <IconText text={MODE_LABELS[mode] ?? mode} />
-          </p>
+          </Eyebrow>
           <p className="mt-1 text-xs text-neutral-600">
             {mine ? "" : `${ownerName} · `}
             {formatDate(game.played_at)}

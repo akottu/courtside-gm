@@ -1,4 +1,5 @@
 "use client";
+import Eyebrow from "@/components/kit/Eyebrow";
 import Coins from "@/components/ui/Coins";
 import { useHoldRecap } from "@/hooks/recapLock";
 import RatingResult from "./RatingResult";
@@ -206,7 +207,7 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
   if (props.challengeWeek) {
     return (
       <div className="mx-auto flex w-full max-w-md flex-col items-center gap-1 rounded-2xl border border-brand-500/40 bg-brand-500/5 px-5 py-4 text-center">
-        <p className="text-xs font-bold uppercase tracking-widest text-brand-400">Weekly Challenge</p>
+        <Eyebrow className="text-brand-400">Weekly Challenge</Eyebrow>
         {standing ? (
           <>
             <p className="font-bignum text-2xl font-extrabold text-white">{ordinal(standing.rank)}</p>

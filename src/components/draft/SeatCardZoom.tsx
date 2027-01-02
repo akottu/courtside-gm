@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { useId } from "react";
 import Modal from "@/components/ui/Modal";
 import NetAdjustment from "@/components/ui/NetAdjustment";
@@ -124,7 +125,9 @@ export default function SeatCardZoom({
         )}
         <Accolades player={honoured} size="md" center className="mt-2.5 max-h-20 overflow-hidden" />
         <TraitNote playerId={p.id} className="mt-2.5 w-full text-left" />
-        <p className="mt-auto pb-3 pt-2 text-3xs uppercase tracking-widest text-neutral-600">Tap to shrink</p>
+        <Eyebrow size="xs" className="mt-auto pb-3 pt-2 text-neutral-600">
+          Tap to shrink
+        </Eyebrow>
       </div>
     </Modal>
   );

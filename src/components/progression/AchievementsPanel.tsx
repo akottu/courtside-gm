@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import Icon from "@/components/ui/Icon";
 import { useState } from "react";
 import {
@@ -20,7 +21,9 @@ export default function AchievementsPanel() {
   return (
     <section id="achievements" className="scroll-mt-24 rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="text-sm font-bold uppercase tracking-widest text-brand-400">Achievements</h2>
+        <Eyebrow as="h2" size="lg" className="text-brand-400">
+          Achievements
+        </Eyebrow>
         <span className="font-num text-sm font-bold text-white">
           {unlocked ? count : "…"} <span className="text-neutral-500">/ {ACHIEVEMENT_COUNT}</span>
         </span>

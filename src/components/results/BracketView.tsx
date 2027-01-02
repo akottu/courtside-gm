@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { useState } from "react";
 import Link from "next/link";
 import { roundLabel } from "@/domain/modes/bracketRounds";
@@ -119,12 +120,9 @@ function DesktopBracket({ rounds, selected, onSelect }: BracketViewProps) {
           className="relative flex flex-col"
           style={{ width: COL_W, marginRight: ri < total - 1 ? COL_GAP : 0 }}
         >
-          <p
-            className="text-center font-label text-xs uppercase tracking-[0.18em] text-neutral-400"
-            style={{ height: LABEL_H }}
-          >
+          <Eyebrow className="text-center text-neutral-400" style={{ height: LABEL_H }}>
             {roundLabel(total, ri)}
-          </p>
+          </Eyebrow>
           <div className="relative" style={{ height: totalH }}>
             {round.map((m, mi) => (
               <div key={mi} className="absolute left-0 right-0" style={{ top: center(ri, mi) - CARD_H / 2 }}>

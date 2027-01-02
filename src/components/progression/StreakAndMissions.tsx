@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import Icon, { EmojiIcon } from "@/components/ui/Icon";
 import { card } from "@/components/ui";
 import Coins from "@/components/ui/Coins";
@@ -63,9 +64,9 @@ export default function StreakAndMissions() {
   return (
     <section aria-labelledby="missions-h" className={`${card} flex flex-col gap-4 p-4 sm:p-5`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="missions-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
+        <Eyebrow as="h2" className="text-neutral-400" id="missions-h">
           Missions
-        </h2>
+        </Eyebrow>
         {streak > 0 ? (
           <span className="inline-flex items-center gap-2 rounded-full bg-brand-selected px-3 py-1.5 text-sm font-bold text-brand-400">
             <Icon name="local_fire_department" /> {streak}-day streak
@@ -240,7 +241,9 @@ function MissionRow({
         ) : locked ? (
           <span className="flex shrink-0 flex-col items-center text-neutral-500">
             <Icon name="lock" />
-            <span className="text-4xs font-bold uppercase">Locked</span>
+            <Eyebrow as="span" size="xs">
+              Locked
+            </Eyebrow>
           </span>
         ) : (
           <Coins amount={each} plus className="shrink-0 text-xs" />

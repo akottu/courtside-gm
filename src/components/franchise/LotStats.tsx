@@ -1,10 +1,13 @@
+import Eyebrow from "@/components/kit/Eyebrow";
 import type { ReactNode } from "react";
 
 /** One stat column: a small header over its value. */
 function Stat({ label, value, className }: { label: string; value: string; className: string }) {
   return (
     <div className="flex flex-col">
-      <span className="text-3xs font-bold uppercase tracking-wide text-neutral-500">{label}</span>
+      <Eyebrow as="span" size="xs" className="text-neutral-500">
+        {label}
+      </Eyebrow>
       <span className={`font-num text-xs font-bold ${className}`}>{value}</span>
     </div>
   );

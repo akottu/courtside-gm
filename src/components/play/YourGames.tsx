@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { gameMode, GROUP_RATED_MODES } from "@/domain/modes/modes";
 import { useState } from "react";
@@ -175,14 +176,14 @@ export default function YourGames({
 
   return (
     <section className="w-full text-left">
-      <h2 className="mb-2 text-sm font-bold uppercase tracking-widest text-brand-400">
+      <Eyebrow as="h2" size="lg" className="mb-2 text-brand-400">
         {title}
         {due > 0 && (
           <span className="ml-2 rounded-full bg-brand-500 px-2 py-0.5 text-3xs font-extrabold text-black">
             {due} your move
           </span>
         )}
-      </h2>
+      </Eyebrow>
       <div className="mb-2 flex gap-1">
         <button
           onClick={() => {

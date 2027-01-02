@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon from "@/components/ui/Icon";
 import { useEffect, useMemo, useState } from "react";
@@ -259,9 +260,9 @@ export default function ResultsPage() {
       <DraftReportCard draft={draft} series={series} opponent="CPU" />
 
       <section aria-labelledby="lineups-h" className="flex flex-col gap-3">
-        <h2 id="lineups-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
+        <Eyebrow as="h2" className="text-neutral-400" id="lineups-h">
           Final lineups
-        </h2>
+        </Eyebrow>
         <FinalLineups
           user={{
             label: "Your Squad",

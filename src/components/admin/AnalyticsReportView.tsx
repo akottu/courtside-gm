@@ -1,3 +1,4 @@
+import Eyebrow from "@/components/kit/Eyebrow";
 import { card, SectionLabel } from "@/components/ui";
 import { accountsFor, type AnalyticsDay, type AnalyticsReport, type Audience } from "@/domain/site/analyticsReport";
 import AnalyticsDayTable, { dayLabel, type DayColumn } from "./AnalyticsDayTable";
@@ -183,7 +184,9 @@ export default function AnalyticsReportView({
             .
           </p>
         </div>
-        <p className="text-2xs font-bold uppercase tracking-[0.12em] text-neutral-500">Accounts active</p>
+        <Eyebrow size="sm" className="text-neutral-500">
+          Accounts active
+        </Eyebrow>
         <BarChart
           label="Accounts active per day"
           height={150}
@@ -197,7 +200,9 @@ export default function AnalyticsReportView({
           selected={selIndex}
           onSelect={(i) => onDay(days[i].day)}
         />
-        <p className="text-2xs font-bold uppercase tracking-[0.12em] text-neutral-500">Games saved</p>
+        <Eyebrow size="sm" className="text-neutral-500">
+          Games saved
+        </Eyebrow>
         <BarChart
           label="Games saved per day"
           height={150}
@@ -229,7 +234,9 @@ export default function AnalyticsReportView({
             ]}
           />
         )}
-        <p className="text-2xs font-bold uppercase tracking-[0.12em] text-neutral-500">Games saved</p>
+        <Eyebrow size="sm" className="text-neutral-500">
+          Games saved
+        </Eyebrow>
         <BarChart
           label={`Games saved each hour on ${dayLabel(sel.day)}`}
           height={130}
@@ -243,7 +250,9 @@ export default function AnalyticsReportView({
         />
         {people && (
           <>
-            <p className="text-2xs font-bold uppercase tracking-[0.12em] text-neutral-500">Drafts started</p>
+            <Eyebrow size="sm" className="text-neutral-500">
+              Drafts started
+            </Eyebrow>
             <BarChart
               label={`Drafts started each hour on ${dayLabel(sel.day)}`}
               height={130}

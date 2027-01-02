@@ -27,6 +27,9 @@ export const KIT_PARTS: KitPart[] = [
     role: "The small capitals label over a card or section",
     examples: [
       { label: "as a paragraph (default)", node: <Eyebrow>Daily draft</Eyebrow> },
+      { label: "large, over a page section", node: <Eyebrow size="lg">Leaderboard</Eyebrow> },
+      { label: "small, in a dense card", node: <Eyebrow size="sm">This week</Eyebrow> },
+      { label: "extra small, in a table or chip", node: <Eyebrow size="xs">Rank</Eyebrow> },
       { label: "as a heading (h2)", node: <Eyebrow as="h2">Today&apos;s puzzles</Eyebrow> },
       { label: "in the brand colour", node: <Eyebrow className="text-brand-400">Your move</Eyebrow> },
       {

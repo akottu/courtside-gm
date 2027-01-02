@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { refreshOnReturn } from "@/hooks/pollWhileVisible";
 import { readCached, useIsoLayoutEffect, writeCached } from "@/hooks/useCachedState";
 import Avatar from "@/components/ui/Avatar";
@@ -459,7 +460,9 @@ const HOW_IT_WORKS: { title: string; text: string }[] = [
 function Stat({ label, value, sub }: { label: string; value: React.ReactNode; sub?: string }) {
   return (
     <div className="rounded-[14px] border border-neutral-800 bg-[#0f0f0f] px-3 py-2.5">
-      <p className="text-2xs font-bold uppercase tracking-[0.12em] text-neutral-500">{label}</p>
+      <Eyebrow size="sm" className="text-neutral-500">
+        {label}
+      </Eyebrow>
       <p className="font-bignum text-xl font-bold text-white">{value}</p>
       {sub && <p className="text-2xs text-neutral-400">{sub}</p>}
     </div>

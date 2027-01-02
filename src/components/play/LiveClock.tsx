@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { useEffect, useRef, useState } from "react";
 
 /**
@@ -59,7 +60,9 @@ export default function LiveClock({
 
   return (
     <div className="flex flex-col items-center">
-      <span className="text-2xs font-bold uppercase tracking-widest text-neutral-500">{label}</span>
+      <Eyebrow as="span" size="sm" className="text-neutral-500">
+        {label}
+      </Eyebrow>
       <span
         className={`mt-1 rounded-full border font-num font-bold ${small ? "px-3 py-0.5 text-sm" : "px-4 py-1 text-xl"} ${
           warn

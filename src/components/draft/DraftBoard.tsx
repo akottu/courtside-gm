@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import Icon from "@/components/ui/Icon";
 import { sideCourts, wornCourt } from "@/domain/progression/cosmetics";
 import { useEffect, useState, type ReactNode } from "react";
@@ -614,7 +615,9 @@ function CutSlot({ entry, category }: { entry: RosterEntry | null; category: str
   }
   return (
     <div className="flex flex-col gap-1">
-      <span className="pl-1 text-2xs font-bold uppercase tracking-wider text-neutral-400">Cut · sits out</span>
+      <Eyebrow as="span" size="sm" className="pl-1 text-neutral-400">
+        Cut · sits out
+      </Eyebrow>
       <div className="rounded-xl border border-dashed border-neutral-800 px-4 py-3 text-sm text-neutral-600">
         The weakest fit of six
       </div>

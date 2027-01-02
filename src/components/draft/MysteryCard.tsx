@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import Icon from "@/components/ui/Icon";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import { HINT_COSTS, HINT_TYPES, type HintType, type RevealedHints } from "@/domain/modes/mystery";
@@ -71,9 +72,9 @@ export function HintShop({
 }) {
   return (
     <div className="w-full">
-      <p className="mb-1.5 text-center text-3xs font-bold uppercase tracking-widest text-neutral-500">
+      <Eyebrow size="xs" className="mb-1.5 text-center text-neutral-500">
         Buy hints{spent !== undefined ? ` · spent $${spent}` : ""}
-      </p>
+      </Eyebrow>
       <div className="grid grid-cols-5 gap-1.5">
         {HINT_TYPES.map((hint) => {
           const cost = HINT_COSTS[hint];

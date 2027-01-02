@@ -1,3 +1,4 @@
+import Eyebrow from "@/components/kit/Eyebrow";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -68,12 +69,12 @@ export default function PoolDetailPage({ params }: { params: { id: string } }) {
       />
 
       <section aria-labelledby="players-h" className="flex flex-col gap-2">
-        <h2 id="players-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
+        <Eyebrow as="h2" className="text-neutral-400" id="players-h">
           {pool.players.length > LIST
             ? `Top ${LIST} of ${pool.players.length} ${pool.players.length > pool.playerCount ? "seasons" : "players"}`
             : "Players"}{" "}
           · by rating
-        </h2>
+        </Eyebrow>
         <div className="overflow-x-auto rounded-xl border border-neutral-800">
           <table className="w-full min-w-[480px] text-left text-sm">
             <thead className="bg-neutral-900 text-2xs uppercase tracking-wider text-neutral-500">

@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { useState } from "react";
 import { withGo } from "@/hooks/takeGoParam";
 import Link from "next/link";
@@ -42,9 +43,9 @@ export default function TheCutPage() {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 pb-16 pt-6">
       <header className="flex flex-col gap-2">
-        <p className="text-3xs font-bold uppercase tracking-widest" style={{ color: CUT_COLOR }}>
+        <Eyebrow size="xs" style={{ color: CUT_COLOR }}>
           Last GM standing
-        </p>
+        </Eyebrow>
         <h1 className="flex items-center gap-2 text-3xl font-title font-extrabold text-white">
           <Icon name="content_cut" style={{ color: CUT_COLOR }} /> The Cut
         </h1>
@@ -60,9 +61,9 @@ export default function TheCutPage() {
         className="flex flex-col gap-3 rounded-[18px] border p-4"
         style={{ borderColor: `${CUT_COLOR}55`, background: "#121212" }}
       >
-        <h2 id="field-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
+        <Eyebrow as="h2" className="text-neutral-400" id="field-h">
           The field · you and seven CPU GMs
-        </h2>
+        </Eyebrow>
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           <li className="rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm font-extrabold text-white">
             You

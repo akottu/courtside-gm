@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import Icon from "@/components/ui/Icon";
 import { CPU_TIER_COLORS, CPU_TIER_IDS, DIFFICULTY_LABELS, type CpuTier } from "@/domain/cpu/cpu";
 import { CPU_STYLES } from "@/domain/cpu/cpuStyles";
@@ -37,7 +38,9 @@ export default function CpuLevelSlider({
     <div className="rounded-2xl border border-neutral-800 bg-[#0c0c0c] p-3.5">
       <div className="flex items-end justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-3xs font-bold uppercase tracking-[0.14em] text-neutral-500">You&apos;ll play</p>
+          <Eyebrow size="xs" className="text-neutral-500">
+            You&apos;ll play
+          </Eyebrow>
           <p className="truncate text-lg font-extrabold leading-tight" style={{ color }}>
             {random ? "A random CPU" : `${DIFFICULTY_LABELS[level]} CPU`}
           </p>
@@ -52,7 +55,9 @@ export default function CpuLevelSlider({
           </p>
         </div>
         <div className="shrink-0 text-right">
-          <p className="text-3xs font-bold uppercase tracking-[0.14em] text-neutral-500">Rating</p>
+          <Eyebrow size="xs" className="text-neutral-500">
+            Rating
+          </Eyebrow>
           <p className="font-num text-lg font-bold leading-tight text-white">
             {random ? `${low}–${high}` : ratingOf(level)}
           </p>
@@ -90,10 +95,10 @@ export default function CpuLevelSlider({
             aria-valuetext={random ? "Random" : `${DIFFICULTY_LABELS[level]}, rated ${ratingOf(level)}`}
             className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
           />
-          <div className="mt-2 flex justify-between text-3xs font-semibold uppercase tracking-[0.08em] text-neutral-500">
+          <Eyebrow as="div" size="xs" className="mt-2 flex justify-between text-neutral-500">
             <span>Rookie</span>
             <span>Legend</span>
-          </div>
+          </Eyebrow>
         </div>
         <button
           type="button"

@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import Icon from "@/components/ui/Icon";
 import PlayerCard from "./PlayerCard";
 import { nominatable, type DraftState } from "@/domain/draft/draft";
@@ -46,9 +47,9 @@ export default function NominationPicker({
       </div>
       {held.length > 0 && (
         <div className="flex flex-col gap-1.5">
-          <p className="text-center text-3xs font-bold uppercase tracking-widest text-neutral-600">
+          <Eyebrow size="xs" className="text-center text-neutral-600">
             Unsold · back once the rest have gone up
-          </p>
+          </Eyebrow>
           {held.map((p) => (
             <div key={p.id} className="opacity-40">
               <PlayerCard player={p} showRating size="row" />

@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import Icon, { IconText } from "@/components/ui/Icon";
 import { useState } from "react";
 import type { DraftState, HistoryEntry } from "@/domain/draft/draft";
@@ -128,7 +129,9 @@ export default function DraftHistory({
         className="flex w-full items-center justify-between rounded-2xl px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50"
         aria-expanded={open}
       >
-        <span className="text-sm font-bold uppercase tracking-widest text-brand-400">Draft History</span>
+        <Eyebrow as="span" size="lg" className="text-brand-400">
+          Draft History
+        </Eyebrow>
         <span className="text-neutral-500">
           <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
         </span>

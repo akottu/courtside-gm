@@ -1,8 +1,11 @@
+import Eyebrow from "@/components/kit/Eyebrow";
 /** A short ranked list (name and count), the top eight. */
 export default function RankedList({ title, rows, empty }: { title: string; rows: [string, number][]; empty: string }) {
   return (
     <div>
-      <p className="mb-1.5 text-2xs font-bold uppercase tracking-[0.12em] text-neutral-500">{title}</p>
+      <Eyebrow size="sm" className="mb-1.5 text-neutral-500">
+        {title}
+      </Eyebrow>
       {rows.length === 0 ? (
         <p className="text-xs text-neutral-500">{empty}</p>
       ) : (

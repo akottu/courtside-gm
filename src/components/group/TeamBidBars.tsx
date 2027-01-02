@@ -1,3 +1,4 @@
+import Eyebrow from "@/components/kit/Eyebrow";
 import type { GroupHistoryEntry, GroupState } from "@/domain/pvp/groupDraft";
 import { teamSeats } from "@/domain/pvp/tagTeam";
 
@@ -41,7 +42,11 @@ export default function TeamBidBars({
             <div className="flex items-baseline justify-between gap-2">
               <span className={`text-xs font-bold ${won ? "text-brand-200" : "text-neutral-300"}`}>
                 {me >= 0 && teams[me] === team ? "Your team" : `Team ${team + 1}`}
-                {won && <span className="ml-1.5 text-4xs uppercase tracking-widest text-brand-300">wins</span>}
+                {won && (
+                  <Eyebrow as="span" size="xs" className="ml-1.5 text-brand-300">
+                    wins
+                  </Eyebrow>
+                )}
               </span>
               <span className={`font-money text-sm font-bold ${won ? "text-brand-200" : "text-neutral-200"}`}>
                 ${totals[team]}

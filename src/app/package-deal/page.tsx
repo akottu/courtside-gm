@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { IconText } from "@/components/ui/Icon";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon from "@/components/ui/Icon";
@@ -122,9 +123,7 @@ function PackageDealInner() {
           if (!pair) return <PlayerCard player={standIn} showRating size="md" />;
           return (
             <div className="flex w-full flex-col gap-2">
-              <p className="text-center text-xs font-bold uppercase tracking-[0.14em] text-amber-300">
-                One bid buys both
-              </p>
+              <Eyebrow className="text-center text-amber-300">One bid buys both</Eyebrow>
               {pair.map((p) => (
                 <PlayerCard key={p.id} player={p} showRating size="md" />
               ))}

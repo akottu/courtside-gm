@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { useState } from "react";
 import Icon, { IconText } from "@/components/ui/Icon";
 import TierRating from "@/components/ui/TierRating";
@@ -39,7 +40,9 @@ export default function GroupDraftHistory({ state, me }: { state: GroupState; me
         className="flex w-full items-center justify-between px-5 py-4 text-left"
         aria-expanded={open}
       >
-        <span className="text-sm font-bold uppercase tracking-widest text-brand-400">Draft history</span>
+        <Eyebrow as="span" size="lg" className="text-brand-400">
+          Draft history
+        </Eyebrow>
         <span className="text-neutral-500">
           <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
         </span>

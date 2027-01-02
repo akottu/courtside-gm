@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { soloRunStore } from "@/hooks/soloRuns";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon from "@/components/ui/Icon";
@@ -122,9 +123,9 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun | null; onPlay: () => vo
       <PageMain className="max-w-[1040px]">
         <section className="flex flex-wrap items-center gap-5 rounded-[24px] border border-emerald-900/70 bg-[#06130e] p-6">
           <div className="min-w-0 flex-[1_1_380px]">
-            <p className="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-emerald-300">
+            <Eyebrow size="lg" className="inline-flex items-center gap-2 text-emerald-300">
               <Icon name="candle" className="text-base" /> Survivor{streak > 0 ? " · your run" : ""}
-            </p>
+            </Eyebrow>
             <h1 className="mt-2 text-[34px] font-title font-extrabold tracking-tight text-white sm:text-[40px]">
               {streak > 0 ? `${wins(streak)} and counting` : "How long can one team last?"}
             </h1>
@@ -181,9 +182,9 @@ function Replace({ run, onSign }: { run: SavedRun; onSign: (player: Player | nul
       <PageMain className="max-w-[720px]">
         <GameInfoButtons mode="survivor" poolId={run.poolId} className="-mb-3" />
         <section className={`${card} flex flex-col gap-2 p-5 text-center`}>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-300">
+          <Eyebrow className="text-emerald-300">
             {wins(run.round - 1)} · round {run.round} next
-          </p>
+          </Eyebrow>
           <h1 className="text-2xl font-title font-extrabold text-white">{retiree.name} retires</h1>
           <p className="text-sm text-neutral-400">
             Your best player ({retiree.rating}) hangs it up. Pick his replacement at {labels[slot]}; a player out of

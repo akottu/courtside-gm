@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import PuzzleClock from "@/components/modes/PuzzleClock";
 import { usePuzzleTimer } from "@/hooks/usePuzzleTimer";
 import PuzzleActions from "@/components/modes/PuzzleActions";
@@ -101,9 +102,7 @@ function PerfectTeamInner() {
         <GameInfoButtons mode="perfect-team" poolId={ref.category} className="-mb-3" />
         <div className="flex flex-col gap-1">
           <div className="flex items-center justify-between gap-3">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-violet-300">
-              {ref.daily ? "Today's puzzle" : "Rated puzzle"}
-            </p>
+            <Eyebrow className="text-violet-300">{ref.daily ? "Today's puzzle" : "Rated puzzle"}</Eyebrow>
             {/* Not over a try reopened on its recap: its time is on the board. */}
             {!restored && <PuzzleClock seconds={seconds} done={lockedIn} />}
           </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { useMemo } from "react";
 import FlickerFlame from "@/components/ui/FlickerFlame";
 import Modal from "@/components/ui/Modal";
@@ -70,7 +71,7 @@ export default function CenturyCelebration({
           Triple digits
         </p>
         <CenturyPower power={power} className="mt-2 font-power text-6xl font-black" />
-        <p className="mt-1 text-xs font-bold uppercase tracking-[0.2em] text-neutral-400">power</p>
+        <Eyebrow className="mt-1 text-neutral-400">power</Eyebrow>
         <p className="mt-4 text-sm text-neutral-300">
           Your team hit <strong className="text-white">{CENTURY_POWER}+ power</strong> in the Monthly Franchise. The
           whole league just heard about it.

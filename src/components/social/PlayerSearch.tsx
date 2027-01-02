@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { useState } from "react";
 import Avatar from "@/components/ui/Avatar";
 import { useProfileSearch, type ProfileMatch } from "@/hooks/useProfileSearch";
@@ -61,7 +62,11 @@ export default function PlayerSearch({
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-semibold text-white">
                       {p.display_name}
-                      {tag && <span className="ml-1.5 text-4xs font-bold uppercase text-emerald-400/60">{tag}</span>}
+                      {tag && (
+                        <Eyebrow as="span" size="xs" className="ml-1.5 text-emerald-400/60">
+                          {tag}
+                        </Eyebrow>
+                      )}
                     </span>
                     {p.username && <span className="block truncate text-3xs text-neutral-500">@{p.username}</span>}
                   </span>

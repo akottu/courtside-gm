@@ -1,3 +1,4 @@
+import Eyebrow from "@/components/kit/Eyebrow";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import { tierText } from "@/components/ui/tierStyle";
 import type { DraftState } from "@/domain/draft/draft";
@@ -13,9 +14,9 @@ export default function UpNext({ draft }: { draft: DraftState }) {
   if (draft.queue.length === 0) return null;
   return (
     <section aria-labelledby="up-next-h" className="flex flex-col gap-1.5">
-      <h2 id="up-next-h" className="text-2xs font-bold uppercase tracking-[0.14em] text-neutral-400">
+      <Eyebrow as="h2" size="sm" className="text-neutral-400" id="up-next-h">
         Up next · in order
-      </h2>
+      </Eyebrow>
       <ol className="grid grid-cols-2 gap-1.5">
         {draft.queue.map((p, i) => {
           const rating = tierText(p.rating);

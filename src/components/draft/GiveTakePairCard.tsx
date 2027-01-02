@@ -1,3 +1,4 @@
+import Eyebrow from "@/components/kit/Eyebrow";
 import PlayerCard from "@/components/draft/PlayerCard";
 import type { GiveTakePair } from "@/domain/modes/giveAndTake";
 import { pairGap } from "@/domain/modes/giveAndTake";
@@ -10,9 +11,9 @@ export default function GiveTakePairCard({ pair, opponent = "CPU" }: { pair: Giv
   const gap = pairGap(pair);
   return (
     <div className="flex w-full flex-col gap-2">
-      <p className="text-center text-xs font-bold uppercase tracking-[0.14em] text-amber-300">
+      <Eyebrow className="text-center text-amber-300">
         {pair.position} · {gap === 0 ? "even pair" : `${gap}-point gap`}
-      </p>
+      </Eyebrow>
       <div className="flex flex-col gap-1">
         <p className="text-2xs font-semibold text-neutral-400">Win the bid, he&rsquo;s yours</p>
         <PlayerCard player={pair.better} showRating size="md" />

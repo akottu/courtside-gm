@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon from "@/components/ui/Icon";
 import { useEffect, useMemo, useState } from "react";
@@ -84,7 +85,9 @@ export default function CollectionBook() {
     <div className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3">
       <button onClick={() => setExpanded(!expanded)} className="flex w-full items-center justify-between">
         <div>
-          <p className="text-3xs font-bold uppercase tracking-widest text-neutral-500">Collection</p>
+          <Eyebrow size="xs" className="text-neutral-500">
+            Collection
+          </Eyebrow>
           <p className="mt-1 text-sm font-bold text-white">
             <span className="text-brand-400">{stats.totalCollected}</span>
             <span className="text-neutral-500">/{stats.totalAvailable} players drafted</span>

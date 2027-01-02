@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import Link from "next/link";
 import RowHeader from "@/components/ui/RowHeader";
 import GmLabel from "@/components/ui/GmLabel";
@@ -60,9 +61,9 @@ export default function ModeStandings({ modeId }: { modeId: string }) {
   const mode = { id: modeId };
   return (
     <div>
-      <p className="mb-1 text-3xs font-bold uppercase tracking-widest text-neutral-500">
+      <Eyebrow size="xs" className="mb-1 text-neutral-500">
         Standings · {STANDINGS_LABEL[mode.id] ?? "rating"}
-      </p>
+      </Eyebrow>
       {ratingFormatOf(mode.id) ? (
         <PrizeLine prizes={hourlyPrizes(ratingFormatOf(mode.id)!)} per="hr" note={RATING_BOARD_RULE} className="mb-2" />
       ) : (

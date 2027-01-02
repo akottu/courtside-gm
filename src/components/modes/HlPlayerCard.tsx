@@ -1,3 +1,4 @@
+import Eyebrow from "@/components/kit/Eyebrow";
 import PlayerSilhouette from "@/components/ui/PlayerSilhouette";
 import { tierText } from "@/components/ui/tierStyle";
 import { playerLine, jerseyNumber, type Player } from "@/domain/types";
@@ -29,13 +30,17 @@ export default function HlPlayerCard({ player, revealed, verdict = null, label }
         className="h-14 w-14 sm:order-2 sm:h-24 sm:w-24"
       />
       <div className="min-w-0 flex-1 sm:order-3 sm:flex-none">
-        <p className="text-2xs font-bold uppercase tracking-[0.16em] text-neutral-500 sm:hidden">{label}</p>
+        <Eyebrow size="sm" className="text-neutral-500 sm:hidden">
+          {label}
+        </Eyebrow>
         <p className="text-lg font-player font-extrabold text-white sm:text-2xl" style={{ textWrap: "balance" }}>
           {player.name}
         </p>
         <p className="mt-0.5 text-xs text-neutral-400 sm:text-sm">{playerLine(player)}</p>
       </div>
-      <p className="order-1 hidden text-2xs font-bold uppercase tracking-[0.16em] text-neutral-500 sm:block">{label}</p>
+      <Eyebrow size="sm" className="order-1 hidden text-neutral-500 sm:block">
+        {label}
+      </Eyebrow>
       <p
         className={`shrink-0 font-rating text-[64px] font-black leading-[0.8] tracking-tight sm:order-4 sm:text-7xl ${revealed ? rating.className : "text-neutral-600"}`}
         style={revealed ? rating.style : undefined}

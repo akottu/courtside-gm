@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { EmojiIcon } from "@/components/ui/Icon";
 import { useEffect, useState } from "react";
 import Modal from "@/components/ui/Modal";
@@ -35,12 +36,9 @@ export default function DraftTutorial() {
   return (
     <Modal labelledBy="draft-tutorial-title" onClose={dismiss}>
       <div className="w-full animate-pop rounded-2xl border border-brand-500/50 bg-neutral-950 p-6 shadow-2xl">
-        <h2
-          id="draft-tutorial-title"
-          className="text-center text-xs font-bold uppercase tracking-widest text-brand-400"
-        >
+        <Eyebrow as="h2" className="text-center text-brand-400" id="draft-tutorial-title">
           How to Play
-        </h2>
+        </Eyebrow>
 
         <div className="mt-5 flex flex-col gap-4">
           <Step num={1} emoji="💰" title="Bid on players">

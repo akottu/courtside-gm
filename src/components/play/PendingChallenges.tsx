@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { EmojiIcon } from "@/components/ui/Icon";
 import { useState } from "react";
@@ -32,10 +33,10 @@ export default function PendingChallenges() {
 
   return (
     <section className="w-full rounded-2xl border border-red-500/30 bg-red-500/5 p-4">
-      <p className="mb-2.5 flex items-center gap-2 text-2xs font-bold uppercase tracking-widest text-red-300">
+      <Eyebrow size="sm" className="mb-2.5 flex items-center gap-2 text-red-300">
         <span className="h-2 w-2 rounded-full bg-red-500" />
         Challenges for you · {challenges.length}
-      </p>
+      </Eyebrow>
       <ul className="flex flex-col gap-2">
         {challenges.map((c) => {
           const mode = gameMode(c.mode);

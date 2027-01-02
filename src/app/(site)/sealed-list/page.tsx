@@ -1,3 +1,4 @@
+import Eyebrow from "@/components/kit/Eyebrow";
 import Link from "next/link";
 import { FRIEND_HREF } from "@/domain/modes/catalog";
 import Icon from "@/components/ui/Icon";
@@ -17,9 +18,9 @@ export default function SealedListPage() {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 pb-16 pt-6">
       <header className="flex flex-col gap-2">
-        <p className="text-3xs font-bold uppercase tracking-widest" style={{ color: GROUP_MODE_COLOR }}>
+        <Eyebrow size="xs" style={{ color: GROUP_MODE_COLOR }}>
           Group game · {GROUP_MIN}–{GROUP_MAX} GMs
-        </p>
+        </Eyebrow>
         <h1 className="flex items-center gap-2 text-3xl font-title font-extrabold text-white">
           <Icon name="edit_note" style={{ color: GROUP_MODE_COLOR }} /> Sealed List
         </h1>

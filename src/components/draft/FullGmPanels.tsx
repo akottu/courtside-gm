@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import Icon, { IconText } from "@/components/ui/Icon";
 import { FACILITY_TIERS, designateStars, facilityFor, type StarDesignation } from "@/domain/modes/fullGm";
 import type { DraftState } from "@/domain/draft/draft";
@@ -15,7 +16,9 @@ import type { Roster } from "@/domain/types";
 function OfficeRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="min-w-0">
-      <p className="text-4xs font-bold uppercase tracking-widest text-neutral-600">{label}</p>
+      <Eyebrow size="xs" className="text-neutral-600">
+        {label}
+      </Eyebrow>
       <div className="mt-0.5 text-[13px] leading-snug text-neutral-200">{children}</div>
     </div>
   );

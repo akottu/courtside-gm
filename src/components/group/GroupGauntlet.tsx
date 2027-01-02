@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import RoundStrip from "./RoundStrip";
 import GroupInfoButtons from "./GroupInfoButtons";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -303,19 +304,19 @@ function RoundLockedIn({
         <GroupInfoButtons className="-mb-3" />
         <RoundBanner g={g} round={round} />
         <section className="rounded-[22px] border border-lime-900 bg-[#110b1a] px-5 py-5 text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-lime-300">Round {round} locked in</p>
+          <Eyebrow className="text-lime-300">Round {round} locked in</Eyebrow>
           <div className="mt-3 flex items-end justify-center gap-10">
             <div>
               <p className="font-bignum text-[40px] font-extrabold leading-none tabular-nums text-white">
                 {(log.score ?? 0).toFixed(1)}
               </p>
-              <p className="mt-1.5 text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">Power</p>
+              <Eyebrow className="mt-1.5 text-neutral-400">Power</Eyebrow>
             </div>
             <div>
               <p className="font-bignum text-[40px] font-extrabold leading-none tabular-nums text-neutral-300">
                 {money(log.moneyLeft)}
               </p>
-              <p className="mt-1.5 text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">Money left</p>
+              <Eyebrow className="mt-1.5 text-neutral-400">Money left</Eyebrow>
             </div>
           </div>
           <p className="mt-4 text-[15px] text-neutral-300">
@@ -421,17 +422,17 @@ function Hub({
         <PageHeader title={null} back={back.href === "/" ? null : back} />
         <section className="flex flex-wrap items-center gap-6 rounded-[24px] border border-lime-900 bg-[#110b1a] p-6">
           <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-2">
-            <p className="inline-flex flex-wrap items-center gap-x-2 text-[13px] font-bold uppercase tracking-[0.14em] text-lime-400">
+            <Eyebrow size="lg" className="inline-flex flex-wrap items-center gap-x-2 text-lime-400">
               <Icon name="content_cut" /> The Cut · {g.players.length} GMs ·{" "}
               {el.randomPools ? (
                 "new pool each round"
               ) : (
                 <PoolLabel id={g.rounds[0].category} className="inline-flex normal-case tracking-normal" />
               )}
-            </p>
+            </Eyebrow>
             {done ? (
               <>
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Last one standing</p>
+                <Eyebrow className="text-neutral-400">Last one standing</Eyebrow>
                 <h1 className="text-[34px] font-title font-extrabold tracking-tight text-lime-200 sm:text-[36px]">
                   {winner ? (winner.userId === userId ? "You!" : winner.name) : "Nobody"}
                 </h1>
@@ -680,9 +681,9 @@ function RoundDetail({
   const tier = eliminationRoundTier(g, round);
   const side = (label: string, roster: DraftState["userRoster"], strength: number) => (
     <div className="min-w-0">
-      <p className="mb-1 truncate text-2xs font-semibold uppercase tracking-wide text-neutral-400">
+      <Eyebrow size="sm" className="mb-1 truncate text-neutral-400">
         {label} <span className="text-neutral-600">· {strength.toFixed(1)}</span>
-      </p>
+      </Eyebrow>
       <div className="flex flex-col gap-1">
         {roster.map((e, i) =>
           e ? <PlayerCard key={i} player={e.player} showRating yourBid={e.paid} slotIndex={i} size="row" /> : null,

@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { useState } from "react";
 import { withGo } from "@/hooks/takeGoParam";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -324,9 +325,9 @@ export default function NewGame() {
 function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
+      <Eyebrow as="h2" className="text-neutral-400">
         {n} · {title}
-      </h2>
+      </Eyebrow>
       {children}
     </section>
   );

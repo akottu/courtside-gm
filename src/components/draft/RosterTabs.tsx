@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import type { ReactNode } from "react";
 
 /**
@@ -63,7 +64,9 @@ export default function RosterTabs<T extends string>({
               {t.stats.map((s) => (
                 <span key={s.label} className="flex min-w-0 flex-col items-center">
                   <span className={`text-base leading-tight ${s.valueClass}`}>{s.value}</span>
-                  <span className="font-label text-4xs uppercase tracking-[0.12em] text-neutral-500">{s.label}</span>
+                  <Eyebrow as="span" size="xs" className="text-neutral-500">
+                    {s.label}
+                  </Eyebrow>
                 </span>
               ))}
             </span>

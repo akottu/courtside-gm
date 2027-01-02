@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import Icon from "@/components/ui/Icon";
 import ModeRatings from "@/components/progression/ModeRatings";
 import { useLayoutEffect, useMemo, useState } from "react";
@@ -25,7 +26,9 @@ const LIST_CAP = 5;
 function StatTile({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
     <div className="rounded-xl border border-neutral-800 bg-neutral-900/50 px-4 py-3">
-      <p className="text-2xs font-semibold uppercase tracking-widest text-neutral-500">{label}</p>
+      <Eyebrow size="sm" className="text-neutral-500">
+        {label}
+      </Eyebrow>
       <p className="mt-1 font-bignum text-2xl font-extrabold text-brand-400">{value}</p>
       {sub && <p className="text-2xs text-neutral-500">{sub}</p>}
     </div>
@@ -186,13 +189,17 @@ export default function ProfileView({ userId }: { userId: string }) {
 
           {pvpRatings.length > 0 && (
             <section>
-              <h2 className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Ratings by mode</h2>
+              <Eyebrow as="h2" className="mb-3 text-neutral-400">
+                Ratings by mode
+              </Eyebrow>
               <ModeRatings ratings={pvpRatings} />
             </section>
           )}
 
           <section>
-            <h2 className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">Recent games</h2>
+            <Eyebrow as="h2" className="mb-3 text-neutral-400">
+              Recent games
+            </Eyebrow>
             <ul className="flex flex-col gap-2">
               {(games ?? []).slice(0, showAllGames ? undefined : LIST_CAP).map((game) => (
                 <SavedGameCard key={game.id} game={game} />

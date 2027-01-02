@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { useState } from "react";
 import { usePoolShop } from "@/hooks/usePoolShop";
 import PoolShopRow from "./PoolShopRow";
@@ -22,9 +23,9 @@ export default function PoolShop() {
   return (
     <section aria-labelledby="pools-h" className="flex w-full flex-col gap-5">
       <div>
-        <h2 id="pools-h" className="text-xs font-bold uppercase tracking-widest text-neutral-500">
+        <Eyebrow as="h2" className="text-neutral-500" id="pools-h">
           Pools · {shop.owned} of {shop.total} yours
-        </h2>
+        </Eyebrow>
         <p className="mt-1 text-sm text-neutral-400">
           A pool goes on sale once you meet its goal (wins, or a win with certain players). Then it&rsquo;s yours for
           coins.

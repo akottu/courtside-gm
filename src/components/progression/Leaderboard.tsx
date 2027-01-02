@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import { useEffect, useState } from "react";
 import RowHeader from "@/components/ui/RowHeader";
 import GmTitle from "@/components/ui/GmTitle";
@@ -97,9 +98,9 @@ export default function Leaderboard() {
       aria-labelledby="cpu-board-h"
       className="w-full rounded-[18px] border border-neutral-800 bg-surface p-4 sm:p-[18px]"
     >
-      <h2 id="cpu-board-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
+      <Eyebrow as="h2" className="text-neutral-400" id="cpu-board-h">
         Top GMs vs CPU
-      </h2>
+      </Eyebrow>
       <p className="mt-1 text-[13px] text-neutral-400">Top 5 by net wins vs CPU</p>
       <PrizeLine
         note={`The top ${RATING_PAY_PLACES} Standard ratings earn ${RATING_HOURLY.standard[0]} to ${RATING_HOURLY.standard[RATING_PAY_PLACES - 1]} coins an hour: see Top rated on the Online page.`}

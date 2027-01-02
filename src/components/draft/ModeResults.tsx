@@ -1,5 +1,6 @@
 "use client";
 
+import Eyebrow from "@/components/kit/Eyebrow";
 import ShopNudge from "@/components/shop/ShopNudge";
 import { sideCourts, wornCourt } from "@/domain/progression/cosmetics";
 import { seatTag, type SeatTagExtras } from "@/domain/draft/seatTag";
@@ -246,9 +247,9 @@ export default function ModeResults({
       )}
 
       <section aria-labelledby="lineups-h" className="flex flex-col gap-3">
-        <h2 id="lineups-h" className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-400">
+        <Eyebrow as="h2" className="text-neutral-400" id="lineups-h">
           Final lineups
-        </h2>
+        </Eyebrow>
         <FinalLineups
           user={lineupSide("user")}
           cpu={lineupSide("cpu")}
