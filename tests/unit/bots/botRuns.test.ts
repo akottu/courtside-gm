@@ -1,11 +1,12 @@
-// The AI GMs' solo runs (src/server/botGames.ts): a Cinderella round drafted with
+// The AI GMs' solo runs (src/domain/pvp/botModes.ts): a Cinderella round drafted with
 // the full budget against the expected seed's level (playBotGame), and a whole
 // Survivor run (playBotSurvivorRun): the draft, then round after round against
 // a fresh CPU team, its best player retiring after each win, until a series is
 // lost or BOT_SURVIVOR_MAX_ROUNDS.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { BOT_SURVIVOR_MAX_ROUNDS, playBotGame, playBotSurvivorRun } from "@/server/botGames";
+import { playBotGame } from "@/domain/pvp/botModes";
+import { BOT_SURVIVOR_MAX_ROUNDS, playBotSurvivorRun } from "@/domain/pvp/botPlay";
 import { STARTING_BUDGET } from "@/domain/types";
 import { survivorLevel } from "@/domain/modes/survivor";
 

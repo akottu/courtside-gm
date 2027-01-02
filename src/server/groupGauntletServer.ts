@@ -12,7 +12,7 @@ import "server-only";
 import { createHash } from "crypto";
 import { HttpError } from "./apiServer";
 import { notifyMany } from "./notify";
-import { playBotDraft } from "./botGames";
+import { playBotDraft } from "@/domain/pvp/botPlay";
 import { normalizeDifficulty, type CpuDifficulty } from "@/domain/cpu/cpu";
 import type { DraftState } from "@/domain/draft/draft";
 import {

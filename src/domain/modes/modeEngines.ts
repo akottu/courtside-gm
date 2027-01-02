@@ -55,7 +55,12 @@ export interface ModeEngine {
   takesXFactorSetting?: boolean;
   /** A roster's team strength. Standard: `standardStrength`. */
   strength?(roster: Roster, ctx: StrengthContext): number;
-  /** The series for a finished draft. Standard: a best-of-7 of the two rosters. */
+  /**
+   * What each side's power is moved by in the series (a tax, a star's lean). Standard: nothing. The series below
+   * and the bots' own series (src/domain/pvp/botModes) both apply it.
+   */
+  seriesAdjust?(state: DraftState): Record<Side, number>;
+  /** The series for a finished draft. Standard: a best-of-7 of the two rosters, with the mode's seriesAdjust. */
   series?(state: DraftState): SeriesResult;
   /** What the series is called. Standard: "7-Game Series". */
   seriesTitle?: string;
@@ -116,9 +121,9 @@ export const MODE_ENGINES = {
   "luxury-tax": {
     start: (d) => ({ ...d, luxuryTax: true, economyBudget: LUX_SOFT_CAP }),
     strength: (roster, ctx) => standardStrength(roster, ctx.category) - luxuryTax(spentOn(roster)),
-    series: (state) => {
+    seriesAdjust: (state) => {
       const tax = luxuryTaxes(state);
-      return standardSeries(state, { user: -tax.user, cpu: -tax.cpu });
+      return { user: -tax.user, cpu: -tax.cpu };
     },
   },
   steal: { start: (d) => ({ ...d, steal: freshSteals() }) },
@@ -150,7 +155,7 @@ export const MODE_ENGINES = {
   "one-man-show": {
     start: (d) => ({ ...d, oneManShow: true }),
     strength: (roster, ctx) => oneManStrength(roster) + chemistryBoost(roster, ctx.category),
-    series: (state) => standardSeries(state, oneManAdjust(state)),
+    seriesAdjust: oneManAdjust,
   },
   // Twelve on the board; a coin flip for who picks first.
   "snake-draft": {
@@ -178,7 +183,7 @@ export const MODE_ENGINES = {
     start: (d) => ({ ...d, lockerRoom: true }),
     strength: (roster, ctx) =>
       standardStrength(roster, ctx.category) + ownBonus(lockerRoomBonuses(roster, ctx.category)),
-    series: (state) => standardSeries(state, lockerRoomAdjust(state)),
+    seriesAdjust: lockerRoomAdjust,
   },
 } satisfies Record<GameModeId, ModeEngine>;
 

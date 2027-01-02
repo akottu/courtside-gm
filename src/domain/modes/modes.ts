@@ -542,7 +542,8 @@ export function modeStrength(
 export function simulateMatchSeries(modeId: GameModeId, state: DraftState): SeriesResult {
   const mode = gameMode(modeId);
   if (state.xfactor) return xfactorSeries(state, `pvp-${mode.id}`);
-  return modeEngine(mode.id).series?.(state) ?? standardSeries(state);
+  const engine = modeEngine(mode.id);
+  return engine.series?.(state) ?? standardSeries(state, engine.seriesAdjust?.(state));
 }
 
 /** The game label in a series ("Game to 21" for Blacktop's single game). */

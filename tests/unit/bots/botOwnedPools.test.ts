@@ -1,12 +1,13 @@
 /**
- * The AI GMs draft only in pools they own (src/server/botGames.ts): a random
+ * The AI GMs draft only in pools they own (src/domain/pvp/botModes.ts): a random
  * pool for a bot's game comes from its own pools (canPlay), as a person's does,
  * so buying pools opens more to it; a pool it's given (the Mode of the Week's)
  * is played as given.
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { playBotGame, playBotStandardGame, playBotSurvivorRun } from "@/server/botGames";
+import { playBotGame } from "@/domain/pvp/botModes";
+import { playBotStandardGame, playBotSurvivorRun } from "@/domain/pvp/botPlay";
 import { DEFAULT_POOL } from "@/domain/types";
 
 const BOT = "b0100000-0000-0000-0000-000000000002";

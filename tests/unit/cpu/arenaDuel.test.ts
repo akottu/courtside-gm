@@ -1,5 +1,5 @@
 // One CPU-vs-CPU draft in an arena mode (duelDraft, src/domain/cpu/cpuArena.ts),
-// as the bot games play the newer modes (src/server/botGames.ts).
+// as the bot games play the newer modes (src/domain/pvp/botModes.ts).
 // No sad or invalid path: the bot server passes a known mode, two real levels
 // and its own seed; nothing here comes from a player.
 import assert from "node:assert/strict";

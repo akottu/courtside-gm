@@ -182,7 +182,7 @@ Each one is measured and has a floor or a ceiling in [`measures.json`](../../mea
 
 | Measure (`measures.json` name) | Limit | How it's measured | Baseline (2027-01-02) |
 |---|---|---|---|
-| Coverage per layer: files a test reaches, lines, branches, functions (`coverage.<layer>.*`) | floor | `npm run test:coverage`: the tests with V8's coverage, over every file in `src/` (below) | floors: domain 100 / 97.8 / 88.1 / 95.8; all of `src/` 24.2 / 38.1 / 29.4 / 44.1; components 3.2 / 0.6 / 0.2 / 0.4; hooks 2.6 / 0.8 / 0.3 / 1.8 |
+| Coverage per layer: files a test reaches, lines, branches, functions (`coverage.<layer>.*`) | floor | `npm run test:coverage`: the tests with V8's coverage, over every file in `src/` (below) | floors: domain 100 / 97.8 / 88.1 / 95.8; all of `src/` 24.2 / 38.1 / 29.4 / 44.1; components 3.2 / 0.6 / 0.2 / 0.4; hooks 2.6 / 0.8 / 0.3 / 1.8; server 13.4 / 2.8 / 1.4 / 2.7, re-based by hand to 13.4 / 0.7 / 0.2 / 1.0 when the bots' game code (its tested lines) moved from `server/botGames.ts` to `domain/pvp/` (2027-01-02; coverage of all of `src/` rose) |
 | Actions in the test inventory missing a tested path (`inventory.actionsMissingAPath`) | ceiling | the summary of `tests/INVENTORY.md` (testing-standards §7) | 115 of 1,211 |
 | Mode branches outside a mode's files (`modeBranches`) | ceiling | a `===`/`!==`/`case` on a name ending in `mode`/`Mode`/`modeId` (or a mode's `.id`) against a string, outside that mode's own files (section 8) | 265; 311 once a mode's `.id` counted too (2027-01-02) |
 | Components over 250 lines, pages over 300, files over 400 (`size.*`) | ceiling | line counts (react-standards §1, coding-standards §4) | 16, 12, 46 |

@@ -25,7 +25,7 @@ import { randomUUID } from "node:crypto";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
 import { currentChallenge } from "@/domain/progression/weeklyChallenge";
 import { currentModeWeek, easternDay, modeWeekDay } from "@/domain/progression/modeOfTheWeek";
-import { BOT_MODES } from "@/server/botGames";
+import { BOT_MODES } from "@/domain/pvp/botModeKinds";
 import { BOT_IDS, BOTS } from "@/domain/pvp/bots";
 import { useLocalStack, type TestPlayer } from "../../helpers/localSupabase";
 import { withCronSecret } from "../../helpers/guardsApi";

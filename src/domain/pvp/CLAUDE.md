@@ -29,6 +29,9 @@ The rules for games between people: head-to-head matches (live, async, sealed li
 |---|---|
 | `bots.ts` | The bot accounts (`BOTS`), which two are online in each 90-minute window, and what they're due to do |
 | `botSchedule.ts` | How many games the bots play in a day and by when (`BOT_PASSES_PER_DAY` must match the job that starts them; root CLAUDE.md "Free-plan limits") |
+| `botModes.ts` | How an AI GM plays each mode: `BOT_MODE_PLAYS`, one `BotModePlay` per mode (its draft, series and saved row, and how the server rates it: runs, rounds, the level a round meets), and `playBotGame` |
+| `botModeKinds.ts` | The `BotModePlay` interface, `BOT_MODES`, and the kinds of game an entry is built from: a 5-man draft with the mode's own rules (`fiveMan`), the CPU arena's draft (`arena`), a mode's own roster (`ownRoster`) |
+| `botPlay.ts` | What every bot game is made of: the bot's side of a draft (`playBotDraft`), the saved rows, the CPU level near the bot's, a rated Standard game and a Survivor run |
 | `botPuzzles.ts` | How a bot plays the daily puzzles, through a haze that thickens at lower levels |
 | `botWardrobe.ts` | A bot's shopping and dressing up: its tastes, and the errand it runs on a visit |
 | `botBackpay.ts` | The coins owed to bots for games played before bots were paid like people |

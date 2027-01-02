@@ -1,7 +1,7 @@
 /**
  * Action: an AI GM's saved Playoff Run becomes the series it played, for its
  * rating (runAgainstOneLevel, src/domain/cpu/cpuRating.ts, called by
- * src/server/botGames.ts): every round won, then the one lost (none for a
+ * src/domain/pvp/botModes.ts): every round won, then the one lost (none for a
  * champion), all against the one CPU level its run was played at. So a bot's
  * run is rated series by series, like a person's.
  */
