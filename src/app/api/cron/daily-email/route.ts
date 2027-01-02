@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { cronAuthError } from "@/server/apiServer";
 import { unsubscribeHeaders } from "@/server/unsubscribe";
 import { Resend } from "resend";
-import { createServiceClient } from "@/server/supabaseServer";
+import { getAdminClient } from "@/server/supabaseAdmin";
 import { notifyMany } from "@/server/notify";
 import { dailyThemeEmail } from "@/server/emailTemplates";
 import { currentChallenge, timeLeft } from "@/domain/progression/weeklyChallenge";
@@ -24,7 +24,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "RESEND_API_KEY not set" }, { status: 500 });
   }
 
-  const supabase = createServiceClient();
+  const supabase = getAdminClient();
   if (!supabase) {
     return NextResponse.json({ error: "Supabase not configured" }, { status: 500 });
   }

@@ -283,7 +283,7 @@ These are the biggest changes. Do them one at a time.
   - The tournament route's own hash and shuffle move with the tournament logic in 5.6.
 - [x] **5.4 Group the domain by feature** (done in Phase 4): `players`, `draft`, `cpu`, `simulation`, `modes`, `pvp`, `group`, `progression`, `recap`, `shared`.
 - [ ] **5.5 Use one of each shared service:**
-  - **DB client:** one helper replaces `supabaseAdmin.getAdminClient`, `supabaseServer.createServiceClient`, and the 5 inline `createClient` calls (`leaderboard-alert:28`, `tournament:86`, `regen-titles:61`, `unsubscribe:21`, `generate-title:156`).
+  - [x] **DB client:** `getAdminClient` (`src/server/supabaseAdmin.ts`) is the one service-role client: `supabaseServer.createServiceClient` folded into it (refactor phase 3, 2027-01-02), and the inline `createClient` calls are gone (the home page's anon-key fallback for a static build is a different client).
   - **`server/config.ts`:** validated env vars. `process.env` is currently read in about 20 files.
     - The site URL fallback is copied 8 times and is inconsistent (`courtsidegm.com` vs `www.courtsidegm.com`).
     - The `RESEND_FROM` default is copied 3 times.
