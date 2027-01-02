@@ -11,5 +11,11 @@ shape. Screens use these and pass only a colour or a layout class, never a font 
 | `Eyebrow` | The small capitals label over a card or section | "Daily draft", "Play again", "Today's puzzles", "Your move" |
 | `IconAction` | An action that is only an icon: no circle, a 36px tap area | The footer's Instagram, YouTube, sound and Dev Notes |
 
-Adding a role: add its component and its row here, then move every hand-styled copy of it onto the component in the
-same PR.
+Adding a role: add its component and its row here, add it in every variant to `admin/kitParts.tsx` (the kit page,
+`/admin/kit`), then move every hand-styled copy of it onto the component in the same PR.
+
+**The lint rule.** Outside `kit/` (and `ui/`, while its parts move here), ESLint refuses a string holding a font role
+(`font-label`, every role `tailwind.config.ts` defines) or a text size (`text-xs`…`text-9xl`, `text-[15px]`): the
+`no-restricted-syntax` override in `.eslintrc.json`. Files that still set their own are listed in the override after
+it, which turns the rule off for them; the list only shrinks (`tests/config/kitLint.test.ts` fails when a listed file
+no longer offends). `kit.exceptionFiles` and `kit.handStyledStrings` in `measures.json` count what's left.

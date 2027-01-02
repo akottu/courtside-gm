@@ -7,10 +7,10 @@ import { test } from "node:test";
 import {
   actionsMissingAPath,
   disableComments,
-  lintExceptionFiles,
   openViolations,
   oversizedFiles,
 } from "../../../scripts/measures/codeMeasures";
+import { kitExceptionFiles, layerExceptionFiles } from "../../../scripts/measures/kitClasses";
 
 const lines = (n: number) => "x\n".repeat(n);
 
@@ -30,15 +30,20 @@ test("a component over 250 lines, a page over 300 and any file over 400 are over
   });
 });
 
-test("lint exceptions are the files an override names one by one, not the globs that set the layer rules", () => {
+test("layer exceptions are the files an import-rule override names one by one, not its globs or the kit's list", () => {
   const eslintrc = JSON.stringify({
     overrides: [
-      { files: ["src/data/**"] },
-      { files: ["src/components/home/A.tsx", "src/app/\\(site\\)/page.tsx"] },
+      { files: ["src/data/**"], rules: { "@typescript-eslint/no-restricted-imports": ["error"] } },
+      {
+        files: ["src/components/home/A.tsx", "src/app/\\(site\\)/page.tsx"],
+        rules: { "@typescript-eslint/no-restricted-imports": ["error"] },
+      },
+      { files: ["src/components/home/B.tsx"], rules: { "no-restricted-syntax": "off" } },
       {},
     ],
   });
-  assert.deepEqual(lintExceptionFiles(eslintrc), ["src/components/home/A.tsx", "src/app/\\(site\\)/page.tsx"]);
+  assert.deepEqual(layerExceptionFiles(eslintrc), ["src/components/home/A.tsx", "src/app/\\(site\\)/page.tsx"]);
+  assert.deepEqual(kitExceptionFiles(eslintrc), ["src/components/home/B.tsx"]);
 });
 
 test("open violations are the unticked items; ticked ones and other lines don't count", () => {

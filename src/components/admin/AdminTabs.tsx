@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const TABS = [
   { href: "/admin/analytics", label: "Analytics" },
   { href: "/admin/activity", label: "Recent activity" },
+  { href: "/admin/kit", label: "UI kit" },
 ];
 
 /** Switches between the admin pages. */
