@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { KIND_COLORS } from "@/domain/modes/modes";
+import type { KIND_COLORS } from "@/domain/modes/modes";
 
 /** A mode's kind, which sets its name's colour on a neutral surface (1v1 amber, Solo rose, Group lime, Puzzle violet). */
 export type ModeKind = keyof typeof KIND_COLORS;
@@ -8,6 +8,14 @@ export type ModeKind = keyof typeof KIND_COLORS;
  * The name's sizes: a home card's or a quick pick's heading, a big mode tile, an opponent choice, a kind's heading over
  * its modes, a small mode tile; `inline` takes the size of the line it sits in (a pool name in a meta line).
  */
+/** Each kind's colour: a theme token (kit/theme.css), the same as KIND_COLORS in dark, a darker step in light. */
+const KIND_CLASSES: Record<ModeKind, string> = {
+  "1v1": "text-kind-1v1",
+  Solo: "text-kind-solo",
+  Group: "text-kind-group",
+  Puzzle: "text-kind-puzzle",
+};
+
 const SIZES = {
   xl: "text-xl font-extrabold",
   lg: "text-lg",
@@ -45,8 +53,8 @@ export default function ModeName({
   return (
     <Tag
       id={id}
-      style={kind ? { color: KIND_COLORS[kind], ...style } : style}
-      className={`font-mode ${SIZES[size]} ${className}`.trim()}
+      style={style}
+      className={["font-mode", SIZES[size], kind && KIND_CLASSES[kind], className].filter(Boolean).join(" ")}
     >
       {children}
     </Tag>

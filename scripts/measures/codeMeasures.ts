@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { isMeasuredSource } from "./coverage";
 import { handStyledStrings, inKitRuleScope, kitExceptionFiles, kitRuleRegex, layerExceptionFiles } from "./kitClasses";
 import { undocumentedFolders } from "./folderDocs";
+import { hardCodedColors, inColorScope } from "./hardCodedColors";
 import { modeBranchesIn } from "./modeBranches";
 import { MUTATION_REPORT, mutationSummary } from "./mutationReport";
 import type { Measure } from "./ratchet";
@@ -96,6 +97,10 @@ export function codeMeasures(root: string): { measures: Measure[]; details: Code
     count(
       "kit.handStyledStrings",
       sources.filter((s) => inKitRuleScope(s.path)).reduce((n, s) => n + handStyledStrings(s.path, s.text, kitRe), 0),
+    ),
+    count(
+      "colors.hardCoded",
+      sources.filter((s) => inColorScope(s.path)).reduce((n, s) => n + hardCodedColors(s.path, s.text), 0),
     ),
     count(
       "lint.disableComments",

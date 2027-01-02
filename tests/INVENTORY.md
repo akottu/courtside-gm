@@ -6,7 +6,7 @@ Every action a player or the server can take, read from the code, and the tests 
 - **Tests** (generated): the test files that import the rule, reach the route and name the op, visit the page, or name the database function or table. Guard tests (`api/guards/`) cover every route's refusal of callers without credentials.
 - **Happy / Sad / Invalid** (written by people): `yes` when a test in the Tests column checks that path, `missing`, or `n/a: <reason>` when the path can't happen. **Notes** (written by people): anything a reader needs, e.g. “only reached through X”.
 
-**1241 actions: 1126 have all three paths, 115 are missing at least one, 0 are unreviewed.**
+**1245 actions: 1130 have all three paths, 115 are missing at least one, 0 are unreviewed.**
 
 ## API /api/account/admin
 
@@ -1297,6 +1297,9 @@ Every action a player or the server can take, read from the code, and the tests 
 | `site/shareCards.ts lineupJerseys` | [unit/site/shareCardJerseys.test.ts](unit/site/shareCardJerseys.test.ts) | yes | yes | yes |  |
 | `site/shareCards.ts shareDescription` | [unit/site/shareCardTitle.test.ts](unit/site/shareCardTitle.test.ts) | yes | yes | yes |  |
 | `site/shareCards.ts shareTitle` | [unit/site/shareCardTitle.test.ts](unit/site/shareCardTitle.test.ts) | yes | yes | yes |  |
+| `site/theme.ts lightAllowed` | [unit/site/themeSetting.test.ts](unit/site/themeSetting.test.ts) | yes | yes | n/a: takes a boolean |  |
+| `site/theme.ts parseThemeChoice` | [unit/site/themeSetting.test.ts](unit/site/themeSetting.test.ts) | yes | yes | yes | Happy: a saved choice loads back. Sad: nothing saved, or storage refused: System. Invalid: old, edited or wrong-case values are System. |
+| `site/theme.ts resolveTheme` | [unit/site/themeSetting.test.ts](unit/site/themeSetting.test.ts) | yes | yes | yes | Happy: with the preview, Light/Dark pinned and System following the device, on the page and from THEME_BOOT. Sad: without the preview, dark whatever the choice or device; storage refused leaves <html> alone (dark). Invalid: a stored value that isn't a choice acts as System. |
 | `site/trailers.ts latestTrailer` | [unit/site/latestTrailer.test.ts](unit/site/latestTrailer.test.ts) | yes | yes | yes |  |
 | `site/trailers.ts modeTrailer` | [unit/site/modeTrailer.test.ts](unit/site/modeTrailer.test.ts) | yes | yes | yes |  |
 | `site/trailers.ts shortLink` | [unit/site/trailerUrls.test.ts](unit/site/trailerUrls.test.ts) | yes | yes | yes |  |
@@ -1424,6 +1427,7 @@ Every action a player or the server can take, read from the code, and the tests 
 | `useStreak.ts useStreak` | none | missing | missing | missing |  |
 | `useSubmitChallengeAttempt.ts useSubmitChallengeAttempt` | none | missing | missing | missing |  |
 | `useTabTitle.ts useTabTitle` | none | missing | missing | missing |  |
+| `useTheme.ts useTheme` | [ui/hooks/useTheme.test.tsx](ui/hooks/useTheme.test.tsx) | yes | yes | n/a: choices are typed | Happy: preview on, saved Light applied to <html>, picking Dark saves and applies. Sad: no preview, Light shows dark and the switch isn't offered; the preview turned off from another hook takes light away. |
 | `useWeeklyFeatures.ts useWeeklyFeatures` | none | missing | missing | missing |  |
 | `useWins.ts useWins` | none | missing | missing | missing |  |
 

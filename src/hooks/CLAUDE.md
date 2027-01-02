@@ -96,6 +96,7 @@ export function useCoinBalance() {
 | `usePublicProfile.ts`, `useGmStyle.ts`, `useProfileSearch.ts` | Another GM's profile, their look, and searching players |
 | `useFriends.ts`, `usePendingChallenges.ts`, `useNotifications.ts` | Friends and requests, challenges waiting for an answer, the notification bell |
 | `useEmailNotifications.ts`, `useEffectsLevel.ts`, `useCpuLevelChoice.ts` | The daily-email setting, the effects setting, the CPU level last picked |
+| `useTheme.ts` | Light or dark: the choice, what shows, the preview, and putting it on `<html data-theme>` (following the device's setting on System) |
 | `useFirstVisit.ts` | A new visitor going straight into a first draft |
 
 **Boards, modes and the home page**

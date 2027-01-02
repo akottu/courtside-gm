@@ -5,6 +5,7 @@ import { jerseyFontVariables } from "@/app/fonts/jerseyFonts";
 import { siteFontVariables } from "@/app/fonts/siteFonts";
 import { Analytics } from "@vercel/analytics/react";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import "@/components/kit/theme.css";
 import "./globals.css";
 import { SITE_URL } from "@/content/site";
 import ChooseGmName from "@/components/site/ChooseGmName";
@@ -18,6 +19,7 @@ import { GameProvider } from "@/hooks/GameContext";
 import ActiveGameGate from "@/components/play/ActiveGameGate";
 import { SitePresenceProvider } from "@/hooks/sitePresence";
 import { EFFECTS_BOOT } from "@/domain/progression/effects";
+import { THEME_BOOT } from "@/domain/site/theme";
 
 // Geist Sans: only the player silhouettes' lettering uses it (components/ui/PlayerSilhouette),
 // so it isn't preloaded.
@@ -129,7 +131,7 @@ export default function RootLayout({
   };
 
   return (
-    // data-fx (the effects setting) is set by the inline script below before the page paints.
+    // data-fx (the effects setting) and data-theme (light or dark) are set by the inline scripts below before the page paints.
     <html lang="en" suppressHydrationWarning>
       <body
         suppressHydrationWarning
@@ -138,6 +140,8 @@ export default function RootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {/* The effects setting on <html data-fx> before anything paints (src/domain/progression/effects). */}
         <script dangerouslySetInnerHTML={{ __html: EFFECTS_BOOT }} />
+        {/* Light or dark on <html data-theme> before anything paints (src/domain/site/theme). */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
         <PoolDataSetup />
         <AuthProvider>
           <AchievementsProvider>

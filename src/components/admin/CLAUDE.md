@@ -16,4 +16,5 @@ What an admin sees at `/admin/activity`, `/admin/analytics` and `/admin/kit`: ev
 | `RankedList.tsx` | A short ranked list: the top eight names and counts |
 | `KitPage.tsx` | The UI kit page: every kit part in every variant (admins only, asked of the server with `useIsAdmin`) |
 | `KitShowcase.tsx` | Its body: a card a part, each variant drawn and labelled |
+| `ThemePreview.tsx` | The kit page's light preview: light on for this browser only, with the light or dark switch |
 | `kitParts.tsx` | `KIT_PARTS`: every part in `src/components/kit` and its variants, as the kit page shows them (a config test checks every part is there) |

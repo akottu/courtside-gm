@@ -1,0 +1,39 @@
+/*
+ * The kit's colour tokens: every colour that follows light and dark is one of these (react-standards §12, "Light and
+ * dark"). Each is three RGB channels, so Tailwind can add an opacity (`bg-surface/80`); tailwind.config.ts maps the
+ * classes to them. Dark is the default (no attribute, or data-theme="dark"): its values are the ones the site has
+ * always used, so dark screens don't change as tokens come in. Light is a draft until the owner approves it, and shows
+ * only with the preview on (src/domain/site/theme).
+ */
+:root {
+  /* The page. */
+  --color-background: 10 10 10;
+  /* Body text before any class (the body is white by class). */
+  --color-foreground: 245 245 245;
+  /* Cards and panels; inputs and wells a step darker. */
+  --color-surface: 18 18 18;
+  --color-surface-sunken: 13 13 13;
+  /* The play card and other warm panels; a chosen option (chips, toggles). */
+  --color-brand-tint: 26 19 5;
+  --color-brand-selected: 31 23 8;
+  /* A mode's name by its kind (ModeName; domain/modes/modes KIND_COLORS holds the same dark values). */
+  --color-kind-1v1: 245 158 11;
+  --color-kind-solo: 251 113 133;
+  --color-kind-group: 163 230 53;
+  --color-kind-puzzle: 167 139 250;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-background: 245 245 244;
+  --color-foreground: 23 23 23;
+  --color-surface: 255 255 255;
+  --color-surface-sunken: 236 236 234;
+  --color-brand-tint: 255 247 230;
+  --color-brand-selected: 253 240 213;
+  /* Darker steps of the same hues, to read on white. */
+  --color-kind-1v1: 180 83 9;
+  --color-kind-solo: 225 29 72;
+  --color-kind-group: 77 124 15;
+  --color-kind-puzzle: 124 58 237;
+}

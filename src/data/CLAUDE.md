@@ -59,6 +59,7 @@ export async function fetchGameById(client: SupabaseClient, id: string): Promise
 | `missions.ts` | The player's missions and progress (`/api/missions`, which also pays finished ones) |
 | `referral.ts` | Remembering `?ref=` through sign-in, and claiming it |
 | `effectsSetting.ts` | This browser's effects setting (Full, Moments, Off) |
+| `themeSetting.ts` | This browser's light or dark choice, and whether the light preview is on |
 | `firstVisit.ts` | Whether this browser has been here, holds a sign-in, or has seen the how-to-play popup |
 
 **Boards and the home page**
