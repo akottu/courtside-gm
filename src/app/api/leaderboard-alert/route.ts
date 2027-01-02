@@ -5,6 +5,7 @@ import { sendEmailToUser } from "@/server/sendEmail";
 import { challengeLeaderboardEmail } from "@/server/emailTemplates";
 import { currentChallenge } from "@/domain/progression/weeklyChallenge";
 import { currentDay } from "@/domain/progression/missions";
+import { siteAddress } from "@/server/config";
 
 // Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
 export const fetchCache = "force-no-store";
@@ -30,7 +31,7 @@ export async function POST(request: Request) {
     throw e;
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://courtsidegm.com";
+  const siteUrl = siteAddress();
   const challenge = currentChallenge();
   const { data: standings } = await db.rpc("get_challenge_leaderboard", { p_week: challenge.week });
   const rows = (standings as { user_id: string }[] | null) ?? [];

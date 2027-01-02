@@ -285,8 +285,9 @@ These are the biggest changes. Do them one at a time.
 - [ ] **5.5 Use one of each shared service:**
   - [x] **DB client:** `getAdminClient` (`src/server/supabaseAdmin.ts`) is the one service-role client: `supabaseServer.createServiceClient` folded into it (refactor phase 3, 2027-01-02), and the inline `createClient` calls are gone (the home page's anon-key fallback for a static build is a different client).
   - **`server/config.ts`:** validated env vars. `process.env` is currently read in about 20 files.
-    - The site URL fallback is copied 8 times and is inconsistent (`courtsidegm.com` vs `www.courtsidegm.com`).
-    - The `RESEND_FROM` default is copied 3 times.
+    - [x] The site URL is `SITE_URL` in `content/site.ts`, `https://courtsidegm.com` (the owner's choice, 2027-01-02; it was written 8 times, some with `www`); the server reads `siteAddress()` in `server/config.ts`, and share cards print `SITE_HOST`.
+    - [x] The `RESEND_FROM` default is `EMAIL_FROM` in `content/site.ts`, read through `emailFrom()`.
+    - The other env vars still read `process.env` directly.
   - **Email:** one wrapper. `daily-email` and `streak-reminder` currently create Resend directly.
   - **AI:** one wrapper. Rename `writeRecap` to `generateText(opts)` with a model and token-limit parameter. `generate-title` and `match` currently read `ANTHROPIC_API_KEY` themselves. Dedupe the title `SYSTEM` prompt between `generate-title` and `regen-titles`.
   - **Logger:** replaces about 21 scattered `console.*` calls.

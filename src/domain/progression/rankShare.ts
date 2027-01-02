@@ -1,7 +1,5 @@
 import { ordinal } from "@/domain/progression/ratingPay";
-
-/** The site's address, for links shared outside it. */
-export const SITE_URL = "https://www.courtsidegm.com";
+import { SITE_URL } from "@/content/site";
 
 /** "W 4-1" or "L 2-4", from the player's side (series results are saved winner-first, "4-1"). */
 export function resultFromSide(seriesResult: string, won: boolean): string {

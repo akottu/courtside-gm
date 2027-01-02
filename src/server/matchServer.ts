@@ -74,6 +74,7 @@ import { draftBoxScores } from "@/domain/simulation/draftBoxScores";
 import { categoryName } from "@/domain/simulation/stats";
 import { botOf, botRoll, isBot, onlineBots, type Bot } from "@/domain/pvp/bots";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { siteAddress } from "@/server/config";
 
 // Head-to-head moves. Every write to a match happens here, with the service
 // role, after checking who the caller is and that the move is legal. Bids are
@@ -1260,7 +1261,7 @@ export async function handleMatch(
 
 /** Fire-and-forget email to notify a player it's their turn */
 async function notifyTurn(opponentId: string, myName: string, matchId: string, category: string): Promise<void> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://courtsidegm.com";
+  const siteUrl = siteAddress();
   await sendEmailToUser(opponentId, ({ displayName, userId }) =>
     pvpTurnEmail({
       displayName,

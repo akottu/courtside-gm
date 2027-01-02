@@ -2,6 +2,7 @@
 
 import Eyebrow from "@/components/kit/Eyebrow";
 import { PoolLabel } from "@/components/ui/TeamBadge";
+import { SITE_HOST } from "@/content/site";
 import Icon from "@/components/ui/Icon";
 import { CPU_TIER_IDS, DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
 import ModeRatings from "@/components/progression/ModeRatings";
@@ -161,7 +162,7 @@ export default function ProfilePage() {
                 <Link
                   href={`/u/${profile.username}`}
                   className="text-xs font-semibold text-brand-400 hover:text-brand-300"
-                  title={`courtsidegm.com/u/${profile.username}`}
+                  title={`${SITE_HOST}/u/${profile.username}`}
                 >
                   View my profile <Icon name="arrow_forward" />
                 </Link>

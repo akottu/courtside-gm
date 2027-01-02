@@ -1,6 +1,7 @@
 import "server-only";
 // In app/, not server/: it draws the jerseys with the site's JerseySvg component.
 import { ImageResponse } from "next/og";
+import { SITE_HOST } from "@/content/site";
 import JerseySvg from "@/components/ui/JerseySvg";
 import { DEFAULT_JERSEY_FONT } from "@/domain/progression/jerseyFonts";
 import { currentDay } from "@/domain/progression/missions";
@@ -220,7 +221,7 @@ function Card({ text, five, outline }: { text: CardText; five: readonly CardJers
         >
           {text.cta}
         </div>
-        <div style={{ fontFamily: "Oxanium", fontWeight: 600, fontSize: 26, color: "#D4D4D4" }}>courtsidegm.com</div>
+        <div style={{ fontFamily: "Oxanium", fontWeight: 600, fontSize: 26, color: "#D4D4D4" }}>{SITE_HOST}</div>
       </div>
     </div>
   );

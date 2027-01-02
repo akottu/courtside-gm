@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminClient } from "@/server/supabaseAdmin";
 import { verifyUnsubscribe } from "@/server/unsubscribe";
+import { siteAddress } from "@/server/config";
 
 // Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
 export const fetchCache = "force-no-store";
@@ -27,7 +28,7 @@ function params(req: NextRequest): { uid: string; sig: string } | null {
 }
 
 function page(title: string, body: string, status = 200): NextResponse {
-  const profileUrl = `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://courtsidegm.com"}/profile`;
+  const profileUrl = `${siteAddress()}/profile`;
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>

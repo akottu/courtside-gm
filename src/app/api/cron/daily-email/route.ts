@@ -6,6 +6,7 @@ import { getAdminClient } from "@/server/supabaseAdmin";
 import { notifyMany } from "@/server/notify";
 import { dailyThemeEmail } from "@/server/emailTemplates";
 import { currentChallenge, timeLeft } from "@/domain/progression/weeklyChallenge";
+import { siteAddress, emailFrom } from "@/server/config";
 
 // Every database read here is fresh: Next would otherwise keep a fetch whose URL repeats.
 export const fetchCache = "force-no-store";
@@ -38,7 +39,7 @@ export async function GET(request: Request) {
 
   const challenge = currentChallenge();
   const remaining = timeLeft(challenge.endsAt);
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://courtsidegm.com";
+  const siteUrl = siteAddress();
 
   // --- Fetch opted-in users ---
 
@@ -92,7 +93,7 @@ export async function GET(request: Request) {
   // --- Send emails ---
 
   const resend = new Resend(resendKey);
-  const fromAddress = process.env.RESEND_FROM ?? "Courtside GM <updates@courtsidegm.com>";
+  const fromAddress = emailFrom();
 
   let sent = 0;
   const errors: string[] = [];

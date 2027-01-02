@@ -51,6 +51,6 @@ test("a result or power that didn't load is left out instead of shared as garbag
 test("the result is turned to the GM's side and links are absolute", () => {
   assert.equal(resultFromSide("4-1", true), "W 4-1");
   assert.equal(resultFromSide("4-1", false), "L 1-4");
-  assert.equal(siteLink("/draft?daily=2026-12-20"), "https://www.courtsidegm.com/draft?daily=2026-12-20");
-  assert.equal(siteLink("second-price?week=x"), "https://www.courtsidegm.com/second-price?week=x");
+  assert.equal(siteLink("/draft?daily=2026-12-20"), "https://courtsidegm.com/draft?daily=2026-12-20");
+  assert.equal(siteLink("second-price?week=x"), "https://courtsidegm.com/second-price?week=x");
 });

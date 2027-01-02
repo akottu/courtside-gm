@@ -2,6 +2,7 @@ import "server-only";
 import { Resend } from "resend";
 import { getAdminClient } from "./supabaseAdmin";
 import { unsubscribeHeaders } from "./unsubscribe";
+import { siteAddress, emailFrom } from "@/server/config";
 
 let resendInstance: Resend | null = null;
 
@@ -43,13 +44,13 @@ export async function sendEmailToUser(
       userId,
     });
 
-    const fromAddress = process.env.RESEND_FROM ?? "Courtside GM <updates@courtsidegm.com>";
+    const fromAddress = emailFrom();
     const { error } = await resend.emails.send({
       from: fromAddress,
       to: user.email as string,
       subject,
       html,
-      headers: unsubscribeHeaders(process.env.NEXT_PUBLIC_SITE_URL ?? "https://courtsidegm.com", userId),
+      headers: unsubscribeHeaders(siteAddress(), userId),
     });
 
     if (error) {
