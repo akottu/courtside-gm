@@ -30,15 +30,15 @@ export default function PuzzleStandings({
   const [tab, setTab] = useState<"today" | "all-time">("today");
   const tabCls = (on: boolean) =>
     `min-h-9 rounded-full border px-3.5 text-xs font-bold transition ${
-      on ? "border-violet-400 bg-violet-400/10 text-violet-200" : "border-neutral-800 text-neutral-400 hover:text-white"
+      on ? "border-violet-400 bg-violet-400/10 text-violet-200" : "border-line text-ink-muted hover:text-ink"
     }`;
   return (
     <section
       aria-labelledby={`${format}-standings-h`}
-      className="flex flex-col gap-3 rounded-2xl border border-neutral-800 bg-surface p-4"
+      className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Eyebrow as="h2" className="text-neutral-400" id={`${format}-standings-h`}>
+        <Eyebrow as="h2" className="text-ink-muted" id={`${format}-standings-h`}>
           Standings
         </Eyebrow>
         <div className="flex gap-1.5" role="tablist" aria-label="Standings">
@@ -74,22 +74,22 @@ function TodayBoard({ format, day, refresh }: { format: DayBoardFormat; day: str
   const mine = rows?.findIndex((r) => r.userId === meId) ?? -1;
   return (
     <div className="flex flex-col gap-1">
-      <Eyebrow size="xs" className="text-neutral-500">
+      <Eyebrow size="xs" className="text-ink-faint">
         Today&apos;s puzzle · {DAY_BOARD_RULE[format]}
       </Eyebrow>
       {rows === null ? (
         <div className="flex flex-col gap-1.5">
           {[0, 1, 2].map((i) => (
-            <div key={i} className="h-9 animate-pulse rounded-lg bg-neutral-900/70" />
+            <div key={i} className="h-9 animate-pulse rounded-lg bg-panel/70" />
           ))}
         </div>
       ) : error ? (
         <p className="py-3 text-center text-xs text-red-400">Couldn&apos;t load today&apos;s board: {error}</p>
       ) : rows.length === 0 ? (
-        <p className="py-3 text-center text-xs text-neutral-500">No one yet today. Be the first on the board.</p>
+        <p className="py-3 text-center text-xs text-ink-faint">No one yet today. Be the first on the board.</p>
       ) : (
         <ol className="flex flex-col gap-1">
-          <li className="flex items-center gap-2.5 px-3 text-4xs font-bold uppercase tracking-wider text-neutral-600">
+          <li className="flex items-center gap-2.5 px-3 text-4xs font-bold uppercase tracking-wider text-ink-dim">
             <span className="w-5 shrink-0" />
             <span className="flex-1">GM</span>
             <span className="w-24 shrink-0 text-right">{format === "higher-lower" ? "Streak" : "Result"}</span>
@@ -100,7 +100,7 @@ function TodayBoard({ format, day, refresh }: { format: DayBoardFormat; day: str
           ))}
           {mine >= TOP && (
             <>
-              <li className="text-center text-xs text-neutral-700" aria-hidden>
+              <li className="text-center text-xs text-ink-off" aria-hidden>
                 &middot; &middot; &middot;
               </li>
               <DayRow row={rows[mine]} me />
@@ -118,15 +118,15 @@ function DayRow({ row, me }: { row: DayBoardRow; me: boolean }) {
       <Link
         href={`/profile/${row.userId}`}
         className={`relative flex items-center gap-2.5 overflow-hidden rounded-lg border px-3 py-1.5 transition hover:border-violet-400/50 ${
-          me ? "border-violet-400/50 bg-violet-400/5" : "border-neutral-800/60 bg-neutral-900/30"
+          me ? "border-violet-400/50 bg-violet-400/5" : "border-line/60 bg-panel/30"
         }`}
       >
         <RowHeader style={row.avatarUrl} />
-        <span className="relative w-5 shrink-0 text-center font-num text-3xs font-bold text-neutral-500">
+        <span className="relative w-5 shrink-0 text-center font-num text-3xs font-bold text-ink-faint">
           {row.place ?? "–"}
         </span>
         <Avatar name={row.name} url={row.avatarUrl} size={22} className="relative" />
-        <span className="relative min-w-0 flex-1 truncate text-xs font-semibold text-white">{row.name}</span>
+        <span className="relative min-w-0 flex-1 truncate text-xs font-semibold text-ink">{row.name}</span>
         <span
           className={`relative w-24 shrink-0 truncate text-right font-num text-xs font-bold ${
             row.place === null ? "text-red-400" : "text-violet-300"
@@ -134,7 +134,7 @@ function DayRow({ row, me }: { row: DayBoardRow; me: boolean }) {
         >
           {row.result}
         </span>
-        <span className="relative w-14 shrink-0 text-right font-num text-xs text-neutral-400">{row.time ?? "–"}</span>
+        <span className="relative w-14 shrink-0 text-right font-num text-xs text-ink-muted">{row.time ?? "–"}</span>
       </Link>
     </li>
   );

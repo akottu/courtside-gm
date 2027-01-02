@@ -152,7 +152,7 @@ export default function AnalyticsReportView({
         <section aria-labelledby="daily-h" className={`${card} flex flex-col gap-3 p-4 sm:p-5`}>
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <SectionLabel id="daily-h">Visitors per day</SectionLabel>
-            <p className="text-xs text-neutral-400">
+            <p className="text-xs text-ink-muted">
               {sum((d) => d.visitors)} visits · {sum((d) => d.draftsStarted)} drafts · {sum((d) => d.signups)} sign-ups
               in {days.length} days. Real people only. Tap a day for its hours.
             </p>
@@ -174,7 +174,7 @@ export default function AnalyticsReportView({
       <section aria-labelledby="acct-h" className={`${card} flex flex-col gap-3 p-4 sm:p-5`}>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <SectionLabel id="acct-h">Accounts and games per day</SectionLabel>
-          <p className="text-xs text-neutral-400">
+          <p className="text-xs text-ink-muted">
             {sum((d) => accountsFor(d, who).games)} games in {days.length} days
             {who === "all" &&
               ` (${pct(
@@ -184,7 +184,7 @@ export default function AnalyticsReportView({
             .
           </p>
         </div>
-        <Eyebrow size="sm" className="text-neutral-500">
+        <Eyebrow size="sm" className="text-ink-faint">
           Accounts active
         </Eyebrow>
         <BarChart
@@ -200,7 +200,7 @@ export default function AnalyticsReportView({
           selected={selIndex}
           onSelect={(i) => onDay(days[i].day)}
         />
-        <Eyebrow size="sm" className="text-neutral-500">
+        <Eyebrow size="sm" className="text-ink-faint">
           Games saved
         </Eyebrow>
         <BarChart
@@ -221,7 +221,7 @@ export default function AnalyticsReportView({
       <section aria-labelledby="hourly-h" className={`${card} flex flex-col gap-3 p-4 sm:p-5`}>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <SectionLabel id="hourly-h">{dayLabel(sel.day)}, hour by hour</SectionLabel>
-          <p className="text-xs text-neutral-400">Eastern time. Anyone active in an hour counts in that hour.</p>
+          <p className="text-xs text-ink-muted">Eastern time. Anyone active in an hour counts in that hour.</p>
         </div>
         {people && (
           <BarChart
@@ -234,7 +234,7 @@ export default function AnalyticsReportView({
             ]}
           />
         )}
-        <Eyebrow size="sm" className="text-neutral-500">
+        <Eyebrow size="sm" className="text-ink-faint">
           Games saved
         </Eyebrow>
         <BarChart
@@ -250,7 +250,7 @@ export default function AnalyticsReportView({
         />
         {people && (
           <>
-            <Eyebrow size="sm" className="text-neutral-500">
+            <Eyebrow size="sm" className="text-ink-faint">
               Drafts started
             </Eyebrow>
             <BarChart
@@ -277,7 +277,7 @@ export default function AnalyticsReportView({
       </section>
 
       {people && days.some((d) => d.visitors > 0) && days[0].visitors === 0 && (
-        <p className="text-xs text-neutral-500">
+        <p className="text-xs text-ink-faint">
           Visitor tracking began {dayLabel(days.find((d) => d.visitors > 0)!.day)}; days before that show accounts and
           games only.
         </p>
@@ -286,7 +286,7 @@ export default function AnalyticsReportView({
         <SectionLabel id="table-h">Every day</SectionLabel>
         <AnalyticsDayTable days={days} columns={columns} selected={sel.day} onSelect={onDay} />
       </section>
-      <p className="text-2xs text-neutral-500">Built {new Date(report.builtAt).toLocaleString()}.</p>
+      <p className="text-2xs text-ink-faint">Built {new Date(report.builtAt).toLocaleString()}.</p>
     </div>
   );
 }

@@ -107,10 +107,10 @@ function PerfectTeamInner() {
             {/* Not over a try reopened on its recap: its time is on the board. */}
             {!restored && <PuzzleClock seconds={seconds} done={lockedIn} />}
           </div>
-          <Title size="message" className="text-white">
+          <Title size="message" className="text-ink">
             Perfect Team · <PoolLabel id={ref.category} />
           </Title>
-          <p className="text-sm text-neutral-400">
+          <p className="text-sm text-ink-muted">
             No opponent, no bidding. Every player has a price and you have ${PERFECT_BUDGET}. Pick the five who make the
             best team; chemistry counts and everyone plays his best position. Hit the top score to win the puzzle;
             within {PUZZLE_DRAW_MARGIN.toFixed(1)} of it is a draw.
@@ -134,7 +134,7 @@ function PerfectTeamInner() {
             round === 0 ? (
               <PuzzleRatingNote attempt={attempt} signedIn={!!user} onSignIn={() => void signInWithGoogle()} />
             ) : (
-              <p className="text-sm text-neutral-500">A retry isn&apos;t rated.</p>
+              <p className="text-sm text-ink-faint">A retry isn&apos;t rated.</p>
             )
           }
           actions={

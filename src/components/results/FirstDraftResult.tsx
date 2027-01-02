@@ -31,7 +31,7 @@ export default function FirstDraftResult({
       <Eyebrow size="sm" className="text-brand-400">
         Your first draft
       </Eyebrow>
-      <h2 id="first-draft-h" className="mt-1 text-3xl font-title font-black text-white">
+      <h2 id="first-draft-h" className="mt-1 text-3xl font-title font-black text-ink">
         {firstDraftHeadline(series.userWins, series.cpuWins)} · {series.userWins}-{series.cpuWins}
       </h2>
       <ol aria-label="Each game" className="mt-3 flex justify-center gap-1.5">
@@ -56,13 +56,13 @@ export default function FirstDraftResult({
         </button>
         <button
           onClick={() => onGo(`/draft?daily=${dateLabel}`)}
-          className="h-12 rounded-xl border border-white/20 font-bold text-white transition hover:bg-white/5"
+          className="h-12 rounded-xl border border-white/20 font-bold text-ink transition hover:bg-white/5"
         >
           Today&apos;s draft
         </button>
       </div>
-      <p className="mt-3 text-sm text-neutral-300">
-        Today&apos;s draft is <strong className="text-white">{theme.name}</strong>: everyone gets the same pool, and you
+      <p className="mt-3 text-sm text-ink-body">
+        Today&apos;s draft is <strong className="text-ink">{theme.name}</strong>: everyone gets the same pool, and you
         see where you rank.
       </p>
       {!user && (

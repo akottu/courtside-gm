@@ -28,7 +28,7 @@ export default function ShareMenu({
       {quiet ? (
         <button
           onClick={openMenu}
-          className="flex items-center gap-1.5 text-sm font-semibold text-neutral-400 transition hover:text-brand-300"
+          className="flex items-center gap-1.5 text-sm font-semibold text-ink-muted transition hover:text-brand-300"
         >
           <Icon name="share" /> More ways to share
         </button>
@@ -42,14 +42,14 @@ export default function ShareMenu({
       )}
       {open && (
         <Modal labelledBy={titleId} onClose={() => setOpen(false)}>
-          <div className="flex flex-col gap-3 rounded-2xl border border-neutral-800 bg-neutral-950 p-5">
-            <h2 id={titleId} className="text-base font-bold text-white">
+          <div className="flex flex-col gap-3 rounded-2xl border border-line bg-panel-deep p-5">
+            <h2 id={titleId} className="text-base font-bold text-ink">
               Share this result
             </h2>
             <div className="flex flex-col gap-2 [&>*]:w-full">{children}</div>
             <button
               onClick={() => setOpen(false)}
-              className="mt-1 text-sm font-semibold text-neutral-400 transition hover:text-white"
+              className="mt-1 text-sm font-semibold text-ink-muted transition hover:text-ink"
             >
               Close
             </button>

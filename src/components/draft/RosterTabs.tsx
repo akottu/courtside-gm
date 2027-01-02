@@ -44,7 +44,7 @@ export default function RosterTabs<T extends string>({
 }) {
   return (
     <div
-      className={`flex gap-1 rounded-xl border border-neutral-800 bg-neutral-900/50 p-1 ${always ? "" : "md:hidden"} ${className}`}
+      className={`flex gap-1 rounded-xl border border-line bg-panel/50 p-1 ${always ? "" : "md:hidden"} ${className}`}
       role="tablist"
     >
       {tabs.map((t) => (
@@ -55,7 +55,7 @@ export default function RosterTabs<T extends string>({
           onClick={() => onChange(t.id)}
           className={`flex min-w-0 flex-1 rounded-lg transition ${
             t.stats ? "flex-col items-stretch gap-1 px-2 py-2" : "items-baseline justify-center gap-1.5 py-2"
-          } text-xs font-bold ${value === t.id ? t.activeClass : "text-neutral-500 hover:text-neutral-300"}`}
+          } text-xs font-bold ${value === t.id ? t.activeClass : "text-ink-faint hover:text-ink-body"}`}
         >
           <span className="truncate text-center">{t.label}</span>
           {t.meta && !t.stats && <span className="shrink-0 font-num text-3xs font-semibold opacity-70">{t.meta}</span>}
@@ -64,7 +64,7 @@ export default function RosterTabs<T extends string>({
               {t.stats.map((s) => (
                 <span key={s.label} className="flex min-w-0 flex-col items-center">
                   <span className={`text-base leading-tight ${s.valueClass}`}>{s.value}</span>
-                  <Eyebrow as="span" size="xs" className="text-neutral-500">
+                  <Eyebrow as="span" size="xs" className="text-ink-faint">
                     {s.label}
                   </Eyebrow>
                 </span>

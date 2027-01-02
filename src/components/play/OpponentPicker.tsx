@@ -27,14 +27,14 @@ export default function OpponentPicker({ value, onChange }: { value: Opponent; o
             aria-checked={on}
             onClick={() => onChange(o.id)}
             className={`flex min-h-[84px] min-w-0 flex-col items-start justify-center gap-1 rounded-2xl border px-3 py-3 text-left transition sm:px-4 ${
-              on ? tone.picked : "border-neutral-800 bg-surface hover:border-neutral-600"
+              on ? tone.picked : "border-line bg-surface hover:border-line-bold"
             }`}
           >
-            <ModeName size="md" className="flex items-center gap-2 text-white">
-              <Icon name={o.icon} className={on ? tone.text : "text-neutral-400"} />
+            <ModeName size="md" className="flex items-center gap-2 text-ink">
+              <Icon name={o.icon} className={on ? tone.text : "text-ink-muted"} />
               {o.name}
             </ModeName>
-            <span className="font-small text-xs leading-snug text-neutral-400">{o.sub}</span>
+            <span className="font-small text-xs leading-snug text-ink-muted">{o.sub}</span>
           </button>
         );
       })}

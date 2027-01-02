@@ -23,18 +23,18 @@ export default function RoundsHeader({
             <p className="font-num text-sm font-bold text-brand-200 sm:text-base">
               <IconText text={t.big} />
             </p>
-            <p className="mt-0.5 text-3xs leading-tight text-neutral-500 sm:text-2xs">{t.small}</p>
+            <p className="mt-0.5 text-3xs leading-tight text-ink-faint sm:text-2xs">{t.small}</p>
           </div>
         ))}
       </div>
       <div className="flex items-center gap-3 border-t border-brand-400/15 px-3 py-2.5 sm:px-4">
-        <Eyebrow as="span" size="xs" className="shrink-0 text-neutral-500">
+        <Eyebrow as="span" size="xs" className="shrink-0 text-ink-faint">
           Draft
         </Eyebrow>
-        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-neutral-800">
+        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-panel-raised">
           <div className="h-full rounded-full bg-brand-400 transition-all" style={{ width: `${pct}%` }} />
         </div>
-        <span className="shrink-0 font-num text-2xs text-neutral-400">
+        <span className="shrink-0 font-num text-2xs text-ink-muted">
           {total - drafted} of {total} left
         </span>
       </div>

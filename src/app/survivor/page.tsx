@@ -127,10 +127,10 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun | null; onPlay: () => vo
             <Eyebrow size="lg" className="inline-flex items-center gap-2 text-emerald-300">
               <Icon name="candle" className="text-base" /> Survivor{streak > 0 ? " · your run" : ""}
             </Eyebrow>
-            <Title size="hero" className="mt-2 text-white">
+            <Title size="hero" className="mt-2 text-ink">
               {streak > 0 ? `${wins(streak)} and counting` : "How long can one team last?"}
             </Title>
-            <p className="mt-1.5 text-[15px] text-neutral-200">
+            <p className="mt-1.5 text-[15px] text-ink-soft">
               {streak > 0
                 ? `Next: round ${run!.round} vs ${DIFFICULTY_LABELS[survivorLevel(run!.round)]} CPU`
                 : "Draft once. Every series you win, your best player retires and you sign a free agent in his place."}
@@ -145,7 +145,7 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun | null; onPlay: () => vo
               <Icon name="play_arrow" className="text-2xl" /> {streak > 0 ? "Pick up the run" : "Start a run"}
             </button>
             {onNewRun && (
-              <button onClick={onNewRun} className="min-h-10 text-sm font-semibold text-neutral-400 hover:text-white">
+              <button onClick={onNewRun} className="min-h-10 text-sm font-semibold text-ink-muted hover:text-ink">
                 Start over with a new draft
               </button>
             )}
@@ -153,7 +153,7 @@ function Hub({ run, onPlay, onNewRun }: { run: SavedRun | null; onPlay: () => vo
         </section>
         <section aria-labelledby="how-h" className={`${card} flex flex-col gap-2 p-[18px]`}>
           <SectionLabel id="how-h">How it works</SectionLabel>
-          <p className="text-sm leading-relaxed text-neutral-300">
+          <p className="text-sm leading-relaxed text-ink-body">
             Round 1 is a normal draft against a Starter CPU. After that every round is a fresh CPU team from your own
             pool: a little weaker than yours in round 2, a little closer every round after, and your team doesn&rsquo;t
             get to draft again. Win a best-of-7 and your highest-rated player retires: sign one of the run&rsquo;s free
@@ -186,10 +186,10 @@ function Replace({ run, onSign }: { run: SavedRun; onSign: (player: Player | nul
           <Eyebrow className="text-emerald-300">
             {wins(run.round - 1)} · round {run.round} next
           </Eyebrow>
-          <Title size="message" className="text-white">
+          <Title size="message" className="text-ink">
             {retiree.name} retires
           </Title>
-          <p className="text-sm text-neutral-400">
+          <p className="text-sm text-ink-muted">
             Your best player ({retiree.rating}) hangs it up. Pick his replacement at {labels[slot]}; a player out of
             position plays below his rating.
           </p>
@@ -197,7 +197,7 @@ function Replace({ run, onSign }: { run: SavedRun; onSign: (player: Player | nul
         <section aria-labelledby="left-h" className="flex flex-col gap-2">
           <SectionLabel id="left-h">Still available ({choices.length})</SectionLabel>
           {choices.length === 0 ? (
-            <p className="text-sm text-neutral-400">Nobody&rsquo;s left. The slot stays empty.</p>
+            <p className="text-sm text-ink-muted">Nobody&rsquo;s left. The slot stays empty.</p>
           ) : (
             <ul className="flex list-none flex-col gap-1.5 p-0">
               {choices.map((p) => {
@@ -206,11 +206,11 @@ function Replace({ run, onSign }: { run: SavedRun; onSign: (player: Player | nul
                   <li key={p.id}>
                     <button
                       onClick={() => onSign(p)}
-                      className="flex w-full items-center gap-3 rounded-xl border border-neutral-800 bg-surface px-4 py-2.5 text-left transition hover:border-emerald-400/60"
+                      className="flex w-full items-center gap-3 rounded-xl border border-line bg-surface px-4 py-2.5 text-left transition hover:border-emerald-400/60"
                     >
-                      <span className="font-player min-w-0 flex-1 truncate font-semibold text-white">{p.name}</span>
-                      <span className="text-2xs text-neutral-500">{p.positions.join("/")}</span>
-                      <span className="w-20 text-right font-num text-sm text-neutral-300">
+                      <span className="font-player min-w-0 flex-1 truncate font-semibold text-ink">{p.name}</span>
+                      <span className="text-2xs text-ink-faint">{p.positions.join("/")}</span>
+                      <span className="w-20 text-right font-num text-sm text-ink-body">
                         {p.rating}
                         {here !== p.rating && <span className="text-red-300"> → {Math.round(here)}</span>}
                       </span>
@@ -438,11 +438,11 @@ function SurvivorInner() {
       }
       status={
         <div className={`${card} flex flex-wrap items-center justify-between gap-3 px-4 py-3`}>
-          <p className="text-[15px] font-bold text-white">
+          <p className="text-[15px] font-bold text-ink">
             <Icon name="candle" className="align-[-3px] text-base" />{" "}
             {won ? `${wins(round)} in a row` : `Final streak: ${wins(round - 1)}`}
           </p>
-          <p className="text-sm text-neutral-400">
+          <p className="text-sm text-ink-muted">
             {won && retiree ? (
               <>
                 {retiree.name} retires · next:{" "}
@@ -501,8 +501,8 @@ function SurvivorInner() {
                 key={r.round}
                 className="flex items-center gap-3 border-b border-[#1c1c1c] py-2.5 text-sm last:border-0"
               >
-                <span className="w-8 font-num text-neutral-400">R{r.round}</span>
-                <span className="min-w-0 flex-1 truncate text-neutral-400">
+                <span className="w-8 font-num text-ink-muted">R{r.round}</span>
+                <span className="min-w-0 flex-1 truncate text-ink-muted">
                   {r.retired ? `${r.retired} out${r.signed ? `, ${r.signed} in` : ""}` : ""}
                 </span>
                 <span

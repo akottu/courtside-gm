@@ -116,7 +116,7 @@ export default function BidInput({
 
   if (disabled) {
     return (
-      <div className="w-full rounded-[22px] border border-neutral-800 bg-surface p-6 text-center text-neutral-400">
+      <div className="w-full rounded-[22px] border border-line bg-surface p-6 text-center text-ink-muted">
         {disabledReason ?? "You can't bid right now."}
       </div>
     );
@@ -126,7 +126,7 @@ export default function BidInput({
     "flex items-center justify-center rounded-xl font-money text-xl font-bold transition active:scale-95 select-none";
 
   return (
-    <div className="w-full rounded-[22px] border border-neutral-800 bg-surface p-4 sm:p-[18px]">
+    <div className="w-full rounded-[22px] border border-line bg-surface p-4 sm:p-[18px]">
       {timed && (
         <div className="mb-3 flex justify-center">
           <CountdownTimer
@@ -139,7 +139,7 @@ export default function BidInput({
 
       {/* Display */}
       <div className="mb-3 flex items-baseline justify-between">
-        <span className="text-sm text-neutral-400">Your bid</span>
+        <span className="text-sm text-ink-muted">Your bid</span>
         <div className="flex items-baseline gap-0.5">
           <span className="font-money text-4xl font-bold text-brand-400">${amount}</span>
           <span className="h-6 w-0.5 animate-pulse bg-brand-400/60" />
@@ -153,7 +153,7 @@ export default function BidInput({
             key={n}
             type="button"
             onClick={() => tapDigit(String(n))}
-            className={`${numpadBtn} h-12 bg-neutral-800 text-white hover:bg-neutral-700 md:h-11`}
+            className={`${numpadBtn} h-12 bg-panel-raised text-ink hover:bg-panel-strong md:h-11`}
           >
             {n}
           </button>
@@ -161,7 +161,7 @@ export default function BidInput({
         <button
           type="button"
           onClick={tapBackspace}
-          className={`${numpadBtn} h-12 bg-neutral-800 text-neutral-400 hover:bg-neutral-700 md:h-11`}
+          className={`${numpadBtn} h-12 bg-panel-raised text-ink-muted hover:bg-panel-strong md:h-11`}
           aria-label="Backspace"
         >
           <Icon name="backspace" className="text-xl" />
@@ -169,7 +169,7 @@ export default function BidInput({
         <button
           type="button"
           onClick={() => tapDigit("0")}
-          className={`${numpadBtn} h-12 bg-neutral-800 text-white hover:bg-neutral-700 md:h-11`}
+          className={`${numpadBtn} h-12 bg-panel-raised text-ink hover:bg-panel-strong md:h-11`}
         >
           0
         </button>
@@ -183,7 +183,7 @@ export default function BidInput({
         </button>
       </div>
 
-      <p className="mt-2.5 text-center text-xs text-neutral-400">
+      <p className="mt-2.5 text-center text-xs text-ink-muted">
         Budget ${max} · Max guarantees the win
         <span className="hidden md:inline"> · type a number, Enter to bid, P to pass</span>
       </p>
@@ -196,7 +196,7 @@ export default function BidInput({
             playPassSound();
             onPass();
           }}
-          className="min-h-14 w-1/3 rounded-[14px] font-money border border-neutral-700 text-base font-semibold text-neutral-200 transition hover:border-neutral-500 active:scale-[0.98]"
+          className="min-h-14 w-1/3 rounded-[14px] font-money border border-line-strong text-base font-semibold text-ink-soft transition hover:border-line-loud active:scale-[0.98]"
         >
           Pass
         </button>

@@ -75,9 +75,9 @@ export default function LegendShop({
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search players or teams"
         aria-label="Search players or teams"
-        className="mt-3 w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 text-[16px] text-white placeholder:text-neutral-600 focus:border-brand-500 focus:outline-none"
+        className="mt-3 w-full rounded-lg border border-line-strong bg-panel-deep px-3 py-2 text-[16px] text-ink placeholder:text-ink-dim focus:border-brand-500 focus:outline-none"
       />
-      <p className="mt-2 text-2xs text-neutral-600">
+      <p className="mt-2 text-2xs text-ink-dim">
         Every team and number a player wore in a Platinum season or better, in his era&rsquo;s uniforms. Win a series
         with him to earn his jerseys.
       </p>
@@ -85,9 +85,9 @@ export default function LegendShop({
         {groups.map(({ group, label, ratings, jerseys }) =>
           jerseys.length === 0 ? null : (
             <section key={group} className="mb-3">
-              <Eyebrow as="h3" size="xs" className="mb-1.5 text-neutral-400">
+              <Eyebrow as="h3" size="xs" className="mb-1.5 text-ink-muted">
                 {label}{" "}
-                <span className="font-normal normal-case tracking-normal text-neutral-600">· rated {ratings} ·</span>{" "}
+                <span className="font-normal normal-case tracking-normal text-ink-dim">· rated {ratings} ·</span>{" "}
                 <span className="font-coins">
                   <Icon name="toll" /> {COINS.JERSEY_COSTS[group].toLocaleString()}
                 </span>
@@ -110,7 +110,7 @@ export default function LegendShop({
                         tipFor(`jersey:${p.id}`, have) ||
                         (have ? p.name : !isEarned ? `Win a series with ${p.name}` : `${price} coins to unlock`)
                       }
-                      className={`relative flex flex-col items-center gap-1 rounded-xl border p-1.5 transition ${worn === key ? "border-brand-500 bg-brand-500/10" : "border-neutral-800 bg-neutral-900/60 hover:border-neutral-600"} ${state === "owned" ? "" : "[&>:not(.tile-lock)]:opacity-40"}`}
+                      className={`relative flex flex-col items-center gap-1 rounded-xl border p-1.5 transition ${worn === key ? "border-brand-500 bg-brand-500/10" : "border-line bg-panel/60 hover:border-line-bold"} ${state === "owned" ? "" : "[&>:not(.tile-lock)]:opacity-40"}`}
                       disabled={busy || (state === "earned" && !canBuy)}
                       onClick={() => {
                         const avatar = jerseyAvatarValue(p);
@@ -128,8 +128,8 @@ export default function LegendShop({
                           label={`${p.name}, number ${jerseyNumber(p)}`}
                         />
                       )}
-                      <span className="w-full truncate text-center text-3xs text-neutral-400">{surname(p.name)}</span>
-                      <span className="-mt-1 w-full truncate text-center text-4xs text-neutral-600">{p.teams[0]}</span>
+                      <span className="w-full truncate text-center text-3xs text-ink-muted">{surname(p.name)}</span>
+                      <span className="-mt-1 w-full truncate text-center text-4xs text-ink-dim">{p.teams[0]}</span>
                       {state !== "owned" && (
                         <TileOverlay
                           state={state}
@@ -145,7 +145,7 @@ export default function LegendShop({
                 })}
                 {!query.trim() &&
                   Array.from({ length: emptyHooks("jersey", jerseys.length) }, (_, i) => (
-                    <div key={`hook-${i}`} aria-hidden className="rounded-xl border border-dashed border-neutral-900" />
+                    <div key={`hook-${i}`} aria-hidden className="rounded-xl border border-dashed border-line-faint" />
                   ))}
               </div>
             </section>

@@ -63,22 +63,22 @@ export default function FranchiseCoachLot({
       <div className="flex items-center gap-2.5">
         <CoachBadge team={c.team} className="h-11 w-11" />
         <div className="min-w-0">
-          <p className="truncate font-player text-sm leading-tight text-white">{c.name}</p>
-          <p className="truncate text-xs leading-tight text-neutral-400">
+          <p className="truncate font-player text-sm leading-tight text-ink">{c.name}</p>
+          <p className="truncate text-xs leading-tight text-ink-muted">
             <span className={`font-rating font-bold ${rating.className}`} style={rating.style}>
               {c.rating}
             </span>{" "}
             · HC
           </p>
-          <p className="truncate text-2xs leading-tight text-neutral-500">
+          <p className="truncate text-2xs leading-tight text-ink-faint">
             {c.team} · {c.styleLabel}
           </p>
         </div>
       </div>
       <div className="flex items-baseline justify-between">
-        <span className="font-money text-2xl font-extrabold text-white">${price}</span>
+        <span className="font-money text-2xl font-extrabold text-ink">${price}</span>
         {price < lot.startPrice && (
-          <span className="font-money text-xs text-neutral-500 line-through">${lot.startPrice}</span>
+          <span className="font-money text-xs text-ink-faint line-through">${lot.startPrice}</span>
         )}
       </div>
       <LotStats

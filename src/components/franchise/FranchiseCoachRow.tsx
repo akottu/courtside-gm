@@ -26,9 +26,9 @@ export default function FranchiseCoachRow({
 }) {
   if (!coach)
     return (
-      <div className="flex min-h-[48px] items-center gap-1.5 rounded-xl border-2 border-dashed border-neutral-800 px-1.5 text-xs">
-        <span className="w-6 shrink-0 text-center font-badge text-3xs text-neutral-600">HC</span>
-        <span className="min-w-0 flex-1 truncate italic text-neutral-600">{empty}</span>
+      <div className="flex min-h-[48px] items-center gap-1.5 rounded-xl border-2 border-dashed border-line px-1.5 text-xs">
+        <span className="w-6 shrink-0 text-center font-badge text-3xs text-ink-dim">HC</span>
+        <span className="min-w-0 flex-1 truncate italic text-ink-dim">{empty}</span>
       </div>
     );
   const ratingText = tierText(coach.rating);
@@ -44,8 +44,8 @@ export default function FranchiseCoachRow({
       </span>
       <CoachBadge team={coach.team} className="h-8 w-8" />
       <div className="min-w-0 flex-1">
-        <p className="truncate font-player text-[13px] leading-tight text-white">{coach.name}</p>
-        <p className="truncate text-3xs leading-tight text-neutral-500">
+        <p className="truncate font-player text-[13px] leading-tight text-ink">{coach.name}</p>
+        <p className="truncate text-3xs leading-tight text-ink-faint">
           {coach.team} · {coach.styleLabel} ·{" "}
           <span className="font-num font-bold" style={{ color: FRANCHISE_COLOR }}>
             {signed(coach.boost)}

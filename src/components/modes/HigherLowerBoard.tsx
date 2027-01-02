@@ -71,19 +71,19 @@ export default function HigherLowerBoard({ daily }: { daily: boolean }) {
   const verdict = hl.lastRight === null ? null : hl.lastRight ? "right" : "wrong";
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex items-center justify-between rounded-2xl border border-neutral-800 bg-surface px-4 py-3">
-        <p className="text-sm text-neutral-300">
-          Streak <span className="text-2xl font-black font-bignum text-white">{hl.streak}</span>
+      <div className="flex items-center justify-between rounded-2xl border border-line bg-surface px-4 py-3">
+        <p className="text-sm text-ink-body">
+          Streak <span className="text-2xl font-black font-bignum text-ink">{hl.streak}</span>
         </p>
         <PuzzleClock seconds={seconds} done={over} />
-        <p className="text-sm text-neutral-400">
-          Best <span className="font-bold font-num text-white">{Math.max(hl.best, hl.board?.best ?? 0)}</span>
+        <p className="text-sm text-ink-muted">
+          Best <span className="font-bold font-num text-ink">{Math.max(hl.best, hl.board?.best ?? 0)}</span>
         </p>
       </div>
 
       <div className="flex flex-col items-stretch gap-3 sm:flex-row">
         <HlPlayerCard player={hl.shown} revealed label="Rated" />
-        <div className="-my-1 flex items-center justify-center text-xs font-bold uppercase tracking-widest text-neutral-500 sm:my-0 sm:text-sm">
+        <div className="-my-1 flex items-center justify-center text-xs font-bold uppercase tracking-widest text-ink-faint sm:my-0 sm:text-sm">
           vs
         </div>
         <HlPlayerCard player={hl.next} revealed={hl.phase !== "guess"} verdict={verdict} label="Higher or lower?" />
@@ -133,7 +133,7 @@ export default function HigherLowerBoard({ daily }: { daily: boolean }) {
           <button
             onClick={() => hl.guess("lower")}
             disabled={hl.phase !== "guess"}
-            className={`${btn} bg-red-500 text-white hover:bg-red-400`}
+            className={`${btn} bg-red-500 text-ink hover:bg-red-400`}
           >
             <Icon name="keyboard_arrow_down" /> Lower
           </button>
@@ -171,10 +171,10 @@ function Finished({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col items-center gap-3 rounded-2xl border border-violet-400/40 bg-violet-400/5 px-5 py-5 text-center">
-        <Eyebrow className="text-neutral-400">Run over</Eyebrow>
-        <p className="text-4xl font-title font-black text-white">{streak} in a row</p>
-        <p className="text-sm text-neutral-300">Your best: {best}</p>
-        <p className="text-sm text-neutral-400">{note}</p>
+        <Eyebrow className="text-ink-muted">Run over</Eyebrow>
+        <p className="text-4xl font-title font-black text-ink">{streak} in a row</p>
+        <p className="text-sm text-ink-body">Your best: {best}</p>
+        <p className="text-sm text-ink-muted">{note}</p>
         {rating}
         <div className="mt-2 w-full">
           <PuzzleActions

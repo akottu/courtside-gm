@@ -43,11 +43,11 @@ export default function PendingChallenges() {
           return (
             <li
               key={c.id}
-              className="flex items-center gap-3 rounded-xl border border-neutral-800 bg-neutral-950/60 px-3 py-2.5"
+              className="flex items-center gap-3 rounded-xl border border-line bg-panel-deep/60 px-3 py-2.5"
             >
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-bold text-white">{c.host_name}</p>
-                <p className="text-2xs leading-snug text-neutral-500">
+                <p className="truncate text-sm font-bold text-ink">{c.host_name}</p>
+                <p className="text-2xs leading-snug text-ink-faint">
                   challenged you · <EmojiIcon emoji={mode.emoji} /> {mode.name} · <PoolLabel id={c.category} /> ·{" "}
                   {c.format === "live" ? "Live" : c.format === "sealed" ? "Sealed list" : "Async"}
                 </p>
@@ -55,7 +55,7 @@ export default function PendingChallenges() {
               <button
                 onClick={() => void answer(c.id, false)}
                 disabled={busy !== null}
-                className="shrink-0 rounded-lg border border-neutral-700 px-3 py-1.5 text-xs font-bold text-neutral-400 transition hover:text-white disabled:opacity-50"
+                className="shrink-0 rounded-lg border border-line-strong px-3 py-1.5 text-xs font-bold text-ink-muted transition hover:text-ink disabled:opacity-50"
               >
                 Decline
               </button>

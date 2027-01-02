@@ -56,11 +56,11 @@ function XFactorSide({ label, events }: { label: string; events: XEvent[] }) {
   return (
     // On phones the sides stack, so an empty one is left out.
     <div className={`min-w-0 ${events.length === 0 ? "hidden sm:block" : ""}`}>
-      <Eyebrow size="xs" className="mb-1 truncate text-neutral-500">
+      <Eyebrow size="xs" className="mb-1 truncate text-ink-faint">
         {label}
       </Eyebrow>
       {events.length === 0 ? (
-        <p className="text-[12px] text-neutral-600">Nothing fired</p>
+        <p className="text-[12px] text-ink-dim">Nothing fired</p>
       ) : (
         <div className="flex flex-col gap-0.5">
           {events.map((e, k) => {
@@ -74,11 +74,11 @@ function XFactorSide({ label, events }: { label: string; events: XEvent[] }) {
               >
                 {def && <EmojiIcon emoji={def.emoji} className="shrink-0" />}
                 <span className="min-w-0 truncate">
-                  <span className="font-semibold text-neutral-200">{lastName(e.player)}</span>{" "}
-                  <span className={`text-neutral-500 ${e.cancelled ? "line-through" : ""}`}>{def?.name}</span>
+                  <span className="font-semibold text-ink-soft">{lastName(e.player)}</span>{" "}
+                  <span className={`text-ink-faint ${e.cancelled ? "line-through" : ""}`}>{def?.name}</span>
                 </span>
                 <span
-                  className={`ml-auto shrink-0 text-right font-semibold ${e.cancelled ? "text-neutral-500" : good ? "text-emerald-400" : "text-red-400"}`}
+                  className={`ml-auto shrink-0 text-right font-semibold ${e.cancelled ? "text-ink-faint" : good ? "text-emerald-400" : "text-red-400"}`}
                 >
                   {e.cancelled ? "cancelled" : effectText(e)}
                 </span>
@@ -117,7 +117,7 @@ function XFactorSummary({ games }: { games: XEvent[][] }) {
   const good = all.filter(helpedUser).length;
   const bad = all.length - good;
   return (
-    <p className="mb-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[12px] text-neutral-400">
+    <p className="mb-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[12px] text-ink-muted">
       <span className="font-semibold text-amber-300">
         <Icon name="star_shine" /> X-Factor this series
       </span>
@@ -145,18 +145,18 @@ function Recap({
 }) {
   const { headline, body } = splitRecap(text);
   return (
-    <section className="relative overflow-hidden rounded-[18px] border border-neutral-800 bg-surface">
+    <section className="relative overflow-hidden rounded-[18px] border border-line bg-surface">
       <div className="px-5 py-5 sm:px-7 sm:py-6">
         <div className="mb-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Eyebrow className="text-neutral-400">Recap</Eyebrow>
+            <Eyebrow className="text-ink-muted">Recap</Eyebrow>
             {source === "ai" && <RecapBadge source={source} />}
           </div>
           {onRequestAI && source !== "ai" && (
             <button
               onClick={onRequestAI}
               disabled={loading}
-              className="shrink-0 rounded-full border border-neutral-700 px-3 py-1 text-2xs font-semibold text-neutral-400 transition hover:border-brand-500/50 hover:text-brand-300 disabled:opacity-60"
+              className="shrink-0 rounded-full border border-line-strong px-3 py-1 text-2xs font-semibold text-ink-muted transition hover:border-brand-500/50 hover:text-brand-300 disabled:opacity-60"
             >
               <IconText text={loading ? "Writing…" : "✨ Rewrite with AI"} />
             </button>
@@ -168,7 +168,7 @@ function Recap({
               {headline}
             </h3>
           )}
-          <p className={`${headline ? "mt-3" : ""} text-base leading-relaxed text-neutral-300`}>{body}</p>
+          <p className={`${headline ? "mt-3" : ""} text-base leading-relaxed text-ink-body`}>{body}</p>
         </div>
       </div>
     </section>
@@ -216,11 +216,11 @@ export default function SeriesResult({
   const banner = (
     <section
       className={`animate-pop flex flex-col items-center gap-2.5 rounded-3xl border p-6 text-center sm:p-7 ${
-        userWonSeries ? "border-brand-700 bg-brand-tint" : "border-neutral-800 bg-surface"
+        userWonSeries ? "border-brand-700 bg-brand-tint" : "border-line bg-surface"
       }`}
     >
       <h1
-        className={`font-title text-[32px] font-black uppercase italic leading-tight sm:text-[44px] ${userWonSeries ? "text-brand-400" : "text-neutral-200"}`}
+        className={`font-title text-[32px] font-black uppercase italic leading-tight sm:text-[44px] ${userWonSeries ? "text-brand-400" : "text-ink-soft"}`}
       >
         <IconText text={headline.replace(/!$/, "")} />
       </h1>
@@ -235,15 +235,15 @@ export default function SeriesResult({
         <Recap text={narrative} source={recapSource} loading={recapLoading} onRequestAI={onRequestAIRecap} />
       )}
       {gamesTitle && (
-        <Eyebrow as="h2" className="-mb-3 text-neutral-400">
+        <Eyebrow as="h2" className="-mb-3 text-ink-muted">
           {gamesTitle}
         </Eyebrow>
       )}
       {single && singleBox ? (
         <>
-          <div className="animate-slide-in overflow-hidden rounded-xl border border-neutral-800 bg-neutral-900/40">
+          <div className="animate-slide-in overflow-hidden rounded-xl border border-line bg-panel/40">
             {series.xfactor?.[0] && series.xfactor[0].length > 0 && (
-              <div className="border-b border-neutral-800 px-4 py-3">
+              <div className="border-b border-line px-4 py-3">
                 <XFactorGame events={series.xfactor[0]} userLabel={userLabel} oppLabel={oppLabel} flush />
               </div>
             )}
@@ -264,10 +264,10 @@ export default function SeriesResult({
               const row = (
                 <>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="shrink-0 font-sans text-sm font-medium text-neutral-400">
+                    <span className="shrink-0 font-sans text-sm font-medium text-ink-muted">
                       {gameLabel ? gameLabel(g.game) : `Game ${g.game}`}
                     </span>
-                    <span className="min-w-0 flex-1 text-center font-num text-[13px] text-white sm:text-sm">
+                    <span className="min-w-0 flex-1 text-center font-num text-[13px] text-ink sm:text-sm">
                       <span className="whitespace-nowrap">
                         <span className="font-team">{userLabel}</span>{" "}
                         <strong className="font-num text-base">{g.userScore}</strong>
@@ -283,18 +283,18 @@ export default function SeriesResult({
                     </span>
                   </div>
                   {uTop && cTop && (
-                    <div className="mt-1 flex items-center justify-between gap-2 text-2xs text-neutral-500">
+                    <div className="mt-1 flex items-center justify-between gap-2 text-2xs text-ink-faint">
                       <span className="min-w-0 truncate">
                         Top scorers:{" "}
                         <span className="text-brand-300/90">
                           {lastName(uTop.name)} {uTop.pts}
                         </span>
                         {" · "}
-                        <span className="text-neutral-300">
+                        <span className="text-ink-body">
                           {lastName(cTop.name)} {cTop.pts}
                         </span>
                       </span>
-                      <span className="shrink-0 font-semibold text-neutral-500">
+                      <span className="shrink-0 font-semibold text-ink-faint">
                         Box score <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
                       </span>
                     </div>
@@ -309,7 +309,7 @@ export default function SeriesResult({
                   key={g.game}
                   style={{ animationDelay: `${i * 90}ms` }}
                   className={`animate-slide-in overflow-hidden rounded-xl border ${
-                    g.userWin ? "border-brand-500/40 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/40"
+                    g.userWin ? "border-brand-500/40 bg-brand-500/5" : "border-line bg-panel/40"
                   }`}
                 >
                   {box ? (

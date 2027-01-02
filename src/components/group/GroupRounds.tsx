@@ -161,7 +161,7 @@ export default function GroupRounds({
                   id: "others",
                   label: teams ? "Their Team" : "The Field",
                   meta: teams ? `$${topRight.amount}` : `${others.length} GMs`,
-                  activeClass: "bg-neutral-800 text-neutral-200",
+                  activeClass: "bg-panel-raised text-ink-soft",
                 },
               ]}
             />
@@ -186,7 +186,7 @@ export default function GroupRounds({
                       />
                     ))}
                   />
-                  <p className="text-2xs text-neutral-600">
+                  <p className="text-2xs text-ink-dim">
                     When only one slot makes sense, your player goes there on their own.
                   </p>
                 </>
@@ -205,7 +205,7 @@ export default function GroupRounds({
                 <button
                   type="button"
                   onClick={() => setRevealing(null)}
-                  className="text-xs font-semibold text-neutral-400 underline-offset-2 hover:text-white hover:underline"
+                  className="text-xs font-semibold text-ink-muted underline-offset-2 hover:text-ink hover:underline"
                 >
                   Next player
                 </button>

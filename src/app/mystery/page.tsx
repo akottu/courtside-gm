@@ -141,7 +141,7 @@ function MysteryInner() {
           <>
             <HintShop bought={hints} budget={draft.userBudget} spent={hintsSpent} onBuy={buyHint} />
             {cpuHintSpend > 0 && (
-              <p className="mt-2 text-center text-xs text-neutral-500">
+              <p className="mt-2 text-center text-xs text-ink-faint">
                 The CPU has spent ${cpuHintSpend} on hints of its own
               </p>
             )}

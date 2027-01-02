@@ -21,10 +21,10 @@ export default function ShopNudge() {
   return (
     <Link
       href={shopHref(first.kind === "pool" ? "pools" : "modes")}
-      className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-brand-500/30 bg-brand-500/5 px-4 py-2.5 text-sm text-neutral-200 transition hover:border-brand-500"
+      className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-brand-500/30 bg-brand-500/5 px-4 py-2.5 text-sm text-ink-soft transition hover:border-brand-500"
     >
       <span>
-        You have <Coins amount={coins} />: enough to unlock <span className="font-bold text-white">{first.name}</span>
+        You have <Coins amount={coins} />: enough to unlock <span className="font-bold text-ink">{first.name}</span>
         {more > 0 && ` and ${more} more`}.
       </span>
       <span className="inline-flex shrink-0 items-center gap-0.5 font-semibold text-brand-400">

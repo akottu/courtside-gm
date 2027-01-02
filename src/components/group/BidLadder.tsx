@@ -33,7 +33,7 @@ export default function BidLadder({
           return (
             <li key={b.seat} className="relative">
               {median && i === winAt && i > 0 && (
-                <Eyebrow size="xs" className="py-0.5 text-right text-neutral-600">
+                <Eyebrow size="xs" className="py-0.5 text-right text-ink-dim">
                   ↑ too high
                 </Eyebrow>
               )}
@@ -43,19 +43,17 @@ export default function BidLadder({
                 }`}
               >
                 <span
-                  className={`truncate text-left text-xs ${won ? "font-bold text-brand-200" : b.seat === me ? "font-semibold text-white" : "text-neutral-400"}`}
+                  className={`truncate text-left text-xs ${won ? "font-bold text-brand-200" : b.seat === me ? "font-semibold text-ink" : "text-ink-muted"}`}
                 >
                   {name(b.seat)}
                 </span>
-                <span className="h-2.5 overflow-hidden rounded-full bg-neutral-800" aria-hidden>
+                <span className="h-2.5 overflow-hidden rounded-full bg-panel-raised" aria-hidden>
                   <span
                     className={`block h-full rounded-full ${won ? "bg-brand-400" : side === "above" ? "bg-neutral-500" : "bg-neutral-600"}`}
                     style={{ width: `${Math.max(4, (b.amount / top) * 100)}%` }}
                   />
                 </span>
-                <span
-                  className={`text-right font-money text-sm ${won ? "font-bold text-brand-200" : "text-neutral-300"}`}
-                >
+                <span className={`text-right font-money text-sm ${won ? "font-bold text-brand-200" : "text-ink-body"}`}>
                   ${b.amount}
                 </span>
               </div>
@@ -67,7 +65,7 @@ export default function BidLadder({
                 </Eyebrow>
               )}
               {median && i === winAt && i < live.length - 1 && (
-                <Eyebrow size="xs" className="py-0.5 text-right text-neutral-600">
+                <Eyebrow size="xs" className="py-0.5 text-right text-ink-dim">
                   ↓ too low
                 </Eyebrow>
               )}

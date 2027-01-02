@@ -100,7 +100,7 @@ export default function CutChoosePanel({
 
   return (
     <div className="flex w-full flex-col gap-2.5">
-      <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900/50 px-4 py-3 text-center text-sm font-semibold text-neutral-300">
+      <p className="w-full rounded-xl border border-line bg-panel/50 px-4 py-3 text-center text-sm font-semibold text-ink-body">
         <span className="animate-pulse">
           <Icon name="cake" />{" "}
           {stage === "cutting" ? `${opponent} is splitting the board…` : `${opponent} is choosing a team…`}
@@ -120,7 +120,7 @@ function Prompt({ title, note }: { title: React.ReactNode; note: string }) {
       <p className="text-sm font-bold text-amber-300">
         <Icon name="cake" /> {title}
       </p>
-      <p className="text-2xs text-neutral-400">{note}</p>
+      <p className="text-2xs text-ink-muted">{note}</p>
     </div>
   );
 }
@@ -147,15 +147,15 @@ function TeamColumn({
     <section
       aria-label={label}
       className={`flex min-w-0 flex-col gap-1.5 rounded-xl border p-2 ${
-        filled ? "border-brand-500/30 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/40"
+        filled ? "border-brand-500/30 bg-brand-500/5" : "border-line bg-panel/40"
       }`}
     >
-      <Eyebrow as="h3" size="sm" className="flex items-center justify-between px-1 text-neutral-400">
+      <Eyebrow as="h3" size="sm" className="flex items-center justify-between px-1 text-ink-muted">
         <span>
-          {label} <span className="font-num normal-case tracking-normal text-neutral-500">{players.length}</span>
+          {label} <span className="font-num normal-case tracking-normal text-ink-faint">{players.length}</span>
         </span>
         {full && (
-          <span className="font-num text-xs normal-case tracking-normal text-white">
+          <span className="font-num text-xs normal-case tracking-normal text-ink">
             Team {cutTeamScore(draft, players).toFixed(1)}
           </span>
         )}

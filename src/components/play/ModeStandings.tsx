@@ -61,7 +61,7 @@ export default function ModeStandings({ modeId }: { modeId: string }) {
   const mode = { id: modeId };
   return (
     <div>
-      <Eyebrow size="xs" className="mb-1 text-neutral-500">
+      <Eyebrow size="xs" className="mb-1 text-ink-faint">
         Standings · {STANDINGS_LABEL[mode.id] ?? "rating"}
       </Eyebrow>
       {ratingFormatOf(mode.id) ? (
@@ -72,14 +72,14 @@ export default function ModeStandings({ modeId }: { modeId: string }) {
       {loading ? (
         <div className="flex flex-col gap-1.5">
           {[0, 1, 2].map((i) => (
-            <div key={i} className="h-9 animate-pulse rounded-lg bg-neutral-900/70" />
+            <div key={i} className="h-9 animate-pulse rounded-lg bg-panel/70" />
           ))}
         </div>
       ) : !rows || rows.length === 0 ? (
-        <p className="py-4 text-center text-xs text-neutral-600">No games yet. Be the first on the board!</p>
+        <p className="py-4 text-center text-xs text-ink-dim">No games yet. Be the first on the board!</p>
       ) : (
         <ol className="flex flex-col gap-1">
-          <li className="flex items-center gap-2.5 px-3 text-4xs font-bold uppercase tracking-wider text-neutral-600">
+          <li className="flex items-center gap-2.5 px-3 text-4xs font-bold uppercase tracking-wider text-ink-dim">
             <span className="w-4 shrink-0" />
             <span className="flex-1">GM</span>
             {columnsFor(mode.id).map((c) => (
@@ -95,15 +95,15 @@ export default function ModeStandings({ modeId }: { modeId: string }) {
                 <Link
                   href={`/profile/${row.user_id}`}
                   className={`relative flex items-center gap-2.5 overflow-hidden rounded-lg border px-3 py-1.5 transition hover:border-brand-500/50 ${
-                    isMe ? "border-brand-500/40 bg-brand-500/5" : "border-neutral-800/60 bg-neutral-900/30"
+                    isMe ? "border-brand-500/40 bg-brand-500/5" : "border-line/60 bg-panel/30"
                   }`}
                 >
                   <RowHeader style={row.avatar_url} />
-                  <span className="relative w-4 shrink-0 text-center font-num text-3xs font-bold text-neutral-500">
+                  <span className="relative w-4 shrink-0 text-center font-num text-3xs font-bold text-ink-faint">
                     {i + 1}
                   </span>
                   <Avatar name={row.display_name} url={row.avatar_url} size={22} className="relative" />
-                  <span className="relative flex min-w-0 flex-1 items-center text-xs font-semibold text-white">
+                  <span className="relative flex min-w-0 flex-1 items-center text-xs font-semibold text-ink">
                     <GmLabel name={row.display_name} style={row.avatar_url} />
                   </span>
                   {row.stats ? (
@@ -111,11 +111,7 @@ export default function ModeStandings({ modeId }: { modeId: string }) {
                       <span
                         key={ci}
                         className={`w-12 shrink-0 whitespace-nowrap text-center font-num text-2xs font-bold sm:w-14 sm:text-xs ${
-                          cell.empty
-                            ? "text-neutral-600"
-                            : (cell.main ?? ci === 0)
-                              ? "text-brand-400"
-                              : "text-neutral-300"
+                          cell.empty ? "text-ink-dim" : (cell.main ?? ci === 0) ? "text-brand-400" : "text-ink-body"
                         }`}
                       >
                         <IconText text={cell.text} />
@@ -128,7 +124,7 @@ export default function ModeStandings({ modeId }: { modeId: string }) {
                   ) : (
                     <span
                       className={`w-12 shrink-0 text-center font-num text-xs font-bold sm:w-14 ${
-                        row.net_wins > 0 ? "text-brand-400" : row.net_wins === 0 ? "text-neutral-400" : "text-red-400"
+                        row.net_wins > 0 ? "text-brand-400" : row.net_wins === 0 ? "text-ink-muted" : "text-red-400"
                       }`}
                     >
                       {row.net_wins > 0 ? "+" : ""}
@@ -174,15 +170,13 @@ function MyStandingRow({
           : null;
   return (
     <div className="mt-1 flex flex-col gap-1">
-      {below && <p className="text-center text-xs text-neutral-700">&middot; &middot; &middot;</p>}
+      {below && <p className="text-center text-xs text-ink-off">&middot; &middot; &middot;</p>}
       <div className="flex items-center gap-2.5 rounded-lg border border-brand-500/40 bg-brand-500/5 px-3 py-1.5">
-        <span className="w-4 shrink-0 text-center font-num text-3xs font-bold text-neutral-500">
-          {mine.place ?? "–"}
-        </span>
+        <span className="w-4 shrink-0 text-center font-num text-3xs font-bold text-ink-faint">{mine.place ?? "–"}</span>
         <Avatar name={name} url={avatar} size={22} />
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate text-xs font-semibold text-white">{name}</span>
-          {note && <span className="truncate text-4xs text-neutral-500">{note}</span>}
+          <span className="truncate text-xs font-semibold text-ink">{name}</span>
+          {note && <span className="truncate text-4xs text-ink-faint">{note}</span>}
         </span>
         <span className="w-12 shrink-0 text-center font-num text-xs font-bold text-brand-400 sm:w-14">
           {mine.rating ?? "–"}

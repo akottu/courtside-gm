@@ -60,14 +60,14 @@ export default function FeatureRotator({
       onFocus={() => setHeld(true)}
       onBlur={() => setHeld(false)}
     >
-      <Eyebrow as="h2" id={id} className="flex items-baseline justify-between gap-2 text-neutral-500">
+      <Eyebrow as="h2" id={id} className="flex items-baseline justify-between gap-2 text-ink-faint">
         <span className="truncate">{label}</span>
         <span className="shrink-0 normal-case tracking-normal" title={`${coins} coins for each feature`}>
           <Coins amount={coins} plus />
         </span>
       </Eyebrow>
       {count === 0 ? (
-        <p className="my-auto text-sm text-neutral-400">{empty}</p>
+        <p className="my-auto text-sm text-ink-muted">{empty}</p>
       ) : (
         <>
           <div className="relative grid min-h-0 flex-1 overflow-hidden">
@@ -100,7 +100,7 @@ export default function FeatureRotator({
                   onClick={() => setShown(i)}
                   className="flex h-4 w-5 items-center"
                 >
-                  <span className={`h-[3px] w-full rounded-full ${i === at ? "bg-brand-400" : "bg-neutral-700"}`} />
+                  <span className={`h-[3px] w-full rounded-full ${i === at ? "bg-brand-400" : "bg-panel-strong"}`} />
                 </button>
               ))}
             </div>

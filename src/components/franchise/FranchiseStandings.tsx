@@ -20,16 +20,16 @@ export default function FranchiseStandings({ result, meId }: { result: MonthResu
       {result.standings.map((t) => {
         const isOpen = open === t.userId;
         return (
-          <li key={t.userId} className="border-b border-neutral-900 last:border-0">
+          <li key={t.userId} className="border-b border-line-faint last:border-0">
             <button
               type="button"
               onClick={() => setOpen(isOpen ? null : t.userId)}
               aria-expanded={isOpen}
-              className={`relative flex min-h-12 w-full items-center gap-3 overflow-hidden rounded-lg py-2 pr-1 text-left ${t.userId === meId ? "text-brand-300" : "text-white"}`}
+              className={`relative flex min-h-12 w-full items-center gap-3 overflow-hidden rounded-lg py-2 pr-1 text-left ${t.userId === meId ? "text-brand-300" : "text-ink"}`}
             >
               <RowHeader style={t.avatar} />
               <span
-                className={`relative w-7 text-right font-num text-sm ${t.rank <= FRANCHISE_PLAYOFF_TEAMS ? "font-bold text-brand-400" : "text-neutral-500"}`}
+                className={`relative w-7 text-right font-num text-sm ${t.rank <= FRANCHISE_PLAYOFF_TEAMS ? "font-bold text-brand-400" : "text-ink-faint"}`}
               >
                 {t.rank}
               </span>
@@ -39,7 +39,7 @@ export default function FranchiseStandings({ result, meId }: { result: MonthResu
                 {t.userId === result.champion && <Icon name="trophy" className="ml-1.5 text-brand-400" />}
               </span>
               {typeof t.money === "number" && (
-                <span className="relative text-right text-xs text-neutral-400">
+                <span className="relative text-right text-xs text-ink-muted">
                   <span className="hidden sm:inline">{t.roster?.length ?? 0} of 13 · </span>
                   <span className="font-money">${t.money}</span>
                   <span className="hidden sm:inline"> left</span>
@@ -47,21 +47,21 @@ export default function FranchiseStandings({ result, meId }: { result: MonthResu
               )}
               <span className="relative w-14 text-right font-power text-sm font-bold">{t.score.toFixed(1)}</span>
               <span className="relative w-14 text-right text-xs">
-                {prizeOf(t) > 0 ? <Coins amount={prizeOf(t)} /> : <span className="text-neutral-600">–</span>}
+                {prizeOf(t) > 0 ? <Coins amount={prizeOf(t)} /> : <span className="text-ink-dim">–</span>}
               </span>
-              <Icon name={isOpen ? "keyboard_arrow_up" : "keyboard_arrow_down"} className="relative text-neutral-500" />
+              <Icon name={isOpen ? "keyboard_arrow_up" : "keyboard_arrow_down"} className="relative text-ink-faint" />
             </button>
             {isOpen && (
               <div className="flex flex-col gap-2 pb-3 sm:pl-10">
                 {typeof t.money === "number" && (
-                  <p className="font-money text-xs text-neutral-400">
+                  <p className="font-money text-xs text-ink-muted">
                     ${t.spent ?? 0} spent · ${t.money} left · {facilityFor(t.money).name}
                     {facilityFor(t.money).bonus > 0 && ` (+${facilityFor(t.money).bonus})`}
                   </p>
                 )}
                 {t.roster ? (
                   t.roster.length === 0 ? (
-                    <p className="text-xs text-neutral-500">No signings.</p>
+                    <p className="text-xs text-ink-faint">No signings.</p>
                   ) : (
                     <FranchiseRoster
                       players={t.roster.map(asFranchisePlayer)}
@@ -71,7 +71,7 @@ export default function FranchiseStandings({ result, meId }: { result: MonthResu
                     />
                   )
                 ) : (
-                  <p className="text-xs text-neutral-500">This roster wasn&rsquo;t kept for this month.</p>
+                  <p className="text-xs text-ink-faint">This roster wasn&rsquo;t kept for this month.</p>
                 )}
               </div>
             )}

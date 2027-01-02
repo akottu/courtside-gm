@@ -18,8 +18,8 @@ const CLOSED_COLS =
 
 /** A move as "+3", "−2" or "±0" (or "–" for no move at all), with its color. */
 function Move({ delta, none = "–" }: { delta: number | null; none?: string }) {
-  if (delta === null) return <span className="text-right font-rating text-2xs text-neutral-700">{none}</span>;
-  const cls = delta > 0 ? "text-emerald-400" : delta < 0 ? "text-red-400" : "text-neutral-500";
+  if (delta === null) return <span className="text-right font-rating text-2xs text-ink-off">{none}</span>;
+  const cls = delta > 0 ? "text-emerald-400" : delta < 0 ? "text-red-400" : "text-ink-faint";
   return (
     <span className={`text-right font-rating text-2xs font-bold ${cls}`}>
       {delta > 0 ? `+${delta}` : delta < 0 ? `−${-delta}` : "±0"}
@@ -62,7 +62,7 @@ export default function MarketMoves({
   const cols = closed ? CLOSED_COLS : COLS;
 
   return (
-    <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60">
+    <div className="rounded-2xl border border-line bg-panel/60">
       <button
         onClick={() => setOpen((o) => !o)}
         className="flex w-full items-center justify-between rounded-2xl px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50"
@@ -71,15 +71,15 @@ export default function MarketMoves({
         <Eyebrow as="span" size="lg" className="text-brand-400">
           <Icon name="trending_up" /> {closed ? "Closing bell" : "Market"}
         </Eyebrow>
-        <span className="flex items-center gap-2 text-2xs text-neutral-500">
+        <span className="flex items-center gap-2 text-2xs text-ink-faint">
           {m.ticks.length === 0 ? "No moves yet" : `${movers} moved`}
           <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
         </span>
       </button>
       {open && (
-        <div className="border-t border-neutral-800 px-2 py-3 sm:px-4">
+        <div className="border-t border-line px-2 py-3 sm:px-4">
           <div
-            className={`${cols} px-1.5 pb-1.5 font-tablehead text-4xs uppercase tracking-tight text-neutral-600`}
+            className={`${cols} px-1.5 pb-1.5 font-tablehead text-4xs uppercase tracking-tight text-ink-dim`}
             aria-hidden
           >
             <span>Player</span>
@@ -102,17 +102,17 @@ export default function MarketMoves({
                   key={p.id}
                   className={`${cols} rounded-lg px-1.5 py-1.5 text-xs ${onBlock ? "bg-brand-500/10" : ""}`}
                 >
-                  <span className="min-w-0 truncate text-neutral-200">
-                    {p.name} <span className="text-3xs text-neutral-500">{p.positions.join("/")}</span>
+                  <span className="min-w-0 truncate text-ink-soft">
+                    {p.name} <span className="text-3xs text-ink-faint">{p.positions.join("/")}</span>
                   </span>
                   <span
                     className={`truncate text-3xs font-bold ${
-                      whose === "You" ? "text-brand-400" : whose ? "text-neutral-300" : "text-neutral-700"
+                      whose === "You" ? "text-brand-400" : whose ? "text-ink-body" : "text-ink-off"
                     }`}
                   >
                     {whose || (onBlock ? "Up" : "–")}
                   </span>
-                  <span className="text-right font-rating text-2xs text-neutral-400">{opened}</span>
+                  <span className="text-right font-rating text-2xs text-ink-muted">{opened}</span>
                   <Move delta={p.rating - opened} />
                   <Move delta={lastMove(p.id)} />
                   <Sparkline
@@ -134,7 +134,7 @@ export default function MarketMoves({
             })}
           </ul>
           {!closed && (
-            <p className="px-3 pt-2 text-3xs text-neutral-600">
+            <p className="px-3 pt-2 text-3xs text-ink-dim">
               Order hidden. Last: his move after the last sale. The arrow: the way his next move should go.
             </p>
           )}

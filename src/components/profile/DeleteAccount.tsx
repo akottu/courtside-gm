@@ -37,14 +37,12 @@ export default function DeleteAccount() {
   }
 
   return (
-    <div className="rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3">
+    <div className="rounded-xl border border-line bg-panel/60 px-4 py-3">
       {!open ? (
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-white">Delete account</p>
-            <p className="text-2xs text-neutral-500">
-              Removes your games, ratings, coins and everything else for good.
-            </p>
+            <p className="text-sm font-semibold text-ink">Delete account</p>
+            <p className="text-2xs text-ink-faint">Removes your games, ratings, coins and everything else for good.</p>
           </div>
           <button
             onClick={() => setOpen(true)}
@@ -55,10 +53,10 @@ export default function DeleteAccount() {
         </div>
       ) : (
         <div className="flex flex-col gap-2.5">
-          <p className="text-sm font-semibold text-white">Delete your account for good?</p>
-          <p className="text-xs text-neutral-400">
+          <p className="text-sm font-semibold text-ink">Delete your account for good?</p>
+          <p className="text-xs text-ink-muted">
             Your profile, every game, your ratings, coins, unlocked pools, Franchise team, friends and messages are
-            deleted. This can&apos;t be undone. Type <span className="font-badge font-bold text-white">DELETE</span> to
+            deleted. This can&apos;t be undone. Type <span className="font-badge font-bold text-ink">DELETE</span> to
             confirm.
           </p>
           <input
@@ -66,13 +64,13 @@ export default function DeleteAccount() {
             onChange={(e) => setTyped(e.target.value)}
             aria-label="Type DELETE to confirm"
             autoComplete="off"
-            className="min-h-10 rounded-lg border border-neutral-700 bg-neutral-950 px-3 text-sm text-white"
+            className="min-h-10 rounded-lg border border-line-strong bg-panel-deep px-3 text-sm text-ink"
           />
           <div className="flex gap-2">
             <button
               onClick={() => void remove()}
               disabled={typed.trim() !== "DELETE" || busy}
-              className="min-h-10 flex-1 rounded-lg bg-red-500 text-sm font-bold text-white transition hover:bg-red-400 disabled:opacity-40"
+              className="min-h-10 flex-1 rounded-lg bg-red-500 text-sm font-bold text-ink transition hover:bg-red-400 disabled:opacity-40"
             >
               {busy ? "Deleting…" : "Delete my account"}
             </button>
@@ -83,7 +81,7 @@ export default function DeleteAccount() {
                 setError(null);
               }}
               disabled={busy}
-              className="min-h-10 rounded-lg border border-neutral-700 px-4 text-sm font-semibold text-neutral-300"
+              className="min-h-10 rounded-lg border border-line-strong px-4 text-sm font-semibold text-ink-body"
             >
               Cancel
             </button>

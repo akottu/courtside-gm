@@ -27,11 +27,11 @@ export default function CenteredMessage({
     >
       {eyebrow && <p className="text-3xs font-bold uppercase tracking-widest text-brand-400">{eyebrow}</p>}
       {title && (
-        <Title size="message" className="text-white">
+        <Title size="message" className="text-ink">
           {title}
         </Title>
       )}
-      {children && <div className={title ? "text-sm text-neutral-400" : "text-sm text-neutral-500"}>{children}</div>}
+      {children && <div className={title ? "text-sm text-ink-muted" : "text-sm text-ink-faint"}>{children}</div>}
       {action}
     </main>
   );

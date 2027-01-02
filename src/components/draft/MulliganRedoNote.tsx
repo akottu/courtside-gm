@@ -10,9 +10,8 @@ export default function MulliganRedoNote({ draft, opponent = "CPU" }: { draft: D
   return (
     <p className="w-full animate-pop rounded-xl border border-sky-400/40 bg-sky-400/10 px-4 py-2 text-center text-xs text-sky-100">
       <Icon name="replay" /> {last.by === "user" ? "You called your mulligan" : `${opponent} called its mulligan`}:
-      he&rsquo;s back up. First bids: you{" "}
-      <span className="font-money font-bold text-white">{bid(last.first.user)}</span>, {opponent}{" "}
-      <span className="font-money font-bold text-white">{bid(last.first.cpu)}</span>.
+      he&rsquo;s back up. First bids: you <span className="font-money font-bold text-ink">{bid(last.first.user)}</span>,{" "}
+      {opponent} <span className="font-money font-bold text-ink">{bid(last.first.cpu)}</span>.
     </p>
   );
 }

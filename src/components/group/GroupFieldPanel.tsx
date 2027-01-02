@@ -39,9 +39,9 @@ export default function GroupFieldPanel({
                 ? "thinking…"
                 : "✓ in";
         return (
-          <div key={seat.userId} className="rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2">
+          <div key={seat.userId} className="rounded-xl border border-line bg-panel/60 px-3 py-2">
             <div className="flex items-center justify-between gap-2">
-              <span className="truncate text-sm font-semibold text-white">{seat.name}</span>
+              <span className="truncate text-sm font-semibold text-ink">{seat.name}</span>
               <span
                 className={`shrink-0 text-2xs font-semibold ${
                   status === "✓ in"
@@ -49,21 +49,21 @@ export default function GroupFieldPanel({
                     : status === "CPU playing"
                       ? "text-sky-400"
                       : status === "thinking…"
-                        ? "text-neutral-400"
-                        : "text-neutral-600"
+                        ? "text-ink-muted"
+                        : "text-ink-dim"
                 }`}
               >
                 <IconText text={status} />
               </span>
             </div>
-            <div className="mt-0.5 flex items-center justify-between text-2xs text-neutral-500">
+            <div className="mt-0.5 flex items-center justify-between text-2xs text-ink-faint">
               <span className="font-money text-brand-400">${seat.budget}</span>
               <span>
                 {players.length + (seat.pending?.length ?? 0)}/{seat.roster.length}
               </span>
             </div>
             {players.length > 0 && (
-              <p className="mt-1 truncate text-2xs text-neutral-400">
+              <p className="mt-1 truncate text-2xs text-ink-muted">
                 {players.map((e, j) => (
                   <span key={j} className="mr-1.5">
                     {surname(e!.player.name)} <TierRating rating={e!.player.rating} />
@@ -74,7 +74,7 @@ export default function GroupFieldPanel({
           </div>
         );
       })}
-      <p className="text-2xs text-neutral-600">
+      <p className="text-2xs text-ink-dim">
         Tie priority:{" "}
         {state.priority.map((seat, i) => `${i + 1}. ${seat === me ? "You" : state.seats[seat].name}`).join(" · ")}
       </p>

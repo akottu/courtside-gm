@@ -82,25 +82,25 @@ export default function CollectionBook() {
   const pct = Math.round((stats.totalCollected / stats.totalAvailable) * 100);
 
   return (
-    <div className="w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-4 py-3">
+    <div className="w-full rounded-xl border border-line bg-panel/60 px-4 py-3">
       <button onClick={() => setExpanded(!expanded)} className="flex w-full items-center justify-between">
         <div>
-          <Eyebrow size="xs" className="text-neutral-500">
+          <Eyebrow size="xs" className="text-ink-faint">
             Collection
           </Eyebrow>
-          <p className="mt-1 text-sm font-bold text-white">
+          <p className="mt-1 text-sm font-bold text-ink">
             <span className="text-brand-400">{stats.totalCollected}</span>
-            <span className="text-neutral-500">/{stats.totalAvailable} players drafted</span>
-            <span className="ml-2 text-xs text-neutral-600">{pct}%</span>
+            <span className="text-ink-faint">/{stats.totalAvailable} players drafted</span>
+            <span className="ml-2 text-xs text-ink-dim">{pct}%</span>
           </p>
         </div>
-        <span className="text-neutral-500">
+        <span className="text-ink-faint">
           <Icon name={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
         </span>
       </button>
 
       {/* Progress bar */}
-      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-neutral-800">
+      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-panel-raised">
         <div className="h-full rounded-full bg-brand-500 transition-all" style={{ width: `${pct}%` }} />
       </div>
 
@@ -113,17 +113,17 @@ export default function CollectionBook() {
                 <PoolLabel
                   id={pool.poolId}
                   name={pool.name}
-                  className="w-32 shrink-0 text-2xs font-semibold text-neutral-400"
+                  className="w-32 shrink-0 text-2xs font-semibold text-ink-muted"
                 />
                 <div className="flex-1">
-                  <div className="h-1 w-full overflow-hidden rounded-full bg-neutral-800">
+                  <div className="h-1 w-full overflow-hidden rounded-full bg-panel-raised">
                     <div
                       className="h-full rounded-full bg-brand-500/60 transition-all"
                       style={{ width: `${poolPct}%` }}
                     />
                   </div>
                 </div>
-                <span className="w-16 text-right text-3xs text-neutral-500">
+                <span className="w-16 text-right text-3xs text-ink-faint">
                   {pool.collected}/{pool.total}
                 </span>
               </div>

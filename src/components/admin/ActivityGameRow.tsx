@@ -22,11 +22,11 @@ export default function ActivityGameRow({ game, now }: { game: ActivityGame; now
   const badge = BADGE[game.who];
   const style = parseStyle(game.avatar);
   return (
-    <li className="relative flex items-start gap-3 border-b border-neutral-900 py-3 last:border-0">
+    <li className="relative flex items-start gap-3 border-b border-line-faint py-3 last:border-0">
       {game.href && (
         <Link
           href={game.href}
-          className="absolute inset-0 rounded-lg hover:bg-neutral-900/60"
+          className="absolute inset-0 rounded-lg hover:bg-panel/60"
           aria-label={`${game.name}: ${savedModeName(game.mode)}, ${resultWord(game)} ${game.score}, open it`}
         />
       )}
@@ -37,7 +37,7 @@ export default function ActivityGameRow({ game, now }: { game: ActivityGame; now
         <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
           <Link
             href={`/profile/${game.userId}`}
-            className="pointer-events-auto truncate font-semibold text-white hover:underline"
+            className="pointer-events-auto truncate font-semibold text-ink hover:underline"
           >
             <NameText text={game.name} color={style.color} tier={style.colorTier} />
           </Link>
@@ -59,7 +59,7 @@ export default function ActivityGameRow({ game, now }: { game: ActivityGame; now
             </Eyebrow>
           )}
         </div>
-        <p className="mt-0.5 text-sm text-neutral-300">
+        <p className="mt-0.5 text-sm text-ink-body">
           {[
             savedModeName(game.mode),
             game.pool ? categoryName(game.pool) : null,
@@ -68,7 +68,7 @@ export default function ActivityGameRow({ game, now }: { game: ActivityGame; now
             .filter(Boolean)
             .join(" · ")}
         </p>
-        <p className="mt-0.5 text-xs text-neutral-500">
+        <p className="mt-0.5 text-xs text-ink-faint">
           <time dateTime={game.at} title={new Date(game.at).toLocaleString()}>
             {ago(game.at, now)}
           </time>
@@ -98,13 +98,13 @@ function Result({ game }: { game: ActivityGame }) {
   return (
     <>
       <span
-        className={`font-num text-sm font-bold ${game.won === null ? "text-neutral-200" : game.won ? "text-emerald-400" : "text-red-400"}`}
+        className={`font-num text-sm font-bold ${game.won === null ? "text-ink-soft" : game.won ? "text-emerald-400" : "text-red-400"}`}
       >
         {game.won === null ? "" : game.won ? "W " : "L "}
         {game.score}
       </span>
       {game.ratingChange !== null && (
-        <span className="font-num text-xs text-neutral-400">
+        <span className="font-num text-xs text-ink-muted">
           {game.ratingChange > 0 ? "+" : ""}
           {game.ratingChange}
         </span>

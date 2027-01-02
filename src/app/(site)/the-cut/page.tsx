@@ -47,10 +47,10 @@ export default function TheCutPage() {
         <Eyebrow size="xs" style={{ color: CUT_COLOR }}>
           Last GM standing
         </Eyebrow>
-        <Title className="flex items-center gap-2 text-white">
+        <Title className="flex items-center gap-2 text-ink">
           <Icon name="content_cut" style={{ color: CUT_COLOR }} /> The Cut
         </Title>
-        <p className="text-[15px] leading-relaxed text-neutral-300">
+        <p className="text-[15px] leading-relaxed text-ink-body">
           Eight GMs draft the same pool against the same CPU every round. The lowest power is cut (tied, more money left
           survives), and the round&apos;s CPU gets tougher as the field shrinks. Seven rounds, one GM left. No series:
           your power is the whole result.
@@ -62,24 +62,24 @@ export default function TheCutPage() {
         className="flex flex-col gap-3 rounded-[18px] border p-4"
         style={{ borderColor: `${CUT_COLOR}55`, background: "#121212" }}
       >
-        <Eyebrow as="h2" className="text-neutral-400" id="field-h">
+        <Eyebrow as="h2" className="text-ink-muted" id="field-h">
           The field · you and seven CPU GMs
         </Eyebrow>
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          <li className="rounded-xl border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm font-extrabold text-white">
+          <li className="rounded-xl border border-line-strong bg-panel px-3 py-2 text-sm font-extrabold text-ink">
             You
           </li>
           {CPU_TIER_IDS.map((t) => (
             <li
               key={t}
-              className="rounded-xl border border-neutral-800 bg-[#0c0c0c] px-3 py-2 text-sm font-bold"
+              className="rounded-xl border border-line bg-[#0c0c0c] px-3 py-2 text-sm font-bold"
               style={{ color: CPU_TIER_COLORS[t] }}
             >
               {DIFFICULTY_LABELS[t]}
             </li>
           ))}
         </ul>
-        <p className="text-xs text-neutral-500">
+        <p className="text-xs text-ink-faint">
           A new random pool every round, the same for all eight. Not rated: only games against people move your rating
           in The Cut.
         </p>
@@ -104,7 +104,7 @@ export default function TheCutPage() {
         {error && <p className="text-sm text-red-400">{error}</p>}
       </section>
 
-      <p className="text-sm text-neutral-400">
+      <p className="text-sm text-ink-muted">
         Rather play people?{" "}
         <Link href={`${FRIEND_HREF}&mode=group-gauntlet`} className="font-semibold text-brand-400">
           Make a game for friends

@@ -135,7 +135,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className={`${siteFontVariables} ${geistSans.variable} ${jerseyFontVariables} antialiased bg-background text-white`}
+        className={`${siteFontVariables} ${geistSans.variable} ${jerseyFontVariables} antialiased bg-background text-ink`}
       >
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {/* The effects setting on <html data-fx> before anything paints (src/domain/progression/effects). */}

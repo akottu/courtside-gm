@@ -74,25 +74,25 @@ export default function PerfectTeamBoard({
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-neutral-800 bg-surface px-4 py-3">
-        <p className="text-sm text-neutral-300">
-          <span className="font-money font-bold text-white">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-surface px-4 py-3">
+        <p className="text-sm text-ink-body">
+          <span className="font-money font-bold text-ink">
             ${left} of ${PERFECT_BUDGET} left
           </span>{" "}
           · {picks.length} of {PERFECT_ROSTER} picked
         </p>
-        <p className="text-sm text-neutral-300">
+        <p className="text-sm text-ink-body">
           Power{" "}
-          <span className="text-lg font-black font-power text-white">{score === null ? "—" : score.toFixed(1)}</span>
+          <span className="text-lg font-black font-power text-ink">{score === null ? "—" : score.toFixed(1)}</span>
         </p>
       </div>
 
       {locked && best && percent !== null && score !== null && (
         <div className="flex flex-col gap-2 rounded-2xl border border-violet-400/40 bg-violet-400/5 px-5 py-4 text-center">
-          <p className="text-3xl font-title font-black text-white">
+          <p className="text-3xl font-title font-black text-ink">
             {perfect ? "Perfect team!" : `${(best.score - score).toFixed(1)} short of perfect`}
           </p>
-          <p className="text-sm text-neutral-300">
+          <p className="text-sm text-ink-body">
             {perfect
               ? `You built ${score.toFixed(1)}, the best $${PERFECT_BUDGET} can buy. ${
                   best.ties > 1
@@ -103,8 +103,8 @@ export default function PerfectTeamBoard({
           </p>
           {bestBreakdown && !perfect && (
             <>
-              <p className="text-sm text-neutral-400">{gapReason(mine, bestBreakdown)}</p>
-              <p className="text-sm text-neutral-400">
+              <p className="text-sm text-ink-muted">{gapReason(mine, bestBreakdown)}</p>
+              <p className="text-sm text-ink-muted">
                 {best.ties > 1
                   ? `${best.ties} different teams score ${best.score.toFixed(1)}. One of them is starred below; any of them counts as perfect.`
                   : `Only one team scores ${best.score.toFixed(1)}: it's starred below.`}
@@ -140,7 +140,7 @@ export default function PerfectTeamBoard({
                 disabled={locked || blocked}
                 aria-pressed={on}
                 className={`flex min-h-14 w-full items-center gap-3 rounded-xl border-2 px-3 py-2 text-left transition ${
-                  on ? "border-violet-400 bg-violet-400/10" : "border-neutral-800 bg-surface hover:border-neutral-600"
+                  on ? "border-violet-400 bg-violet-400/10" : "border-line bg-surface hover:border-line-bold"
                 } disabled:cursor-not-allowed ${blocked ? "opacity-40" : ""}`}
               >
                 <span
@@ -150,11 +150,11 @@ export default function PerfectTeamBoard({
                   {player.rating}
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="flex items-center gap-1 truncate font-bold text-white">
+                  <span className="flex items-center gap-1 truncate font-bold text-ink">
                     {player.name}
                     {locked && bestIds.has(player.id) && <Icon name="star" className="text-violet-300" />}
                   </span>
-                  <span className="truncate text-xs text-neutral-400">{playerLine(player)}</span>
+                  <span className="truncate text-xs text-ink-muted">{playerLine(player)}</span>
                 </span>
                 <span className="text-lg font-black font-money text-brand-300">${price}</span>
               </button>

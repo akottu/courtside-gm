@@ -13,7 +13,7 @@ export default function OnlineLobbySeats({ mode }: { mode: GroupLobbyMode }) {
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-semibold text-neutral-400">
+        <span className="text-xs font-semibold text-ink-muted">
           {lobby?.member ? "You're in the open lobby" : "Open lobby"}
         </span>
         <span className="font-num text-sm font-bold text-teal-300">
@@ -24,11 +24,11 @@ export default function OnlineLobbySeats({ mode }: { mode: GroupLobbyMode }) {
         {Array.from({ length: size }, (_, i) => (
           <span
             key={i}
-            className={`h-6 w-6 rounded-full border-2 ${i < joined ? "border-teal-400 bg-teal-900" : "border-dashed border-neutral-700"}`}
+            className={`h-6 w-6 rounded-full border-2 ${i < joined ? "border-teal-400 bg-teal-900" : "border-dashed border-line-strong"}`}
           />
         ))}
       </div>
-      <p className="text-[13px] text-neutral-400">
+      <p className="text-[13px] text-ink-muted">
         {mode === "gauntlet"
           ? `${cap(roundHoursLabel(ONLINE_GAUNTLET_ROUND_HOURS))} per round · a random pool each round · starts the moment it fills`
           : mode === "tag-team"

@@ -21,7 +21,7 @@ const base =
 const STYLES = {
   primary: `${base} bg-violet-400 font-extrabold text-violet-950 hover:bg-violet-300`,
   secondary: `${base} border border-violet-400/50 text-violet-200 hover:border-violet-300 hover:bg-violet-400/10`,
-  quiet: `${base} border border-neutral-800 text-neutral-300 hover:border-neutral-600 hover:text-white`,
+  quiet: `${base} border border-line text-ink-body hover:border-line-bold hover:text-ink`,
 };
 
 function ActionButton({

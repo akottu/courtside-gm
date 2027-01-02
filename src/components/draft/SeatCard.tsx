@@ -82,7 +82,7 @@ export default function SeatCard({
         ) : null}
       </button>
     ) : (
-      <div className={`${open} ${size} border-white/25 bg-black/35 text-white/60 backdrop-blur-sm`}>
+      <div className={`${open} ${size} border-white/25 bg-black/35 text-ink/60 backdrop-blur-sm`}>
         <span className="font-badge text-sm md:text-base lg:text-lg">{label}</span>
         {slotNote && <span className="font-num text-4xs md:text-3xs lg:text-2xs">{slotNote}</span>}
         <span className="text-4xs md:text-3xs lg:text-2xs">Open</span>
@@ -102,13 +102,12 @@ export default function SeatCard({
   const role = note?.text.includes("⭐") ? "star" : note?.text.includes("🌟") ? "costar" : null;
   const ring = role === "star" ? "ring-2 ring-brand-400" : role === "costar" ? "ring-1 ring-brand-400/60" : "";
   // A plate end: the whole end in the card's dark, its mark centered.
-  const end =
-    "flex items-center justify-center bg-neutral-900 font-rating text-[10px] leading-none md:text-xs lg:text-base";
+  const end = "flex items-center justify-center bg-panel font-rating text-[10px] leading-none md:text-xs lg:text-base";
   return (
     <div
-      className={`relative flex flex-col items-center rounded-xl border border-white/15 bg-neutral-950/80 pt-1.5 backdrop-blur-sm ${showRating ? "" : "pb-2.5 lg:pb-3"} ${ring} ${size}`}
+      className={`relative flex flex-col items-center rounded-xl border border-white/15 bg-panel-deep/80 pt-1.5 backdrop-blur-sm ${showRating ? "" : "pb-2.5 lg:pb-3"} ${ring} ${size}`}
     >
-      <span className={`${corner} -left-1.5 font-badge text-white`}>{label}</span>
+      <span className={`${corner} -left-1.5 font-badge text-ink`}>{label}</span>
       {!noPrice && <span className={`${corner} -right-1.5 font-money text-brand-400`}>${entry.paid}</span>}
       <button
         onClick={() => setZoomed(true)}
@@ -122,11 +121,11 @@ export default function SeatCard({
           name={p.name}
           className="h-9 w-9 md:h-12 md:w-12 lg:h-16 lg:w-16"
         />
-        <span className="mt-0.5 w-full truncate text-center font-player text-2xs leading-tight text-white md:hidden">
+        <span className="mt-0.5 w-full truncate text-center font-player text-2xs leading-tight text-ink md:hidden">
           {last}
         </span>
         {/* Always two lines of the same height, first name then the rest; a long one in smaller type to fit. */}
-        <span className="mt-0.5 hidden w-full text-center font-player text-white md:block">
+        <span className="mt-0.5 hidden w-full text-center font-player text-ink md:block">
           <span className={`block truncate leading-[14px] lg:leading-[18px] ${nameSize(first)}`}>
             {first || "\u00a0"}
           </span>
@@ -159,7 +158,7 @@ export default function SeatCard({
               weightShown && (
                 <span
                   aria-label={`Counts ${weightShown} in the power`}
-                  className={`${role ? "text-brand-400" : "text-neutral-200"} ${
+                  className={`${role ? "text-brand-400" : "text-ink-soft"} ${
                     weightShown.length > 3 ? "text-[8px] md:text-[10px] lg:text-sm" : ""
                   }`}
                 >

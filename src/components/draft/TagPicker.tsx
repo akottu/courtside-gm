@@ -32,12 +32,12 @@ export default function TagPicker({
           <p className="text-sm font-bold text-amber-300">
             <Icon name="loyalty" /> Tag one player, in secret
           </p>
-          <p className="text-2xs text-neutral-400">
+          <p className="text-2xs text-ink-muted">
             Win him and you pay half. If {opponent} wins him, it pays double. {opponent} tags one too.
           </p>
         </div>
       ) : (
-        <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900/50 px-4 py-3 text-center text-sm font-semibold text-neutral-300">
+        <p className="w-full rounded-xl border border-line bg-panel/50 px-4 py-3 text-center text-sm font-semibold text-ink-body">
           {myTag && (
             <span className="block text-amber-300">
               <Icon name="loyalty" /> You tagged {myTag.name}

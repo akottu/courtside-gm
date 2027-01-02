@@ -37,11 +37,11 @@ export interface BracketViewProps {
 
 function TeamRow({ side, plain }: { side: BracketSide; plain: boolean }) {
   const nameCls = `min-w-0 flex-1 truncate text-left text-sm font-semibold ${
-    side.me ? "text-brand-300" : side.won ? "text-white" : "text-neutral-500"
+    side.me ? "text-brand-300" : side.won ? "text-ink" : "text-ink-faint"
   }`;
   return (
     <div className={`flex items-center gap-1.5 px-3 py-1.5 ${side.won ? "bg-brand-500/10" : ""}`}>
-      <span className="w-5 shrink-0 text-center font-num text-3xs font-bold text-neutral-600">{side.seed}</span>
+      <span className="w-5 shrink-0 text-center font-num text-3xs font-bold text-ink-dim">{side.seed}</span>
       {plain || !side.href ? (
         <span className={nameCls}>{side.name}</span>
       ) : (
@@ -57,7 +57,7 @@ function TeamRow({ side, plain }: { side: BracketSide; plain: boolean }) {
         </span>
       )}
       {side.wins !== null && (
-        <span className={`shrink-0 font-num text-sm font-bold ${side.won ? "text-brand-400" : "text-neutral-600"}`}>
+        <span className={`shrink-0 font-num text-sm font-bold ${side.won ? "text-brand-400" : "text-ink-dim"}`}>
           {side.wins}
         </span>
       )}
@@ -76,18 +76,18 @@ function MatchupCard({
 }) {
   const clickable = !!onSelect && match.b !== null;
   const mine = match.a.me || !!match.b?.me;
-  const cls = `block w-full overflow-hidden rounded-lg border bg-neutral-900/70 text-left transition ${
-    isSelected ? "border-brand-400 ring-2 ring-brand-400/40" : mine ? "border-brand-500/60" : "border-neutral-800"
-  } ${clickable ? "cursor-pointer hover:border-neutral-500" : ""}`;
+  const cls = `block w-full overflow-hidden rounded-lg border bg-panel/70 text-left transition ${
+    isSelected ? "border-brand-400 ring-2 ring-brand-400/40" : mine ? "border-brand-500/60" : "border-line"
+  } ${clickable ? "cursor-pointer hover:border-line-loud" : ""}`;
   const body = (
     <>
       <TeamRow side={match.a} plain={clickable} />
-      <div className="h-px bg-neutral-800" />
+      <div className="h-px bg-panel-raised" />
       {match.b ? (
         <TeamRow side={match.b} plain={clickable} />
       ) : (
         <div className="px-3 py-1.5">
-          <span className="text-sm text-neutral-700">— bye —</span>
+          <span className="text-sm text-ink-off">— bye —</span>
         </div>
       )}
     </>
@@ -120,7 +120,7 @@ function DesktopBracket({ rounds, selected, onSelect }: BracketViewProps) {
           className="relative flex flex-col"
           style={{ width: COL_W, marginRight: ri < total - 1 ? COL_GAP : 0 }}
         >
-          <Eyebrow className="text-center text-neutral-400" style={{ height: LABEL_H }}>
+          <Eyebrow className="text-center text-ink-muted" style={{ height: LABEL_H }}>
             {roundLabel(total, ri)}
           </Eyebrow>
           <div className="relative" style={{ height: totalH }}>
@@ -168,7 +168,7 @@ function MobileBracket({ rounds, selected, onSelect }: BracketViewProps) {
   const [active, setActive] = useState(selected?.round ?? total - 1);
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex overflow-hidden rounded-xl border border-neutral-800 bg-neutral-900/60">
+      <div className="flex overflow-hidden rounded-xl border border-line bg-panel/60">
         {rounds.map((_, i) => (
           <button
             key={i}
@@ -178,7 +178,7 @@ function MobileBracket({ rounds, selected, onSelect }: BracketViewProps) {
             className={`min-w-0 flex-1 basis-0 truncate px-1 py-2.5 text-center text-2xs font-bold uppercase tracking-wider transition ${
               i === active
                 ? "border-b-2 border-brand-500 bg-brand-500/15 text-brand-400"
-                : "text-neutral-500 hover:text-neutral-300"
+                : "text-ink-faint hover:text-ink-body"
             }`}
           >
             {roundLabel(total, i, true)}

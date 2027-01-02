@@ -20,7 +20,7 @@ export default function PlayerSearch({
   action,
   order,
   badge,
-  inputClassName = "w-full rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2 text-[16px] text-white placeholder-neutral-500 outline-none focus:border-brand-500/50",
+  inputClassName = "w-full rounded-xl border border-line bg-panel/60 px-3 py-2 text-[16px] text-ink placeholder-ink-faint outline-none focus:border-brand-500/50",
 }: {
   label: string;
   placeholder: string;
@@ -48,9 +48,9 @@ export default function PlayerSearch({
         className={inputClassName}
       />
       {active && (
-        <div className="absolute left-0 right-0 top-full z-popover mt-1 overflow-hidden rounded-xl border border-neutral-700 bg-neutral-900 shadow-xl">
+        <div className="absolute left-0 right-0 top-full z-popover mt-1 overflow-hidden rounded-xl border border-line-strong bg-panel shadow-xl">
           {shown.length === 0 ? (
-            <p className="px-3 py-2.5 text-center text-xs text-neutral-500" aria-live="polite">
+            <p className="px-3 py-2.5 text-center text-xs text-ink-faint" aria-live="polite">
               {searching ? "Searching…" : failed ? "Couldn't search right now. Try again." : "No players found"}
             </p>
           ) : (
@@ -60,7 +60,7 @@ export default function PlayerSearch({
                 <>
                   <Avatar name={p.display_name} url={p.avatar_url} size={28} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold text-white">
+                    <span className="block truncate text-sm font-semibold text-ink">
                       {p.display_name}
                       {tag && (
                         <Eyebrow as="span" size="xs" className="ml-1.5 text-emerald-400/60">
@@ -68,7 +68,7 @@ export default function PlayerSearch({
                         </Eyebrow>
                       )}
                     </span>
-                    {p.username && <span className="block truncate text-3xs text-neutral-500">@{p.username}</span>}
+                    {p.username && <span className="block truncate text-3xs text-ink-faint">@{p.username}</span>}
                   </span>
                 </>
               );
@@ -79,12 +79,12 @@ export default function PlayerSearch({
                     onPick(p);
                     clear();
                   }}
-                  className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left transition hover:bg-neutral-800/60"
+                  className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left transition hover:bg-panel-raised/60"
                 >
                   {who}
                 </button>
               ) : (
-                <div key={p.id} className="flex items-center gap-2.5 px-3 py-2 hover:bg-neutral-800/50">
+                <div key={p.id} className="flex items-center gap-2.5 px-3 py-2 hover:bg-panel-raised/50">
                   {who}
                   <span className="shrink-0">{action?.(p, clear)}</span>
                 </div>

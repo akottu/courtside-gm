@@ -5,11 +5,11 @@ import { card } from "@/components/ui";
 export default function AnalyticsTile({ label, value, sub }: { label: string; value: number | string; sub: string }) {
   return (
     <div className={`${card} px-3.5 py-3`}>
-      <Eyebrow size="sm" className="text-neutral-500">
+      <Eyebrow size="sm" className="text-ink-faint">
         {label}
       </Eyebrow>
-      <p className="font-bignum text-2xl font-bold text-white">{value}</p>
-      <p className="text-2xs text-neutral-400">{sub}</p>
+      <p className="font-bignum text-2xl font-bold text-ink">{value}</p>
+      <p className="text-2xs text-ink-muted">{sub}</p>
     </div>
   );
 }

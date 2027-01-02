@@ -57,7 +57,7 @@ import TagTeamLobby from "@/components/group/TagTeamLobby";
 const primaryBtn =
   "rounded-xl bg-lime-400 px-5 py-2.5 font-bold text-black transition hover:bg-lime-300 active:scale-[0.98] disabled:opacity-50";
 const secondaryBtn =
-  "rounded-xl border border-neutral-700 bg-neutral-800 px-5 py-2.5 font-bold text-neutral-300 transition hover:bg-neutral-700 disabled:opacity-50";
+  "rounded-xl border border-line-strong bg-panel-raised px-5 py-2.5 font-bold text-ink-body transition hover:bg-panel-strong disabled:opacity-50";
 
 function Shell({ children, wide = false }: { children: React.ReactNode; wide?: boolean }) {
   return (
@@ -74,16 +74,16 @@ function Shell({ children, wide = false }: { children: React.ReactNode; wide?: b
 /** A seat's rating move: "1097 → 1111 +14", or just the change when the end rating wasn't kept. */
 function RatingMove({ member }: { member?: GroupMemberRow }) {
   const change = member?.rating_change;
-  if (change == null) return <span className="w-28 shrink-0 text-right font-num text-2xs text-neutral-600">–</span>;
+  if (change == null) return <span className="w-28 shrink-0 text-right font-num text-2xs text-ink-dim">–</span>;
   const after = member?.rating_after;
   return (
-    <span className="w-28 shrink-0 whitespace-nowrap text-right font-num text-2xs text-neutral-400">
+    <span className="w-28 shrink-0 whitespace-nowrap text-right font-num text-2xs text-ink-muted">
       {after != null && (
         <>
-          {after - change} → <span className="text-neutral-200">{after}</span>{" "}
+          {after - change} → <span className="text-ink-soft">{after}</span>{" "}
         </>
       )}
-      <span className={change > 0 ? "text-emerald-400" : change < 0 ? "text-red-400" : "text-neutral-400"}>
+      <span className={change > 0 ? "text-emerald-400" : change < 0 ? "text-red-400" : "text-ink-muted"}>
         {change > 0 ? "+" : ""}
         {change}
       </span>
@@ -144,10 +144,10 @@ export default function GroupPage({ params }: { params: { id: string } }) {
 function GuestRejoinCode({ code }: { code: string }) {
   return (
     <div
-      className="fixed bottom-3 left-3 z-float rounded-xl border border-neutral-700 bg-neutral-900/95 px-3 py-2 text-left shadow-lg"
+      className="fixed bottom-3 left-3 z-float rounded-xl border border-line-strong bg-panel/95 px-3 py-2 text-left shadow-lg"
       title="To rejoin from another device, enter your name and this code"
     >
-      <Eyebrow size="xs" className="text-neutral-500">
+      <Eyebrow size="xs" className="text-ink-faint">
         Rejoin code
       </Eyebrow>
       <p className="font-num text-sm font-bold tracking-[0.2em] text-lime-300">{code}</p>
@@ -301,7 +301,7 @@ function GroupPageInner({
   if (!user && !guestSession && spectatorLoading) {
     return (
       <Shell>
-        <p className="text-center text-neutral-500">Loading&hellip;</p>
+        <p className="text-center text-ink-faint">Loading&hellip;</p>
       </Shell>
     );
   }
@@ -309,13 +309,13 @@ function GroupPageInner({
   if (!enabled && !guestSession)
     return (
       <Shell>
-        <p className="text-center text-neutral-400">Group matches need accounts, which aren&rsquo;t set up here.</p>
+        <p className="text-center text-ink-muted">Group matches need accounts, which aren&rsquo;t set up here.</p>
       </Shell>
     );
   if (authLoading && !guestSession)
     return (
       <Shell>
-        <p className="text-center text-neutral-500">Checking your account&hellip;</p>
+        <p className="text-center text-ink-faint">Checking your account&hellip;</p>
       </Shell>
     );
 
@@ -323,10 +323,10 @@ function GroupPageInner({
     return (
       <Shell>
         <div className="flex flex-col items-center gap-5 py-12 text-center">
-          <Title size="message" className="text-white">
+          <Title size="message" className="text-ink">
             You&rsquo;re invited to {spectatorMatch ? groupModeDef(spectatorMatch.mode).invitedTo : "a group game"}
           </Title>
-          <p className="text-sm text-neutral-400">Jump in with a name, or sign in to save your stats.</p>
+          <p className="text-sm text-ink-muted">Jump in with a name, or sign in to save your stats.</p>
 
           {/* Guest join */}
           <div className="flex w-full max-w-xs flex-col gap-2">
@@ -338,7 +338,7 @@ function GroupPageInner({
               placeholder="Enter your name"
               aria-label="Your name"
               maxLength={20}
-              className="rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-3 text-center text-[16px] font-semibold text-white placeholder-neutral-600 focus:border-lime-400 focus:outline-none"
+              className="rounded-xl border border-line-strong bg-panel px-4 py-3 text-center text-[16px] font-semibold text-ink placeholder-ink-dim focus:border-lime-400 focus:outline-none"
             />
             {needsCode && (
               <input
@@ -350,7 +350,7 @@ function GroupPageInner({
                 placeholder="Rejoin code"
                 maxLength={8}
                 autoCapitalize="characters"
-                className="rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-3 text-center font-num text-[16px] font-semibold uppercase tracking-[0.2em] text-white placeholder-neutral-600 focus:border-lime-400 focus:outline-none"
+                className="rounded-xl border border-line-strong bg-panel px-4 py-3 text-center font-num text-[16px] font-semibold uppercase tracking-[0.2em] text-ink placeholder-ink-dim focus:border-lime-400 focus:outline-none"
               />
             )}
             <button
@@ -365,16 +365,16 @@ function GroupPageInner({
 
           {/* Divider */}
           <div className="flex w-full max-w-xs items-center gap-3">
-            <div className="h-px flex-1 bg-neutral-800" />
-            <span className="text-xs text-neutral-600">or</span>
-            <div className="h-px flex-1 bg-neutral-800" />
+            <div className="h-px flex-1 bg-panel-raised" />
+            <span className="text-xs text-ink-dim">or</span>
+            <div className="h-px flex-1 bg-panel-raised" />
           </div>
 
           {/* Google sign in */}
           <button onClick={() => void signInWithGoogle()} className={secondaryBtn}>
             Sign in with Google
           </button>
-          <p className="text-2xs text-neutral-600">Sign in to track your wins, achievements, and play online.</p>
+          <p className="text-2xs text-ink-dim">Sign in to track your wins, achievements, and play online.</p>
         </div>
       </Shell>
     );
@@ -382,17 +382,17 @@ function GroupPageInner({
   if (loading && !match)
     return (
       <Shell>
-        <p className="text-center text-neutral-500">Loading the match&hellip;</p>
+        <p className="text-center text-ink-faint">Loading the match&hellip;</p>
       </Shell>
     );
   if (!match || match.status === "cancelled") {
     return (
       <Shell>
         <div className="flex flex-col items-center gap-3 py-16 text-center">
-          <Title size="message" className="text-white">
+          <Title size="message" className="text-ink">
             {match ? "Match cancelled" : "Match not found"}
           </Title>
-          {!match && error && error !== "not_found" && <p className="text-sm text-neutral-400">{error}</p>}
+          {!match && error && error !== "not_found" && <p className="text-sm text-ink-muted">{error}</p>}
           <BackButton to={match ? backTargetOf(match) : "home"} />
         </div>
       </Shell>
@@ -433,11 +433,11 @@ function GroupPageInner({
               </>
             )}
           </p>
-          <Title size="message" className="mt-1 text-white">
+          <Title size="message" className="mt-1 text-ink">
             {members.length} of {match.size} GMs in
           </Title>
           {gauntlet ? (
-            <p className="mt-1 text-sm text-neutral-400">
+            <p className="mt-1 text-sm text-ink-muted">
               {match.gauntlet?.elimination ? (
                 <>
                   Last GM standing. Each round everyone drafts the same pool against the same CPU, and the lowest team
@@ -455,7 +455,7 @@ function GroupPageInner({
               )}
             </p>
           ) : (
-            <p className="mt-1 text-sm text-neutral-400">
+            <p className="mt-1 text-sm text-ink-muted">
               {def.lobbyPitch(match.size)}{" "}
               {match.format === "sealed"
                 ? match.pace === "live"
@@ -490,7 +490,7 @@ function GroupPageInner({
                 return (
                   <li
                     key={m.user_id}
-                    className="flex items-center justify-between gap-2 rounded-xl border border-neutral-800 bg-neutral-900/50 px-4 py-2.5 text-sm text-white"
+                    className="flex items-center justify-between gap-2 rounded-xl border border-line bg-panel/50 px-4 py-2.5 text-sm text-ink"
                   >
                     <span className="min-w-0 truncate font-semibold">
                       {/* The host picks the level beside the name, so it isn't repeated in it. */}
@@ -502,9 +502,7 @@ function GroupPageInner({
                       )}
                     </span>
                     <span className="flex shrink-0 items-center gap-2">
-                      {!online && m.user_id === match.host_id && (
-                        <span className="text-2xs text-neutral-500">host</span>
-                      )}
+                      {!online && m.user_id === match.host_id && <span className="text-2xs text-ink-faint">host</span>}
                       {m.cpu && runs && tier && (
                         <label className="relative flex items-center">
                           <span className="sr-only">{m.name.replace(/\s*\(.*\)$/, "")} level</span>
@@ -520,17 +518,17 @@ function GroupPageInner({
                               })
                             }
                             style={{ color: tierInfo?.color }}
-                            className="cursor-pointer appearance-none rounded-lg border border-neutral-700 bg-neutral-800/80 py-1 pl-2 pr-6 text-xs font-bold outline-none transition hover:border-neutral-500 focus-visible:border-lime-400 disabled:opacity-60"
+                            className="cursor-pointer appearance-none rounded-lg border border-line-strong bg-panel-raised/80 py-1 pl-2 pr-6 text-xs font-bold outline-none transition hover:border-line-loud focus-visible:border-lime-400 disabled:opacity-60"
                           >
                             {GAUNTLET_TIERS.map((t) => (
-                              <option key={t.difficulty} value={t.difficulty} className="bg-neutral-900 text-white">
+                              <option key={t.difficulty} value={t.difficulty} className="bg-panel text-ink">
                                 {t.emoji} {t.name}
                               </option>
                             ))}
                           </select>
                           <Icon
                             name="keyboard_arrow_down"
-                            className="pointer-events-none absolute right-1.5 text-sm text-neutral-500"
+                            className="pointer-events-none absolute right-1.5 text-sm text-ink-faint"
                           />
                         </label>
                       )}
@@ -552,10 +550,8 @@ function GroupPageInner({
               return (
                 <li
                   key={`empty-${i}`}
-                  className={`flex items-center justify-between rounded-xl border border-dashed border-neutral-800 px-4 py-2.5 text-sm text-neutral-600 ${
-                    runs && isNextEmpty
-                      ? "cursor-pointer hover:border-neutral-600 hover:text-neutral-400 transition"
-                      : ""
+                  className={`flex items-center justify-between rounded-xl border border-dashed border-line px-4 py-2.5 text-sm text-ink-dim ${
+                    runs && isNextEmpty ? "cursor-pointer hover:border-line-bold hover:text-ink-muted transition" : ""
                   }`}
                   onClick={runs && isNextEmpty ? () => void act({ op: "add_cpu", id: match.id }) : undefined}
                 >
@@ -580,7 +576,7 @@ function GroupPageInner({
           onInvite={user ? (targetId) => void act({ op: "invite", id: match.id, userIds: [targetId] }) : undefined}
         />
 
-        <p className="text-center text-xs text-neutral-500">
+        <p className="text-center text-xs text-ink-faint">
           or join code <span className="font-num text-base font-bold tracking-widest text-lime-300">{match.code}</span>
         </p>
 
@@ -620,7 +616,7 @@ function GroupPageInner({
             </button>
           )}
         </div>
-        <p className="text-center text-xs text-neutral-600">
+        <p className="text-center text-xs text-ink-dim">
           {online
             ? `An Online lobby: it starts the moment all ${match.size} seats fill, and a new one opens.`
             : `The host starts ${gauntlet ? "the first round" : "the draft"} manually, or it auto-starts when every seat fills.`}
@@ -668,7 +664,7 @@ function GroupPageInner({
             Group draft &middot; <PoolLabel id={match.category} name={cat} /> &middot; {match.size} GMs &middot;
             you&rsquo;re hosting
           </Eyebrow>
-          <Title size="message" className="mt-1 text-white">
+          <Title size="message" className="mt-1 text-ink">
             {sealed ? `${members.length - waiting.length} of ${members.length} lists in` : "Draft in progress"}
           </Title>
         </div>
@@ -691,7 +687,7 @@ function GroupPageInner({
               className={`rounded-full border px-2.5 py-1 text-2xs font-semibold ${
                 m.submitted || m.cpu
                   ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
-                  : "border-neutral-800 text-neutral-500"
+                  : "border-line text-ink-faint"
               }`}
             >
               {m.submitted || m.cpu ? (
@@ -706,7 +702,7 @@ function GroupPageInner({
           ))}
         </div>
         {sealed && waiting.length > 0 && (
-          <p className="text-center text-xs text-neutral-500">Waiting on {waiting.map((m) => m.name).join(", ")}</p>
+          <p className="text-center text-xs text-ink-faint">Waiting on {waiting.map((m) => m.name).join(", ")}</p>
         )}
         {errorLine}
         {sealed && clockOut && waiting.length > 0 && (
@@ -731,7 +727,7 @@ function GroupPageInner({
     return (
       <Shell>
         <div className="flex flex-col items-center gap-3 py-16 text-center">
-          <Title size="message" className="text-white">
+          <Title size="message" className="text-ink">
             This draft is already underway
           </Title>
           <BackButton to={backTargetOf(match)} />
@@ -775,7 +771,7 @@ function GroupPageInner({
         <Eyebrow className="text-lime-400">
           Group draft &middot; <PoolLabel id={match.category} name={cat} /> &middot; {match.size} GMs
         </Eyebrow>
-        <Title size="message" className="mt-1 text-white">
+        <Title size="message" className="mt-1 text-ink">
           Submit your sealed list
         </Title>
       </div>
@@ -802,7 +798,7 @@ function GroupPageInner({
             deadline={match.list_deadline}
             onExpire={() => void groupAction({ op: "force", id: match.id }).then(() => void refresh())}
           />
-          <p className="text-2xs text-neutral-600">When time&rsquo;s up, anyone without a list passes on everyone.</p>
+          <p className="text-2xs text-ink-dim">When time&rsquo;s up, anyone without a list passes on everyone.</p>
         </div>
       )}
 
@@ -811,9 +807,7 @@ function GroupPageInner({
           <span
             key={m.user_id}
             className={`rounded-full border px-2.5 py-1 text-2xs font-semibold ${
-              m.submitted
-                ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
-                : "border-neutral-800 text-neutral-500"
+              m.submitted ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300" : "border-line text-ink-faint"
             }`}
           >
             {m.submitted ? (
@@ -827,7 +821,7 @@ function GroupPageInner({
           </span>
         ))}
       </div>
-      <p className="-mt-2 text-center text-2xs text-neutral-600">
+      <p className="-mt-2 text-center text-2xs text-ink-dim">
         Tie priority: {match.state.priority.map((seat, i) => `${i + 1}. ${match.state!.seats[seat].name}`).join(" · ")}
       </p>
 
@@ -835,7 +829,7 @@ function GroupPageInner({
         <div className="flex flex-col items-center gap-3">
           <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-5 py-4 text-center">
             <p className="text-sm font-semibold text-emerald-300">Your list is locked in!</p>
-            <p className="mt-1 text-xs text-neutral-500">
+            <p className="mt-1 text-xs text-ink-faint">
               {myList
                 ? `$${myList.filter((b) => !b.passed).reduce((s, b) => s + b.amount, 0)} across ${myList.filter((b) => !b.passed).length} players`
                 : "Submitted"}
@@ -843,7 +837,7 @@ function GroupPageInner({
           </div>
           <button
             onClick={() => setAdjusting(true)}
-            className="rounded-lg border border-neutral-700 bg-neutral-800 px-4 py-2 text-xs font-semibold text-neutral-300 transition hover:bg-neutral-700"
+            className="rounded-lg border border-line-strong bg-panel-raised px-4 py-2 text-xs font-semibold text-ink-body transition hover:bg-panel-strong"
           >
             Adjust bids
           </button>
@@ -871,7 +865,7 @@ function GroupPageInner({
       {errorLine}
       {canForce && (
         <button
-          className="mx-auto text-xs font-semibold text-neutral-500 underline underline-offset-2 hover:text-lime-300"
+          className="mx-auto text-xs font-semibold text-ink-faint underline underline-offset-2 hover:text-lime-300"
           disabled={busy}
           onClick={() => void act({ op: "force", id: match.id })}
         >
@@ -922,7 +916,7 @@ function HostBidView({ matchId }: { matchId: string }) {
   }
 
   return (
-    <section className="rounded-2xl border border-neutral-800 bg-neutral-900/60">
+    <section className="rounded-2xl border border-line bg-panel/60">
       <button onClick={handleToggle} className="flex w-full items-center justify-between px-5 py-4 text-left">
         <Eyebrow as="span" size="lg" className="text-lime-400">
           Commissioner View
@@ -933,49 +927,49 @@ function HostBidView({ matchId }: { matchId: string }) {
               e.stopPropagation();
               void load();
             }}
-            className="text-3xs text-neutral-500 hover:text-lime-300 transition"
+            className="text-3xs text-ink-faint hover:text-lime-300 transition"
           >
             <Icon name="refresh" /> Refresh
           </button>
-          <span className="text-neutral-500">
+          <span className="text-ink-faint">
             <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
           </span>
         </div>
       </button>
       {open && (
         <div className="px-5 pb-5">
-          {loading && !data && <p className="text-xs text-neutral-500">Loading pool &amp; bids…</p>}
+          {loading && !data && <p className="text-xs text-ink-faint">Loading pool &amp; bids…</p>}
           {data && (
             <>
-              <p className="mb-3 text-xs text-neutral-500">
+              <p className="mb-3 text-xs text-ink-faint">
                 {data.submittedCount} of {data.totalMembers} lists submitted
               </p>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-neutral-800">
-                      <th className="pb-2 pr-3 font-semibold text-neutral-400">Player</th>
-                      <th className="pb-2 pr-3 text-right font-semibold text-neutral-400">OVR</th>
-                      <th className="pb-2 font-semibold text-neutral-400">Bids</th>
+                    <tr className="border-b border-line">
+                      <th className="pb-2 pr-3 font-semibold text-ink-muted">Player</th>
+                      <th className="pb-2 pr-3 text-right font-semibold text-ink-muted">OVR</th>
+                      <th className="pb-2 font-semibold text-ink-muted">Bids</th>
                     </tr>
                   </thead>
                   <tbody>
                     {data.pool.map((p) => {
                       const playerBids = data.bids[p.id] ?? [];
                       return (
-                        <tr key={p.id} className="border-b border-neutral-800/50">
-                          <td className="font-player py-1.5 pr-3 font-semibold text-white">{p.name}</td>
-                          <td className="py-1.5 pr-3 text-right font-rating text-neutral-400">{p.rating}</td>
+                        <tr key={p.id} className="border-b border-line/50">
+                          <td className="font-player py-1.5 pr-3 font-semibold text-ink">{p.name}</td>
+                          <td className="py-1.5 pr-3 text-right font-rating text-ink-muted">{p.rating}</td>
                           <td className="py-1.5">
                             {playerBids.length === 0 ? (
-                              <span className="text-neutral-700">—</span>
+                              <span className="text-ink-off">—</span>
                             ) : (
-                              <span className="text-neutral-300">
+                              <span className="text-ink-body">
                                 {playerBids.map((b, i) => (
                                   <span key={i}>
-                                    {i > 0 && <span className="text-neutral-700">, </span>}
+                                    {i > 0 && <span className="text-ink-off">, </span>}
                                     <span className="font-money text-brand-400">${b.amount}</span>
-                                    <span className="text-neutral-500"> {b.name}</span>
+                                    <span className="text-ink-faint"> {b.name}</span>
                                   </span>
                                 ))}
                               </span>
@@ -1073,7 +1067,7 @@ function GroupResultsView({
           aria-labelledby="champion-h"
           className="mx-auto mt-3 max-w-md rounded-2xl border-2 border-lime-400 bg-lime-400/10 px-6 py-5"
         >
-          <Eyebrow className="text-neutral-400" id="champion-h">
+          <Eyebrow className="text-ink-muted" id="champion-h">
             Champion
           </Eyebrow>
           <p className="mt-1 text-3xl font-title font-extrabold text-lime-300">
@@ -1085,7 +1079,7 @@ function GroupResultsView({
                 : champ.name}
           </p>
           {state.teams && (
-            <p className="mt-1 text-sm text-neutral-300">
+            <p className="mt-1 text-sm text-ink-body">
               {state.seats
                 .filter((_, seat) => state.teams![seat] === state.teams![results.champion])
                 .map((s) => s.name)
@@ -1093,7 +1087,7 @@ function GroupResultsView({
             </p>
           )}
           {me >= 0 && results.champion !== me && (
-            <p className="mt-1 text-sm text-neutral-400">You finished {ordinal(results.place[me])}</p>
+            <p className="mt-1 text-sm text-ink-muted">You finished {ordinal(results.place[me])}</p>
           )}
           {rating && (
             <RatingLine label={`${groupName(match.mode)} rating`} change={rating.change} after={rating.after} />
@@ -1133,7 +1127,7 @@ function GroupResultsView({
           <Eyebrow as="h2" size="lg" className="mb-1 text-center text-lime-400">
             Playoffs
           </Eyebrow>
-          <p className="mb-3 text-center text-xs text-neutral-500">
+          <p className="mb-3 text-center text-xs text-ink-faint">
             The round robin&apos;s top four · tap a series to see its games
           </p>
           <VisualBracket
@@ -1151,7 +1145,7 @@ function GroupResultsView({
           {results.table ? "Round robin" : "Bracket"}
         </Eyebrow>
         {results.table && (
-          <p className="mb-3 text-center text-xs text-neutral-500">
+          <p className="mb-3 text-center text-xs text-ink-faint">
             Every series is its own best-of-7 · tap one to see its games and box scores
           </p>
         )}
@@ -1172,7 +1166,7 @@ function GroupResultsView({
           className="mb-3 items-center text-center"
         />
         <ol className="flex flex-col gap-1.5">
-          <li className="flex items-center gap-3 px-4 text-4xs font-bold uppercase tracking-wider text-neutral-600">
+          <li className="flex items-center gap-3 px-4 text-4xs font-bold uppercase tracking-wider text-ink-dim">
             <span className="w-9 shrink-0">Place</span>
             <span className="flex-1">GM</span>
             <span className="shrink-0">{results.table ? "Series" : "Seed"}</span>
@@ -1186,16 +1180,16 @@ function GroupResultsView({
             return (
               <li
                 key={s.seat}
-                className={`flex items-center gap-3 rounded-xl border px-4 py-2.5 ${s.seat === me ? "border-brand-500/50 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/40"}`}
+                className={`flex items-center gap-3 rounded-xl border px-4 py-2.5 ${s.seat === me ? "border-brand-500/50 bg-brand-500/5" : "border-line bg-panel/40"}`}
               >
-                <span className="w-9 shrink-0 font-num text-xs font-bold text-neutral-500">{ordinal(s.place)}</span>
+                <span className="w-9 shrink-0 font-num text-xs font-bold text-ink-faint">{ordinal(s.place)}</span>
                 <Link
                   href={`/profile/${s.userId}`}
-                  className="min-w-0 flex-1 truncate text-sm font-semibold text-white hover:text-lime-300 transition"
+                  className="min-w-0 flex-1 truncate text-sm font-semibold text-ink hover:text-lime-300 transition"
                 >
                   {s.name}
                 </Link>
-                <span className="shrink-0 font-num text-2xs text-neutral-500">
+                <span className="shrink-0 font-num text-2xs text-ink-faint">
                   {results.table
                     ? (() => {
                         const row = results.table.find((r) => r.seat === s.seat);
@@ -1205,7 +1199,7 @@ function GroupResultsView({
                 </span>
                 {rated && <RatingMove member={members.find((m) => m.user_id === s.userId)} />}
                 <span className="w-14 shrink-0 text-right font-num text-2xs text-brand-400">
-                  {isCpu ? <span className="text-neutral-600">–</span> : <Coins amount={coins} />}
+                  {isCpu ? <span className="text-ink-dim">–</span> : <Coins amount={coins} />}
                 </span>
               </li>
             );
@@ -1230,12 +1224,12 @@ function GroupResultsView({
               return (
                 <div key={s.seat}>
                   <div className="mb-2 flex items-baseline justify-between pl-10">
-                    <Eyebrow size="lg" className="text-neutral-400">
+                    <Eyebrow size="lg" className="text-ink-muted">
                       {s.seat === me ? "Your team" : s.name}
-                      <span className="text-neutral-500"> — {base.toFixed(1)}</span>
+                      <span className="text-ink-faint"> — {base.toFixed(1)}</span>
                       {changed && (
                         <>
-                          <span className="text-neutral-600">
+                          <span className="text-ink-dim">
                             {" "}
                             <Icon name="arrow_forward" />{" "}
                           </span>
@@ -1243,7 +1237,7 @@ function GroupResultsView({
                         </>
                       )}
                     </Eyebrow>
-                    <span className="font-money text-xs text-neutral-500 pr-0.5">${s.budget} left</span>
+                    <span className="font-money text-xs text-ink-faint pr-0.5">${s.budget} left</span>
                   </div>
                   <div className="flex flex-col gap-1.5">
                     {s.roster.map((entry, i) =>
@@ -1289,7 +1283,7 @@ function DraftHistorySection({ state, me }: { state: GroupState; me: number }) {
   const rows = showAll ? state.history : picks;
 
   return (
-    <section className="rounded-2xl border border-neutral-800 bg-neutral-900/60">
+    <section className="rounded-2xl border border-line bg-panel/60">
       <button
         onClick={() => setOpen((v) => !v)}
         className="flex w-full items-center justify-between px-5 py-4 text-left"
@@ -1297,7 +1291,7 @@ function DraftHistorySection({ state, me }: { state: GroupState; me: number }) {
         <Eyebrow as="span" size="lg" className="text-lime-400">
           Draft history
         </Eyebrow>
-        <span className="text-neutral-500">
+        <span className="text-ink-faint">
           <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
         </span>
       </button>
@@ -1306,30 +1300,30 @@ function DraftHistorySection({ state, me }: { state: GroupState; me: number }) {
           {skipCount > 0 && (
             <button
               onClick={() => setShowAll((v) => !v)}
-              className="mb-3 text-2xs font-semibold text-neutral-500 hover:text-neutral-300 transition"
+              className="mb-3 text-2xs font-semibold text-ink-faint hover:text-ink-body transition"
             >
               {showAll ? "Hide passes" : `Show all (${skipCount} passes hidden)`}
             </button>
           )}
-          <ol className="flex flex-col gap-1.5 text-xs text-neutral-400">
+          <ol className="flex flex-col gap-1.5 text-xs text-ink-muted">
             {rows.map((h) => {
               const isSkip = h.how === "requeued";
               return (
-                <li key={h.round} className={isSkip ? "text-neutral-600" : ""}>
-                  <span className="font-num text-neutral-600">{h.round}.</span>{" "}
-                  <span className="font-player font-semibold text-neutral-300">{h.player.name}</span>
+                <li key={h.round} className={isSkip ? "text-ink-dim" : ""}>
+                  <span className="font-num text-ink-dim">{h.round}.</span>{" "}
+                  <span className="font-player font-semibold text-ink-body">{h.player.name}</span>
                   {isSkip ? (
-                    <span className="text-neutral-600"> — everyone passed</span>
+                    <span className="text-ink-dim"> — everyone passed</span>
                   ) : (
                     <>
                       {" "}
                       <Icon name="arrow_forward" />{" "}
-                      <span className={h.winner === me ? "font-bold text-brand-400" : "text-white"}>
+                      <span className={h.winner === me ? "font-bold text-brand-400" : "text-ink"}>
                         {h.winner === me ? "You" : state.seats[h.winner!].name}
                       </span>
                       <span className="font-money text-brand-500"> ${h.amountPaid}</span>
-                      {h.how === "priority" && <span className="text-neutral-600"> (tiebreak)</span>}
-                      {h.how === "free" && <span className="text-neutral-600"> (free)</span>}
+                      {h.how === "priority" && <span className="text-ink-dim"> (tiebreak)</span>}
+                      {h.how === "free" && <span className="text-ink-dim"> (free)</span>}
                       {h.bids.length > 1 &&
                         h.how !== "free" &&
                         (() => {
@@ -1343,7 +1337,7 @@ function DraftHistorySection({ state, me }: { state: GroupState; me: number }) {
                             });
                           if (others.length === 0) return null;
                           return (
-                            <span className="text-neutral-600">
+                            <span className="text-ink-dim">
                               {" "}
                               · <IconText text={others.join(", ")} />
                             </span>

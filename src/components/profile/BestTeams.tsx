@@ -121,7 +121,7 @@ export default function BestTeams({
 
   return (
     <section aria-labelledby="best-teams-h" className="flex flex-col gap-3">
-      <Eyebrow as="h2" className="text-neutral-400" id="best-teams-h">
+      <Eyebrow as="h2" className="text-ink-muted" id="best-teams-h">
         Best teams
       </Eyebrow>
       <div className="flex items-center gap-2">
@@ -130,7 +130,7 @@ export default function BestTeams({
             type="button"
             onClick={() => go(-1)}
             aria-label="Previous team"
-            className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-neutral-800 text-neutral-300 hover:border-neutral-600 md:flex"
+            className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-ink-body hover:border-line-bold md:flex"
           >
             <Icon name="chevron_left" />
           </button>
@@ -151,7 +151,7 @@ export default function BestTeams({
               className={`min-h-9 shrink-0 rounded-full border px-3.5 text-sm font-semibold transition ${
                 t.key === current.key
                   ? "border-brand-500 bg-brand-selected text-brand-400"
-                  : "border-neutral-800 text-neutral-300 hover:border-neutral-600"
+                  : "border-line text-ink-body hover:border-line-bold"
               }`}
             >
               <Icon name={t.icon} style={{ color: t.color }} /> {t.label}
@@ -163,7 +163,7 @@ export default function BestTeams({
             type="button"
             onClick={() => go(1)}
             aria-label="Next team"
-            className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-neutral-800 text-neutral-300 hover:border-neutral-600 md:flex"
+            className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-ink-body hover:border-line-bold md:flex"
           >
             <Icon name="chevron_right" />
           </button>

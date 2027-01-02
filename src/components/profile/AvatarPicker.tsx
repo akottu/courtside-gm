@@ -46,7 +46,7 @@ function Hooks({ count }: { count: number }) {
   return (
     <>
       {Array.from({ length: count }, (_, i) => (
-        <div key={`hook-${i}`} aria-hidden className="rounded-xl border border-dashed border-neutral-900" />
+        <div key={`hook-${i}`} aria-hidden className="rounded-xl border border-dashed border-line-faint" />
       ))}
     </>
   );
@@ -152,7 +152,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
    */
   const tile = (selected: boolean, state: TileState = "owned") =>
     `relative flex flex-col items-center gap-1 rounded-xl border p-1.5 transition ${
-      selected ? "border-brand-500 bg-brand-500/10" : "border-neutral-800 bg-neutral-900/60 hover:border-neutral-600"
+      selected ? "border-brand-500 bg-brand-500/10" : "border-line bg-panel/60 hover:border-line-bold"
     } ${state === "owned" ? "" : "[&>:not(.tile-lock)]:opacity-40"}`;
   const preview = (patch: Partial<ProfileStyle>) => buildStyle({ ...style, ...patch });
   // Each category's items as the locker shows them (Colors: the solids, then the gradients on rows of their own).
@@ -167,13 +167,10 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
   const ringGroups = tab === "ring" ? lockerItems("ring", category) : [];
 
   return (
-    <section className="w-full rounded-2xl border border-neutral-800 bg-neutral-900/60 p-4">
+    <section className="w-full rounded-2xl border border-line bg-panel/60 p-4">
       {!alwaysOpen && (
         <div className="mb-2 flex justify-end">
-          <button
-            onClick={() => setOpen(false)}
-            className="text-xs font-semibold text-neutral-500 hover:text-neutral-300"
-          >
+          <button onClick={() => setOpen(false)} className="text-xs font-semibold text-ink-faint hover:text-ink-body">
             Done
           </button>
         </div>
@@ -184,7 +181,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
           <button
             type="button"
             onClick={() => setPeek(null)}
-            className="absolute right-2 top-2 flex items-center gap-1 rounded-full bg-neutral-950/85 px-2.5 py-1 text-2xs font-bold text-brand-300 ring-1 ring-brand-500/60"
+            className="absolute right-2 top-2 flex items-center gap-1 rounded-full bg-panel-deep/85 px-2.5 py-1 text-2xs font-bold text-brand-300 ring-1 ring-brand-500/60"
           >
             Trying on {SLOT_LABELS[peek.slot]} {TIER_NAMES[peek.tier]} <Icon name="close" />
           </button>
@@ -217,7 +214,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
           <button
             key={t}
             onClick={() => setTab(t)}
-            className={`rounded-lg px-1 py-1.5 text-center ${tab === t ? "bg-neutral-800 text-white" : "text-neutral-500 hover:text-neutral-300"}`}
+            className={`rounded-lg px-1 py-1.5 text-center ${tab === t ? "bg-panel-raised text-ink" : "text-ink-faint hover:text-ink-body"}`}
           >
             {label}
           </button>
@@ -234,18 +231,18 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
             key={c}
             onClick={() => setCategory(c)}
             aria-pressed={category === c}
-            className={`truncate rounded-full border px-1 py-1 text-center text-2xs font-semibold ${category === c ? "border-brand-500 bg-brand-500/10 text-brand-300" : "border-neutral-800 text-neutral-400 hover:border-neutral-600"}`}
+            className={`truncate rounded-full border px-1 py-1 text-center text-2xs font-semibold ${category === c ? "border-brand-500 bg-brand-500/10 text-brand-300" : "border-line text-ink-muted hover:border-line-bold"}`}
           >
             {CATEGORY_LABELS[c]}
           </button>
         ))}
       </div>
       {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
-      {unlocked === null && <p className="mt-3 text-xs text-neutral-600">Checking your games&hellip;</p>}
+      {unlocked === null && <p className="mt-3 text-xs text-ink-dim">Checking your games&hellip;</p>}
 
       {tab === "jersey" && category === "default" && (
         <>
-          <p className="mt-3 text-2xs text-neutral-500">Practice jerseys: everyone&rsquo;s, from the start.</p>
+          <p className="mt-3 text-2xs text-ink-faint">Practice jerseys: everyone&rsquo;s, from the start.</p>
           <div className="mt-2 grid grid-cols-4 gap-2 sm:grid-cols-8">
             {KITS.map((k) => {
               const avatar = pinnyAvatar(k.id);
@@ -257,7 +254,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                   onClick={() => void wear({ avatar, avatarTier: undefined })}
                 >
                   <PracticePinny kit={k} className="h-12 w-12" />
-                  <span className="w-full truncate text-center text-3xs text-neutral-400">{k.label}</span>
+                  <span className="w-full truncate text-center text-3xs text-ink-muted">{k.label}</span>
                 </button>
               );
             })}
@@ -319,7 +316,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                   }}
                 >
                   <NameText text={displayName} color={id} className="max-w-full truncate text-sm font-bold" />
-                  <span className="text-3xs text-neutral-500">{labelOf(NAME_COLORS, id)}</span>
+                  <span className="text-3xs text-ink-faint">{labelOf(NAME_COLORS, id)}</span>
                   {state !== "owned" && (
                     <TileOverlay
                       state={state}
@@ -364,7 +361,7 @@ export default function AvatarPicker({ alwaysOpen = false }: AvatarPickerProps =
                     }}
                   >
                     <Avatar name={displayName} url={preview({ ring: id, ringTier: undefined })} size={44} />
-                    <span className="w-full truncate text-center text-3xs text-neutral-500">{labelOf(RINGS, id)}</span>
+                    <span className="w-full truncate text-center text-3xs text-ink-faint">{labelOf(RINGS, id)}</span>
                     {state !== "owned" && (
                       <TileOverlay
                         state={state}

@@ -15,7 +15,7 @@ export default function GiveTakeBoard({ draft, opponent = "CPU" }: { draft: Draf
   if (rows.length === 0) return null;
   return (
     <section aria-labelledby="give-take-h" className="flex w-full flex-col gap-1.5">
-      <Eyebrow as="h2" size="sm" className="text-neutral-400" id="give-take-h">
+      <Eyebrow as="h2" size="sm" className="text-ink-muted" id="give-take-h">
         Pairs so far
       </Eyebrow>
       <ol className="flex flex-col gap-1.5">
@@ -24,12 +24,10 @@ export default function GiveTakeBoard({ draft, opponent = "CPU" }: { draft: Draf
             key={pair.id}
             aria-current={current ? "step" : undefined}
             className={`flex min-w-0 items-center gap-2 rounded-lg border px-2 py-1.5 ${
-              current ? "border-amber-400/60 bg-amber-400/10" : "border-neutral-800 bg-surface"
+              current ? "border-amber-400/60 bg-amber-400/10" : "border-line bg-surface"
             }`}
           >
-            <span className="w-6 shrink-0 text-center font-num text-3xs font-bold text-neutral-500">
-              {pair.position}
-            </span>
+            <span className="w-6 shrink-0 text-center font-num text-3xs font-bold text-ink-faint">{pair.position}</span>
             <span className="flex min-w-0 flex-1 flex-col">
               <Name player={pair.better} />
               <Name player={pair.worse} dim />
@@ -42,10 +40,10 @@ export default function GiveTakeBoard({ draft, opponent = "CPU" }: { draft: Draf
         ))}
       </ol>
       {toCome.length > 0 && (
-        <p className="rounded-lg border border-dashed border-neutral-800 px-2 py-1.5 text-xs text-neutral-400">
+        <p className="rounded-lg border border-dashed border-line px-2 py-1.5 text-xs text-ink-muted">
           Still to come, in a random order:{" "}
-          <span className="font-num font-bold text-neutral-300">{toCome.join(" · ")}</span>
-          <span className="block text-3xs text-neutral-500">
+          <span className="font-num font-bold text-ink-body">{toCome.join(" · ")}</span>
+          <span className="block text-3xs text-ink-faint">
             {toCome.length === 1
               ? "The last pair: spend what you need on this one."
               : "Who's in them stays hidden until they're up."}
@@ -60,7 +58,7 @@ function Name({ player, dim = false }: { player: Player; dim?: boolean }) {
   const rating = tierText(player.rating);
   return (
     <span className="flex min-w-0 items-center gap-1.5">
-      <span className={`min-w-0 truncate text-xs font-semibold ${dim ? "text-neutral-400" : "text-neutral-200"}`}>
+      <span className={`min-w-0 truncate text-xs font-semibold ${dim ? "text-ink-muted" : "text-ink-soft"}`}>
         {player.name}
       </span>
       <span className={`shrink-0 font-rating text-xs font-bold ${rating.className}`} style={rating.style}>
@@ -71,7 +69,7 @@ function Name({ player, dim = false }: { player: Player; dim?: boolean }) {
 }
 
 function Status({ outcome, current, opponent }: { outcome: PairOutcome | null; current: boolean; opponent: string }) {
-  if (!outcome) return <span className="block text-3xs text-neutral-500">{current ? "Up now" : "To come"}</span>;
+  if (!outcome) return <span className="block text-3xs text-ink-faint">{current ? "Up now" : "To come"}</span>;
   const mine = outcome.winner === "user";
   const how = outcome.how === "money" ? " · more $ left" : outcome.how === "flip" ? " · coin flip" : "";
   return (

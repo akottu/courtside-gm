@@ -23,10 +23,10 @@ export function GroupModeHeader({
       <Eyebrow size="xs" style={{ color: GROUP_MODE_COLOR }}>
         {eyebrow}
       </Eyebrow>
-      <Title className="flex items-center gap-2 text-white">
+      <Title className="flex items-center gap-2 text-ink">
         <Icon name={icon} style={{ color: GROUP_MODE_COLOR }} /> {name}
       </Title>
-      <p className="text-[15px] leading-relaxed text-neutral-300">{children}</p>
+      <p className="text-[15px] leading-relaxed text-ink-body">{children}</p>
     </header>
   );
 }
@@ -36,7 +36,7 @@ export function GroupModeSteps({ steps }: { steps: readonly { title: string; tex
   return (
     <ol className="flex flex-col gap-2">
       {steps.map(({ title, text }, i) => (
-        <li key={title} className="flex gap-3 rounded-2xl border border-neutral-800 bg-surface p-4">
+        <li key={title} className="flex gap-3 rounded-2xl border border-line bg-surface p-4">
           <span
             className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-black text-neutral-950"
             style={{ background: GROUP_MODE_COLOR }}
@@ -44,8 +44,8 @@ export function GroupModeSteps({ steps }: { steps: readonly { title: string; tex
             {i + 1}
           </span>
           <div>
-            <p className="font-bold text-white">{title}</p>
-            <p className="text-sm text-neutral-400">{text}</p>
+            <p className="font-bold text-ink">{title}</p>
+            <p className="text-sm text-ink-muted">{text}</p>
           </div>
         </li>
       ))}
@@ -56,8 +56,8 @@ export function GroupModeSteps({ steps }: { steps: readonly { title: string; tex
 /** One way to play it: a line saying how, and the button that starts it. */
 export function GroupModeWay({ children, action }: { children: ReactNode; action: ReactNode }) {
   return (
-    <div className="flex flex-col gap-3 rounded-[18px] border border-neutral-800 bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
-      <p className="text-sm text-neutral-300">{children}</p>
+    <div className="flex flex-col gap-3 rounded-[18px] border border-line bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
+      <p className="text-sm text-ink-body">{children}</p>
       {action}
     </div>
   );
@@ -68,7 +68,7 @@ export function FriendSetupLink({ mode }: { mode: string }) {
   return (
     <Link
       href={`${FRIEND_HREF}&mode=${mode}`}
-      className="font-button inline-flex min-h-12 shrink-0 items-center justify-center rounded-[14px] border border-neutral-700 px-5 text-[15px] font-extrabold text-neutral-100 transition hover:bg-white/5"
+      className="font-button inline-flex min-h-12 shrink-0 items-center justify-center rounded-[14px] border border-line-strong px-5 text-[15px] font-extrabold text-ink-bright transition hover:bg-white/5"
     >
       Set up with friends
     </Link>

@@ -34,15 +34,15 @@ export default function TagTeamLobby({
         const on = members.filter((m) => (m.team ?? 0) === team);
         const share = teamShares(on.length)[0];
         return (
-          <section key={team} className="flex flex-col gap-1.5 rounded-2xl border border-neutral-800 bg-surface p-3">
-            <h2 className="flex items-baseline justify-between text-sm font-extrabold text-white">
+          <section key={team} className="flex flex-col gap-1.5 rounded-2xl border border-line bg-surface p-3">
+            <h2 className="flex items-baseline justify-between text-sm font-extrabold text-ink">
               Team {team + 1}
-              <span className="font-money text-2xs font-semibold text-neutral-400">
+              <span className="font-money text-2xs font-semibold text-ink-muted">
                 ${TAG_TEAM_BUDGET}
                 {on.length > 0 ? ` · $${share}${on.length > 1 ? " each" : ""}` : ""}
               </span>
             </h2>
-            {on.length === 0 && <p className="text-xs text-neutral-500">Nobody yet: a team needs at least one GM.</p>}
+            {on.length === 0 && <p className="text-xs text-ink-faint">Nobody yet: a team needs at least one GM.</p>}
             <ul className="flex flex-col gap-1">
               {on.map((m) => {
                 const me = m.user_id === userId;
@@ -50,7 +50,7 @@ export default function TagTeamLobby({
                 return (
                   <li
                     key={m.user_id}
-                    className="flex items-center justify-between gap-2 rounded-lg border border-neutral-800 bg-neutral-900/50 px-3 py-2 text-sm text-white"
+                    className="flex items-center justify-between gap-2 rounded-lg border border-line bg-panel/50 px-3 py-2 text-sm text-ink"
                   >
                     <span className="min-w-0 truncate font-semibold">
                       {m.name}
@@ -61,7 +61,7 @@ export default function TagTeamLobby({
                         type="button"
                         disabled={busy}
                         onClick={() => act({ op: "team", id: matchId, team: 1 - team, userId: m.user_id })}
-                        className="shrink-0 text-2xs font-semibold text-neutral-400 hover:text-white disabled:opacity-50"
+                        className="shrink-0 text-2xs font-semibold text-ink-muted hover:text-ink disabled:opacity-50"
                       >
                         <Icon name="sync_alt" /> Team {2 - team}
                       </button>
@@ -75,7 +75,7 @@ export default function TagTeamLobby({
                 type="button"
                 disabled={busy}
                 onClick={() => act({ op: "add_cpu", id: matchId, team })}
-                className="rounded-lg border border-dashed border-neutral-700 px-3 py-2 text-xs font-semibold text-neutral-400 hover:border-neutral-500 hover:text-white disabled:opacity-50"
+                className="rounded-lg border border-dashed border-line-strong px-3 py-2 text-xs font-semibold text-ink-muted hover:border-line-loud hover:text-ink disabled:opacity-50"
               >
                 + Add a CPU to Team {team + 1}
               </button>

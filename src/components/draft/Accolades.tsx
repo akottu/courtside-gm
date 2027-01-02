@@ -37,14 +37,14 @@ export default function Accolades({
           {chips.map((a) => (
             <li
               key={a}
-              className="h-[17px] rounded-[3px] border-l-[3px] bg-neutral-800/80 px-1.5 font-badge text-3xs font-bold uppercase leading-[17px] tracking-wide text-neutral-100"
+              className="h-[17px] rounded-[3px] border-l-[3px] bg-panel-raised/80 px-1.5 font-badge text-3xs font-bold uppercase leading-[17px] tracking-wide text-ink-bright"
               style={{ borderLeftColor: edge }}
             >
               {a}
             </li>
           ))}
         </ul>
-        <p className="truncate text-3xs text-neutral-500" title={byThen ?? undefined}>
+        <p className="truncate text-3xs text-ink-faint" title={byThen ?? undefined}>
           {byThen ?? "\u00a0"}
         </p>
       </div>
@@ -65,7 +65,7 @@ export default function Accolades({
           ))}
         </ul>
       )}
-      {byThen && <p className={`${size === "sm" ? "text-3xs" : "text-2xs"} text-neutral-500`}>{byThen}</p>}
+      {byThen && <p className={`${size === "sm" ? "text-3xs" : "text-2xs"} text-ink-faint`}>{byThen}</p>}
     </div>
   );
 }

@@ -28,13 +28,13 @@ export default function EventInfo({
         onClick={() => setOpen(true)}
         aria-label={`How ${title} works`}
         title={`How ${title} works`}
-        className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full text-lg text-neutral-500 transition hover:bg-white/5 hover:text-neutral-200"
+        className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full text-lg text-ink-faint transition hover:bg-white/5 hover:text-ink-soft"
       >
         <Icon name="info" />
       </button>
       {open && (
         <Modal labelledBy={id} onClose={() => setOpen(false)} className="max-w-md">
-          <div className="flex max-h-[80vh] flex-col gap-3 overflow-y-auto rounded-2xl border border-neutral-800 bg-neutral-950 p-5 text-left shadow-2xl">
+          <div className="flex max-h-[80vh] flex-col gap-3 overflow-y-auto rounded-2xl border border-line bg-panel-deep p-5 text-left shadow-2xl">
             <div className="flex items-start justify-between gap-3">
               <h2 id={id} className="text-lg font-extrabold" style={{ color }}>
                 How {title} works
@@ -43,12 +43,12 @@ export default function EventInfo({
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close"
-                className="-mr-1 -mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-neutral-400 hover:bg-white/5 hover:text-white"
+                className="-mr-1 -mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-ink-muted hover:bg-white/5 hover:text-ink"
               >
                 <Icon name="close" />
               </button>
             </div>
-            <ul className="flex list-disc flex-col gap-2 pl-5 text-sm leading-relaxed text-neutral-300 marker:text-neutral-600">
+            <ul className="flex list-disc flex-col gap-2 pl-5 text-sm leading-relaxed text-ink-body marker:text-ink-dim">
               {children}
             </ul>
           </div>

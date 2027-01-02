@@ -93,7 +93,7 @@ export default function CopyScoreBlock(props: CopyScoreBlockProps) {
   return (
     <button
       onClick={() => void copyScore()}
-      className={`flex items-center gap-2 rounded-xl border border-neutral-700 bg-neutral-800/80 px-4 py-2.5 text-sm font-bold text-neutral-200 transition hover:border-brand-500/50 hover:bg-neutral-800 hover:text-brand-300 ${props.className ?? ""}`}
+      className={`flex items-center gap-2 rounded-xl border border-line-strong bg-panel-raised/80 px-4 py-2.5 text-sm font-bold text-ink-soft transition hover:border-brand-500/50 hover:bg-panel-raised hover:text-brand-300 ${props.className ?? ""}`}
     >
       {copied ? (
         <>

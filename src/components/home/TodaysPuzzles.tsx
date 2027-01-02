@@ -22,19 +22,19 @@ export default function TodaysPuzzles() {
             <Link
               key={p.id}
               href={p.href}
-              className="group flex min-h-16 items-center gap-3 rounded-2xl border border-neutral-800 bg-surface px-4 py-3 transition hover:border-neutral-600"
+              className="group flex min-h-16 items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 transition hover:border-line-bold"
             >
               <Icon name={p.icon as IconName} className="text-2xl" style={{ color: PUZZLE_MODE_COLOR }} />
               <span className="flex min-w-0 flex-1 flex-col">
-                <span className="truncate font-cardtitle text-white">{p.name}</span>
-                <span className={`truncate text-xs ${result ? "text-emerald-400" : "text-neutral-400"}`}>
+                <span className="truncate font-cardtitle text-ink">{p.name}</span>
+                <span className={`truncate text-xs ${result ? "text-emerald-400" : "text-ink-muted"}`}>
                   {result ? `Played today · ${result}` : p.tagline}
                 </span>
               </span>
               {result ? (
                 <Icon name="check" className="text-emerald-400" />
               ) : (
-                <Icon name="arrow_forward" className="text-neutral-500 transition group-hover:text-white" />
+                <Icon name="arrow_forward" className="text-ink-faint transition group-hover:text-ink" />
               )}
             </Link>
           );

@@ -10,9 +10,9 @@ export default function StealStatus({ draft, opponent = "CPU" }: { draft: DraftS
     <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 px-4 py-2.5 text-center text-xs text-amber-100">
       <p className="flex flex-wrap justify-center gap-x-3 gap-y-0.5 font-num">
         <span>
-          <Icon name="back_hand" /> Your steals <span className="font-bold text-white">{steal.left.user}</span>
+          <Icon name="back_hand" /> Your steals <span className="font-bold text-ink">{steal.left.user}</span>
         </span>
-        <span className="text-neutral-400">
+        <span className="text-ink-muted">
           {opponent} {steal.left.cpu}
         </span>
         {last && (

@@ -91,7 +91,7 @@ export default function TapTip({
           <div
             ref={float}
             role="tooltip"
-            className={`pointer-events-none fixed z-popover max-w-[calc(100vw-16px)] rounded-lg border border-neutral-700 bg-neutral-900/95 px-2.5 py-1.5 font-sans text-xs shadow-lg ${tipClassName}`}
+            className={`pointer-events-none fixed z-popover max-w-[calc(100vw-16px)] rounded-lg border border-line-strong bg-panel/95 px-2.5 py-1.5 font-sans text-xs shadow-lg ${tipClassName}`}
             style={{ left: at.right, top: at.bottom + 4 }}
           >
             {tip}

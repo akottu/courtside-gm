@@ -9,18 +9,18 @@ import type { CpuRatingResult } from "@/domain/cpu/cpuRating";
 export default function RatingResult({ rating }: { rating: CpuRatingResult }) {
   const up = rating.change >= 0;
   return (
-    <div className="flex flex-wrap items-center justify-center gap-x-1.5 text-xs text-neutral-400">
+    <div className="flex flex-wrap items-center justify-center gap-x-1.5 text-xs text-ink-muted">
       <span>{MODE_INFO[rating.format]?.name ?? "Mode"} rating</span>
-      <span className="font-num text-neutral-300">{rating.before}</span>
+      <span className="font-num text-ink-body">{rating.before}</span>
       {/* The arrow as an icon, centered on the numbers' line (a text "→" sits low in the condensed face). */}
-      <Icon name="arrow_forward" className="text-neutral-500" />
-      <span className="font-num font-bold text-white">{rating.after}</span>
+      <Icon name="arrow_forward" className="text-ink-faint" />
+      <span className="font-num font-bold text-ink">{rating.after}</span>
       <span className={`font-num font-bold ${up ? "text-emerald-400" : "text-red-400"}`}>
         ({up ? "+" : "−"}
         {Math.abs(rating.change)})
       </span>
       {rating.steps ? (
-        <span className="text-neutral-500">
+        <span className="text-ink-faint">
           ·{" "}
           {rating.steps
             .map(
@@ -30,7 +30,7 @@ export default function RatingResult({ rating }: { rating: CpuRatingResult }) {
             .join(", ")}
         </span>
       ) : (
-        <span className="text-neutral-500">
+        <span className="text-ink-faint">
           · vs {DIFFICULTY_LABELS[rating.tier] ?? rating.tier}, rated {rating.cpuRating}
         </span>
       )}

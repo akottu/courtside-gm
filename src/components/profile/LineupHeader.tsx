@@ -32,18 +32,18 @@ export default function LineupHeader({
   return (
     <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1.5">
       <div className="min-w-0">
-        <p className="text-base font-bold text-white">
+        <p className="text-base font-bold text-ink">
           <Icon name={icon} style={{ color }} /> {label}
         </p>
-        <p className="text-xs text-neutral-400">{sub}</p>
-        {vsPool && <p className="text-2xs text-neutral-500">{vsPool}</p>}
+        <p className="text-xs text-ink-muted">{sub}</p>
+        {vsPool && <p className="text-2xs text-ink-faint">{vsPool}</p>}
       </div>
       <div className="flex items-baseline gap-3">
         {rating !== null &&
           (century ? (
-            <CenturyPower power={rating} className="font-power text-2xl font-extrabold" plainClass="text-white" />
+            <CenturyPower power={rating} className="font-power text-2xl font-extrabold" plainClass="text-ink" />
           ) : (
-            <span className="font-power text-2xl font-extrabold text-white">{rating.toFixed(1)}</span>
+            <span className="font-power text-2xl font-extrabold text-ink">{rating.toFixed(1)}</span>
           ))}
         {result && (
           <span className={`text-xs font-semibold ${result.won ? "text-emerald-400" : "text-red-400"}`}>

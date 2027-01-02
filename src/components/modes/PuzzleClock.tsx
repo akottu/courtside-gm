@@ -9,7 +9,7 @@ export default function PuzzleClock({ seconds, done = false }: { seconds: number
   if (seconds === null) return null;
   return (
     <p
-      className={`inline-flex items-center gap-1 font-num text-sm tabular-nums ${done ? "text-white" : "text-neutral-300"}`}
+      className={`inline-flex items-center gap-1 font-num text-sm tabular-nums ${done ? "text-ink" : "text-ink-body"}`}
       role="timer"
       aria-label={`Time ${puzzleTime(seconds)}`}
     >

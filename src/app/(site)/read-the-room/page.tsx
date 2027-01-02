@@ -39,8 +39,8 @@ export default function ReadTheRoomPage() {
 
       <GroupModeSteps steps={steps} />
 
-      <figure className="rounded-2xl border border-neutral-800 bg-surface p-4">
-        <figcaption className="mb-3 text-sm font-bold text-white">For example: five bids on one player</figcaption>
+      <figure className="rounded-2xl border border-line bg-surface p-4">
+        <figcaption className="mb-3 text-sm font-bold text-ink">For example: five bids on one player</figcaption>
         <ol className="flex flex-wrap items-end gap-2" aria-label="Bids from low to high">
           {EXAMPLE.map(({ who, bid }, i) => {
             const middle = i === Math.floor((EXAMPLE.length - 1) / 2);
@@ -48,12 +48,12 @@ export default function ReadTheRoomPage() {
               <li
                 key={who}
                 className={`flex min-w-16 flex-1 flex-col items-center rounded-xl border px-2 py-2 ${
-                  middle ? "border-2 bg-white/5" : "border-neutral-800"
+                  middle ? "border-2 bg-white/5" : "border-line"
                 }`}
                 style={middle ? { borderColor: GROUP_MODE_COLOR } : undefined}
               >
-                <span className="font-money text-lg font-extrabold text-white">${bid}</span>
-                <span className="text-2xs text-neutral-400">{who}</span>
+                <span className="font-money text-lg font-extrabold text-ink">${bid}</span>
+                <span className="text-2xs text-ink-muted">{who}</span>
                 {middle && (
                   <Eyebrow as="span" size="xs" className="mt-1" style={{ color: GROUP_MODE_COLOR }}>
                     Middle · wins
@@ -63,7 +63,7 @@ export default function ReadTheRoomPage() {
             );
           })}
         </ol>
-        <p className="mt-3 text-sm text-neutral-400">
+        <p className="mt-3 text-sm text-ink-muted">
           The Pro gets him for $6. The Legend&apos;s $15 was too high and your $4 too low.
         </p>
       </figure>

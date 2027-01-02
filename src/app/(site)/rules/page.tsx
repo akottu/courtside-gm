@@ -97,7 +97,7 @@ export default function RulesPage() {
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
           <p>
             A blind-bid NBA draft. You and your opponent each get{" "}
-            <strong className="text-white">${STARTING_BUDGET}</strong>. {DRAFT_POOL_SIZE} players are dealt from a pool,
+            <strong className="text-ink">${STARTING_BUDGET}</strong>. {DRAFT_POOL_SIZE} players are dealt from a pool,
             and they come up one at a time. Bid in secret; the higher bid gets him. Fill {ROSTER_SIZE} spots, PG to C,
             then your teams play a simulated best-of-{SERIES_GAMES}.{" "}
             <Link href="/draft" className="font-semibold text-brand-400">
@@ -126,7 +126,7 @@ export default function RulesPage() {
       <LegalSection title="Modes">
         {GROUPS.map((g) => (
           <div key={g.kind} className="flex flex-col gap-1.5">
-            <h3 className="font-bold text-white">{g.title}</h3>
+            <h3 className="font-bold text-ink">{g.title}</h3>
             <ul>
               {playable
                 .filter((m) => m.kind === g.kind)
@@ -139,7 +139,7 @@ export default function RulesPage() {
           </div>
         ))}
         <div className="flex flex-col gap-1.5">
-          <h3 className="font-bold text-white">All month</h3>
+          <h3 className="font-bold text-ink">All month</h3>
           <ul>
             <li>
               <Link href="/franchise">Monthly Franchise</Link>: build a {GM_ROSTER_SIZE}-man team over the month from a
@@ -157,7 +157,7 @@ export default function RulesPage() {
         <div className="flex flex-col gap-4">
           {FAQ.map(([q, a]) => (
             <div key={q}>
-              <h3 className="font-bold text-white">{q}</h3>
+              <h3 className="font-bold text-ink">{q}</h3>
               <p className="mt-1">{a}</p>
             </div>
           ))}

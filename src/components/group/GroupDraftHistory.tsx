@@ -34,7 +34,7 @@ export default function GroupDraftHistory({ state, me }: { state: GroupState; me
         ? "You"
         : state.seats[winner].name;
   return (
-    <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60">
+    <div className="rounded-2xl border border-line bg-panel/60">
       <button
         onClick={() => setOpen((o) => !o)}
         className="flex w-full items-center justify-between px-5 py-4 text-left"
@@ -43,13 +43,13 @@ export default function GroupDraftHistory({ state, me }: { state: GroupState; me
         <Eyebrow as="span" size="lg" className="text-brand-400">
           Draft history
         </Eyebrow>
-        <span className="text-neutral-500">
+        <span className="text-ink-faint">
           <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
         </span>
       </button>
       {open && (
-        <div className="border-t border-neutral-800 px-2 py-3 sm:px-4">
-          <div className={`${GRID} px-2 pb-1.5 text-3xs font-bold uppercase tracking-wider text-neutral-600 sm:px-3`}>
+        <div className="border-t border-line px-2 py-3 sm:px-4">
+          <div className={`${GRID} px-2 pb-1.5 text-3xs font-bold uppercase tracking-wider text-ink-dim sm:px-3`}>
             <span className="text-center">#</span>
             <span className="text-center">Ovr</span>
             <span>Player</span>
@@ -68,24 +68,24 @@ export default function GroupDraftHistory({ state, me }: { state: GroupState; me
                       ? "border border-green-900/30 bg-green-950/20"
                       : h.how === "requeued"
                         ? "border border-yellow-900/30 bg-yellow-950/20"
-                        : "bg-neutral-800/30"
+                        : "bg-panel-raised/30"
                   }`}
                 >
-                  <span className="flex h-6 w-6 items-center justify-center justify-self-center rounded-full bg-neutral-700/60 text-2xs font-bold text-neutral-300">
+                  <span className="flex h-6 w-6 items-center justify-center justify-self-center rounded-full bg-panel-strong/60 text-2xs font-bold text-ink-body">
                     {h.round}
                   </span>
                   <TierRating rating={h.player.rating} className="text-center font-rating text-sm font-bold" />
                   <span className="min-w-0 leading-tight">
-                    <span className="font-player block truncate text-sm font-medium text-neutral-100">
+                    <span className="font-player block truncate text-sm font-medium text-ink-bright">
                       {h.player.name}
                     </span>
-                    <span className="block truncate text-2xs text-neutral-500">{playerLine(h.player)}</span>
+                    <span className="block truncate text-2xs text-ink-faint">{playerLine(h.player)}</span>
                   </span>
-                  <span className="text-center font-num text-xs text-neutral-300">
+                  <span className="text-center font-num text-xs text-ink-body">
                     {h.how === "free" || !mine ? "–" : mine.passed ? "pass" : `$${mine.amount}`}
                   </span>
                   <span
-                    className={`truncate text-right text-xs ${won ? "font-semibold text-green-400" : h.winner === null ? "text-yellow-500" : "text-neutral-300"}`}
+                    className={`truncate text-right text-xs ${won ? "font-semibold text-green-400" : h.winner === null ? "text-yellow-500" : "text-ink-body"}`}
                   >
                     <IconText
                       text={
@@ -113,22 +113,22 @@ function TeamBids({ state, me, h }: { state: GroupState; me: number; h: GroupHis
   const order = [myTeam, 1 - myTeam];
   const seatName = (seat: number) => (seat === me ? "You" : state.seats[seat].name);
   return (
-    <div className="col-span-full mt-1 flex flex-col gap-0.5 border-t border-neutral-800/60 pt-1.5 pl-8 text-2xs sm:pl-10">
+    <div className="col-span-full mt-1 flex flex-col gap-0.5 border-t border-line/60 pt-1.5 pl-8 text-2xs sm:pl-10">
       {order.map((team) => {
         const bids = teamSeats(state, team).map((seat) => ({ seat, b: h.bids.find((x) => x.seat === seat) }));
         const total = bids.reduce((sum, { b }) => sum + (b && !b.passed ? b.amount : 0), 0);
         const label = me >= 0 ? (team === myTeam ? "Your team" : "Their team") : `Team ${team + 1}`;
         return (
-          <p key={team} className="flex flex-wrap items-baseline gap-x-2 text-neutral-400">
+          <p key={team} className="flex flex-wrap items-baseline gap-x-2 text-ink-muted">
             <span
-              className={`w-24 shrink-0 font-bold ${team === myTeam && me >= 0 ? "text-brand-400" : "text-neutral-300"}`}
+              className={`w-24 shrink-0 font-bold ${team === myTeam && me >= 0 ? "text-brand-400" : "text-ink-body"}`}
             >
               {label} <span className="font-money">${total}</span>
             </span>
             {bids.map(({ seat, b }) => (
               <span key={seat} className="whitespace-nowrap">
                 {seatName(seat)}{" "}
-                <span className="font-money text-neutral-200">{!b ? "–" : b.passed ? "pass" : `$${b.amount}`}</span>
+                <span className="font-money text-ink-soft">{!b ? "–" : b.passed ? "pass" : `$${b.amount}`}</span>
               </span>
             ))}
           </p>

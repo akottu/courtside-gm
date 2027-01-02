@@ -40,15 +40,15 @@ export default function StealOfferPanel({
         {free ? (
           <>
             {" "}
-            for <span className="font-money font-bold text-white">${paid}</span>. Steal him?
+            for <span className="font-money font-bold text-ink">${paid}</span>. Steal him?
           </>
         ) : (
           <>
-            . Steal him for <span className="font-money font-bold text-white">${offer.price}</span>?
+            . Steal him for <span className="font-money font-bold text-ink">${offer.price}</span>?
           </>
         )}
       </p>
-      <p className="text-xs text-neutral-400">
+      <p className="text-xs text-ink-muted">
         {free
           ? `He's yours for nothing, and ${opponent}'s $${paid} is gone.`
           : `${opponent} gets their $${paid} back; you pay $${offer.price}.`}{" "}

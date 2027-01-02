@@ -4,7 +4,7 @@
  */
 export default function Wordmark({ className = "" }: { className?: string }) {
   return (
-    <span className={`font-logo uppercase leading-none text-white ${className}`}>
+    <span className={`font-logo uppercase leading-none text-ink ${className}`}>
       Courtside<span className="text-gold">GM</span>
     </span>
   );

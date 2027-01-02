@@ -37,10 +37,10 @@ export default function TeamBidBars({
         return (
           <div
             key={team}
-            className={`rounded-xl px-3 py-2 text-left ${won ? "bg-brand-500/10 ring-1 ring-brand-400" : "bg-neutral-950/40"}`}
+            className={`rounded-xl px-3 py-2 text-left ${won ? "bg-brand-500/10 ring-1 ring-brand-400" : "bg-panel-deep/40"}`}
           >
             <div className="flex items-baseline justify-between gap-2">
-              <span className={`text-xs font-bold ${won ? "text-brand-200" : "text-neutral-300"}`}>
+              <span className={`text-xs font-bold ${won ? "text-brand-200" : "text-ink-body"}`}>
                 {me >= 0 && teams[me] === team ? "Your team" : `Team ${team + 1}`}
                 {won && (
                   <Eyebrow as="span" size="xs" className="ml-1.5 text-brand-300">
@@ -48,12 +48,12 @@ export default function TeamBidBars({
                   </Eyebrow>
                 )}
               </span>
-              <span className={`font-money text-sm font-bold ${won ? "text-brand-200" : "text-neutral-200"}`}>
+              <span className={`font-money text-sm font-bold ${won ? "text-brand-200" : "text-ink-soft"}`}>
                 ${totals[team]}
               </span>
             </div>
             <div
-              className="mt-1 flex h-3 overflow-hidden rounded-full bg-neutral-800"
+              className="mt-1 flex h-3 overflow-hidden rounded-full bg-panel-raised"
               style={{ width: `${Math.max(6, (totals[team] / top) * 100)}%` }}
               aria-hidden
             >
@@ -67,7 +67,7 @@ export default function TeamBidBars({
                 ) : null,
               )}
             </div>
-            <p className="mt-1 flex flex-wrap gap-x-3 text-2xs text-neutral-400">
+            <p className="mt-1 flex flex-wrap gap-x-3 text-2xs text-ink-muted">
               {seats.map((seat, i) => {
                 const b = entry.bids.find((x) => x.seat === seat);
                 return (

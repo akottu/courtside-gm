@@ -110,7 +110,7 @@ function Climb({ round, compact = false }: { round: number; compact?: boolean })
             <li key={t.name} className="flex min-w-0 flex-1 flex-col items-center gap-1">
               <span className="h-1.5 w-full rounded-full" style={{ background: done || current ? hex : "#262626" }} />
               <span
-                className={`block w-full truncate text-center text-3xs font-bold sm:text-2xs ${current ? "text-white" : "text-neutral-500"}`}
+                className={`block w-full truncate text-center text-3xs font-bold sm:text-2xs ${current ? "text-ink" : "text-ink-faint"}`}
                 title={t.name}
               >
                 {SHORT_TIER[t.name] ?? t.name}
@@ -121,7 +121,7 @@ function Climb({ round, compact = false }: { round: number; compact?: boolean })
           <li
             key={t.name}
             aria-current={current ? "step" : undefined}
-            className={`flex min-w-0 flex-[1_1_120px] flex-col gap-2 rounded-[14px] border p-3 ${current ? "bg-[#140f1f]" : "border-neutral-800 bg-surface"}`}
+            className={`flex min-w-0 flex-[1_1_120px] flex-col gap-2 rounded-[14px] border p-3 ${current ? "bg-[#140f1f]" : "border-line bg-surface"}`}
             style={current ? { borderColor: hex } : undefined}
           >
             <span className="text-[13px] font-extrabold" style={{ color: done || current ? hex : "#a3a3a3" }}>
@@ -148,7 +148,7 @@ function Climb({ round, compact = false }: { round: number; compact?: boolean })
                 ))
               )}
             </span>
-            <span className="text-2xs text-neutral-400">
+            <span className="text-2xs text-ink-muted">
               {done
                 ? "cleared"
                 : current
@@ -175,9 +175,9 @@ function TierProgress({ round, poolId }: { round: number; poolId: string }) {
         <span className="inline-flex items-center gap-2 font-bold text-rose-300">
           <Icon name="local_fire_department" className="text-rose-400" />
           Round {round}
-          <span className="font-normal text-neutral-400">· {wins(round - 1)} so far</span>
+          <span className="font-normal text-ink-muted">· {wins(round - 1)} so far</span>
         </span>
-        <span className="text-neutral-400">
+        <span className="text-ink-muted">
           <span className="font-bold" style={{ color: TIER_HEX[tier.name] }}>
             {DIFFICULTY_LABELS[tier.difficulty] ?? tier.name} CPU
           </span>{" "}
@@ -206,7 +206,7 @@ function GauntletHub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => v
             <Eyebrow size="lg" className="inline-flex items-center gap-2 text-rose-300">
               <Icon name="local_fire_department" className="text-rose-400" /> Gauntlet{streak > 0 ? " · your run" : ""}
             </Eyebrow>
-            <Title size="hero" className="mt-2 text-white">
+            <Title size="hero" className="mt-2 text-ink">
               {streak > 0 ? (
                 <>
                   <span className="font-num text-rose-300">{streak}</span> {streak === 1 ? "win" : "wins"} in a row
@@ -215,7 +215,7 @@ function GauntletHub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => v
                 "How far can you go?"
               )}
             </Title>
-            <p className="mt-1.5 text-[15px] text-neutral-200">
+            <p className="mt-1.5 text-[15px] text-ink-soft">
               {streak > 0
                 ? `Next: round ${run.round} vs ${aOrAn(DIFFICULTY_LABELS[tier.difficulty] ?? tier.name)} CPU`
                 : "A fresh draft every round against a tougher CPU. Lose one series and the run is over."}
@@ -229,9 +229,9 @@ function GauntletHub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => v
             >
               <Icon name="play_arrow" className="text-2xl" /> {streak > 0 ? `Play round ${run.round}` : "Start a run"}
             </button>
-            <p className="text-center text-[13px] text-neutral-300">Random pool · one series lost ends the run</p>
+            <p className="text-center text-[13px] text-ink-body">Random pool · one series lost ends the run</p>
             {onNewRun && (
-              <button onClick={onNewRun} className="min-h-10 text-sm font-semibold text-neutral-400 hover:text-white">
+              <button onClick={onNewRun} className="min-h-10 text-sm font-semibold text-ink-muted hover:text-ink">
                 Start over from round 1
               </button>
             )}
@@ -249,7 +249,7 @@ function GauntletHub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => v
               <div className="flex items-baseline justify-between">
                 <SectionLabel id="log-h">Run so far</SectionLabel>
                 {run.results.length > recent.length && (
-                  <span className="text-[13px] text-neutral-400">
+                  <span className="text-[13px] text-ink-muted">
                     last {recent.length} of {run.results.length}
                   </span>
                 )}
@@ -259,11 +259,11 @@ function GauntletHub({ run, onPlay, onNewRun }: { run: SavedRun; onPlay: () => v
           )}
           <section aria-labelledby="odds-h" className={`${card} flex min-w-0 flex-[1_1_280px] flex-col gap-2 p-[18px]`}>
             <SectionLabel id="odds-h">How it&rsquo;s decided</SectionLabel>
-            <p className="text-sm leading-relaxed text-neutral-300">
+            <p className="text-sm leading-relaxed text-ink-body">
               Each round is a 7-game series, and no luck: the higher power always takes it. Level scores go to the team
               with more chemistry, then to you.
             </p>
-            <p className="text-sm leading-relaxed text-neutral-300">
+            <p className="text-sm leading-relaxed text-ink-body">
               Five rounds per tier, then Legend for as long as you last.
             </p>
           </section>
@@ -280,9 +280,9 @@ function RunLog({ results }: { results: RoundResult[] }) {
     <ul className="mt-2 list-none p-0">
       {results.map((r) => (
         <li key={r.round} className="flex items-center gap-3 border-b border-[#1c1c1c] py-2.5 text-sm last:border-0">
-          <span className="w-8 font-num text-neutral-400">R{r.round}</span>
+          <span className="w-8 font-num text-ink-muted">R{r.round}</span>
           <PoolLabel id={r.poolId} className="min-w-0 flex-1" />
-          <span className="w-[84px] text-neutral-400">{r.tierName}</span>
+          <span className="w-[84px] text-ink-muted">{r.tierName}</span>
           <span
             className={`w-10 text-right font-num font-bold ${r.series.winner === "user" ? "text-green-300" : "text-red-300"}`}
           >
@@ -428,11 +428,11 @@ function GauntletInner() {
   const status = (
     <div className="flex flex-col gap-3">
       <div className={`${card} flex flex-wrap items-center justify-between gap-3 px-4 py-3`}>
-        <p className="inline-flex items-center gap-2 text-[15px] font-bold text-white">
+        <p className="inline-flex items-center gap-2 text-[15px] font-bold text-ink">
           <Icon name="local_fire_department" className="text-rose-400" />
           {won ? `${wins(streak)} in a row` : `Final streak: ${wins(streak)}`}
         </p>
-        <p className="text-sm text-neutral-400">
+        <p className="text-sm text-ink-muted">
           {won ? (
             <>
               Next: round {run.round + 1} vs{" "}
@@ -453,7 +453,7 @@ function GauntletInner() {
             Tier up
           </Eyebrow>
           <span style={{ color: TIER_HEX[tier.name] }}>{tier.name}</span>
-          <Icon name="arrow_forward" className="text-neutral-400" />
+          <Icon name="arrow_forward" className="text-ink-muted" />
           <span style={{ color: TIER_HEX[nextTier.name] }}>{nextTier.name}</span>
         </div>
       )}

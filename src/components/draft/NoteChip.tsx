@@ -12,8 +12,8 @@ export default function NoteChip({ note }: { note: PlayerNote }) {
           : note.tone === "costar"
             ? "bg-brand-400/10 text-brand-400/90"
             : note.tone === "plain"
-              ? "bg-neutral-700/60 text-neutral-300"
-              : "bg-neutral-800 text-neutral-500"
+              ? "bg-panel-strong/60 text-ink-body"
+              : "bg-panel-raised text-ink-faint"
       }`}
     >
       <IconText text={note.text} />

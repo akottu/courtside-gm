@@ -316,7 +316,7 @@ export default function DraftBoard({
                     power: liveTeamScore(draft, "cpu"),
                     mine: false,
                   }),
-                  activeClass: "bg-neutral-800 text-neutral-200",
+                  activeClass: "bg-panel-raised text-ink-soft",
                 },
               ]}
             />
@@ -474,12 +474,12 @@ export function FreeAwardPanel({
         className={`animate-pop rounded-xl border px-4 py-2 text-center text-sm font-semibold ${
           youReceive
             ? "border-brand-500/40 bg-brand-500/10 text-brand-300"
-            : "border-neutral-700 bg-neutral-900 text-neutral-400"
+            : "border-line-strong bg-panel text-ink-muted"
         }`}
       >
         {youReceive ? `You receive ${player.name} for free!` : `${opponent} receives ${player.name} for free!`}
       </p>
-      <p className="text-xs text-neutral-600">
+      <p className="text-xs text-ink-dim">
         {youReceive ? `The ${opponent}'s roster is full` : "Your roster is full"} &mdash; the rest of the pool is being
         assigned.
       </p>
@@ -507,7 +507,7 @@ export function RevealPanel({
 
   return (
     <div
-      className={`flex w-full flex-col items-center rounded-2xl border border-neutral-800 bg-neutral-900 text-center ${
+      className={`flex w-full flex-col items-center rounded-2xl border border-line bg-panel text-center ${
         compact ? "gap-1.5 p-3" : "animate-pop gap-3 p-6"
       }`}
     >
@@ -519,19 +519,17 @@ export function RevealPanel({
           name={reveal.player.name}
           className="h-10 w-10"
         />
-        <p className="text-sm text-neutral-400">{reveal.player.name}</p>
+        <p className="text-sm text-ink-muted">{reveal.player.name}</p>
       </div>
       <div className="flex items-center gap-6">
         <div>
-          <p className="text-xs text-neutral-500">You</p>
-          <p className="font-money text-2xl font-bold text-white">
-            {reveal.userPassed ? "Pass" : `$${reveal.userBid}`}
-          </p>
+          <p className="text-xs text-ink-faint">You</p>
+          <p className="font-money text-2xl font-bold text-ink">{reveal.userPassed ? "Pass" : `$${reveal.userBid}`}</p>
         </div>
-        <span className="text-neutral-600">vs</span>
+        <span className="text-ink-dim">vs</span>
         <div>
-          <p className="max-w-[6rem] truncate text-xs text-neutral-500">{opponent}</p>
-          <p className="font-money text-2xl font-bold text-white">{reveal.cpuPassed ? "Pass" : `$${reveal.cpuBid}`}</p>
+          <p className="max-w-[6rem] truncate text-xs text-ink-faint">{opponent}</p>
+          <p className="font-money text-2xl font-bold text-ink">{reveal.cpuPassed ? "Pass" : `$${reveal.cpuBid}`}</p>
         </div>
       </div>
 
@@ -564,11 +562,7 @@ export function RevealPanel({
           ) : null}
           <p
             className={`text-lg font-bold ${
-              reveal.winner === "user"
-                ? "text-brand-400"
-                : reveal.winner === "cpu"
-                  ? "text-red-400"
-                  : "text-neutral-400"
+              reveal.winner === "user" ? "text-brand-400" : reveal.winner === "cpu" ? "text-red-400" : "text-ink-muted"
             }`}
           >
             {winnerText}
@@ -589,11 +583,11 @@ function GivenLine({ reveal, opponent }: { reveal: NonNullable<DraftState["revea
   const theirs = mine ? reveal.given.worse : reveal.given.better;
   return (
     <div className="flex flex-col gap-0.5 text-sm">
-      <p className="text-neutral-200">
-        You get <span className="font-bold text-white">{yours.name}</span> ({yours.rating})
+      <p className="text-ink-soft">
+        You get <span className="font-bold text-ink">{yours.name}</span> ({yours.rating})
       </p>
-      <p className="text-neutral-400">
-        {opponent} gets <span className="font-semibold text-neutral-200">{theirs.name}</span> ({theirs.rating})
+      <p className="text-ink-muted">
+        {opponent} gets <span className="font-semibold text-ink-soft">{theirs.name}</span> ({theirs.rating})
       </p>
       {reveal.moneyTie && (
         <p className="text-xs font-semibold text-amber-300">
@@ -615,10 +609,10 @@ function CutSlot({ entry, category }: { entry: RosterEntry | null; category: str
   }
   return (
     <div className="flex flex-col gap-1">
-      <Eyebrow as="span" size="sm" className="pl-1 text-neutral-400">
+      <Eyebrow as="span" size="sm" className="pl-1 text-ink-muted">
         Cut · sits out
       </Eyebrow>
-      <div className="rounded-xl border border-dashed border-neutral-800 px-4 py-3 text-sm text-neutral-600">
+      <div className="rounded-xl border border-dashed border-line px-4 py-3 text-sm text-ink-dim">
         The weakest fit of six
       </div>
     </div>

@@ -27,17 +27,17 @@ export default function PoolShopRow({
   const [peek, setPeek] = useState(false);
   const short = coins < pool.cost;
   return (
-    <li className="flex flex-col gap-2 rounded-xl border border-neutral-800 bg-surface px-3.5 py-3">
+    <li className="flex flex-col gap-2 rounded-xl border border-line bg-surface px-3.5 py-3">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <PoolLabel id={pool.poolId} name={pool.name} className="text-[15px] font-bold text-white" />
-          <p className="text-xs text-neutral-500">{poolSize(pool.poolId)} players</p>
+          <PoolLabel id={pool.poolId} name={pool.name} className="text-[15px] font-bold text-ink" />
+          <p className="text-xs text-ink-faint">{poolSize(pool.poolId)} players</p>
         </div>
         <button
           type="button"
           onClick={() => setPeek(true)}
           aria-label={`Players in ${pool.name}`}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-neutral-500 transition hover:bg-neutral-800 hover:text-brand-400"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink-faint transition hover:bg-panel-raised hover:text-brand-400"
         >
           <Icon name="info" />
         </button>
@@ -54,25 +54,25 @@ export default function PoolShopRow({
             {pool.cost > 0 && <Coins amount={pool.cost} />}
           </button>
           {short && (
-            <span className="text-2xs text-neutral-500">
+            <span className="text-2xs text-ink-faint">
               {(pool.cost - coins).toLocaleString()} {pool.cost - coins === 1 ? "coin" : "coins"} to go
             </span>
           )}
         </div>
       ) : (
         <div className="flex flex-col gap-1">
-          <p className="flex flex-wrap items-center gap-x-1.5 text-xs text-neutral-400">
+          <p className="flex flex-wrap items-center gap-x-1.5 text-xs text-ink-muted">
             <Icon name="lock" className="text-[14px]" />
             {pool.condition}
             {pool.cost > 0 && (
-              <span className="text-neutral-500">
-                · then <Coins amount={pool.cost} className="text-neutral-400" />
+              <span className="text-ink-faint">
+                · then <Coins amount={pool.cost} className="text-ink-muted" />
               </span>
             )}
           </p>
           {pool.progress && (
             <div
-              className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-800"
+              className="h-1.5 w-full overflow-hidden rounded-full bg-panel-raised"
               role="progressbar"
               aria-valuemin={0}
               aria-valuemax={pool.progress.need}

@@ -75,15 +75,15 @@ export default function LockerUpgrades({
     onPeek(null);
   };
   return (
-    <section className="mt-2 rounded-xl border border-neutral-800 bg-neutral-950/60">
+    <section className="mt-2 rounded-xl border border-line bg-panel-deep/60">
       <button
         type="button"
         onClick={toggle}
         aria-expanded={open}
         className="flex w-full items-center justify-between px-3 py-2.5 text-left"
       >
-        <span className="text-xs font-bold text-neutral-200">Upgrades</span>
-        <span className="flex items-center gap-2 text-2xs text-neutral-500">
+        <span className="text-xs font-bold text-ink-soft">Upgrades</span>
+        <span className="flex items-center gap-2 text-2xs text-ink-faint">
           {SLOTS.map((s) => {
             const w = worn[s];
             return (
@@ -96,7 +96,7 @@ export default function LockerUpgrades({
         </span>
       </button>
       {open && (
-        <div className="border-t border-neutral-800 px-2 pb-2 pt-2">
+        <div className="border-t border-line px-2 pb-2 pt-2">
           <div className="grid grid-cols-5 gap-1" role="tablist" aria-label="Slots">
             {SLOTS.map((s) => (
               <button
@@ -105,7 +105,7 @@ export default function LockerUpgrades({
                 role="tab"
                 aria-selected={slot === s}
                 onClick={() => pickSlot(s)}
-                className={`rounded-lg px-1 py-1.5 text-center text-2xs font-semibold ${slot === s ? "bg-neutral-800 text-white" : "text-neutral-500 hover:text-neutral-300"}`}
+                className={`rounded-lg px-1 py-1.5 text-center text-2xs font-semibold ${slot === s ? "bg-panel-raised text-ink" : "text-ink-faint hover:text-ink-body"}`}
               >
                 {SLOT_LABELS[s]}
               </button>
@@ -116,10 +116,10 @@ export default function LockerUpgrades({
               {item && <LockerPreview item={item} style={style} displayName={displayName} />}
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-xs font-semibold text-neutral-100">
+              <span className="block truncate text-xs font-semibold text-ink-bright">
                 {item ? item.label : "Nothing on"}
               </span>
-              <span className="block text-3xs text-neutral-500">
+              <span className="block text-3xs text-ink-faint">
                 {!item
                   ? `Pick a ${SLOT_LABELS[slot].toLowerCase()} first.`
                   : item.default
@@ -130,7 +130,7 @@ export default function LockerUpgrades({
             <button
               type="button"
               onClick={() => onPick(slot)}
-              className="shrink-0 rounded-md border border-neutral-700 px-2.5 py-1 text-2xs font-semibold text-neutral-300 hover:border-neutral-500"
+              className="shrink-0 rounded-md border border-line-strong px-2.5 py-1 text-2xs font-semibold text-ink-body hover:border-line-loud"
             >
               Change
             </button>

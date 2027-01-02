@@ -76,11 +76,11 @@ export default function PlayCard() {
     >
       <div className="min-w-0 flex-1">
         <Eyebrow className="text-brand-400">{first ? "Your first draft" : "Play again"}</Eyebrow>
-        <ModeName as="h2" id="play-h" size="xl" className="mt-0.5 flex min-w-0 items-center gap-2 text-white">
+        <ModeName as="h2" id="play-h" size="xl" className="mt-0.5 flex min-w-0 items-center gap-2 text-ink">
           <Icon name={info.icon} className="shrink-0" style={{ color: info.color }} />
           <span className="truncate">{info.name}</span>
         </ModeName>
-        <p className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-[13px] text-neutral-300">
+        <p className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-[13px] text-ink-body">
           {run ? (
             <span>Picks its own pools and CPUs</span>
           ) : (
@@ -90,7 +90,7 @@ export default function PlayCard() {
             </>
           )}
         </p>
-        {!user && <p className="mt-1 text-xs text-neutral-400">No sign-in needed to play.</p>}
+        {!user && <p className="mt-1 text-xs text-ink-muted">No sign-in needed to play.</p>}
       </div>
       <div className="grid shrink-0 grid-cols-[2fr_1fr] gap-2 sm:flex">
         <Link

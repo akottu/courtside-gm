@@ -83,21 +83,21 @@ export default function YourMoveCard({ moves }: { moves: Move[] }) {
           {top.live && <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-red-500 align-middle" />}
           Your move{moves.length > 1 ? ` · ${moves.length} games` : ""}
         </Eyebrow>
-        <p className="mt-1 truncate text-lg font-extrabold text-white">{top.title}</p>
-        <p className="text-sm text-neutral-300">{top.sub}</p>
+        <p className="mt-1 truncate text-lg font-extrabold text-ink">{top.title}</p>
+        <p className="text-sm text-ink-body">{top.sub}</p>
       </div>
       <div className="flex shrink-0 gap-2">
         {moves.length > 1 && (
           <Link
             href={ONLINE_HREF}
-            className="font-button inline-flex min-h-12 items-center rounded-[14px] border border-neutral-700 px-4 text-sm font-semibold text-neutral-200 hover:border-neutral-500"
+            className="font-button inline-flex min-h-12 items-center rounded-[14px] border border-line-strong px-4 text-sm font-semibold text-ink-soft hover:border-line-loud"
           >
             All {moves.length}
           </Link>
         )}
         <Link
           href={top.href}
-          className="font-button inline-flex min-h-12 items-center rounded-[14px] bg-red-500 px-5 text-[15px] font-extrabold text-white transition hover:bg-red-400"
+          className="font-button inline-flex min-h-12 items-center rounded-[14px] bg-red-500 px-5 text-[15px] font-extrabold text-ink transition hover:bg-red-400"
         >
           Continue
         </Link>

@@ -59,7 +59,7 @@ export default function SeatCardZoom({
       <div
         onClick={onClose}
         className={`relative flex h-[28rem] w-72 cursor-zoom-out flex-col items-center overflow-hidden rounded-3xl border-2 bg-gradient-to-b from-neutral-900 to-neutral-950 px-3.5 pt-3.5 text-center ${
-          border ? border.className : "border-neutral-700"
+          border ? border.className : "border-line-strong"
         }`}
         style={border?.style}
       >
@@ -80,17 +80,17 @@ export default function SeatCardZoom({
           </div>
           <div className="absolute left-2.5 top-2.5">
             <div
-              className={`flex w-16 flex-col items-center bg-neutral-950 pt-1 [clip-path:polygon(0_0,100%_0,100%_78%,50%_100%,0_78%)] ${weight ? "h-[6.25rem]" : "h-[4.75rem]"}`}
+              className={`flex w-16 flex-col items-center bg-panel-deep pt-1 [clip-path:polygon(0_0,100%_0,100%_78%,50%_100%,0_78%)] ${weight ? "h-[6.25rem]" : "h-[4.75rem]"}`}
             >
               {showRating ? (
                 <TierRating rating={p.rating} shown={p.rating} shine className="font-rating text-[38px] leading-none" />
               ) : (
-                <span className="font-rating text-[38px] leading-none text-neutral-500">?</span>
+                <span className="font-rating text-[38px] leading-none text-ink-faint">?</span>
               )}
-              <span className="font-badge text-sm font-bold text-white">{label}</span>
+              <span className="font-badge text-sm font-bold text-ink">{label}</span>
               {weight && (
                 <span
-                  className={`font-bignum text-lg font-bold leading-tight ${note?.tone === "star" || note?.tone === "costar" ? "text-brand-400" : "text-neutral-300"}`}
+                  className={`font-bignum text-lg font-bold leading-tight ${note?.tone === "star" || note?.tone === "costar" ? "text-brand-400" : "text-ink-body"}`}
                 >
                   {weight}
                 </span>
@@ -112,11 +112,11 @@ export default function SeatCardZoom({
             </span>
           )}
         </div>
-        <div className="relative -mt-3.5 w-full rounded-xl border border-white/15 bg-neutral-950 px-2 py-1.5">
-          <h2 id={titleId} className="truncate font-player text-2xl leading-tight text-white">
+        <div className="relative -mt-3.5 w-full rounded-xl border border-white/15 bg-panel-deep px-2 py-1.5">
+          <h2 id={titleId} className="truncate font-player text-2xl leading-tight text-ink">
             {p.name}
           </h2>
-          <p className="text-sm text-neutral-400">{playerLine(p)}</p>
+          <p className="text-sm text-ink-muted">{playerLine(p)}</p>
         </div>
         {note && !weight && (
           <span className="mt-2">
@@ -125,7 +125,7 @@ export default function SeatCardZoom({
         )}
         <Accolades player={honoured} size="md" center className="mt-2.5 max-h-20 overflow-hidden" />
         <TraitNote playerId={p.id} className="mt-2.5 w-full text-left" />
-        <Eyebrow size="xs" className="mt-auto pb-3 pt-2 text-neutral-600">
+        <Eyebrow size="xs" className="mt-auto pb-3 pt-2 text-ink-dim">
           Tap to shrink
         </Eyebrow>
       </div>

@@ -19,9 +19,9 @@ export default function RoundRobinTable({ results, state, mySeat, selected, onSe
   const name = (seat: number) => (seat === mySeat ? "You" : (state.seats[seat]?.name ?? "GM"));
   return (
     <div className="flex flex-col gap-4">
-      <div className="overflow-x-auto rounded-xl border border-neutral-800">
+      <div className="overflow-x-auto rounded-xl border border-line">
         <table className="w-full min-w-[320px] text-left text-sm">
-          <thead className="bg-neutral-900 text-2xs uppercase tracking-wider text-neutral-500">
+          <thead className="bg-panel text-2xs uppercase tracking-wider text-ink-faint">
             <tr>
               <th className="px-3 py-2 font-bold">#</th>
               <th className="px-3 py-2 font-bold">GM</th>
@@ -31,17 +31,14 @@ export default function RoundRobinTable({ results, state, mySeat, selected, onSe
           </thead>
           <tbody>
             {table.map((row) => (
-              <tr
-                key={row.seat}
-                className={`border-t border-neutral-800/70 ${row.seat === mySeat ? "bg-brand-500/5" : ""}`}
-              >
-                <td className="px-3 py-2 font-num text-xs text-neutral-500">{results.place[row.seat]}</td>
-                <td className="px-3 py-2 font-semibold text-white">{name(row.seat)}</td>
-                <td className="px-3 py-2 text-right font-num text-neutral-200">
+              <tr key={row.seat} className={`border-t border-line/70 ${row.seat === mySeat ? "bg-brand-500/5" : ""}`}>
+                <td className="px-3 py-2 font-num text-xs text-ink-faint">{results.place[row.seat]}</td>
+                <td className="px-3 py-2 font-semibold text-ink">{name(row.seat)}</td>
+                <td className="px-3 py-2 text-right font-num text-ink-soft">
                   {row.wins}–{row.losses}
                 </td>
                 <td
-                  className={`px-3 py-2 text-right font-num ${row.pointDiff > 0 ? "text-emerald-400" : row.pointDiff < 0 ? "text-red-400" : "text-neutral-400"}`}
+                  className={`px-3 py-2 text-right font-num ${row.pointDiff > 0 ? "text-emerald-400" : row.pointDiff < 0 ? "text-red-400" : "text-ink-muted"}`}
                 >
                   {row.pointDiff > 0 ? "+" : ""}
                   {row.pointDiff}
@@ -65,26 +62,26 @@ export default function RoundRobinTable({ results, state, mySeat, selected, onSe
                 onClick={() => onSelect?.(g)}
                 aria-pressed={on}
                 aria-label={`${name(g.a)} ${aWins}, ${name(g.b)} ${bWins}: see the series`}
-                className={`grid w-full grid-cols-[minmax(0,1fr)_5.5rem_minmax(0,1fr)] items-center gap-2 rounded-lg border px-3 py-2.5 text-sm transition hover:border-neutral-500 ${
+                className={`grid w-full grid-cols-[minmax(0,1fr)_5.5rem_minmax(0,1fr)] items-center gap-2 rounded-lg border px-3 py-2.5 text-sm transition hover:border-line-loud ${
                   on
                     ? "border-brand-400 bg-brand-selected ring-2 ring-brand-400/40"
                     : mine
                       ? "border-brand-500/40"
-                      : "border-neutral-800"
+                      : "border-line"
                 }`}
               >
                 <span
-                  className={`min-w-0 truncate text-left ${g.winner === g.a ? "font-bold text-white" : "text-neutral-400"}`}
+                  className={`min-w-0 truncate text-left ${g.winner === g.a ? "font-bold text-ink" : "text-ink-muted"}`}
                 >
                   {name(g.a)}
                 </span>
-                <span className="flex items-center justify-center font-num text-neutral-300">
-                  <span className={`w-6 text-right ${g.winner === g.a ? "font-bold text-white" : ""}`}>{aWins}</span>
-                  <span className="w-5 text-center text-neutral-600">–</span>
-                  <span className={`w-6 text-left ${g.winner === g.b ? "font-bold text-white" : ""}`}>{bWins}</span>
+                <span className="flex items-center justify-center font-num text-ink-body">
+                  <span className={`w-6 text-right ${g.winner === g.a ? "font-bold text-ink" : ""}`}>{aWins}</span>
+                  <span className="w-5 text-center text-ink-dim">–</span>
+                  <span className={`w-6 text-left ${g.winner === g.b ? "font-bold text-ink" : ""}`}>{bWins}</span>
                 </span>
                 <span
-                  className={`min-w-0 truncate text-right ${g.winner === g.b ? "font-bold text-white" : "text-neutral-400"}`}
+                  className={`min-w-0 truncate text-right ${g.winner === g.b ? "font-bold text-ink" : "text-ink-muted"}`}
                 >
                   {name(g.b)}
                 </span>

@@ -224,16 +224,16 @@ export default function FranchisePage() {
             >
               <Icon name="trophy" className="text-2xl text-brand-400" />
               <span className="min-w-0 flex-1">
-                <span className="block text-sm font-bold text-white">
+                <span className="block text-sm font-bold text-ink">
                   {data.months[0].champion
                     ? `${data.months[0].champion} won ${monthLabel(data.months[0].month)}`
                     : `${monthLabel(data.months[0].month)} is final`}
                 </span>
-                <span className="block text-xs text-neutral-400">
+                <span className="block text-xs text-ink-muted">
                   See the playoffs, every series and every team&rsquo;s final roster.
                 </span>
               </span>
-              <Icon name="arrow_forward" className="text-neutral-400" />
+              <Icon name="arrow_forward" className="text-ink-muted" />
             </button>
           )}
 
@@ -242,7 +242,7 @@ export default function FranchisePage() {
             <SectionLabel id="office-h">Your front office</SectionLabel>
             {!user && !loading ? (
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-sm text-neutral-300">
+                <p className="text-sm text-ink-body">
                   Sign in to get $50 and start claiming. Every day you come back adds ${DAILY_MONEY}.
                 </p>
                 <button
@@ -280,7 +280,7 @@ export default function FranchisePage() {
                 />
               </div>
             ) : (
-              <div className="h-16 animate-pulse rounded-lg bg-neutral-900" />
+              <div className="h-16 animate-pulse rounded-lg bg-panel" />
             )}
             {century && (
               <CenturyCelebration power={century.power} coins={century.coins} onClose={() => setCentury(null)} />
@@ -299,7 +299,7 @@ export default function FranchisePage() {
           <section aria-labelledby="board-h" className="flex flex-col gap-3">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <SectionLabel id="board-h">The board</SectionLabel>
-              <p className="text-xs text-neutral-400">
+              <p className="text-xs text-ink-muted">
                 A head coach is always up. Prices drop at random times. Each player and coach leaves at a random time{" "}
                 {LOT_LIFE_HOURS.min / 24} to {LOT_LIFE_HOURS.max / 24} days after he&rsquo;s listed. Claimed ones are
                 replaced right away.
@@ -344,7 +344,7 @@ export default function FranchisePage() {
           <section aria-labelledby="league-h" className={`${card} flex flex-col gap-2 p-4 sm:p-5`}>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <SectionLabel id="league-h">Power rankings</SectionLabel>
-              <p className="text-xs text-neutral-400">
+              <p className="text-xs text-ink-muted">
                 Power, straight up, with each team&rsquo;s money left. The top {FRANCHISE_PLAYOFF_TEAMS} make the
                 playoffs.
               </p>
@@ -355,19 +355,19 @@ export default function FranchisePage() {
               note={`Paid by how far you go in the playoffs; the top ${FRANCHISE_PLAYOFF_TEAMS} get in.`}
             />
             {data && data.league.length === 0 && (
-              <p className="text-sm text-neutral-400">Nobody has signed anyone yet.</p>
+              <p className="text-sm text-ink-muted">Nobody has signed anyone yet.</p>
             )}
             <ol className="flex flex-col">
               {(data?.league ?? []).map((t, i) => (
-                <li key={t.userId} className="border-b border-neutral-900 last:border-0">
+                <li key={t.userId} className="border-b border-line-faint last:border-0">
                   <button
                     onClick={() => setOpen(open === t.userId ? null : t.userId)}
                     aria-expanded={open === t.userId}
-                    className={`relative flex min-h-12 w-full items-center gap-3 overflow-hidden rounded-lg py-2 pr-1 text-left ${t.userId === user?.id ? "text-brand-300" : "text-white"}`}
+                    className={`relative flex min-h-12 w-full items-center gap-3 overflow-hidden rounded-lg py-2 pr-1 text-left ${t.userId === user?.id ? "text-brand-300" : "text-ink"}`}
                   >
                     <RowHeader style={t.avatar} />
                     <span
-                      className={`relative w-7 text-right font-num text-sm ${i < FRANCHISE_PLAYOFF_TEAMS ? "font-bold text-brand-400" : "text-neutral-500"}`}
+                      className={`relative w-7 text-right font-num text-sm ${i < FRANCHISE_PLAYOFF_TEAMS ? "font-bold text-brand-400" : "text-ink-faint"}`}
                     >
                       {i + 1}
                     </span>
@@ -375,7 +375,7 @@ export default function FranchisePage() {
                     <span className="relative flex min-w-0 flex-1 items-center gap-1.5">
                       <span className="truncate text-sm font-semibold">{t.name}</span>
                     </span>
-                    <span className="relative text-right text-xs text-neutral-400">
+                    <span className="relative text-right text-xs text-ink-muted">
                       <span className="hidden sm:inline">{t.roster.length} of 13 · </span>
                       <span className="font-money text-emerald-400">${t.money ?? 0}</span>
                       <span className="hidden sm:inline"> left</span>
@@ -383,13 +383,13 @@ export default function FranchisePage() {
                     <CenturyPower power={t.score} className="relative w-14 text-right font-power text-sm font-bold" />
                     <Icon
                       name={open === t.userId ? "keyboard_arrow_up" : "keyboard_arrow_down"}
-                      className="relative text-neutral-500"
+                      className="relative text-ink-faint"
                     />
                   </button>
                   {open === t.userId && (
                     <div className="pb-3 sm:pl-10">
                       {t.roster.length === 0 && !t.coach ? (
-                        <p className="text-xs text-neutral-500">No signings yet.</p>
+                        <p className="text-xs text-ink-faint">No signings yet.</p>
                       ) : (
                         <FranchiseRoster
                           players={t.roster.map(asPlayer)}
@@ -416,8 +416,8 @@ export default function FranchisePage() {
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="min-w-0">
-                <span className="block text-sm font-bold text-white">{rule.title}</span>
-                <span className="block text-sm leading-relaxed text-neutral-400">{rule.text}</span>
+                <span className="block text-sm font-bold text-ink">{rule.title}</span>
+                <span className="block text-sm leading-relaxed text-ink-muted">{rule.text}</span>
               </span>
             </li>
           ))}
@@ -459,12 +459,12 @@ const HOW_IT_WORKS: { title: string; text: string }[] = [
 
 function Stat({ label, value, sub }: { label: string; value: React.ReactNode; sub?: string }) {
   return (
-    <div className="rounded-[14px] border border-neutral-800 bg-[#0f0f0f] px-3 py-2.5">
-      <Eyebrow size="sm" className="text-neutral-500">
+    <div className="rounded-[14px] border border-line bg-[#0f0f0f] px-3 py-2.5">
+      <Eyebrow size="sm" className="text-ink-faint">
         {label}
       </Eyebrow>
-      <p className="font-bignum text-xl font-bold text-white">{value}</p>
-      {sub && <p className="text-2xs text-neutral-400">{sub}</p>}
+      <p className="font-bignum text-xl font-bold text-ink">{value}</p>
+      {sub && <p className="text-2xs text-ink-muted">{sub}</p>}
     </div>
   );
 }
@@ -485,7 +485,7 @@ function RosterCard({
     <section aria-labelledby="roster-h" className={`${card} flex flex-col gap-3 p-4 sm:p-5`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <SectionLabel id="roster-h">Your roster</SectionLabel>
-        <p className="text-xs text-neutral-400">
+        <p className="text-xs text-ink-muted">
           {players.length} of 13 signed{coach ? " and a coach" : ""} · roster{" "}
           {rosterScore(players, month, coachById(coach?.id)).toFixed(1)} · each spot&rsquo;s weight shown: ⭐ Star ×2,
           🌟 Co-Stars ×1.5
@@ -513,9 +513,7 @@ function MonthTabs({
 }) {
   const tab = (on: boolean) =>
     `inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl border px-3.5 text-sm font-bold transition ${
-      on
-        ? "border-brand-500 bg-brand-selected text-white"
-        : "border-neutral-800 text-neutral-400 hover:border-neutral-600"
+      on ? "border-brand-500 bg-brand-selected text-ink" : "border-line text-ink-muted hover:border-line-bold"
     }`;
   return (
     <div role="group" aria-label="Month" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">

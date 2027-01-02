@@ -45,7 +45,7 @@ export default function ModeName({
   size?: ModeNameSize;
   kind?: ModeKind;
   id?: string;
-  /** Colour (when there's no `kind`) and layout only (`text-white`, `truncate`, `flex items-center gap-2`). */
+  /** Colour (when there's no `kind`) and layout only (`text-ink`, `truncate`, `flex items-center gap-2`). */
   className?: string;
   style?: CSSProperties;
   children: ReactNode;

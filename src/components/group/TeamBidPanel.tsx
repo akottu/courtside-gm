@@ -54,21 +54,19 @@ export default function TeamBidPanel({
                   : "thinking…";
           return (
             <li key={seat} className="flex justify-between gap-2">
-              <span className="min-w-0 truncate text-neutral-300">
-                {seat === me ? "You" : s.name} <span className="text-neutral-600">(${s.budget} left)</span>
+              <span className="min-w-0 truncate text-ink-body">
+                {seat === me ? "You" : s.name} <span className="text-ink-dim">(${s.budget} left)</span>
               </span>
-              <span className={`shrink-0 font-money ${b && !b.passed ? "text-white" : "text-neutral-500"}`}>
-                {status}
-              </span>
+              <span className={`shrink-0 font-money ${b && !b.passed ? "text-ink" : "text-ink-faint"}`}>{status}</span>
             </li>
           );
         })}
       </ul>
-      <p className="mt-1 flex justify-between border-t border-neutral-800 pt-1 text-sm font-bold text-white">
+      <p className="mt-1 flex justify-between border-t border-line pt-1 text-sm font-bold text-ink">
         <span>{waiting ? "Team bid so far" : "Team bid"}</span>
         <span className="font-money">${total}</span>
       </p>
-      <p className="mt-1 text-2xs text-neutral-500">
+      <p className="mt-1 text-2xs text-ink-faint">
         Your bids add up to the team&rsquo;s. The higher team total wins him, and each of you pays only your own part.
         Team {2 - team} has ${teamMoney(state, 1 - team)} left; their bids show once he&rsquo;s decided.
       </p>

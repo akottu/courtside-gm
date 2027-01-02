@@ -30,10 +30,10 @@ export function OpenGameRow({
     <li className="flex items-center gap-3 rounded-[14px] border border-[#1f2d2d] bg-[#111a1a] px-3 py-2.5">
       <EmojiIcon emoji={emoji} className="shrink-0 text-[22px]" />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-sm font-bold text-white">
+        <span className="block truncate text-sm font-bold text-ink">
           {g.kind === "group" ? `${modeName} lobby` : `${g.host} · ${modeName}`}
         </span>
-        <span className="flex min-w-0 items-center text-xs text-neutral-400">
+        <span className="flex min-w-0 items-center text-xs text-ink-muted">
           {compact ? (
             <span className="truncate">
               {g.kind === "group" ? `${g.seats} seats` : details.join(" · ")} · {ago(g.created)}
@@ -67,9 +67,9 @@ export default function OpenGames() {
     <section aria-labelledby="open-h" className="flex w-full flex-col gap-2.5">
       <SectionLabel id="open-h">Waiting for an opponent</SectionLabel>
       {games === null ? (
-        <div className="h-14 animate-pulse rounded-[14px] bg-neutral-900/70" />
+        <div className="h-14 animate-pulse rounded-[14px] bg-panel/70" />
       ) : games.length === 0 ? (
-        <p className="rounded-[14px] border border-neutral-800 bg-surface px-4 py-4 text-center text-sm text-neutral-400">
+        <p className="rounded-[14px] border border-line bg-surface px-4 py-4 text-center text-sm text-ink-muted">
           Nobody&rsquo;s waiting right now. Find a game and you&rsquo;ll show up here for others.
         </p>
       ) : (

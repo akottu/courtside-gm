@@ -169,16 +169,16 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
   const base = "flex flex-wrap items-center justify-center gap-2 text-center text-xs";
 
   if (loading) {
-    return <div className={`${base} text-neutral-600`}>Checking your account&hellip;</div>;
+    return <div className={`${base} text-ink-dim`}>Checking your account&hellip;</div>;
   }
 
   if (!user) {
     return (
-      <div className={`${base} text-neutral-500`}>
+      <div className={`${base} text-ink-faint`}>
         <span>Sign in to save your games</span>
         <button
           onClick={() => void signInWithGoogle()}
-          className="rounded-full border border-neutral-700 px-3 py-1 font-semibold text-neutral-300 transition hover:border-brand-500 hover:text-brand-400"
+          className="rounded-full border border-line-strong px-3 py-1 font-semibold text-ink-body transition hover:border-brand-500 hover:text-brand-400"
         >
           Sign in with Google
         </button>
@@ -187,7 +187,7 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
   }
 
   if (status === "saving" || status === "idle") {
-    return <div className={`${base} text-neutral-500`}>Saving game and adding up your coins&hellip;</div>;
+    return <div className={`${base} text-ink-faint`}>Saving game and adding up your coins&hellip;</div>;
   }
 
   if (status === "error") {
@@ -210,8 +210,8 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
         <Eyebrow className="text-brand-400">Weekly Challenge</Eyebrow>
         {standing ? (
           <>
-            <p className="font-bignum text-2xl font-extrabold text-white">{ordinal(standing.rank)}</p>
-            <p className="text-xs text-neutral-400">
+            <p className="font-bignum text-2xl font-extrabold text-ink">{ordinal(standing.rank)}</p>
+            <p className="text-xs text-ink-muted">
               Your best: {standing.row.user_won ? "win" : "loss"} {standing.row.series_result}, team{" "}
               {standing.row.team_rating.toFixed(1)} on try {standing.row.tries_to_best} &middot; {standing.row.attempts}{" "}
               {standing.row.attempts === 1 ? "try" : "tries"} total
@@ -246,7 +246,7 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
         )}
         <Link
           href="/"
-          className="mt-1 text-xs font-semibold text-neutral-400 underline-offset-2 hover:text-brand-400 hover:underline"
+          className="mt-1 text-xs font-semibold text-ink-muted underline-offset-2 hover:text-brand-400 hover:underline"
         >
           See standings
         </Link>
@@ -260,7 +260,7 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
         <span>&#10003; Game saved to your profile</span>
         <Link
           href="/profile"
-          className="font-semibold text-neutral-400 underline-offset-2 transition hover:text-brand-400 hover:underline"
+          className="font-semibold text-ink-muted underline-offset-2 transition hover:text-brand-400 hover:underline"
         >
           View profile
         </Link>
@@ -269,7 +269,7 @@ export default function GameSaveIndicator(props: GameSaveIndicatorProps) {
         <div className="flex items-center gap-1.5 text-brand-400">
           <Coins amount={coinsEarned.total} plus className="text-sm" />
           {coinsEarned.breakdown.length > 1 && (
-            <span className="text-3xs text-neutral-500">
+            <span className="text-3xs text-ink-faint">
               ({coinsEarned.breakdown.map((b) => `${b.label} +${b.amount}`).join(", ")})
             </span>
           )}

@@ -60,7 +60,7 @@ export default function PoolPicker({
 
   return (
     <div>
-      <Eyebrow size="sm" className="mb-1.5 text-neutral-500">
+      <Eyebrow size="sm" className="mb-1.5 text-ink-faint">
         Player pool
       </Eyebrow>
       <button
@@ -68,11 +68,11 @@ export default function PoolPicker({
         className={`flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-sm font-semibold transition ${
           open
             ? "border-brand-500 bg-brand-500/5 text-brand-300"
-            : "border-neutral-800 bg-neutral-900/60 text-neutral-300 hover:border-neutral-700"
+            : "border-line bg-panel/60 text-ink-body hover:border-line-strong"
         }`}
       >
         <PoolLabel id={category} name={category === "random" ? "Random Pool" : poolDisplayInfo(category).name} />
-        <span className="text-xs text-neutral-500">
+        <span className="text-xs text-ink-faint">
           <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
         </span>
       </button>
@@ -80,7 +80,7 @@ export default function PoolPicker({
         <button
           type="button"
           onClick={() => setShowPlayers(true)}
-          className="mt-1.5 flex min-h-8 items-center gap-1 text-xs font-semibold text-neutral-400 transition hover:text-brand-400"
+          className="mt-1.5 flex min-h-8 items-center gap-1 text-xs font-semibold text-ink-muted transition hover:text-brand-400"
         >
           <Icon name="groups" /> See the {poolSize(category)} players in {poolDisplayInfo(category).name}
         </button>
@@ -88,7 +88,7 @@ export default function PoolPicker({
       {showPlayers && <PoolPlayersSheet poolId={category} locked={false} onClose={() => setShowPlayers(false)} />}
 
       {open && (
-        <div className="mt-2 rounded-xl border border-neutral-800 bg-neutral-900/80 p-3">
+        <div className="mt-2 rounded-xl border border-line bg-panel/80 p-3">
           {/* Random Pool — full width at top */}
           {!searchLower && (
             <button
@@ -102,7 +102,7 @@ export default function PoolPicker({
               <span className="text-sm font-bold text-brand-400">
                 <Icon name="casino" /> Random Pool
               </span>
-              <span className="text-3xs text-neutral-500">{randomNote}</span>
+              <span className="text-3xs text-ink-faint">{randomNote}</span>
             </button>
           )}
 
@@ -113,7 +113,7 @@ export default function PoolPicker({
             aria-label="Search pools"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="mb-2 w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-1.5 text-[16px] text-white placeholder-neutral-500 outline-none focus:border-brand-500/50"
+            className="mb-2 w-full rounded-lg border border-line-strong bg-panel-deep px-3 py-1.5 text-[16px] text-ink placeholder-ink-faint outline-none focus:border-brand-500/50"
             autoFocus
           />
 
@@ -128,7 +128,7 @@ export default function PoolPicker({
             if (available.length === 0) return null;
             return (
               <div key={group.label} className="mb-2">
-                <Eyebrow size="xs" className="mb-1 text-neutral-600">
+                <Eyebrow size="xs" className="mb-1 text-ink-dim">
                   {group.label}
                 </Eyebrow>
                 <div className="grid grid-cols-3 gap-1.5">
@@ -139,7 +139,7 @@ export default function PoolPicker({
                       className={`flex min-w-0 items-center justify-center rounded-lg border px-2 py-1.5 text-2xs font-semibold transition ${
                         category === id
                           ? "border-brand-500 bg-brand-500/10 text-brand-300"
-                          : "border-neutral-700 text-neutral-400 hover:text-neutral-200"
+                          : "border-line-strong text-ink-muted hover:text-ink-soft"
                       }`}
                     >
                       <PoolLabel id={id} name={poolDisplayInfo(id).name} className="gap-1" />
@@ -160,7 +160,7 @@ export default function PoolPicker({
             if (sale.length === 0) return null;
             return (
               <div className="mb-2">
-                <Eyebrow size="xs" className="mb-1 text-neutral-600">
+                <Eyebrow size="xs" className="mb-1 text-ink-dim">
                   For sale
                 </Eyebrow>
                 <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
@@ -169,7 +169,7 @@ export default function PoolPicker({
                       key={p.poolId}
                       onClick={() => setForSale(p)}
                       aria-label={`${p.name}: unlock for ${p.cost} coins`}
-                      className="flex min-w-0 flex-col items-center gap-0.5 rounded-lg border border-dashed border-brand-700 px-2 py-1.5 text-2xs font-semibold text-neutral-300 transition hover:border-brand-500"
+                      className="flex min-w-0 flex-col items-center gap-0.5 rounded-lg border border-dashed border-brand-700 px-2 py-1.5 text-2xs font-semibold text-ink-body transition hover:border-brand-500"
                     >
                       <PoolLabel id={p.poolId} name={p.name} className="gap-1" />
                       <Coins amount={p.cost} className="text-3xs" />

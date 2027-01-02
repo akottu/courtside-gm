@@ -207,10 +207,10 @@ export default function ResultsPage() {
           gamesTitle="The series"
           bannerExtra={
             <>
-              <p className="flex flex-wrap items-center justify-center gap-x-1.5 text-[13px] text-neutral-300">
+              <p className="flex flex-wrap items-center justify-center gap-x-1.5 text-[13px] text-ink-body">
                 <PoolLabel id={category} /> · vs CPU
               </p>
-              <p className="text-[15px] text-neutral-200">
+              <p className="text-[15px] text-ink-soft">
                 Power <strong className="font-power">{userFinal.toFixed(1)}</strong> vs{" "}
                 <span className="font-power">{cpuFinal.toFixed(1)}</span>
               </p>
@@ -312,7 +312,7 @@ export default function ResultsPage() {
       />
 
       {/* Action buttons */}
-      <div className="flex w-full flex-col gap-2 border-t border-neutral-900 pt-5">
+      <div className="flex w-full flex-col gap-2 border-t border-line-faint pt-5">
         <ResultActions
           origin={challengeWeek || dailyDate ? "home" : origin}
           mode="standard"

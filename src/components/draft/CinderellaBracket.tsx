@@ -24,10 +24,10 @@ function Side({ team, game }: { team: BracketTeam; game: BracketGame }) {
   return (
     <div
       className={`flex items-center gap-1.5 px-2 py-1 text-2xs ${team.you ? "bg-amber-300/15 text-amber-200" : ""} ${
-        lost ? "text-neutral-500" : "text-neutral-100"
+        lost ? "text-ink-faint" : "text-ink-bright"
       }`}
     >
-      <span className="w-4 shrink-0 text-right font-num text-neutral-500">{team.seed}</span>
+      <span className="w-4 shrink-0 text-right font-num text-ink-faint">{team.seed}</span>
       <span className={`min-w-0 flex-1 truncate font-team ${won ? "font-bold" : ""}`}>
         {team.you ? "You" : team.name}
       </span>
@@ -45,15 +45,13 @@ function Side({ team, game }: { team: BracketTeam; game: BracketGame }) {
 
 function Game({ game }: { game: BracketGame | undefined }) {
   if (!game) {
-    return <div className="h-[46px] rounded-md border border-dashed border-neutral-800" aria-hidden />;
+    return <div className="h-[46px] rounded-md border border-dashed border-line" aria-hidden />;
   }
   const yours = game.a.you || game.b.you;
   return (
-    <div
-      className={`overflow-hidden rounded-md border ${yours ? "border-amber-300/60" : "border-neutral-800"} bg-surface`}
-    >
+    <div className={`overflow-hidden rounded-md border ${yours ? "border-amber-300/60" : "border-line"} bg-surface`}>
       <Side team={game.a} game={game} />
-      <div className="h-px bg-neutral-800" />
+      <div className="h-px bg-panel-raised" />
       <Side team={game.b} game={game} />
     </div>
   );
@@ -66,7 +64,7 @@ function Columns({ columns }: { columns: { title: string; games: (BracketGame | 
       <div className="flex min-w-max gap-2">
         {columns.map((c) => (
           <div key={c.title} className="flex w-40 flex-col">
-            <Eyebrow size="xs" className="mb-1.5 text-center text-neutral-500">
+            <Eyebrow size="xs" className="mb-1.5 text-center text-ink-faint">
               {c.title}
             </Eyebrow>
             <div className="flex flex-1 flex-col justify-around gap-1.5">
@@ -107,7 +105,7 @@ export default function CinderellaBracket({ bracket }: { bracket: Bracket }) {
             role="tab"
             aria-selected={tab === r}
             onClick={() => setTab(r)}
-            className={`whitespace-nowrap rounded-lg px-1 py-1.5 text-center text-xs font-semibold ${tab === r ? "bg-amber-300 text-neutral-950" : "bg-neutral-900 text-neutral-300 hover:bg-neutral-800"}`}
+            className={`whitespace-nowrap rounded-lg px-1 py-1.5 text-center text-xs font-semibold ${tab === r ? "bg-amber-300 text-neutral-950" : "bg-panel text-ink-body hover:bg-panel-raised"}`}
           >
             {REGIONS[r]}
             {r === bracket.region ? " (you)" : ""}
@@ -117,14 +115,14 @@ export default function CinderellaBracket({ bracket }: { bracket: Bracket }) {
           role="tab"
           aria-selected={tab === "final"}
           onClick={() => setTab("final")}
-          className={`col-span-4 rounded-lg px-3 py-1.5 text-center text-xs font-semibold ${tab === "final" ? "bg-amber-300 text-neutral-950" : "bg-neutral-900 text-neutral-300 hover:bg-neutral-800"}`}
+          className={`col-span-4 rounded-lg px-3 py-1.5 text-center text-xs font-semibold ${tab === "final" ? "bg-amber-300 text-neutral-950" : "bg-panel text-ink-body hover:bg-panel-raised"}`}
         >
           Final Four
         </button>
       </div>
       <Columns columns={tab === "final" ? finalColumns : regionColumns(tab)} />
       {bracket.champion && (
-        <p className="text-center text-sm text-neutral-300">
+        <p className="text-center text-sm text-ink-body">
           <Icon name="trophy" className="text-amber-300" /> Champion:{" "}
           <span className="font-bold text-amber-300">
             {bracket.champion.you ? "You" : `(${bracket.champion.seed}) ${bracket.champion.name}`}

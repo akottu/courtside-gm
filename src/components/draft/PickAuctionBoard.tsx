@@ -43,9 +43,9 @@ export default function PickAuctionBoard({
   return (
     <div className="flex w-full flex-col gap-2.5">
       {last && !won && (
-        <p className="animate-pop text-center text-xs text-neutral-400" key={made}>
+        <p className="animate-pop text-center text-xs text-ink-muted" key={made}>
           {last.winner === "user" ? "You took" : `${opponent} took`}{" "}
-          <span className="font-semibold text-neutral-100">{last.player.name}</span> for{" "}
+          <span className="font-semibold text-ink-bright">{last.player.name}</span> for{" "}
           <span className="font-money">${last.amountPaid}</span>
         </p>
       )}
@@ -53,7 +53,7 @@ export default function PickAuctionBoard({
       {won ? (
         <div
           className={`animate-pop rounded-xl border px-4 py-2.5 text-center ${
-            won.side === "user" ? "border-amber-400/40 bg-amber-400/10" : "border-neutral-800 bg-neutral-900/50"
+            won.side === "user" ? "border-amber-400/40 bg-amber-400/10" : "border-line bg-panel/50"
           }`}
         >
           {mine ? (
@@ -61,22 +61,22 @@ export default function PickAuctionBoard({
               <Icon name="counter_1" /> You won the pick for ${won.price}: tap a player
             </p>
           ) : (
-            <p className="animate-pulse text-sm font-semibold text-neutral-300">
+            <p className="animate-pulse text-sm font-semibold text-ink-body">
               <Icon name="counter_1" /> {won.side === "user" ? "You" : opponent} won the pick for ${won.price}
               {won.side === "user" ? "" : ", choosing…"}
             </p>
           )}
-          <p className="text-2xs text-neutral-400">{bids}</p>
+          <p className="text-2xs text-ink-muted">{bids}</p>
         </div>
       ) : draft.phase === "bidding" ? (
         <div className="rounded-xl border border-amber-400/30 bg-amber-400/5 px-4 py-2.5 text-center">
           <p className="text-sm font-bold text-amber-200">
             <Icon name="counter_1" /> Bid for pick {made + 1} of {total}
           </p>
-          <p className="text-2xs text-neutral-400">
+          <p className="text-2xs text-ink-muted">
             The higher bid takes anyone below. A tie goes to{" "}
-            <span className="font-semibold text-neutral-200">{pick.edge === "user" ? "you" : opponent}</span> (the
-            edge), then the edge switches.
+            <span className="font-semibold text-ink-soft">{pick.edge === "user" ? "you" : opponent}</span> (the edge),
+            then the edge switches.
           </p>
         </div>
       ) : null}

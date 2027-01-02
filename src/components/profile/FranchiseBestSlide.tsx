@@ -49,9 +49,9 @@ export default function FranchiseBestSlide({
         }
       />
       {failed ? (
-        <p className="text-sm text-neutral-400">The players didn&rsquo;t load. Reload the page to try again.</p>
+        <p className="text-sm text-ink-muted">The players didn&rsquo;t load. Reload the page to try again.</p>
       ) : !ready ? (
-        <div className="aspect-[50/47] animate-pulse rounded-2xl bg-neutral-900/60" aria-label="Loading the team" />
+        <div className="aspect-[50/47] animate-pulse rounded-2xl bg-panel/60" aria-label="Loading the team" />
       ) : (
         <LineupCourt court={court} seats={seats} coach={coach ? coachView(coach, team.coach?.paid, players) : null} />
       )}

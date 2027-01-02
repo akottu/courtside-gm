@@ -8,7 +8,7 @@ import { isSingleFranchisePool } from "@/domain/draft/chemistry";
 export default function ChemistryOffNote({ category }: { category: string }) {
   if (!isSingleFranchisePool(category)) return null;
   return (
-    <p className="rounded-xl border border-neutral-800 bg-neutral-900/50 px-3 py-2 text-center text-xs text-neutral-400">
+    <p className="rounded-xl border border-line bg-panel/50 px-3 py-2 text-center text-xs text-ink-muted">
       No chemistry in a team&rsquo;s pool: everyone here played for the same franchise, so nobody gets the bonus.
     </p>
   );

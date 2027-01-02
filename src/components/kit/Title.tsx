@@ -26,7 +26,7 @@ export default function Title({
   as?: "h1" | "h2" | "p";
   size?: TitleSize;
   id?: string;
-  /** Colour and layout only (`text-white`, `mt-1`, `flex items-center gap-2`). */
+  /** Colour and layout only (`text-ink`, `mt-1`, `flex items-center gap-2`). */
   className?: string;
   style?: CSSProperties;
   children: ReactNode;

@@ -35,7 +35,7 @@ export default function AnalyticsDashboard() {
                   setDay(null);
                 }}
                 aria-pressed={days === d}
-                className={`min-h-10 rounded-full border px-3.5 text-sm font-semibold ${days === d ? "border-brand-500 bg-brand-500/10 text-brand-300" : "border-neutral-700 text-neutral-300 hover:border-neutral-500"}`}
+                className={`min-h-10 rounded-full border px-3.5 text-sm font-semibold ${days === d ? "border-brand-500 bg-brand-500/10 text-brand-300" : "border-line-strong text-ink-body hover:border-line-loud"}`}
               >
                 {d}d
               </button>
@@ -45,7 +45,7 @@ export default function AnalyticsDashboard() {
       />
       <AdminTabs />
       <AudienceFilter value={who} onChange={setWho} />
-      {!loading && !user && <p className="text-neutral-400">Sign in with the admin account to see this.</p>}
+      {!loading && !user && <p className="text-ink-muted">Sign in with the admin account to see this.</p>}
       {state.status === "failed" && <p className="text-red-400">{state.error}</p>}
       {user && state.status === "loading" && (
         <div className="flex flex-col gap-3" aria-busy>

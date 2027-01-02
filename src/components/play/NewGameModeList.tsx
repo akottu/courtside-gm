@@ -35,10 +35,10 @@ export default function NewGameModeList({
         return (
           <div key={group.kind} role="radiogroup" aria-label={group.name}>
             <p className="mb-2 flex flex-wrap items-baseline gap-x-2">
-              <ModeName size="sm" className="text-white">
+              <ModeName size="sm" className="text-ink">
                 {group.name}
               </ModeName>
-              <span className="text-xs text-neutral-500">{group.sub[opponent]}</span>
+              <span className="text-xs text-ink-faint">{group.sub[opponent]}</span>
             </p>
             {/* Two columns at every width (Standard spans the top, bigger); a tile is the mode's
                 icon, name and rating, and its ⓘ says how it plays. */}
@@ -87,7 +87,7 @@ function ModeTile({
   return (
     <div
       className={`relative flex min-w-0 rounded-xl border transition ${wide ? "col-span-2" : ""} ${
-        on ? "" : "border-neutral-800 bg-surface hover:border-neutral-600"
+        on ? "" : "border-line bg-surface hover:border-line-bold"
       }`}
       style={on ? { borderColor: mode.color, background: `${mode.color}1a` } : undefined}
     >
@@ -115,14 +115,14 @@ function ModeTile({
             >
               {mode.name}
             </ModeName>
-            {lock && <Icon name="lock" className="shrink-0 text-[13px] text-neutral-500" aria-label="Locked" />}
+            {lock && <Icon name="lock" className="shrink-0 text-[13px] text-ink-faint" aria-label="Locked" />}
           </span>
           {lock?.forSale && (
-            <span className="text-2xs text-neutral-400">
+            <span className="text-2xs text-ink-muted">
               On sale · <Coins amount={lock.cost} className="text-2xs" />
             </span>
           )}
-          {wide && <span className="text-xs leading-snug text-neutral-400">{mode.tagline}</span>}
+          {wide && <span className="text-xs leading-snug text-ink-muted">{mode.tagline}</span>}
           {/* A small tile's rating sits under its name, so the name has the tile's width. */}
           {!wide && aside != null && <span className="inline-flex items-center gap-1.5 text-sm">{aside}</span>}
         </span>
@@ -135,7 +135,7 @@ function ModeTile({
           type="button"
           onClick={() => setInfo(true)}
           aria-label={`How ${mode.name} plays`}
-          className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full text-[14px] text-neutral-500 hover:bg-white/5 hover:text-white"
+          className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full text-[14px] text-ink-faint hover:bg-white/5 hover:text-ink"
         >
           <Icon name="info" />
         </button>

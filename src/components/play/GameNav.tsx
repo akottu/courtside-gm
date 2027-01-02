@@ -13,7 +13,7 @@ export default function GameNav({ origin }: { origin?: GameOrigin }) {
   const from = origin ?? read;
   const back = ORIGIN_LINKS[from];
   const btn =
-    "flex-1 rounded-xl border border-neutral-800 bg-neutral-900/60 px-3 py-2 text-center font-tab text-xs font-semibold text-neutral-400 transition hover:border-neutral-600 hover:text-white";
+    "flex-1 rounded-xl border border-line bg-panel/60 px-3 py-2 text-center font-tab text-xs font-semibold text-ink-muted transition hover:border-line-bold hover:text-ink";
   return (
     <nav aria-label="Leave the draft" className="flex w-full max-w-sm gap-2">
       {from !== "home" && (

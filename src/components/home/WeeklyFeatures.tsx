@@ -27,7 +27,7 @@ const nobody: FeaturedPerson = { name: "GM", avatarUrl: null, title: null };
 /** A pick's category, over its main line. */
 function Category({ children }: { children: string }) {
   return (
-    <Eyebrow as="span" size="xs" className="block truncate text-neutral-500">
+    <Eyebrow as="span" size="xs" className="block truncate text-ink-faint">
       {children}
     </Eyebrow>
   );
@@ -69,13 +69,13 @@ export default function WeeklyFeatures({ className = "" }: { className?: string 
                 <span className="flex min-w-0 items-center gap-3">
                   <Avatar name={gm.name} url={gm.avatarUrl} size={32} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-username text-[15px] text-white group-hover:text-brand-300">
+                    <span className="block truncate font-username text-[15px] text-ink group-hover:text-brand-300">
                       {gm.name}
                     </span>
-                    <span className="block truncate text-2xs text-neutral-500">{p.detail}</span>
+                    <span className="block truncate text-2xs text-ink-faint">{p.detail}</span>
                   </span>
                   <span className="shrink-0 font-money text-lg font-bold text-brand-400">{p.stat}</span>
-                  <Icon name="arrow_forward" className="shrink-0 text-neutral-500 group-hover:text-white" />
+                  <Icon name="arrow_forward" className="shrink-0 text-ink-faint group-hover:text-ink" />
                 </span>
               </Link>
             ),
@@ -99,10 +99,10 @@ export default function WeeklyFeatures({ className = "" }: { className?: string 
                 <span className="flex min-w-0 items-center gap-3">
                   <Avatar name={gm.name} url={gm.avatarUrl} size={32} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-username text-[15px] text-white group-hover:text-brand-300">
+                    <span className="block truncate font-username text-[15px] text-ink group-hover:text-brand-300">
                       {gm.name}
                     </span>
-                    <span className="block truncate text-2xs text-neutral-500">
+                    <span className="block truncate text-2xs text-ink-faint">
                       {p.detail}
                       {/* On wide screens the roster is one line here; on a phone it's the tiles below. */}
                       <span className="hidden md:inline">
@@ -115,7 +115,7 @@ export default function WeeklyFeatures({ className = "" }: { className?: string 
                     </span>
                   </span>
                   <span className="shrink-0 font-money text-lg font-bold text-brand-400">{p.stat}</span>
-                  <Icon name="arrow_forward" className="shrink-0 text-neutral-500 group-hover:text-white" />
+                  <Icon name="arrow_forward" className="shrink-0 text-ink-faint group-hover:text-ink" />
                 </span>
                 <ol className="grid grid-cols-5 gap-1.5 md:hidden">
                   {starters(p.roster).map((r) => (
@@ -123,10 +123,10 @@ export default function WeeklyFeatures({ className = "" }: { className?: string 
                       key={`${r.name}${r.position}`}
                       className="min-w-0 rounded-md bg-white/[0.04] px-1.5 py-1 text-center"
                     >
-                      <span className="block font-badge text-4xs font-bold uppercase tracking-wide text-neutral-500">
+                      <span className="block font-badge text-4xs font-bold uppercase tracking-wide text-ink-faint">
                         {r.position}
                       </span>
-                      <span className="block truncate font-player text-2xs text-white">{surname(r.name)}</span>
+                      <span className="block truncate font-player text-2xs text-ink">{surname(r.name)}</span>
                     </li>
                   ))}
                 </ol>
@@ -150,13 +150,13 @@ export default function WeeklyFeatures({ className = "" }: { className?: string 
               <span className="flex min-w-0 items-center gap-3">
                 <span className="min-w-0 flex-1">
                   {/* The two names in the username font, as the GM and team cards show theirs. */}
-                  <span className="block truncate font-username text-[15px] text-white group-hover:text-brand-300">
-                    {p.winner.name} <span className="font-sans text-sm text-neutral-500">beat</span> {p.loser.name}
+                  <span className="block truncate font-username text-[15px] text-ink group-hover:text-brand-300">
+                    {p.winner.name} <span className="font-sans text-sm text-ink-faint">beat</span> {p.loser.name}
                   </span>
-                  <span className="block truncate text-2xs text-neutral-500">{p.detail}</span>
+                  <span className="block truncate text-2xs text-ink-faint">{p.detail}</span>
                 </span>
                 <span className="shrink-0 font-money text-lg font-bold text-brand-400">{p.seriesResult}</span>
-                <Icon name="arrow_forward" className="shrink-0 text-neutral-500 group-hover:text-white" />
+                <Icon name="arrow_forward" className="shrink-0 text-ink-faint group-hover:text-ink" />
               </span>
             </Link>
           ),

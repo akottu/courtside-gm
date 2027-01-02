@@ -19,8 +19,8 @@ export default function PoolsPage() {
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-8 px-4 pb-16 pt-6">
       <header className="flex flex-col gap-2">
-        <Title className="text-white">NBA player pools</Title>
-        <p className="max-w-2xl text-[15px] leading-relaxed text-neutral-300">
+        <Title className="text-ink">NBA player pools</Title>
+        <p className="max-w-2xl text-[15px] leading-relaxed text-ink-body">
           Every draft is dealt from one pool. {pools.length} pools, from today&apos;s stars to 1960s legends, every
           franchise&apos;s greats, award winners and rivalries. Some are free from the start; the rest unlock as you
           win.
@@ -28,7 +28,7 @@ export default function PoolsPage() {
       </header>
       {groups.map((g) => (
         <section key={g} aria-labelledby={`g-${g}`} className="flex flex-col gap-2.5">
-          <Eyebrow as="h2" className="text-neutral-400" id={`g-${g}`}>
+          <Eyebrow as="h2" className="text-ink-muted" id={`g-${g}`}>
             {g}
           </Eyebrow>
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -38,15 +38,15 @@ export default function PoolsPage() {
                 <li key={p.id}>
                   <Link
                     href={`/pools/${p.id}`}
-                    className="flex h-full flex-col gap-1 rounded-xl border border-neutral-800 bg-surface p-3.5 transition hover:border-neutral-600"
+                    className="flex h-full flex-col gap-1 rounded-xl border border-line bg-surface p-3.5 transition hover:border-line-bold"
                   >
                     <span className="flex items-baseline justify-between gap-2">
-                      <ModeName className="text-white">{p.name}</ModeName>
-                      <span className="shrink-0 text-2xs font-semibold text-neutral-500">
+                      <ModeName className="text-ink">{p.name}</ModeName>
+                      <span className="shrink-0 text-2xs font-semibold text-ink-faint">
                         {p.playerCount} players{p.unlock.free ? " · free" : ""}
                       </span>
                     </span>
-                    <span className="text-xs leading-snug text-neutral-400">{p.description}</span>
+                    <span className="text-xs leading-snug text-ink-muted">{p.description}</span>
                   </Link>
                 </li>
               ))}

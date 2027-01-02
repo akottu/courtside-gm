@@ -23,10 +23,10 @@ export default function OnlineOneOnOne({ mode }: { mode: ModeInfo }) {
 
   return (
     <div className="flex flex-col gap-1.5">
-      <p className="text-[13px] text-neutral-400">
+      <p className="text-[13px] text-ink-muted">
         <Icon name="casino" /> Random pool · rated as {mode.name}
       </p>
-      <p className="text-xs text-neutral-500">
+      <p className="text-xs text-ink-faint">
         <button
           onClick={() => void open()}
           disabled={busy}

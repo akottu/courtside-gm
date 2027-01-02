@@ -44,7 +44,7 @@ export default function CenturyCelebration({
   );
   return (
     <Modal labelledBy="century-h" onClose={onClose}>
-      <div className="relative flex flex-col items-center overflow-visible rounded-3xl border-2 border-orange-400/60 bg-neutral-950 px-6 pb-6 pt-8 text-center">
+      <div className="relative flex flex-col items-center overflow-visible rounded-3xl border-2 border-orange-400/60 bg-panel-deep px-6 pb-6 pt-8 text-center">
         <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/3">
           {pieces.map((p, i) => (
             <span
@@ -65,16 +65,16 @@ export default function CenturyCelebration({
         <FlickerFlame className="text-5xl" />
         <p
           id="century-h"
-          className="mt-1 text-3xl font-title font-black uppercase tracking-wider text-white"
+          className="mt-1 text-3xl font-title font-black uppercase tracking-wider text-ink"
           style={{ animation: "century-pop 600ms ease-out both" }}
         >
           Triple digits
         </p>
         <CenturyPower power={power} className="mt-2 font-power text-6xl font-black" />
-        <Eyebrow className="mt-1 text-neutral-400">power</Eyebrow>
-        <p className="mt-4 text-sm text-neutral-300">
-          Your team hit <strong className="text-white">{CENTURY_POWER}+ power</strong> in the Monthly Franchise. The
-          whole league just heard about it.
+        <Eyebrow className="mt-1 text-ink-muted">power</Eyebrow>
+        <p className="mt-4 text-sm text-ink-body">
+          Your team hit <strong className="text-ink">{CENTURY_POWER}+ power</strong> in the Monthly Franchise. The whole
+          league just heard about it.
         </p>
         {coins > 0 && (
           <p className="mt-3 rounded-full bg-amber-500/15 px-4 py-1.5 font-num text-lg font-black text-amber-300">

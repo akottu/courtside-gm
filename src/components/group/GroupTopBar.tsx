@@ -14,7 +14,7 @@ function Note({ note }: { note: string | string[] }) {
   return (
     <>
       {(Array.isArray(note) ? note : [note]).map((line, i) => (
-        <span key={i} className="max-w-full truncate text-2xs leading-snug text-neutral-500">
+        <span key={i} className="max-w-full truncate text-2xs leading-snug text-ink-faint">
           {line}
         </span>
       ))}
@@ -40,27 +40,27 @@ export default function GroupTopBar({
   category: string;
 }) {
   return (
-    <div className="sticky top-0 z-sticky border-b border-neutral-800 bg-background/90 backdrop-blur">
+    <div className="sticky top-0 z-sticky border-b border-line bg-background/90 backdrop-blur">
       <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3">
         <div className="flex min-w-0 flex-1 basis-0 flex-col items-start">
-          <span className="max-w-full truncate text-xs text-neutral-500">{left.label}</span>
+          <span className="max-w-full truncate text-xs text-ink-faint">{left.label}</span>
           <span className="font-money text-lg font-bold text-brand-400">${left.amount}</span>
           <Note note={left.note} />
         </div>
         <div className="min-w-0 max-w-[40%] shrink text-center">
           <Link
             href="/"
-            className="whitespace-nowrap text-sm font-bold tracking-wide text-white transition hover:text-brand-400"
+            className="whitespace-nowrap text-sm font-bold tracking-wide text-ink transition hover:text-brand-400"
           >
             Courtside GM
           </Link>
-          <p className="truncate text-2xs text-neutral-500">
+          <p className="truncate text-2xs text-ink-faint">
             <IconText text={title} /> · <PoolLabel id={category} />
           </p>
         </div>
         <div className="flex min-w-0 flex-1 basis-0 flex-col items-end text-right">
-          <span className="max-w-full truncate text-xs text-neutral-500">{right.label}</span>
-          <span className="font-money text-lg font-bold text-neutral-200">${right.amount}</span>
+          <span className="max-w-full truncate text-xs text-ink-faint">{right.label}</span>
+          <span className="font-money text-lg font-bold text-ink-soft">${right.amount}</span>
           <Note note={right.note} />
         </div>
       </div>

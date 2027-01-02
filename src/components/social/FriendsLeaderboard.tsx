@@ -127,22 +127,22 @@ export default function FriendsLeaderboard() {
             <div
               key={s.userId}
               className={`relative flex items-center gap-3 overflow-hidden rounded-xl border px-3 py-2 ${
-                isMe ? "border-brand-500/30 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/50"
+                isMe ? "border-brand-500/30 bg-brand-500/5" : "border-line bg-panel/50"
               }`}
             >
               <RowHeader style={s.avatarUrl} />
-              <span className="relative w-5 text-center text-xs font-bold text-neutral-500">{i + 1}</span>
+              <span className="relative w-5 text-center text-xs font-bold text-ink-faint">{i + 1}</span>
               {isMe ? (
                 <span className="relative text-sm font-bold text-brand-400">You</span>
               ) : (
                 <Link href={`/profile/${s.userId}`} className="relative flex min-w-0 items-center gap-2">
                   <Avatar name={s.displayName} url={s.avatarUrl} size={24} />
-                  <GmLabel name={s.displayName} style={s.avatarUrl} className="text-sm font-bold text-white" />
+                  <GmLabel name={s.displayName} style={s.avatarUrl} className="text-sm font-bold text-ink" />
                 </Link>
               )}
               <div className="ml-auto flex items-center gap-3 text-xs">
                 <span className="text-emerald-400 font-semibold">{s.wins}W</span>
-                <span className="text-neutral-500">{s.losses}L</span>
+                <span className="text-ink-faint">{s.losses}L</span>
                 <span className="font-power font-bold text-brand-400">{s.avgRating.toFixed(1)}</span>
               </div>
             </div>

@@ -44,10 +44,10 @@ export default function BeatTheNumber() {
           <Eyebrow className="text-violet-300">{g.daily ? "Today's puzzle" : "Practice puzzle · rated"}</Eyebrow>
           {!g.reopened && <PuzzleClock seconds={seconds} done={!!result} />}
         </div>
-        <Title size="message" className="text-white">
+        <Title size="message" className="text-ink">
           Power Golf · <PoolLabel id={puzzle.pool} />
         </Title>
-        <p className="text-sm text-neutral-400">
+        <p className="text-sm text-ink-muted">
           Pick {BTN_ROSTER} who beat the team below in a best-of-7, spending as little as you can. Your score is what
           you spent, against par ({`$${puzzle.par}`}). Outscore their team and you win: the better team always takes the
           series.
@@ -60,15 +60,15 @@ export default function BeatTheNumber() {
       {result && (
         <div
           className={`flex flex-col items-center gap-2 rounded-2xl border px-5 py-5 text-center ${
-            result.won ? "border-violet-400/40 bg-violet-400/5" : "border-neutral-700 bg-neutral-900/60"
+            result.won ? "border-violet-400/40 bg-violet-400/5" : "border-line-strong bg-panel/60"
           }`}
         >
-          <p className="text-3xl font-title font-black text-white">
+          <p className="text-3xl font-title font-black text-ink">
             {result.won
               ? `$${result.cost} · ${toParText(result.toPar ?? 0)}`
               : `Lost ${result.series.cpuWins}-${result.series.userWins}`}
           </p>
-          <p className="text-sm text-neutral-300">
+          <p className="text-sm text-ink-body">
             {result.won
               ? `Won ${result.series.userWins}-${result.series.cpuWins}. ${bestLine}`
               : `No score. ${bestLine}`}
@@ -78,7 +78,7 @@ export default function BeatTheNumber() {
           )}
           {g.daily &&
             (user ? (
-              <p className="text-xs text-neutral-500">
+              <p className="text-xs text-ink-faint">
                 {g.counted === null
                   ? g.error
                     ? `Couldn't save your try: ${g.error}`
@@ -88,10 +88,7 @@ export default function BeatTheNumber() {
                     : "You'd played today's already: your first try is the one on the board."}
               </p>
             ) : (
-              <button
-                onClick={() => void signInWithGoogle()}
-                className="text-xs font-semibold text-neutral-300 underline"
-              >
+              <button onClick={() => void signInWithGoogle()} className="text-xs font-semibold text-ink-body underline">
                 Sign in to be on the board tomorrow
               </button>
             ))}

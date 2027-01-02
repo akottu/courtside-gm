@@ -34,7 +34,7 @@ export default function RoundStrip({ rounds }: { rounds: StripRound[] }) {
           type="button"
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
-          className="flex h-[38px] items-center justify-center rounded-lg bg-neutral-800 text-xs font-bold text-neutral-300 hover:bg-neutral-700"
+          className="flex h-[38px] items-center justify-center rounded-lg bg-panel-raised text-xs font-bold text-ink-body hover:bg-panel-strong"
         >
           {open ? "Less ▴" : earlier === 1 ? "R1 ▸" : `R1–${earlier} ▸`}
         </button>
@@ -50,9 +50,7 @@ export default function RoundStrip({ rounds }: { rounds: StripRound[] }) {
           title={r.title}
           className={`flex h-[38px] min-w-0 flex-col items-center justify-center rounded-lg font-num tabular-nums ${r.className}`}
         >
-          <span className="font-tablehead text-[9px] font-bold uppercase leading-none text-neutral-500">
-            R{r.round}
-          </span>
+          <span className="font-tablehead text-[9px] font-bold uppercase leading-none text-ink-faint">R{r.round}</span>
           <span className="mt-0.5 text-xs font-bold leading-none">{r.content}</span>
         </button>
       ))}

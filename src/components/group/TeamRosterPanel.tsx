@@ -24,15 +24,15 @@ export default function TeamRosterPanel({
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-baseline justify-between gap-2">
-        <h2 className="text-sm font-semibold text-neutral-400">{yours ? "Your team" : "Their team"}</h2>
-        <span className="font-money text-xs text-neutral-500">${teamMoney(state, team)} left</span>
+        <h2 className="text-sm font-semibold text-ink-muted">{yours ? "Your team" : "Their team"}</h2>
+        <span className="font-money text-xs text-ink-faint">${teamMoney(state, team)} left</span>
       </div>
       <ul className="flex flex-wrap gap-1.5" aria-label={`${yours ? "Your" : "Their"} team's GMs`}>
         {teamSeats(state, team).map((seat) => (
           <li
             key={seat}
             className={`rounded-full border px-2.5 py-0.5 text-2xs ${
-              seat === me ? "border-brand-500/50 text-brand-200" : "border-neutral-800 text-neutral-300"
+              seat === me ? "border-brand-500/50 text-brand-200" : "border-line text-ink-body"
             }`}
           >
             {seat === me ? "You" : state.seats[seat].name}{" "}

@@ -24,12 +24,12 @@ function FriendCard({
   busy: boolean;
 }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-neutral-800 bg-neutral-900/50 px-3 py-2.5">
+    <div className="flex items-center gap-3 rounded-xl border border-line bg-panel/50 px-3 py-2.5">
       <Link href={`/profile/${f.friend_id}`} className="flex items-center gap-2.5 min-w-0 flex-1">
         <Avatar name={f.display_name} url={f.avatar_url} size={32} />
         <div className="min-w-0">
-          <p className="truncate text-sm font-bold text-white">{f.display_name}</p>
-          {f.gm_title && <p className="truncate font-nickname text-3xs text-neutral-500 uppercase">{f.gm_title}</p>}
+          <p className="truncate text-sm font-bold text-ink">{f.display_name}</p>
+          {f.gm_title && <p className="truncate font-nickname text-3xs text-ink-faint uppercase">{f.gm_title}</p>}
         </div>
       </Link>
       <div className="flex items-center gap-1.5 shrink-0">
@@ -46,7 +46,7 @@ function FriendCard({
           <button
             onClick={onDecline}
             disabled={busy}
-            className="rounded-lg bg-neutral-800 px-2.5 py-1 text-2xs font-semibold text-neutral-500 transition hover:text-red-400"
+            className="rounded-lg bg-panel-raised px-2.5 py-1 text-2xs font-semibold text-ink-faint transition hover:text-red-400"
           >
             Decline
           </button>
@@ -55,7 +55,7 @@ function FriendCard({
           <button
             onClick={onRemove}
             disabled={busy}
-            className="text-3xs text-neutral-600 hover:text-red-400 transition"
+            className="text-3xs text-ink-dim hover:text-red-400 transition"
             aria-label="Remove"
           >
             <Icon name="close" />
@@ -91,12 +91,12 @@ export default function FriendsList({ defaultExpanded = false }: { defaultExpand
         <Eyebrow as="h2" size="lg" className="text-brand-400">
           Friends{friends.length > 0 ? ` (${friends.length})` : ""}
           {incoming.length > 0 && (
-            <span className="ml-2 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-3xs font-bold text-white align-middle">
+            <span className="ml-2 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-3xs font-bold text-ink align-middle">
               {incoming.length}
             </span>
           )}
         </Eyebrow>
-        <span className="text-xs text-neutral-600">
+        <span className="text-xs text-ink-dim">
           <Icon name={expanded ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
         </span>
       </button>
@@ -118,7 +118,7 @@ export default function FriendsList({ defaultExpanded = false }: { defaultExpand
                     Friends <Icon name="check" />
                   </span>
                 ) : alreadyPending ? (
-                  <span className="text-3xs font-semibold text-neutral-500">Pending</span>
+                  <span className="text-3xs font-semibold text-ink-faint">Pending</span>
                 ) : (
                   <button
                     onClick={() => void handleSend(r.id).then(clear)}
@@ -135,7 +135,7 @@ export default function FriendsList({ defaultExpanded = false }: { defaultExpand
           {/* Incoming requests */}
           {incoming.length > 0 && (
             <div>
-              <Eyebrow size="xs" className="mb-1.5 text-neutral-500">
+              <Eyebrow size="xs" className="mb-1.5 text-ink-faint">
                 Friend requests
               </Eyebrow>
               <div className="space-y-1.5">
@@ -177,7 +177,7 @@ export default function FriendsList({ defaultExpanded = false }: { defaultExpand
               ))}
             </div>
           ) : (
-            <p className="rounded-xl border border-dashed border-neutral-800 py-4 text-center text-xs text-neutral-600">
+            <p className="rounded-xl border border-dashed border-line py-4 text-center text-xs text-ink-dim">
               No friends yet. Search above to add someone!
             </p>
           )}
@@ -185,15 +185,15 @@ export default function FriendsList({ defaultExpanded = false }: { defaultExpand
           {/* Outgoing requests */}
           {outgoing.length > 0 && (
             <div>
-              <Eyebrow size="xs" className="mb-1.5 text-neutral-500">
+              <Eyebrow size="xs" className="mb-1.5 text-ink-faint">
                 Sent requests
               </Eyebrow>
               <div className="space-y-1">
                 {outgoing.map((f) => (
-                  <div key={f.friendship_id} className="flex items-center gap-2 rounded-lg bg-neutral-900/30 px-3 py-2">
+                  <div key={f.friendship_id} className="flex items-center gap-2 rounded-lg bg-panel/30 px-3 py-2">
                     <Avatar name={f.display_name} url={f.avatar_url} size={24} />
-                    <span className="text-xs text-neutral-400">{f.display_name}</span>
-                    <span className="ml-auto text-3xs text-neutral-600">Pending</span>
+                    <span className="text-xs text-ink-muted">{f.display_name}</span>
+                    <span className="ml-auto text-3xs text-ink-dim">Pending</span>
                   </div>
                 ))}
               </div>

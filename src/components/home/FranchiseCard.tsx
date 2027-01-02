@@ -109,21 +109,21 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
         }
         clock={{ text: mounted ? `${daysLeft} day${daysLeft === 1 ? "" : "s"} left` : null }}
       />
-      <p className={`text-[15px] ${standing?.rank ? "text-neutral-200" : "text-neutral-300"}`}>
+      <p className={`text-[15px] ${standing?.rank ? "text-ink-soft" : "text-ink-body"}`}>
         {standing?.rank ? (
           // Like the other boards' cards (RankLine): "Ranked 1st · Power 102.0 · Money $45".
           <>
             Ranked <span className="font-num font-bold text-orange-300">{ordinal(standing.rank)}</span>
             {standing.score !== undefined && standing.score !== null && (
               <>
-                <span className="text-neutral-500"> &middot; </span>
-                Power <CenturyPower power={standing.score} className="font-power font-bold" plainClass="text-white" />
+                <span className="text-ink-faint"> &middot; </span>
+                Power <CenturyPower power={standing.score} className="font-power font-bold" plainClass="text-ink" />
               </>
             )}
             {standing.money !== undefined && (
               <>
-                <span className="text-neutral-500"> &middot; </span>
-                Money <span className="font-money font-bold text-white">${standing.money}</span>
+                <span className="text-ink-faint"> &middot; </span>
+                Money <span className="font-money font-bold text-ink">${standing.money}</span>
               </>
             )}
           </>
@@ -148,14 +148,14 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
                 key={t}
                 onClick={() => setTab(t)}
                 className={`rounded-full px-3 py-1 transition ${
-                  tab === t ? "bg-neutral-800 text-white" : "text-neutral-500 hover:text-neutral-300"
+                  tab === t ? "bg-panel-raised text-ink" : "text-ink-faint hover:text-ink-body"
                 }`}
               >
                 {monthName(t === "this" ? month : lastMonth)}
               </button>
             ))}
           </div>
-          <p className="text-2xs text-neutral-500 md:self-end">
+          <p className="text-2xs text-ink-faint md:self-end">
             {teamShown === null ? (
               tab === "this" ? (
                 "No team yet · claim a player off the board to start one"
@@ -174,11 +174,11 @@ export default function FranchiseCard({ expanded, onToggle }: { expanded: boolea
             )}
           </p>
           {!user ? (
-            <p className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-5 text-center text-xs text-neutral-500 md:self-start">
+            <p className="rounded-xl border border-line bg-panel/40 px-4 py-5 text-center text-xs text-ink-faint md:self-start">
               Sign in and claim a player off the board to start a team.
             </p>
           ) : mine.status === "failed" ? (
-            <p className="text-xs text-neutral-600 md:self-start">Your team is unavailable right now.</p>
+            <p className="text-xs text-ink-dim md:self-start">Your team is unavailable right now.</p>
           ) : (
             <FranchiseMyTeam month={shownMonth} team={teamShown} />
           )}

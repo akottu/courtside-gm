@@ -64,7 +64,7 @@ export default function StreakAndMissions() {
   return (
     <section aria-labelledby="missions-h" className={`${card} flex flex-col gap-4 p-4 sm:p-5`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Eyebrow as="h2" className="text-neutral-400" id="missions-h">
+        <Eyebrow as="h2" className="text-ink-muted" id="missions-h">
           Missions
         </Eyebrow>
         {streak > 0 ? (
@@ -76,12 +76,12 @@ export default function StreakAndMissions() {
             </span>
           </span>
         ) : bestStreak > 0 ? (
-          <span className="text-sm text-neutral-400">No streak going. Play today to start one.</span>
+          <span className="text-sm text-ink-muted">No streak going. Play today to start one.</span>
         ) : null}
       </div>
 
       {/* Phone: one period at a time. */}
-      <div className="flex gap-1 rounded-xl bg-neutral-900/70 p-1 md:hidden" role="tablist">
+      <div className="flex gap-1 rounded-xl bg-panel/70 p-1 md:hidden" role="tablist">
         {PERIODS.map((p) => {
           const done = report?.[p].missions.filter((m) => m.completed).length;
           return (
@@ -91,7 +91,7 @@ export default function StreakAndMissions() {
               aria-selected={tab === p}
               onClick={() => setTab(p)}
               className={`min-h-10 flex-1 rounded-lg text-sm font-semibold transition ${
-                tab === p ? "bg-neutral-800 text-white" : "text-neutral-400"
+                tab === p ? "bg-panel-raised text-ink" : "text-ink-muted"
               }`}
             >
               {LABEL[p]}
@@ -141,23 +141,23 @@ function MissionColumn({
   return (
     <>
       <div className="flex items-baseline justify-between gap-2">
-        <h3 className="text-[15px] font-extrabold text-white">
+        <h3 className="text-[15px] font-extrabold text-ink">
           {LABEL[period]}{" "}
-          <span className={`font-num text-sm ${done === 3 ? accent.text : "text-neutral-400"}`}>{done}/3</span>
+          <span className={`font-num text-sm ${done === 3 ? accent.text : "text-ink-muted"}`}>{done}/3</span>
         </h3>
-        <span className="text-xs text-neutral-500">{resets}</span>
+        <span className="text-xs text-ink-faint">{resets}</span>
       </div>
-      <div className="h-1 overflow-hidden rounded-full bg-neutral-800" aria-hidden>
+      <div className="h-1 overflow-hidden rounded-full bg-panel-raised" aria-hidden>
         <div className={`h-full ${accent.bar} transition-all`} style={{ width: `${(done / 3) * 100}%` }} />
       </div>
       <ul className="flex flex-col gap-1.5">
         {report === null ? (
           failed ? (
-            <li className="rounded-xl bg-neutral-900/60 px-3 py-3 text-xs text-neutral-500">
+            <li className="rounded-xl bg-panel/60 px-3 py-3 text-xs text-ink-faint">
               Couldn&rsquo;t load your missions. Refresh to try again.
             </li>
           ) : (
-            [0, 1, 2].map((i) => <li key={i} className="h-24 animate-pulse rounded-xl bg-neutral-900/70" />)
+            [0, 1, 2].map((i) => <li key={i} className="h-24 animate-pulse rounded-xl bg-panel/70" />)
           )
         ) : (
           report.missions.map((m) => (
@@ -173,7 +173,7 @@ function MissionColumn({
         )}
       </ul>
       {report && (
-        <p className="text-2xs text-neutral-500">
+        <p className="text-2xs text-ink-faint">
           All three: <Coins amount={report.bonus} plus className="text-xs" /> bonus
         </p>
       )}
@@ -211,19 +211,17 @@ function MissionRow({
         disabled={!onOpen}
         aria-label={`${m.name}: ${m.description}`}
         className={`flex h-24 w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition ${
-          m.completed ? accent.bg : "bg-neutral-900/60 hover:bg-neutral-800/70"
+          m.completed ? accent.bg : "bg-panel/60 hover:bg-panel-raised/70"
         }`}
       >
-        <EmojiIcon emoji={m.emoji} className={`shrink-0 text-lg ${m.completed ? accent.text : "text-neutral-500"}`} />
+        <EmojiIcon emoji={m.emoji} className={`shrink-0 text-lg ${m.completed ? accent.text : "text-ink-faint"}`} />
         <span className="min-w-0 flex-1">
-          <span className={`block text-sm font-semibold ${m.completed ? accent.text : "text-neutral-200"}`}>
-            {m.name}
-          </span>
-          <span className="line-clamp-2 block text-xs leading-snug text-neutral-500">{m.description}</span>
+          <span className={`block text-sm font-semibold ${m.completed ? accent.text : "text-ink-soft"}`}>{m.name}</span>
+          <span className="line-clamp-2 block text-xs leading-snug text-ink-faint">{m.description}</span>
           {!m.completed && (
             <span className="mt-1 flex items-center gap-2">
               <span
-                className="h-1 flex-1 overflow-hidden rounded-full bg-neutral-800"
+                className="h-1 flex-1 overflow-hidden rounded-full bg-panel-raised"
                 role="progressbar"
                 aria-label={`${m.name} progress`}
                 aria-valuemin={0}
@@ -232,14 +230,14 @@ function MissionRow({
               >
                 <span className={`block h-full ${accent.bar}`} style={{ width: `${progressShare(m) * 100}%` }} />
               </span>
-              <span className="shrink-0 font-num text-2xs text-neutral-400">{missionProgressLabel(m)}</span>
+              <span className="shrink-0 font-num text-2xs text-ink-muted">{missionProgressLabel(m)}</span>
             </span>
           )}
         </span>
         {m.completed ? (
           <Icon name="check" className={`shrink-0 ${accent.text}`} />
         ) : locked ? (
-          <span className="flex shrink-0 flex-col items-center text-neutral-500">
+          <span className="flex shrink-0 flex-col items-center text-ink-faint">
             <Icon name="lock" />
             <Eyebrow as="span" size="xs">
               Locked

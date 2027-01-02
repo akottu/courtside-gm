@@ -157,7 +157,7 @@ function Picture({
   return (
     <span
       style={{ ...dimension, fontSize: Math.max(10, Math.round(size * 0.38)) }}
-      className={`flex shrink-0 items-center justify-center rounded-full border border-neutral-700 bg-neutral-800 font-bold text-neutral-300 ${className}`}
+      className={`flex shrink-0 items-center justify-center rounded-full border border-line-strong bg-panel-raised font-bold text-ink-body ${className}`}
       aria-hidden="true"
     >
       {initials(label)}

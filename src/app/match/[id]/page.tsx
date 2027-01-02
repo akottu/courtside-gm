@@ -110,7 +110,7 @@ function Shell({ children }: { children: React.ReactNode }) {
 const primaryBtn =
   "inline-flex min-h-14 items-center justify-center rounded-[14px] bg-brand-500 px-6 text-lg font-extrabold text-neutral-950 transition hover:bg-brand-400 active:scale-[0.98] disabled:opacity-50";
 const secondaryBtn =
-  "inline-flex min-h-14 items-center justify-center rounded-[14px] border border-neutral-700 px-5 font-semibold text-neutral-200 transition hover:border-neutral-500 disabled:opacity-50";
+  "inline-flex min-h-14 items-center justify-center rounded-[14px] border border-line-strong px-5 font-semibold text-ink-soft transition hover:border-line-loud disabled:opacity-50";
 
 function lastResolved(history: HistoryEntry[]): HistoryEntry | null {
   for (let i = history.length - 1; i >= 0; i--) if (!history[i].autoAwarded) return history[i];
@@ -204,22 +204,22 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   if (!enabled)
     return (
       <Shell>
-        <p className="text-neutral-400">Head-to-head needs accounts, which aren&rsquo;t set up here.</p>
+        <p className="text-ink-muted">Head-to-head needs accounts, which aren&rsquo;t set up here.</p>
       </Shell>
     );
   if (authLoading)
     return (
       <Shell>
-        <p className="text-neutral-500">Checking your account&hellip;</p>
+        <p className="text-ink-faint">Checking your account&hellip;</p>
       </Shell>
     );
   if (!user) {
     return (
       <Shell>
-        <Title size="message" className="text-white">
+        <Title size="message" className="text-ink">
           You&rsquo;ve been challenged
         </Title>
-        <p className="text-sm text-neutral-400">Sign in to see the match and join the draft.</p>
+        <p className="text-sm text-ink-muted">Sign in to see the match and join the draft.</p>
         <button onClick={() => void signInWithGoogle()} className={primaryBtn}>
           Sign in with Google
         </button>
@@ -229,16 +229,16 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   if (loading && !match)
     return (
       <Shell>
-        <p className="text-neutral-500">Loading the match&hellip;</p>
+        <p className="text-ink-faint">Loading the match&hellip;</p>
       </Shell>
     );
   if (!match) {
     return (
       <Shell>
-        <Title size="message" className="text-white">
+        <Title size="message" className="text-ink">
           Match not found
         </Title>
-        <p className="text-sm text-neutral-400">
+        <p className="text-sm text-ink-muted">
           {error && error !== "not_found" ? error : "It may have been cancelled, or it's between two other players."}
         </p>
         <BackButton to="home" />
@@ -253,7 +253,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   if (match.status === "cancelled") {
     return (
       <Shell>
-        <Title size="message" className="text-white">
+        <Title size="message" className="text-ink">
           Match cancelled
         </Title>
         <BackButton to={backTargetOf(match)} />
@@ -266,11 +266,11 @@ function MatchPageInner({ params }: { params: { id: string } }) {
       const link = typeof window !== "undefined" ? window.location.href : "";
       return (
         <Shell>
-          <Eyebrow className="text-neutral-400">Head-to-head &middot; {cat}</Eyebrow>
-          <Title className="text-white">Waiting for an opponent</Title>
+          <Eyebrow className="text-ink-muted">Head-to-head &middot; {cat}</Eyebrow>
+          <Title className="text-ink">Waiting for an opponent</Title>
           <BotWait match={match} />
           {match.invitee_id && <ChallengeSent inviteeId={match.invitee_id} />}
-          <p className="text-sm text-neutral-400">
+          <p className="text-sm text-ink-muted">
             {match.format === "live"
               ? `Live match: stay on this page. The draft starts the moment they join, with a ${shotClockOf(match)}-second clock on every player.`
               : match.visibility === "public"
@@ -278,7 +278,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                 : "Send this link to a friend. The draft starts as soon as they join."}
           </p>
           <InviteByName matchLink={link} />
-          <p className="text-xs text-neutral-500">
+          <p className="text-xs text-ink-faint">
             or join code{" "}
             <span className="font-num text-base font-bold tracking-widest text-brand-400">{match.code}</span>
           </p>
@@ -306,11 +306,11 @@ function MatchPageInner({ params }: { params: { id: string } }) {
     }
     return (
       <Shell>
-        <Eyebrow className="text-neutral-400">Head-to-head &middot; {cat}</Eyebrow>
-        <Title className="text-white">
+        <Eyebrow className="text-ink-muted">Head-to-head &middot; {cat}</Eyebrow>
+        <Title className="text-ink">
           {match.visibility === "public" ? `${match.host_name}'s open game` : `${match.host_name} challenged you`}
         </Title>
-        <p className="text-sm text-neutral-400">
+        <p className="text-sm text-ink-muted">
           {match.format === "sealed"
             ? "Sealed list: you each bid on the whole pool in one turn, and the draft plays out once both lists are in."
             : match.format === "live"
@@ -335,7 +335,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
   if (!view.side || !view.state) {
     return (
       <Shell>
-        <Title size="message" className="text-white">
+        <Title size="message" className="text-ink">
           This match is between other players
         </Title>
         <BackButton to={backTargetOf(match)} />
@@ -379,10 +379,10 @@ function MatchPageInner({ params }: { params: { id: string } }) {
         <main className="mx-auto flex min-h-screen max-w-xl flex-col gap-4 px-4 py-8">
           <div className="text-center">
             <Eyebrow className="text-brand-400">Sealed list &middot; {cat}</Eyebrow>
-            <Title size="message" className="mt-1 text-white">
+            <Title size="message" className="mt-1 text-ink">
               You vs {opp}
             </Title>
-            <p className="mt-1 text-xs text-neutral-500">
+            <p className="mt-1 text-xs text-ink-faint">
               <IconText
                 text={view.opponentBidIn ? `✓ ${opp} has locked in their list` : `${opp} hasn't submitted yet`}
               />
@@ -405,7 +405,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
           {errorLine}
           {canClaimForfeit(match, user.id) && (
             <button
-              className="text-xs font-semibold text-neutral-500 underline underline-offset-2 hover:text-brand-400"
+              className="text-xs font-semibold text-ink-faint underline underline-offset-2 hover:text-brand-400"
               disabled={busy}
               onClick={() => void act({ op: "forfeit", id: match.id })}
             >
@@ -423,9 +423,9 @@ function MatchPageInner({ params }: { params: { id: string } }) {
     const oppHere = here.size > 1;
     return (
       <Shell>
-        <Eyebrow className="text-neutral-400">Live &middot; {cat}</Eyebrow>
-        <Title className="text-white">{oppHere ? `${opp} is here` : `You vs ${opp}`}</Title>
-        <p className="text-sm text-neutral-400">
+        <Eyebrow className="text-ink-muted">Live &middot; {cat}</Eyebrow>
+        <Title className="text-ink">{oppHere ? `${opp} is here` : `You vs ${opp}`}</Title>
+        <p className="text-sm text-ink-muted">
           The {shotClockOf(match)}-second shot clock starts once you&rsquo;re both ready. Stay on this page.
         </p>
         <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-2.5">
@@ -435,18 +435,18 @@ function MatchPageInner({ params }: { params: { id: string } }) {
           ].map((p, i) => (
             <div
               key={p.who}
-              className={`flex flex-col items-center gap-1.5 rounded-[18px] border px-2.5 py-4 ${p.ready ? "border-emerald-900 bg-[#0b1a10]" : i === 0 ? "border-brand-700 bg-brand-tint" : "border-neutral-800 bg-surface"}`}
+              className={`flex flex-col items-center gap-1.5 rounded-[18px] border px-2.5 py-4 ${p.ready ? "border-emerald-900 bg-[#0b1a10]" : i === 0 ? "border-brand-700 bg-brand-tint" : "border-line bg-surface"}`}
               style={{ order: i === 0 ? 0 : 2 }}
             >
-              <span className="max-w-full truncate text-[15px] font-bold text-white">{p.who}</span>
+              <span className="max-w-full truncate text-[15px] font-bold text-ink">{p.who}</span>
               <span
-                className={`inline-flex items-center gap-1 text-xs font-bold ${p.ready ? "text-emerald-300" : p.present ? "text-neutral-400" : "text-neutral-500"}`}
+                className={`inline-flex items-center gap-1 text-xs font-bold ${p.ready ? "text-emerald-300" : p.present ? "text-ink-muted" : "text-ink-faint"}`}
               >
                 <IconText text={p.ready ? "✓ Ready" : p.present ? "Not ready" : "Not on the page"} />
               </span>
             </div>
           ))}
-          <span className="text-[13px] font-extrabold text-neutral-500" style={{ order: 1 }}>
+          <span className="text-[13px] font-extrabold text-ink-faint" style={{ order: 1 }}>
             VS
           </span>
         </div>
@@ -471,7 +471,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
               </button>
             )}
           </div>
-          <p className="text-xs text-neutral-400">Leaving now has no rating penalty.</p>
+          <p className="text-xs text-ink-muted">Leaving now has no rating penalty.</p>
         </div>
         {errorLine}
         <BackButton to={backTargetOf(match)} />
@@ -619,7 +619,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                       power: liveTeamScore(s, "cpu"),
                       mine: false,
                     }),
-                    activeClass: "bg-neutral-800 text-neutral-200",
+                    activeClass: "bg-panel-raised text-ink-soft",
                   },
                 ]}
               />
@@ -647,14 +647,14 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                   key={s.history.length}
                   className={`animate-pop w-full rounded-xl border px-3 py-2 text-center ${
                     s.phase === "placing"
-                      ? "border-brand-500/40 bg-brand-500/5 text-sm text-neutral-300"
-                      : "border-neutral-800 bg-neutral-900/60 text-xs text-neutral-400"
+                      ? "border-brand-500/40 bg-brand-500/5 text-sm text-ink-body"
+                      : "border-line bg-panel/60 text-xs text-ink-muted"
                   }`}
                 >
-                  Last round: <span className="font-semibold text-neutral-200">{last.player.name}</span> &mdash; you{" "}
+                  Last round: <span className="font-semibold text-ink-soft">{last.player.name}</span> &mdash; you{" "}
                   {last.userPassed ? "passed" : `$${last.userBid}`}, {opp}{" "}
                   {last.cpuPassed ? "passed" : `$${last.cpuBid}`} <Icon name="arrow_forward" />{" "}
-                  <span className={last.winner === "user" ? "font-bold text-brand-400" : "font-bold text-neutral-300"}>
+                  <span className={last.winner === "user" ? "font-bold text-brand-400" : "font-bold text-ink-body"}>
                     {last.winner === "user"
                       ? "you won"
                       : last.winner === "cpu"
@@ -663,7 +663,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                     {last.coinFlip ? " (coin flip)" : last.moneyTie ? " (more money left)" : ""}
                   </span>
                   {last.given && last.winner ? (
-                    <span className="text-neutral-300">
+                    <span className="text-ink-body">
                       {" "}
                       · you get {(last.winner === "user" ? last.given.better : last.given.worse).name}
                     </span>
@@ -728,7 +728,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                     }
                     onChoose={(playerId) => void act({ op: "nominate", id: match.id, playerId, passed: true })}
                   />
-                  <p className="text-2xs text-neutral-600">
+                  <p className="text-2xs text-ink-dim">
                     {match.format === "live"
                       ? "Run out of time and the best player left goes to Team A (or you take the team with the best player)."
                       : `You have a day a move. Run out and ${opp} can call time: the best player left goes to Team A, or you take the team with the best player.`}
@@ -753,7 +753,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                     disabled={busy}
                     onPick={(playerId) => void act({ op: "nominate", id: match.id, playerId, passed: true })}
                   />
-                  <p className="text-2xs text-neutral-600">
+                  <p className="text-2xs text-ink-dim">
                     {match.format === "live"
                       ? "Run out of time and the best player left is picked for you."
                       : `You have a day a pick. Run out and ${opp} can call time: the best player left is picked for you.`}
@@ -784,7 +784,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                     onPick={(playerId) => void act({ op: "nominate", id: match.id, playerId, passed: true })}
                     controls={
                       s.userBudget < 1 ? (
-                        <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-center text-sm text-neutral-400">
+                        <p className="w-full rounded-xl border border-line bg-panel px-4 py-3 text-center text-sm text-ink-muted">
                           You&rsquo;re out of money, so you bid $0 on every pick; the edge decides ties.
                         </p>
                       ) : view.myBidIn ? (
@@ -792,7 +792,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                           <p className="text-sm font-semibold text-brand-300">
                             Locked in: {myBid ? (myBid.passed ? "pass" : `$${myBid.amount}`) : "your bid"}
                           </p>
-                          <p className="mt-1 text-xs text-neutral-500">
+                          <p className="mt-1 text-xs text-ink-faint">
                             {view.opponentBidIn ? `${opp} has bid too.` : `Waiting for ${opp}.`}
                           </p>
                         </div>
@@ -810,7 +810,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                       )
                     }
                   />
-                  <p className="text-2xs text-neutral-600">
+                  <p className="text-2xs text-ink-dim">
                     {match.format === "live"
                       ? "Run out of time to bid and you pass; to pick and the best player left is yours."
                       : `You have a day a move. Run out and ${opp} can call time: a pass, or the best player left.`}
@@ -873,7 +873,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                                 }
                               />
                             ) : (
-                              <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-center text-sm text-neutral-400">
+                              <p className="w-full rounded-xl border border-line bg-panel px-4 py-3 text-center text-sm text-ink-muted">
                                 The clock starts once you&rsquo;re both here and ready.
                               </p>
                             )
@@ -894,7 +894,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                             />
                           )}
                           <button
-                            className="text-xs font-semibold text-neutral-500 hover:text-neutral-300"
+                            className="text-xs font-semibold text-ink-faint hover:text-ink-body"
                             disabled={busy}
                             onClick={() => setNominee(null)}
                           >
@@ -902,7 +902,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                           </button>
                         </>
                       )}
-                      <p className="text-2xs text-neutral-600">
+                      <p className="text-2xs text-ink-dim">
                         {mine
                           ? match.format === "live"
                             ? "Run out of time and the best player left goes up for you."
@@ -962,7 +962,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                       onDrop={() => void act({ op: "drop", id: match.id, price: s.war!.price })}
                     />
                   ) : s.userBudget < 1 ? (
-                    <p className="w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-center text-sm text-neutral-400">
+                    <p className="w-full rounded-xl border border-line bg-panel px-4 py-3 text-center text-sm text-ink-muted">
                       You&rsquo;re out of budget, so you bid $0 automatically &mdash; you still get anyone {opp} passes
                       on.
                     </p>
@@ -971,7 +971,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                       <p className="text-sm font-semibold text-brand-300">
                         Locked in: {myBid ? (myBid.passed ? "pass" : `$${myBid.amount}`) : "your bid"}
                       </p>
-                      <p className="mt-1 text-xs text-neutral-500">
+                      <p className="mt-1 text-xs text-ink-faint">
                         {match.format === "live"
                           ? `Waiting for ${opp}, or the clock.`
                           : `Waiting for ${opp}. You can close this page — the match will be here when you come back.`}
@@ -989,7 +989,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                       onPass={() => void act({ op: "bid", id: match.id, passed: true })}
                     />
                   )}
-                  <p className="text-xs text-neutral-500">
+                  <p className="text-xs text-ink-faint">
                     {!falling && !s.war && (
                       <IconText text={view.opponentBidIn ? `✓ ${opp} has bid` : `${opp} hasn't bid yet`} />
                     )}
@@ -998,13 +998,13 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                         {here.size > 1 ? (
                           <IconText className="text-emerald-400" text={`● ${opp} is here`} />
                         ) : (
-                          <IconText className="text-neutral-600" text={`○ ${opp} isn’t on the page`} />
+                          <IconText className="text-ink-dim" text={`○ ${opp} isn’t on the page`} />
                         )}
                       </span>
                     )}
                   </p>
                   {!view.myBidIn && !falling && !s.war && (
-                    <p className="-mt-2 text-2xs text-neutral-600">
+                    <p className="-mt-2 text-2xs text-ink-dim">
                       {match.format === "live"
                         ? "If the clock runs out before you bid, you pass."
                         : `You have a day per bid. Run out and ${opp} can call time, which counts as a pass.`}
@@ -1041,7 +1041,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                       : `You won ${s.pendingEntry.player.name}! Choose a roster slot.`}
                   </p>
                 ) : (
-                  <p className="rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-center text-sm text-neutral-400">
+                  <p className="rounded-xl border border-line bg-panel px-4 py-3 text-center text-sm text-ink-muted">
                     {opp} won {s.pendingEntry.player.name} and is choosing a slot&hellip;
                   </p>
                 ))}
@@ -1079,7 +1079,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
                       onDecide={(take) => void act({ op: "steal", id: match.id, take })}
                     />
                   )}
-                  <p className="text-2xs text-neutral-600">
+                  <p className="text-2xs text-ink-dim">
                     {match.format === "live"
                       ? "Run out of time and he stays where he is."
                       : `You have a day. Run out and ${opp} can call time: he stays where he is.`}
@@ -1093,7 +1093,7 @@ function MatchPageInner({ params }: { params: { id: string } }) {
 
               {canClaimForfeit(match, user.id) && (
                 <button
-                  className="text-xs font-semibold text-neutral-500 underline underline-offset-2 hover:text-brand-400"
+                  className="text-xs font-semibold text-ink-faint underline underline-offset-2 hover:text-brand-400"
                   disabled={busy}
                   onClick={() => void act({ op: "forfeit", id: match.id })}
                 >
@@ -1204,7 +1204,7 @@ function FinishedMatch({
                 )}{" "}
                 &middot; <PoolLabel id={match.category} name={categoryName(match.category)} />
               </Eyebrow>
-              {match.xfactor && <p className="mt-1 text-2xs text-neutral-500">X-Factor games aren&rsquo;t rated.</p>}
+              {match.xfactor && <p className="mt-1 text-2xs text-ink-faint">X-Factor games aren&rsquo;t rated.</p>}
               {change !== null && (
                 <RatingLine label={`${gameMode(mode).name} rating`} change={change} after={view.myRatingAfter} />
               )}
@@ -1342,7 +1342,7 @@ function MatchExits({
       {canCallOff(match, userId) && (
         <div className="mt-3 flex flex-col items-center gap-2">
           <button
-            className={`${btn} border-neutral-700 bg-neutral-800 text-neutral-300 hover:bg-neutral-700`}
+            className={`${btn} border-line-strong bg-panel-raised text-ink-body hover:bg-panel-strong`}
             disabled={busy}
             onClick={() => void act({ op: "calloff", id: match.id })}
           >
@@ -1363,10 +1363,10 @@ function MatchExits({
 function ChallengeSent({ inviteeId }: { inviteeId: string }) {
   const invitee = useProfileSummary(inviteeId);
   return (
-    <p className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-3 text-sm text-neutral-300">
+    <p className="rounded-xl border border-line bg-panel/40 px-4 py-3 text-sm text-ink-body">
       <Icon name="schedule" className="text-brand-400" /> Challenge sent to{" "}
-      <span className="font-semibold text-white">{invitee?.display_name ?? "your opponent"}</span>
-      <span className="text-neutral-500"> · waiting for them to accept</span>
+      <span className="font-semibold text-ink">{invitee?.display_name ?? "your opponent"}</span>
+      <span className="text-ink-faint"> · waiting for them to accept</span>
     </p>
   );
 }

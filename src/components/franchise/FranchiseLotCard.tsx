@@ -77,22 +77,22 @@ export default function FranchiseLotCard({
           className="h-11 w-11"
         />
         <div className="min-w-0">
-          <p className="font-player truncate text-sm font-bold leading-tight text-white">{lot.player.name}</p>
-          <p className="truncate text-xs leading-tight text-neutral-400">
+          <p className="font-player truncate text-sm font-bold leading-tight text-ink">{lot.player.name}</p>
+          <p className="truncate text-xs leading-tight text-ink-muted">
             <span className={`font-rating font-bold ${rating.className}`} style={rating.style}>
               {lot.player.rating}
             </span>{" "}
             · {lot.player.positions.join("/")}
           </p>
-          <p className="truncate text-2xs leading-tight text-neutral-500">
+          <p className="truncate text-2xs leading-tight text-ink-faint">
             {[lot.player.teams[0], eraLabel(lot.player)].filter(Boolean).join(" · ")}
           </p>
         </div>
       </div>
       <div className="flex items-baseline justify-between">
-        <span className="font-money text-2xl font-extrabold text-white">{`$${price}`}</span>
+        <span className="font-money text-2xl font-extrabold text-ink">{`$${price}`}</span>
         {price < lot.startPrice && (
-          <span className="font-money text-xs text-neutral-500 line-through">${lot.startPrice}</span>
+          <span className="font-money text-xs text-ink-faint line-through">${lot.startPrice}</span>
         )}
       </div>
       <LotStats

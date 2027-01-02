@@ -41,23 +41,23 @@ export default function StandingsRow({
         })
       }
       className={`relative flex ${BOARD_ROW} items-center gap-3 overflow-hidden rounded-xl border px-3 transition ${
-        isMe ? "border-brand-500/50 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/40"
+        isMe ? "border-brand-500/50 bg-brand-500/5" : "border-line bg-panel/40"
       } ${onOpen ? "cursor-pointer hover:border-brand-500/40" : ""}`}
     >
       <RowHeader style={avatar} />
-      <span className="relative w-5 shrink-0 text-center font-num text-xs font-bold text-neutral-500">{rank}</span>
+      <span className="relative w-5 shrink-0 text-center font-num text-xs font-bold text-ink-faint">{rank}</span>
       <Avatar name={name} url={avatar} size={26} className="relative" />
       {userId ? (
         <Link
           href={`/profile/${userId}`}
           className="relative flex min-w-0 flex-1 cursor-pointer flex-col text-left underline-offset-2 transition hover:underline"
         >
-          <GmLabel name={name} style={avatar} className="text-sm font-semibold text-white" />
+          <GmLabel name={name} style={avatar} className="text-sm font-semibold text-ink" />
           {nickname && <GmTitle title={nickname} />}
         </Link>
       ) : (
         <span className="relative flex min-w-0 flex-1 flex-col text-left">
-          <GmLabel name={name} style={avatar} className="text-sm font-semibold text-white" />
+          <GmLabel name={name} style={avatar} className="text-sm font-semibold text-ink" />
         </span>
       )}
       {children}

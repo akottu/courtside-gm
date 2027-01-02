@@ -33,10 +33,9 @@ function BidBadge({ amount, passed, dropped }: { amount?: number; passed?: boole
         ${dropped}
       </span>
     );
-  if (passed)
-    return <span className="rounded-full bg-neutral-700/60 px-1.5 py-0.5 text-xs text-neutral-400">pass</span>;
+  if (passed) return <span className="rounded-full bg-panel-strong/60 px-1.5 py-0.5 text-xs text-ink-muted">pass</span>;
   if (amount === 0)
-    return <span className="rounded-full bg-neutral-700/60 px-1.5 py-0.5 text-xs text-neutral-300">$0</span>;
+    return <span className="rounded-full bg-panel-strong/60 px-1.5 py-0.5 text-xs text-ink-body">$0</span>;
   return (
     <span className="font-money rounded-full bg-brand-900/40 px-1.5 py-0.5 text-xs font-semibold text-brand-300">
       ${amount}
@@ -65,7 +64,7 @@ function outcome(entry: HistoryEntry, opp: string, self: string): { short: strin
     return {
       short: "Free",
       long: `Free → ${receiver}`,
-      cls: entry.winner === "user" ? "text-green-400/70" : "text-neutral-500",
+      cls: entry.winner === "user" ? "text-green-400/70" : "text-ink-faint",
     };
   }
   if (entry.coinFlip && entry.winner) {
@@ -102,7 +101,7 @@ function outcome(entry: HistoryEntry, opp: string, self: string): { short: strin
       cls: "font-semibold text-green-400",
     };
   if (entry.winner === "cpu") return { short: "✗", long: `✗ ${opp} wins`, cls: "font-semibold text-red-400" };
-  return { short: "—", long: "—", cls: "text-neutral-500" };
+  return { short: "—", long: "—", cls: "text-ink-faint" };
 }
 
 // Fixed columns so every row lines up like a table:
@@ -123,7 +122,7 @@ export default function DraftHistory({
   const rows = newestFirst ? [...history].reverse() : history;
 
   return (
-    <div className="rounded-2xl border border-neutral-800 bg-neutral-900/60">
+    <div className="rounded-2xl border border-line bg-panel/60">
       <button
         onClick={() => setOpen((o) => !o)}
         className="flex w-full items-center justify-between rounded-2xl px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50"
@@ -132,14 +131,14 @@ export default function DraftHistory({
         <Eyebrow as="span" size="lg" className="text-brand-400">
           Draft History
         </Eyebrow>
-        <span className="text-neutral-500">
+        <span className="text-ink-faint">
           <Icon name={open ? "keyboard_arrow_up" : "keyboard_arrow_down"} />
         </span>
       </button>
       {open && (
-        <div className="border-t border-neutral-800 px-2 py-3 sm:px-4">
+        <div className="border-t border-line px-2 py-3 sm:px-4">
           <div
-            className={`${GRID} px-2 pb-1.5 font-tablehead text-3xs font-bold uppercase tracking-wider text-neutral-600 sm:px-3`}
+            className={`${GRID} px-2 pb-1.5 font-tablehead text-3xs font-bold uppercase tracking-wider text-ink-dim sm:px-3`}
           >
             <span className="text-center">#</span>
             <span className="text-center">Ovr</span>
@@ -171,17 +170,17 @@ export default function DraftHistory({
                   key={i}
                   className={`${GRID} rounded-xl px-2 py-2 sm:px-3 ${
                     entry.autoAwarded
-                      ? "bg-neutral-800/30"
+                      ? "bg-panel-raised/30"
                       : entry.winner === "user"
                         ? "border border-green-900/30 bg-green-950/20"
                         : entry.winner === "cpu"
                           ? "border border-red-900/30 bg-red-950/20"
                           : entry.tie
                             ? "border border-yellow-900/30 bg-yellow-950/20"
-                            : "bg-neutral-800/30"
+                            : "bg-panel-raised/30"
                   }`}
                 >
-                  <span className="flex h-6 w-6 items-center justify-center justify-self-center rounded-full bg-neutral-700/60 text-2xs font-bold text-neutral-300">
+                  <span className="flex h-6 w-6 items-center justify-center justify-self-center rounded-full bg-panel-strong/60 text-2xs font-bold text-ink-body">
                     {entry.round}
                   </span>
                   {packages?.[entry.player.id] ? (
@@ -194,10 +193,10 @@ export default function DraftHistory({
                     <TierRating rating={entry.player.rating} className="text-center font-rating text-sm font-bold" />
                   )}
                   <span className="min-w-0 leading-tight">
-                    <span className="font-player block truncate text-sm font-medium text-neutral-100">
+                    <span className="font-player block truncate text-sm font-medium text-ink-bright">
                       {entry.player.name}
                     </span>
-                    <span className="block truncate text-2xs text-neutral-500">
+                    <span className="block truncate text-2xs text-ink-faint">
                       {packages?.[entry.player.id]
                         ? packages[entry.player.id].map(playerLine).join(" + ")
                         : playerLine(entry.player)}
@@ -205,17 +204,17 @@ export default function DraftHistory({
                   </span>
                   <span className="flex justify-center">
                     {entry.autoAwarded || (picks && entry.winner !== "user") ? (
-                      <span className="text-xs text-neutral-600">–</span>
+                      <span className="text-xs text-ink-dim">–</span>
                     ) : picks ? (
                       <PickBadge />
                     ) : (
                       <BidBadge amount={entry.userBid} passed={entry.userPassed} dropped={entry.userDropped} />
                     )}
                   </span>
-                  <span className="hidden text-center text-xs text-neutral-600 sm:block">vs</span>
+                  <span className="hidden text-center text-xs text-ink-dim sm:block">vs</span>
                   <span className="flex justify-center">
                     {entry.autoAwarded || (picks && entry.winner !== "cpu") ? (
-                      <span className="text-xs text-neutral-600">–</span>
+                      <span className="text-xs text-ink-dim">–</span>
                     ) : picks ? (
                       <PickBadge />
                     ) : (

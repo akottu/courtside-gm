@@ -37,7 +37,7 @@ export const KIT_PARTS: KitPart[] = [
       {
         label: "sharing its line",
         node: (
-          <Eyebrow className="flex w-full justify-between text-neutral-400">
+          <Eyebrow className="flex w-full justify-between text-ink-muted">
             <span>Weekly challenge</span>
             <span>2d 4h</span>
           </Eyebrow>
@@ -49,11 +49,11 @@ export const KIT_PARTS: KitPart[] = [
     name: "Title",
     role: "A page's or a screen's title, in the title font",
     examples: [
-      { label: "a page's title (default, h1)", node: <Title className="text-white">NBA player pools</Title> },
+      { label: "a page's title (default, h1)", node: <Title className="text-ink">NBA player pools</Title> },
       {
         label: "a run's header",
         node: (
-          <Title size="hero" className="text-white">
+          <Title size="hero" className="text-ink">
             How far can you go?
           </Title>
         ),
@@ -61,7 +61,7 @@ export const KIT_PARTS: KitPart[] = [
       {
         label: "a message screen",
         node: (
-          <Title size="message" className="text-white">
+          <Title size="message" className="text-ink">
             Match not found
           </Title>
         ),
@@ -69,7 +69,7 @@ export const KIT_PARTS: KitPart[] = [
       {
         label: "as a section heading (h2)",
         node: (
-          <Title as="h2" size="message" className="text-white">
+          <Title as="h2" size="message" className="text-ink">
             Terms of use
           </Title>
         ),
@@ -81,11 +81,11 @@ export const KIT_PARTS: KitPart[] = [
     name: "ModeName",
     role: "A mode's or a pool's name in the mode font",
     examples: [
-      { label: "in a line (default: the line's size)", node: <ModeName className="text-white">Throwback</ModeName> },
+      { label: "in a line (default: the line's size)", node: <ModeName className="text-ink">Throwback</ModeName> },
       {
         label: "a home card's heading (xl, white)",
         node: (
-          <ModeName as="h2" size="xl" className="text-white">
+          <ModeName as="h2" size="xl" className="text-ink">
             Standard
           </ModeName>
         ),
@@ -101,7 +101,7 @@ export const KIT_PARTS: KitPart[] = [
       {
         label: "an opponent choice (md)",
         node: (
-          <ModeName size="md" className="text-white">
+          <ModeName size="md" className="text-ink">
             vs CPU
           </ModeName>
         ),
@@ -109,7 +109,7 @@ export const KIT_PARTS: KitPart[] = [
       {
         label: "a kind's heading (sm)",
         node: (
-          <ModeName size="sm" className="text-white">
+          <ModeName size="sm" className="text-ink">
             Heads up
           </ModeName>
         ),

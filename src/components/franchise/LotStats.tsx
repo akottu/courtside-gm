@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 function Stat({ label, value, className }: { label: string; value: string; className: string }) {
   return (
     <div className="flex flex-col">
-      <Eyebrow as="span" size="xs" className="text-neutral-500">
+      <Eyebrow as="span" size="xs" className="text-ink-faint">
         {label}
       </Eyebrow>
       <span className={`font-num text-xs font-bold ${className}`}>{value}</span>
@@ -32,18 +32,18 @@ export default function LotStats({
   const net = plan ? plan.talent - plan.facilities : 0;
   return (
     <div className="flex flex-col gap-1.5">
-      <p className="h-4 truncate text-2xs leading-4 text-neutral-300">{line}</p>
+      <p className="h-4 truncate text-2xs leading-4 text-ink-body">{line}</p>
       <div className="flex justify-between gap-1.5">
         <Stat label="Lineup" value={plan ? signed(plan.talent) : "–"} className="text-emerald-400" />
         <Stat
           label="Facilities"
           value={plan ? (plan.facilities > 0 ? `−${plan.facilities}` : "0") : "–"}
-          className={plan && plan.facilities > 0 ? "text-brand-400" : "text-neutral-500"}
+          className={plan && plan.facilities > 0 ? "text-brand-400" : "text-ink-faint"}
         />
         <Stat
           label="Net"
           value={plan ? signed(net) : "–"}
-          className={!plan ? "text-neutral-500" : net >= 0 ? "text-emerald-300" : "text-red-400"}
+          className={!plan ? "text-ink-faint" : net >= 0 ? "text-emerald-300" : "text-red-400"}
         />
       </div>
     </div>

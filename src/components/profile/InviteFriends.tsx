@@ -17,8 +17,8 @@ export default function InviteFriends() {
     <div className="rounded-xl border border-brand-500/30 bg-brand-500/5 px-4 py-3">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-white">Invite friends</p>
-          <p className="text-2xs text-neutral-400">
+          <p className="text-sm font-semibold text-ink">Invite friends</p>
+          <p className="text-2xs text-ink-muted">
             When a friend signs up from your link and finishes a game, you get {INVITE_COPY.you} coins and they get{" "}
             {INVITE_COPY.friend}. Counts for up to {INVITE_COPY.max} friends.
           </p>

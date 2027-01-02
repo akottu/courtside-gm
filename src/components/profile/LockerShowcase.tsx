@@ -34,7 +34,7 @@ export default function LockerShowcase({
   const court = courtLook(style.court, style.courtTier ?? 1);
   const pad = court ? 2 * (court.apron.stripes?.length ?? 0) : 0;
   return (
-    <div className="overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-950">
+    <div className="overflow-hidden rounded-2xl border border-line bg-panel-deep">
       <div className="relative">
         <BannerArt header={withTier(style.header, style.headerTier)} />
         <div className="relative flex items-center gap-3 px-3 py-3">
@@ -72,7 +72,7 @@ export default function LockerShowcase({
           </div>
         </div>
       ) : (
-        <p className="px-3 pb-3 text-2xs text-neutral-500">No court on. Pick one in the Court tab.</p>
+        <p className="px-3 pb-3 text-2xs text-ink-faint">No court on. Pick one in the Court tab.</p>
       )}
     </div>
   );

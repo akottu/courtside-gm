@@ -20,20 +20,20 @@ export default function RatingLine({
 }) {
   const before = after == null ? null : after - change;
   const shown = useCountTo(before, after ?? null);
-  const tone = change > 0 ? "text-emerald-400" : change < 0 ? "text-red-400" : "text-neutral-400";
+  const tone = change > 0 ? "text-emerald-400" : change < 0 ? "text-red-400" : "text-ink-muted";
   const diff = `(${change > 0 ? "+" : change < 0 ? "−" : "±"}${Math.abs(change)})`;
   return (
     <p className="mx-auto mt-2 grid w-fit grid-cols-[auto_4ch_1.25rem_4ch_6ch] items-baseline gap-x-2 text-sm font-num">
-      <span className="pr-1 text-right font-semibold text-neutral-400">{label}</span>
+      <span className="pr-1 text-right font-semibold text-ink-muted">{label}</span>
       {before === null ? (
         <span className="col-span-3" />
       ) : (
         <>
-          <span className="text-right font-num text-neutral-500">{before}</span>
-          <span aria-hidden className="self-center text-center leading-none text-neutral-600">
+          <span className="text-right font-num text-ink-faint">{before}</span>
+          <span aria-hidden className="self-center text-center leading-none text-ink-dim">
             <Icon name="arrow_forward" />
           </span>
-          <span className="text-right font-num font-bold text-white">{shown}</span>
+          <span className="text-right font-num font-bold text-ink">{shown}</span>
         </>
       )}
       <span className={`text-left font-num font-bold ${tone}`}>{diff}</span>

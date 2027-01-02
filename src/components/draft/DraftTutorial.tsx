@@ -35,7 +35,7 @@ export default function DraftTutorial() {
 
   return (
     <Modal labelledBy="draft-tutorial-title" onClose={dismiss}>
-      <div className="w-full animate-pop rounded-2xl border border-brand-500/50 bg-neutral-950 p-6 shadow-2xl">
+      <div className="w-full animate-pop rounded-2xl border border-brand-500/50 bg-panel-deep p-6 shadow-2xl">
         <Eyebrow as="h2" className="text-center text-brand-400" id="draft-tutorial-title">
           How to Play
         </Eyebrow>
@@ -72,8 +72,8 @@ function Step({ emoji, title, children }: { num?: number; emoji: string; title: 
         <EmojiIcon emoji={emoji} className="text-brand-400" />
       </div>
       <div>
-        <p className="text-sm font-bold text-white">{title}</p>
-        <p className="mt-0.5 text-xs leading-relaxed text-neutral-400">{children}</p>
+        <p className="text-sm font-bold text-ink">{title}</p>
+        <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">{children}</p>
       </div>
     </div>
   );

@@ -44,10 +44,7 @@ export default function StandingsBoard({
   const slots = rows === null ? [] : boardSlots(rows, myIndex, limit, true, you !== undefined);
   return (
     <ol className="flex min-w-0 flex-col gap-1.5" aria-busy={rows === null || undefined}>
-      <li
-        aria-hidden
-        className="flex items-center gap-3 px-3 text-3xs font-bold uppercase tracking-wider text-neutral-600"
-      >
+      <li aria-hidden className="flex items-center gap-3 px-3 text-3xs font-bold uppercase tracking-wider text-ink-dim">
         <span className="w-5 shrink-0 text-center">#</span>
         <span className="flex-1 pl-[38px]">GM</span>
         {columns.map((c) => (
@@ -62,14 +59,14 @@ export default function StandingsBoard({
       </li>
       {rows === null
         ? Array.from({ length: limit }, (_, i) => (
-            <li key={i} aria-hidden className={`${BOARD_ROW} animate-pulse rounded-xl bg-neutral-900/70`} />
+            <li key={i} aria-hidden className={`${BOARD_ROW} animate-pulse rounded-xl bg-panel/70`} />
           ))
         : slots.map((s, i) =>
             s === "gap" ? (
               <li
                 key="gap"
                 aria-hidden
-                className={`flex ${BOARD_ROW} items-center justify-center text-base tracking-[0.4em] text-neutral-600`}
+                className={`flex ${BOARD_ROW} items-center justify-center text-base tracking-[0.4em] text-ink-dim`}
               >
                 &middot;&middot;&middot;
               </li>
@@ -89,11 +86,11 @@ export default function StandingsBoard({
 function OpenRow({ rank, note }: { rank: number; note?: string }) {
   return (
     <li
-      className={`flex ${BOARD_ROW} items-center gap-3 rounded-xl border border-dashed border-neutral-800 px-3`}
+      className={`flex ${BOARD_ROW} items-center gap-3 rounded-xl border border-dashed border-line px-3`}
       aria-label={note ?? `Place ${rank} open`}
     >
-      <span className="w-5 shrink-0 text-center font-num text-xs font-bold text-neutral-700">{rank}</span>
-      {note && <span className="text-sm text-neutral-500">{note}</span>}
+      <span className="w-5 shrink-0 text-center font-num text-xs font-bold text-ink-off">{rank}</span>
+      {note && <span className="text-sm text-ink-faint">{note}</span>}
     </li>
   );
 }

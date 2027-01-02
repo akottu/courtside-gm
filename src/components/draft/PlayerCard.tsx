@@ -16,7 +16,7 @@ const ROW_FILL = "linear-gradient(to right, #171717, #0a0a0a)";
 const CARD_FILL = "linear-gradient(to bottom, #171717, #0a0a0a)";
 // On a court (CourtFloor marks it `on-court`), rows and compact cards go see-through: the inline metal
 // border and fill give way to a dark glass, and the metal is drawn as its own ring (tierRing).
-const ON_COURT = "relative [.on-court_&]:!bg-none [.on-court_&]:!bg-neutral-950/55 [.on-court_&]:backdrop-blur-sm";
+const ON_COURT = "relative [.on-court_&]:!bg-none [.on-court_&]:!bg-panel-deep/55 [.on-court_&]:backdrop-blur-sm";
 const ringClass = (cls: string) => `${cls} hidden [.on-court_&]:block`;
 
 interface PlayerCardProps {
@@ -79,14 +79,14 @@ export default function PlayerCard({
     return (
       <div
         className={`flex min-w-0 items-center gap-1.5 rounded-xl border-2 bg-gradient-to-r from-neutral-900 to-neutral-950 px-1.5 py-1.5 ${ON_COURT} ${
-          border ? border.className : "border-neutral-800"
+          border ? border.className : "border-line"
         } ${className}`}
         style={border?.style}
       >
         {ring && <span aria-hidden className={ringClass(ring.className)} style={ring.style} />}
         {/* Position badge */}
         {assignedPosition && (
-          <span className="w-6 shrink-0 text-center font-badge text-3xs font-bold text-neutral-400">
+          <span className="w-6 shrink-0 text-center font-badge text-3xs font-bold text-ink-muted">
             {assignedPosition}
           </span>
         )}
@@ -103,10 +103,10 @@ export default function PlayerCard({
         {/* Name + info */}
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-1.5">
-            <p className="font-player truncate text-[13px] font-bold leading-tight text-white">{player.name}</p>
+            <p className="font-player truncate text-[13px] font-bold leading-tight text-ink">{player.name}</p>
             {note && <NoteChip note={note} />}
           </div>
-          <p className="truncate text-3xs leading-tight text-neutral-500">{playerLine(player)}</p>
+          <p className="truncate text-3xs leading-tight text-ink-faint">{playerLine(player)}</p>
           <TraitChip playerId={player.id} />
         </div>
 
@@ -139,7 +139,7 @@ export default function PlayerCard({
     return (
       <div
         className={`w-full max-w-md rounded-2xl border-2 bg-gradient-to-r from-neutral-900 to-neutral-950 p-3 ${ON_COURT} ${
-          border ? border.className : "border-neutral-800"
+          border ? border.className : "border-line"
         } ${className}`}
         style={border?.style}
       >
@@ -156,10 +156,10 @@ export default function PlayerCard({
 
           {/* Name + position/era + accolades */}
           <div className="min-w-0 flex-1">
-            <h3 className="truncate font-bigname text-xl font-semibold uppercase leading-none tracking-wide text-white">
+            <h3 className="truncate font-bigname text-xl font-semibold uppercase leading-none tracking-wide text-ink">
               {player.name}
             </h3>
-            <p className="text-xs leading-snug text-neutral-400">{playerLine(player)}</p>
+            <p className="text-xs leading-snug text-ink-muted">{playerLine(player)}</p>
             <Accolades player={player} size="sm" fixed className="mt-1" />
           </div>
 
@@ -196,20 +196,20 @@ export default function PlayerCard({
   return (
     <div
       className={`relative flex w-full max-w-sm flex-col gap-2 rounded-2xl border-2 bg-gradient-to-b from-neutral-900 to-neutral-950 ${
-        border ? border.className : "border-neutral-800"
+        border ? border.className : "border-line"
       } p-6 ${className}`}
       style={border?.style}
     >
       {hasTop && (
         <div className="flex flex-wrap items-center justify-between gap-1.5">
           {assignedPosition ? (
-            <span className={`${chip} border-neutral-500/40 font-badge text-white`}>{assignedPosition}</span>
+            <span className={`${chip} border-line-loud/40 font-badge text-ink`}>{assignedPosition}</span>
           ) : (
             <span />
           )}
           <div className="flex items-center gap-1">
             {showRating && items.length > 0 ? (
-              <span className={`${chip} border-neutral-600/60`}>
+              <span className={`${chip} border-line-bold/60`}>
                 <NetAdjustment items={items} />
               </span>
             ) : null}
@@ -242,8 +242,8 @@ export default function PlayerCard({
         />
 
         <div className="min-w-0 max-w-full">
-          <h3 className="font-player text-xl font-bold text-white">{player.name}</h3>
-          <p className="text-sm text-neutral-400">{playerLine(player)}</p>
+          <h3 className="font-player text-xl font-bold text-ink">{player.name}</h3>
+          <p className="text-sm text-ink-muted">{playerLine(player)}</p>
         </div>
 
         <Accolades player={player} size="lg" center />

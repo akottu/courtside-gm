@@ -27,20 +27,20 @@ function LeaderboardRow({ row, rank, isMe }: { row: LBRow; rank: number; isMe: b
       <Link
         href={`/profile/${row.user_id}`}
         className={`relative flex items-center gap-3 overflow-hidden rounded-xl border px-3 py-2 transition hover:border-brand-500/50 ${
-          isMe ? "border-brand-500/50 bg-brand-500/5" : "border-neutral-800 bg-neutral-900/40"
+          isMe ? "border-brand-500/50 bg-brand-500/5" : "border-line bg-panel/40"
         }`}
       >
         <RowHeader style={row.avatar_url} />
-        <span className="relative w-5 shrink-0 text-center font-num text-xs font-bold text-neutral-500">{rank}</span>
+        <span className="relative w-5 shrink-0 text-center font-num text-xs font-bold text-ink-faint">{rank}</span>
         <Avatar name={row.display_name} url={row.avatar_url} size={26} className="relative" />
         <span className="relative flex min-w-0 flex-1 flex-col text-left">
           <span className="flex min-w-0 items-center gap-1.5">
-            <GmLabel name={row.display_name} style={row.avatar_url} className="text-sm font-semibold text-white" />
+            <GmLabel name={row.display_name} style={row.avatar_url} className="text-sm font-semibold text-ink" />
           </span>
           {row.gm_title && <GmTitle title={row.gm_title} />}
         </span>
         <span
-          className={`shrink-0 font-num text-sm font-bold ${row.net_wins > 0 ? "text-brand-400" : row.net_wins === 0 ? "text-neutral-400" : "text-red-400"}`}
+          className={`shrink-0 font-num text-sm font-bold ${row.net_wins > 0 ? "text-brand-400" : row.net_wins === 0 ? "text-ink-muted" : "text-red-400"}`}
         >
           {row.net_wins > 0 ? "+" : ""}
           {row.net_wins}
@@ -63,7 +63,7 @@ function LeaderboardList({ rows, userId }: { rows: LBRow[]; userId: string | nul
       ))}
       {meRow && (
         <>
-          <li className="text-center text-xs text-neutral-600">&middot;&middot;&middot;</li>
+          <li className="text-center text-xs text-ink-dim">&middot;&middot;&middot;</li>
           <LeaderboardRow row={meRow} rank={meRank} isMe />
         </>
       )}
@@ -96,12 +96,12 @@ export default function Leaderboard() {
   return (
     <section
       aria-labelledby="cpu-board-h"
-      className="w-full rounded-[18px] border border-neutral-800 bg-surface p-4 sm:p-[18px]"
+      className="w-full rounded-[18px] border border-line bg-surface p-4 sm:p-[18px]"
     >
-      <Eyebrow as="h2" className="text-neutral-400" id="cpu-board-h">
+      <Eyebrow as="h2" className="text-ink-muted" id="cpu-board-h">
         Top GMs vs CPU
       </Eyebrow>
-      <p className="mt-1 text-[13px] text-neutral-400">Top 5 by net wins vs CPU</p>
+      <p className="mt-1 text-[13px] text-ink-muted">Top 5 by net wins vs CPU</p>
       <PrizeLine
         note={`The top ${RATING_PAY_PLACES} Standard ratings earn ${RATING_HOURLY.standard[0]} to ${RATING_HOURLY.standard[RATING_PAY_PLACES - 1]} coins an hour: see Top rated on the Online page.`}
         className="mb-3 mt-1"
@@ -110,11 +110,11 @@ export default function Leaderboard() {
       {rows === null ? (
         <div className="flex flex-col gap-2">
           {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="h-11 animate-pulse rounded-xl bg-neutral-900/70" />
+            <div key={i} className="h-11 animate-pulse rounded-xl bg-panel/70" />
           ))}
         </div>
       ) : rows.length === 0 ? (
-        <p className="rounded-xl border border-neutral-800 bg-neutral-900/40 px-4 py-6 text-center text-xs text-neutral-500">
+        <p className="rounded-xl border border-line bg-panel/40 px-4 py-6 text-center text-xs text-ink-faint">
           No games yet. Play one and you&rsquo;re on the board.
         </p>
       ) : (

@@ -59,8 +59,7 @@ export default function GroupBidArea({
     myTeam !== null
       ? teamMoney(state, 1 - myTeam)
       : Math.max(0, ...state.seats.filter((_, i) => i !== me).map((s) => s.budget));
-  const note =
-    "w-full rounded-xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-center text-sm text-neutral-400";
+  const note = "w-full rounded-xl border border-line bg-panel px-4 py-3 text-center text-sm text-ink-muted";
 
   return (
     <>
@@ -84,7 +83,7 @@ export default function GroupBidArea({
         </p>
       )}
       {!player ? (
-        <p className="py-10 text-sm text-neutral-500">Wrapping up the draft…</p>
+        <p className="py-10 text-sm text-ink-faint">Wrapping up the draft…</p>
       ) : (
         <>
           {match.round_deadline &&
@@ -119,7 +118,7 @@ export default function GroupBidArea({
               <p className="text-sm font-semibold text-brand-300">
                 Locked in: {myBid ? (myBid.passed ? "pass" : `$${myBid.amount}`) : "your bid"}
               </p>
-              <p className="mt-1 text-xs text-neutral-500">
+              <p className="mt-1 text-xs text-ink-faint">
                 {live
                   ? "Waiting for the others, or the clock."
                   : "Waiting for the others. You can close this page; it'll be here when you come back."}
@@ -146,11 +145,11 @@ export default function GroupBidArea({
             />
           )}
           {median && iOwe && !toPlace && (
-            <p className="text-center text-2xs text-neutral-500">
+            <p className="text-center text-2xs text-ink-faint">
               Aim for what you think the middle of the room will bid: too high loses just like too low.
             </p>
           )}
-          <p className="text-center text-2xs text-neutral-600">
+          <p className="text-center text-2xs text-ink-dim">
             {iOwe
               ? live
                 ? "If the clock runs out before you bid, you pass."

@@ -49,7 +49,7 @@ export default function ChallengeStandings({ rows, meId, limit = 10, emptyNote, 
             nickname={row.gm_title}
             isMe={row.user_id === meId}
           >
-            <span className="hidden w-14 shrink-0 text-center font-num text-xs text-neutral-400 sm:inline">
+            <span className="hidden w-14 shrink-0 text-center font-num text-xs text-ink-muted sm:inline">
               {row.tries_to_best}
             </span>
             <span
@@ -67,7 +67,7 @@ export default function ChallengeStandings({ rows, meId, limit = 10, emptyNote, 
               {rank <= CHALLENGE_REWARDS.length ? (
                 <Coins amount={CHALLENGE_REWARDS[rank - 1]} className="text-3xs" />
               ) : row.cpu_rating != null ? (
-                <span className="font-power text-3xs text-neutral-500">vs {Number(row.cpu_rating).toFixed(1)}</span>
+                <span className="font-power text-3xs text-ink-faint">vs {Number(row.cpu_rating).toFixed(1)}</span>
               ) : null}
             </span>
           </StandingsRow>
