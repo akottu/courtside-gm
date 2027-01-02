@@ -1,5 +1,6 @@
 "use client";
 
+import { soloRunStore } from "@/hooks/soloRuns";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon from "@/components/ui/Icon";
 import { card, PageMain, SectionLabel } from "@/components/ui";
@@ -68,29 +69,18 @@ interface SavedRun {
   results: RoundResult[];
 }
 
-const SAVE_KEY = "cgm-gauntlet-run"; // kept so runs from before the rename resume
-
-function saveRun(run: SavedRun) {
-  try {
-    localStorage.setItem(SAVE_KEY, JSON.stringify(run));
-  } catch {}
-}
-
-function loadRun(): SavedRun | null {
-  try {
-    const raw = localStorage.getItem(SAVE_KEY);
-    if (!raw) return null;
-    const data = JSON.parse(raw) as SavedRun;
-    if (data.round > 1 && Array.isArray(data.results)) return data;
-  } catch {}
-  return null;
-}
-
-function clearRun() {
-  try {
-    localStorage.removeItem(SAVE_KEY);
-  } catch {}
-}
+/** The run in play and the best one, kept in this browser (kept so runs from before the rename resume). */
+const {
+  load: loadRun,
+  save: saveRun,
+  clear: clearRun,
+  best: loadBest,
+  saveBest,
+} = soloRunStore<SavedRun>(
+  "cgm-gauntlet-run",
+  "cgm-gauntlet-best",
+  (data) => data.round > 1 && Array.isArray(data.results),
+);
 
 const wins = (n: number) => `${n} win${n === 1 ? "" : "s"}`;
 
@@ -98,22 +88,6 @@ const wins = (n: number) => `${n} win${n === 1 ? "" : "s"}`;
 const TIER_HEX: Record<string, string> = Object.fromEntries(
   GAUNTLET_TIERS.map((t) => [t.name, cpuTierColor(t.difficulty)]),
 );
-
-const BEST_KEY = "cgm-gauntlet-best";
-
-function loadBest(): number {
-  try {
-    return Number(localStorage.getItem(BEST_KEY)) || 0;
-  } catch {
-    return 0;
-  }
-}
-
-function saveBest(n: number) {
-  try {
-    if (n > loadBest()) localStorage.setItem(BEST_KEY, String(n));
-  } catch {}
-}
 
 /** Names short enough for seven to sit side by side on a phone. */
 const SHORT_TIER: Record<string, string> = { "Hall of Fame": "HOF" };

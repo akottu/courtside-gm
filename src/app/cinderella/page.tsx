@@ -1,5 +1,6 @@
 "use client";
 
+import { soloRunStore } from "@/hooks/soloRuns";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon from "@/components/ui/Icon";
 import { card, PageMain, SectionLabel } from "@/components/ui";
@@ -69,45 +70,19 @@ interface SavedRun {
   results: RoundResult[];
 }
 
-const SAVE_KEY = "cgm-cinderella-run-v2";
-const BEST_KEY = "cgm-cinderella-best";
-
-function saveRun(run: SavedRun) {
-  try {
-    localStorage.setItem(SAVE_KEY, JSON.stringify(run));
-  } catch {}
-}
-
-function loadRun(): SavedRun | null {
-  try {
-    const raw = localStorage.getItem(SAVE_KEY);
-    if (!raw) return null;
-    const data = JSON.parse(raw) as SavedRun;
-    if (typeof data.seed === "string" && Array.isArray(data.results) && data.results.length < CINDERELLA_ROUND_COUNT)
-      return data;
-  } catch {}
-  return null;
-}
-
-function clearRun() {
-  try {
-    localStorage.removeItem(SAVE_KEY);
-  } catch {}
-}
-
-function loadBest(): number {
-  try {
-    return Number(localStorage.getItem(BEST_KEY)) || 0;
-  } catch {
-    return 0;
-  }
-}
-
-function saveBest(n: number) {
-  try {
-    if (n > loadBest()) localStorage.setItem(BEST_KEY, String(n));
-  } catch {}
-}
+/** The run in play and the best one, kept in this browser. */
+const {
+  load: loadRun,
+  save: saveRun,
+  clear: clearRun,
+  best: loadBest,
+  saveBest,
+} = soloRunStore<SavedRun>(
+  "cgm-cinderella-run-v2",
+  "cgm-cinderella-best",
+  (data) =>
+    typeof data.seed === "string" && Array.isArray(data.results) && data.results.length < CINDERELLA_ROUND_COUNT,
+);
 
 const newRun = (): SavedRun => ({ seed: `cin-${Date.now()}-${Math.floor(Math.random() * 1e6)}`, results: [] });
 const bracketOf = (run: SavedRun) =>

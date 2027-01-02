@@ -63,6 +63,7 @@ export function useCoinBalance() {
 | `useBiddingWar.ts` | Bidding War's open auction on top of `useModeDraft` |
 | `activeGame.ts` | Saving the page's unfinished game at every step so a reload resumes it, and refusing to start another |
 | `gameOrigin.ts` | Where a game was started from, and `rerunUrl` for "Run it back" |
+| `soloRuns.ts` | The solo run pages' kept run and best (Gauntlet, Cinderella, Survivor), through `data/soloRuns.ts` |
 | `recapLock.ts` | Holding the results screen's way out while the game is saved and paid |
 | `useSeriesRecap.ts` | The results screen's recap: the template one at once, the AI one on request |
 | `useChallengeLink.ts` | Making a "Beat my lineup" link and sharing or copying it |

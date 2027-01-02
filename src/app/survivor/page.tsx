@@ -1,5 +1,6 @@
 "use client";
 
+import { soloRunStore } from "@/hooks/soloRuns";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import Icon from "@/components/ui/Icon";
 import { card, PageMain, SectionLabel } from "@/components/ui";
@@ -78,44 +79,18 @@ interface SavedRun {
   results: RoundResult[];
 }
 
-const SAVE_KEY = "cgm-survivor-run";
-const BEST_KEY = "cgm-survivor-best";
-
-function saveRun(run: SavedRun) {
-  try {
-    localStorage.setItem(SAVE_KEY, JSON.stringify(run));
-  } catch {}
-}
-
-function loadRun(): SavedRun | null {
-  try {
-    const raw = localStorage.getItem(SAVE_KEY);
-    if (!raw) return null;
-    const data = JSON.parse(raw) as SavedRun;
-    if (data.round > 1 && Array.isArray(data.roster) && Array.isArray(data.poolIds) && data.poolId) return data;
-  } catch {}
-  return null;
-}
-
-function clearRun() {
-  try {
-    localStorage.removeItem(SAVE_KEY);
-  } catch {}
-}
-
-function loadBest(): number {
-  try {
-    return Number(localStorage.getItem(BEST_KEY)) || 0;
-  } catch {
-    return 0;
-  }
-}
-
-function saveBest(n: number) {
-  try {
-    if (n > loadBest()) localStorage.setItem(BEST_KEY, String(n));
-  } catch {}
-}
+/** The run in play and the best one, kept in this browser. */
+const {
+  load: loadRun,
+  save: saveRun,
+  clear: clearRun,
+  best: loadBest,
+  saveBest,
+} = soloRunStore<SavedRun>(
+  "cgm-survivor-run",
+  "cgm-survivor-best",
+  (data) => data.round > 1 && Array.isArray(data.roster) && Array.isArray(data.poolIds) && Boolean(data.poolId),
+);
 
 const wins = (n: number) => `${n} win${n === 1 ? "" : "s"}`;
 
