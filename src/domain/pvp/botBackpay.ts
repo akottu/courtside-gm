@@ -20,6 +20,7 @@ import {
 } from "@/domain/progression/missions";
 import { easternDayHour } from "@/domain/site/analyticsReport";
 import type { GameRecord } from "@/domain/gameRecord";
+import { isCpuGame, isHeadToHead } from "@/domain/modes/storedModes";
 
 export interface LedgerRow {
   source: string;
@@ -39,8 +40,6 @@ export interface BackpayGame {
   cpu_avg_rating: number | string;
   user_avg_rating: number | string;
 }
-
-const H2H = new Set(["pvp_async", "pvp_live"]);
 
 /** "4-2" style, winner first, whatever order the row stored it in. */
 const winnerFirst = (sr: string) => {
@@ -83,7 +82,7 @@ export function planBackpay(
   // Game coins, and Gauntlet levels (every fifth straight win).
   let gauntletStreak = 0;
   for (const g of sorted) {
-    if (H2H.has(g.mode)) continue; // paid when the online game finished
+    if (isHeadToHead(g)) continue; // paid when the online game finished
     if (g.mode === "group") continue; // group games pay through their own tables; these rows are history only
     const day = dayOf(g);
     want(
@@ -126,7 +125,7 @@ export function planBackpay(
   const weeks = new Map<string, string[]>();
   const months = new Map<string, string[]>();
   for (const [day, gs] of Array.from(days)) {
-    if (!gs.some((g) => g.mode === "cpu")) continue;
+    if (!gs.some(isCpuGame)) continue;
     if (days.has(previousDay(day))) want("streak", day, COINS.STREAK_DAY, day);
     missions("mission", day, getMissions(day), gs, COINS.MISSION_COMPLETE, COINS.ALL_MISSIONS_BONUS, day);
     weeks.set(weekOf(day), [...(weeks.get(weekOf(day)) ?? []), day]);

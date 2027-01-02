@@ -27,6 +27,7 @@ import {
 import { easternDayHour, type Audience } from "@/domain/site/analyticsReport";
 import { franchisePlayer } from "@/domain/modes/franchise";
 import { eraLabel } from "@/domain/types";
+import { isHeadToHead } from "@/domain/modes/storedModes";
 
 const COLUMNS =
   "id, played_at, user_id, mode, category, opponent_name, cpu_tier, series_result, user_won, user_avg_rating, cpu_avg_rating, user_final_rating, cpu_final_rating, rating_change, challenge_week";
@@ -302,7 +303,7 @@ async function todayCounts(db: SupabaseClient, sources: ActivitySources, today: 
           if (easternDayHour(r.played_at).day !== today) continue;
           if (isBot(r.user_id)) counts.ai++;
           else counts.people++;
-          if (r.mode === "pvp_async" || r.mode === "pvp_live") h2h++;
+          if (isHeadToHead(r)) h2h++;
           else counts.drafts++;
         }
         counts.drafts += Math.ceil(h2h / 2);

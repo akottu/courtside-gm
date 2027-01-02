@@ -9,7 +9,8 @@ Each alternative mode's own rules, the catalog that lists every mode, and how mo
 | File | Holds |
 |---|---|
 | `catalog.ts` | `MODE_CATALOG`: every mode you can start, in display order, with its name, look, page, pitch, kind (1v1, Solo, Group, Puzzle) and who it can be played against, and how Play again repeats it; the New game screen's choices and links |
-| `replay.ts` | Play again: `replayHref` (where a saved game's or the last set-up's Play again goes, from the mode's catalog `replay`: the same pool, or the run over), `replayMode`, `soloModeOf` (a saved game's mode as the solo mode it replays as) |
+| `storedModes.ts` | What `games.mode` and `matches.mode` hold: `CPU_GAME`, `HEAD_TO_HEAD_MODES`, `isHeadToHead`, `isCpuGame`, `modeIdOfSave`, `soloModeOf`, `storedMatchMode` |
+| `replay.ts` | Play again: `replayHref` (where a saved game's or the last set-up's Play again goes, from the mode's catalog `replay`: the same pool, or the run over), `replayMode` |
 | `modes.ts` | The rated head-to-head modes (`GAME_MODES`, `GameModeId`): rules, budget, pool size, and the setup, team strength and series every screen and the server use (`createMatchDraft`, `modeStrength`, `simulateMatchSeries`, read from each mode's engine); the kind colours |
 | `modeEngines.ts` | `ModeEngine`, the interface for how a rated mode runs on the shared draft (its deal, budgets, start, strength, series), and `MODE_ENGINES`, one per mode |
 | `modeRules.ts` | How every mode plays, step by step, for the Rules button on each game screen |

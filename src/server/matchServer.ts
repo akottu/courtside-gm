@@ -75,6 +75,7 @@ import { categoryName } from "@/domain/simulation/stats";
 import { botOf, botRoll, isBot, onlineBots, type Bot } from "@/domain/pvp/bots";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { siteAddress } from "@/server/config";
+import { storedMatchMode } from "@/domain/modes/storedModes";
 
 // Head-to-head moves. Every write to a match happens here, with the service
 // role, after checking who the caller is and that the move is legal. Bids are
@@ -648,12 +649,12 @@ export async function handleMatch(
           host_id: userId,
           host_name: name,
         };
-        if (mode.id !== "standard") row.mode = mode.id;
+        if (storedMatchMode(mode.id)) row.mode = mode.id;
         if (shotClock) row.shot_clock = shotClock;
         if (inviteeId) row.invitee_id = inviteeId;
         let { data, error } = await db.from("matches").insert(row).select("id, code").single();
         // Before db/schema/04-matches.sql has run: plain matches still work.
-        if (error && /mode|shot_clock|invitee_id/.test(error.message) && mode.id === "standard" && !inviteeId) {
+        if (error && /mode|shot_clock|invitee_id/.test(error.message) && !storedMatchMode(mode.id) && !inviteeId) {
           delete row.shot_clock;
           ({ data, error } = await db.from("matches").insert(row).select("id, code").single());
         }
@@ -703,7 +704,7 @@ export async function handleMatch(
         .gte("created_at", since)
         .order("created_at", { ascending: true })
         .limit(5);
-      q = mode.id === "standard" ? q.or("mode.is.null,mode.eq.standard") : q.eq("mode", mode.id);
+      q = !storedMatchMode(mode.id) ? q.or("mode.is.null,mode.eq.standard") : q.eq("mode", mode.id);
       const { data: open, error: openError } = await q;
       // Before the modes migration, the mode filter errors: fall back to Standard only.
       const rows = openError ? [] : (open ?? []);
@@ -1353,7 +1354,7 @@ export async function botOpenMatch(
     host_cpu: true,
     host_ready: true,
   };
-  if (mode.id !== "standard") row.mode = mode.id;
+  if (storedMatchMode(mode.id)) row.mode = mode.id;
   if (row.format === "live") row.shot_clock = 24;
   const { data, error } = await db.from("matches").insert(row).select("id").single();
   if (error || !data) return null;

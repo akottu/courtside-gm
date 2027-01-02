@@ -3,7 +3,8 @@
 import Eyebrow from "@/components/kit/Eyebrow";
 import { modeEngine } from "@/domain/modes/modeEngines";
 import { gameMode } from "@/domain/modes/modes";
-import { replayHref, soloModeOf } from "@/domain/modes/replay";
+import { replayHref } from "@/domain/modes/replay";
+import { isHeadToHead, modeIdOfSave, soloModeOf } from "@/domain/modes/storedModes";
 import { hasSeriesOdds } from "@/domain/simulation/goingIn";
 import { PoolLabel } from "@/components/ui/TeamBadge";
 import { wornCourt } from "@/domain/progression/cosmetics";
@@ -113,7 +114,7 @@ export default function GamePage({ params }: { params: { id: string } }) {
   }
 
   const mode = game.mode ?? "cpu";
-  const isPvp = mode === "pvp_async" || mode === "pvp_live";
+  const isPvp = isHeadToHead(game);
   const mine = user?.id === game.user_id;
   const opponent = isPvp ? (game.opponent_name ?? "Opponent") : "CPU";
   const subject = mine ? "YOU" : ownerName.toUpperCase();
@@ -181,7 +182,7 @@ export default function GamePage({ params }: { params: { id: string } }) {
       actions={
         <ResultActions
           origin="home"
-          mode={mode === "cpu" ? "standard" : mode}
+          mode={modeIdOfSave(mode)}
           onRunItBack={mine && again ? () => router.push(again) : undefined}
         />
       }

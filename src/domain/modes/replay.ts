@@ -26,14 +26,6 @@ export function replayMode(mode: string): ModeInfo | null {
   return info?.replay ? info : null;
 }
 
-/** Saved games' modes (games.mode) that are Standard games: vs the CPU ("cpu") and head-to-head. */
-const SAVED_AS_STANDARD: ReadonlySet<string> = new Set(["cpu", "pvp_async", "pvp_live"]);
-
-/** A saved game's mode (games.mode) as the solo mode it plays again as: CPU and head-to-head games are Standard. */
-export function soloModeOf(savedMode: string | undefined | null): string {
-  return !savedMode || SAVED_AS_STANDARD.has(savedMode) ? "standard" : savedMode;
-}
-
 /**
  * Where a set-up plays again, or null when its mode has none. `savedGame`: it's Play again on a saved game, so the
  * draft page doesn't ask for the pool's unlock again (the player just played it).

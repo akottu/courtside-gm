@@ -9,6 +9,7 @@ import { DIFFICULTY_LABELS } from "@/domain/cpu/cpu";
 import { MODE_CATALOG } from "@/domain/modes/catalog";
 import { GAME_MODES } from "@/domain/modes/modes";
 import { dailyTheme } from "@/domain/progression/dailyThemes";
+import { CPU_GAME, HEAD_TO_HEAD_MODES, isCpuGame, isHeadToHead } from "@/domain/modes/storedModes";
 
 export const ACTIVITY_PAGE_SIZE = 50;
 
@@ -80,7 +81,7 @@ const NO_GAMES_ROWS = new Set<string>([
 /** The mode filter: everything, one group of modes, or one mode (a catalog id or a saved games id). */
 export type ModeFilter = "all" | "vs-cpu" | "h2h" | "alt" | "puzzles" | "groups" | typeof FRANCHISE | string;
 
-const H2H = ["pvp_async", "pvp_live"];
+const H2H = [...HEAD_TO_HEAD_MODES];
 
 /** The groups of modes the filter offers, in order. */
 export const MODE_GROUPS: { id: ModeFilter; label: string }[] = [
@@ -117,11 +118,11 @@ export function sourcesFor(filter: ModeFilter): ActivitySources | null {
   if (filter === FRANCHISE) return { ...NONE, franchise: true };
   if (filter === "vs-cpu") return { ...NONE, games: { in: ["cpu"] } };
   if (filter === "h2h") return { ...NONE, games: { in: H2H } };
-  if (filter === "alt") return { ...NONE, games: { notIn: ["cpu", ...H2H] } };
+  if (filter === "alt") return { ...NONE, games: { notIn: [CPU_GAME, ...H2H] } };
   if (filter === "puzzles") return { ...NONE, puzzles: [...PUZZLE_SOURCES] };
   if (filter === "groups") return { ...NONE, groups: null };
   if (Object.hasOwn(SAVED_ONLY_NAMES, filter)) return { ...NONE, games: { in: [filter] } };
-  if (filter === "standard") return { ...NONE, games: { in: ["cpu", ...H2H] } };
+  if (filter === "standard") return { ...NONE, games: { in: [CPU_GAME, ...H2H] } };
   const mode = MODE_CATALOG.find((m) => m.id === filter);
   if (!mode) return null;
   return {
@@ -252,7 +253,7 @@ export function matchModeOf(
 
 export function opponentOf(row: Pick<ActivityRowIn, "mode" | "opponent_name" | "cpu_tier">): string {
   if (row.opponent_name) return row.opponent_name;
-  if (H2H.includes(row.mode)) return "Another GM";
+  if (isHeadToHead(row)) return "Another GM";
   if (row.cpu_tier) return `CPU (${DIFFICULTY_LABELS[row.cpu_tier] ?? row.cpu_tier})`;
   return "CPU";
 }
@@ -286,7 +287,7 @@ export function toActivityGame(
 
 /** A Standard game on its day's Daily Draft pool: the Daily Draft (src/data/homeLoaders loadDailyBoard). */
 export function isDailyDraft(row: Pick<ActivityRowIn, "mode" | "category" | "played_at" | "challenge_week">): boolean {
-  return row.mode === "cpu" && !row.challenge_week && row.category === dailyTheme(new Date(row.played_at)).theme.id;
+  return isCpuGame(row) && !row.challenge_week && row.category === dailyTheme(new Date(row.played_at)).theme.id;
 }
 
 // ── Daily puzzles ────────────────────────────────────────────────────────────

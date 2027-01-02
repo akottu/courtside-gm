@@ -9,9 +9,10 @@ import { isUuid } from "@/domain/ids";
 import { HttpError } from "./apiServer";
 import { requireModeOpen } from "./modeUnlocks";
 import { requirePoolOpen } from "./serverPoolCheck";
+import { CPU_GAME, isCpuGame, modeIdOfSave } from "@/domain/modes/storedModes";
 
 /** Standard games are saved as "cpu"; the alternative modes by their id. */
-const CPU_MODES: ReadonlySet<string> = new Set(["cpu", ...SAVED_GAME_MODES]);
+const CPU_MODES: ReadonlySet<string> = new Set([CPU_GAME, ...SAVED_GAME_MODES]);
 
 /** How long after its day a Daily Mode game may still be saved (started before midnight, finished after). */
 const MODE_WEEK_GRACE_MS = 12 * 3_600_000;
@@ -37,7 +38,7 @@ const isText = (v: unknown): v is string => typeof v === "string" && v.length <=
 export function gameRow(userId: string, body: unknown): Record<string, unknown> {
   if (!body || typeof body !== "object" || Array.isArray(body)) throw new HttpError(400, "Bad game.");
   const b = body as Record<string, unknown>;
-  const mode = b.mode === undefined ? "cpu" : b.mode;
+  const mode = b.mode === undefined ? CPU_GAME : b.mode;
   if (typeof mode !== "string" || !CPU_MODES.has(mode)) throw new HttpError(400, "Unknown mode.");
   if (typeof b.category !== "string" || !isValidPoolId(b.category)) throw new HttpError(400, "Unknown pool.");
   if (typeof b.series_result !== "string" || !SERIES_RESULT.test(b.series_result)) {
@@ -103,18 +104,18 @@ export async function saveCpuGame(db: SupabaseClient, userId: string, body: unkn
   const row = gameRow(userId, body);
   const mode = row.mode as string;
   const category = row.category as string;
-  const unlockId = mode === "cpu" ? "standard" : mode;
+  const unlockId = modeIdOfSave(mode);
   const opens = poolOpensMode(unlockId, category);
   if (!opens && !modeWeekOpens(unlockId, now)) {
     await requireModeOpen(db, userId, unlockId);
   }
   const week = (row.challenge_week as string | null | undefined) ?? null;
   // Standard from a shared pool link (a creator's list) or a replay: kept open on purpose (violations.md).
-  const fromLink = mode === "cpu" && (body as Record<string, unknown>).from_link === true;
+  const fromLink = isCpuGame(row) && (body as Record<string, unknown>).from_link === true;
   if (!opens && !fromLink && !recently(now).some((t) => poolOpenToEveryone(unlockId, category, week, t))) {
     // Played against someone else's "beat my lineup" challenge: the one it names, not just any in the pool.
     const named = (body as Record<string, unknown>).lineup_challenge;
-    const lineupChallenge = mode === "cpu" && typeof named === "string" && isUuid(named) ? named : null;
+    const lineupChallenge = isCpuGame(row) && typeof named === "string" && isUuid(named) ? named : null;
     await requirePoolOpen(db, userId, category, lineupChallenge);
   }
   const { data, error } = await db.from("games").insert(row).select("id").single();
