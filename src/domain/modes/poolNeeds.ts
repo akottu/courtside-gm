@@ -4,18 +4,13 @@
  * leaves someone short (Package Deal once drew 5 pairs from an 11-player
  * pool, so one side only got two pairs).
  */
-import { BLACKTOP_POOL_SIZE } from "./blacktop";
-import { GM_POOL_SIZE } from "./fullGm";
-import { PACKAGE_PAIRS } from "./packageDeal";
-import { GIVE_TAKE_PAIRS } from "./giveAndTake";
-import { SNAKE_POOL_SIZE } from "./snakeDraft";
+import { gameMode } from "./modes";
 
-/** Players a pool needs for `modeId` (5-a-side modes need 10). */
+/**
+ * Players a pool needs for `modeId`: the rated mode's own pool size (GAME_MODES: Full GM's 26, Blacktop's 6, the
+ * pair modes' and Snake Draft's 12), and a 5-a-side game's 10 for any other mode (Standard's, which gameMode
+ * falls back to).
+ */
 export function poolPlayersNeeded(modeId: string): number {
-  if (modeId === "full-gm") return GM_POOL_SIZE;
-  if (modeId === "package-deal") return PACKAGE_PAIRS * 2;
-  if (modeId === "give-and-take") return GIVE_TAKE_PAIRS * 2;
-  if (modeId === "blacktop") return BLACKTOP_POOL_SIZE;
-  if (modeId === "snake-draft") return SNAKE_POOL_SIZE;
-  return 10;
+  return gameMode(modeId).poolSize;
 }

@@ -64,6 +64,10 @@ export interface ModeEngine {
   series?(state: DraftState): SeriesResult;
   /** What the series is called. Standard: "7-Game Series". */
   seriesTitle?: string;
+  /** One game, not a series (Blacktop's game to 21): a resigned game is saved 1-0, not 4-0. */
+  singleGame?: boolean;
+  /** What a saved game's results screen needs set on its rebuilt draft (One-Man Show's ×2 star, Snake Draft's picks). */
+  resultsFlags?(): Partial<DraftState>;
   /** The players are hidden until won, so the server keeps them and the bots don't play it (Mystery). */
   hiddenPlayers?: boolean;
   /**
@@ -99,6 +103,7 @@ export const MODE_ENGINES = {
       return { ...bt, games: bt.games.map((g) => ({ ...g, userHomeCourt: false })) };
     },
     seriesTitle: "Game to 21",
+    singleGame: true,
   },
   "full-gm": {
     deal: shuffledPool,
@@ -161,6 +166,7 @@ export const MODE_ENGINES = {
   "falling-price": { bidding: "falling" },
   "one-man-show": {
     start: (d) => ({ ...d, oneManShow: true }),
+    resultsFlags: () => ({ oneManShow: true }),
     strength: (roster, ctx) => oneManStrength(roster) + chemistryBoost(roster, ctx.category),
     seriesAdjust: oneManAdjust,
   },
@@ -168,9 +174,13 @@ export const MODE_ENGINES = {
   "snake-draft": {
     deal: (category) => snakeBoard(drawPool(category), getPool(category)),
     start: (d) => startSnakeDraft(d, flip("snake-first")),
+    resultsFlags: () => ({ snake: { order: [] } }),
   },
   mulligan: { start: (d) => ({ ...d, mulligan: freshMulligans() }) },
-  "cut-and-choose": { start: (d) => startCutDraft(d, flip("cut-first")) },
+  "cut-and-choose": {
+    start: (d) => startCutDraft(d, flip("cut-first")),
+    resultsFlags: () => ({ cut: { cutter: "user", teamA: [] } }),
+  },
   // The market opens on the board as dealt (opening ratings, first arrows).
   "stock-market": { start: withMarket, takesXFactorSetting: false },
   // Both GMs tag a player before the bidding.

@@ -235,11 +235,16 @@ export const POOL_COST: Record<string, number> = {
 
 /** How a mode's game coins compare with the base (100 a win, 25 a loss), by games.mode or match mode. */
 export function modeCoinScale(mode: string | null | undefined): number {
-  if (mode === "cpu" || mode === "standard") return COINS.STANDARD_MULTIPLIER;
-  if (mode === "blacktop") return COINS.BLACKTOP_MULTIPLIER;
-  if (mode === "full-gm") return COINS.FULL_GM_MULTIPLIER;
-  return 1;
+  return mode && Object.hasOwn(MODE_COIN_SCALES, mode) ? MODE_COIN_SCALES[mode] : 1;
 }
+
+/** The modes whose game coins aren't the base: Standard (games.mode "cpu" or a match's "standard"), Blacktop, Full GM. */
+const MODE_COIN_SCALES: Record<string, number> = {
+  cpu: COINS.STANDARD_MULTIPLIER,
+  standard: COINS.STANDARD_MULTIPLIER,
+  blacktop: COINS.BLACKTOP_MULTIPLIER,
+  "full-gm": COINS.FULL_GM_MULTIPLIER,
+};
 
 /** Coins round to fives. */
 const fives = (x: number) => Math.round(x / 5) * 5;
