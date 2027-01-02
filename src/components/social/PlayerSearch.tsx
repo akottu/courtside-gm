@@ -63,7 +63,7 @@ export default function PlayerSearch({
                     <span className="block truncate text-sm font-semibold text-ink">
                       {p.display_name}
                       {tag && (
-                        <Eyebrow as="span" size="xs" className="ml-1.5 text-emerald-400/60">
+                        <Eyebrow as="span" size="xs" className="ml-1.5 text-success/60">
                           {tag}
                         </Eyebrow>
                       )}

@@ -41,7 +41,7 @@ export default function ResignConfirm({
             type="button"
             onClick={onResign}
             disabled={busy}
-            className="min-h-11 rounded-xl bg-red-500 text-sm font-bold text-ink transition hover:bg-red-400 disabled:opacity-60"
+            className="min-h-11 rounded-xl bg-danger-fill text-sm font-bold text-ink transition hover:bg-danger-fill-bright disabled:opacity-60"
           >
             {busy ? "Resigning…" : "Resign"}
           </button>

@@ -46,9 +46,7 @@ function Gain({ who, roster, player, category }: { who: string; roster: Roster; 
   return (
     <p className="text-ink-soft">
       {who === "you" ? "You" : who} + {name}:{" "}
-      <span className={`font-num font-bold ${change >= 0 ? "text-emerald-400" : "text-red-400"}`}>
-        {signed(change)}
-      </span>{" "}
+      <span className={`font-num font-bold ${change >= 0 ? "text-success" : "text-danger"}`}>{signed(change)}</span>{" "}
       <span className="text-ink-muted">({added.map((b) => b.label).join(" · ")})</span>
     </p>
   );

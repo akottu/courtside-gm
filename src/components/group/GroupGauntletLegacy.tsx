@@ -154,7 +154,7 @@ export default function GroupGauntletLegacy({
         top={
           <div className="flex flex-col gap-2">
             <RoundBanner round={playing.round} category={spec.category} />
-            {error && <p className="text-center text-xs text-red-400">{error}</p>}
+            {error && <p className="text-center text-xs text-danger">{error}</p>}
           </div>
         }
       />
@@ -187,9 +187,9 @@ export default function GroupGauntletLegacy({
           <div className="flex flex-col gap-3">
             <RoundBanner round={round} category={draft.category} />
             <div
-              className={`rounded-2xl border px-5 py-3 text-center ${won ? "border-green-500/40 bg-green-500/5" : "border-red-500/40 bg-red-500/5"}`}
+              className={`rounded-2xl border px-5 py-3 text-center ${won ? "border-green-500/40 bg-green-500/5" : "border-danger-line/40 bg-danger-fill/5"}`}
             >
-              <p className={`text-xs font-bold uppercase tracking-widest ${won ? "text-green-400" : "text-red-400"}`}>
+              <p className={`text-xs font-bold uppercase tracking-widest ${won ? "text-green-400" : "text-danger"}`}>
                 {won
                   ? round === GAUNTLET_ROUNDS
                     ? "All seven rounds cleared"
@@ -367,7 +367,7 @@ function Hub({
         {error && <p className="text-center text-sm text-lime-400">{error}</p>}
 
         <section>
-          <Eyebrow as="h2" size="lg" className="mb-2 text-center text-red-400">
+          <Eyebrow as="h2" size="lg" className="mb-2 text-center text-danger">
             Standings
           </Eyebrow>
           <ol className="flex flex-col gap-1.5">
@@ -382,7 +382,7 @@ function Hub({
               return (
                 <li
                   key={s.userId}
-                  className={`rounded-xl border px-3 py-2.5 ${s.userId === userId ? "border-red-500/50 bg-red-500/5" : "border-line bg-panel/40"}`}
+                  className={`rounded-xl border px-3 py-2.5 ${s.userId === userId ? "border-danger-line/50 bg-danger-fill/5" : "border-line bg-panel/40"}`}
                 >
                   <div className="flex items-center gap-2">
                     <span className="w-8 shrink-0 font-num text-xs font-bold text-ink-faint">{ordinal(s.place)}</span>
@@ -397,7 +397,7 @@ function Hub({
                     <span className="shrink-0 text-2xs text-ink-muted">{statusLine(s)}</span>
                     {done && (
                       <span
-                        className={`w-10 shrink-0 text-right font-num text-2xs font-bold ${delta === null ? "" : delta >= 0 ? "text-emerald-400" : "text-red-400"}`}
+                        className={`w-10 shrink-0 text-right font-num text-2xs font-bold ${delta === null ? "" : delta >= 0 ? "text-success" : "text-danger"}`}
                       >
                         {delta === null ? "" : `${delta >= 0 ? "+" : ""}${delta}`}
                       </span>
@@ -425,7 +425,7 @@ function Hub({
                             l
                               ? l.won
                                 ? "bg-green-500/20 text-green-300"
-                                : "bg-red-500/20 text-red-300"
+                                : "bg-danger-fill/20 text-danger-soft"
                               : live
                                 ? "animate-pulse bg-accent-fill/20 text-accent-soft"
                                 : "bg-panel-raised/60 text-ink-off"
@@ -486,7 +486,7 @@ function RoundDetail({ matchId, userId, round }: { matchId: string; userId: stri
     };
   }, [matchId, userId, round]);
 
-  if (error) return <p className="mt-2 text-center text-xs text-red-400">{error}</p>;
+  if (error) return <p className="mt-2 text-center text-xs text-danger">{error}</p>;
   if (!data) return <p className="mt-2 text-center text-xs text-ink-faint">Loading round {round}…</p>;
   const { draft, series } = data;
   const tier = tierOf(round);
@@ -506,7 +506,7 @@ function RoundDetail({ matchId, userId, round }: { matchId: string; userId: stri
     <div className="mt-3 flex flex-col gap-3 border-t border-line pt-3">
       <p className="text-center text-xs text-ink-muted">
         Round {round} · {poolName(draft.category)} · vs {tier.name} CPU ·{" "}
-        <span className={series.winner === "user" ? "font-bold text-green-400" : "font-bold text-red-400"}>
+        <span className={series.winner === "user" ? "font-bold text-green-400" : "font-bold text-danger"}>
           {series.userWins}-{series.cpuWins}
         </span>
       </p>

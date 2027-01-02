@@ -161,7 +161,7 @@ export default function SiteHeader() {
         </div>
       </div>
       {error && (
-        <p className="mx-auto max-w-[1120px] px-4 pb-2 text-2xs text-red-400 sm:px-6" role="status">
+        <p className="mx-auto max-w-[1120px] px-4 pb-2 text-2xs text-danger sm:px-6" role="status">
           {error}
         </p>
       )}

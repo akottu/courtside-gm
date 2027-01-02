@@ -45,7 +45,7 @@ export default function FriendButton({ targetId }: { targetId: string }) {
       <div className="relative">
         <button
           onClick={() => setShowRemove(!showRemove)}
-          className="flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-400 transition hover:bg-emerald-500/20"
+          className="flex items-center gap-1.5 rounded-lg border border-success-line/30 bg-success-fill/10 px-3 py-1.5 text-xs font-semibold text-success transition hover:bg-success-fill/20"
         >
           <Icon name="check" /> Friends
         </button>
@@ -53,7 +53,7 @@ export default function FriendButton({ targetId }: { targetId: string }) {
           <button
             onClick={() => void handleRemove()}
             disabled={busy}
-            className="absolute right-0 top-full mt-1 z-popover rounded-lg border border-red-500/30 bg-panel px-3 py-1.5 text-xs font-semibold text-red-400 shadow-lg transition hover:bg-red-500/10"
+            className="absolute right-0 top-full mt-1 z-popover rounded-lg border border-danger-line/30 bg-panel px-3 py-1.5 text-xs font-semibold text-danger shadow-lg transition hover:bg-danger-fill/10"
           >
             Remove friend
           </button>

@@ -73,7 +73,7 @@ export default function FunnelPage() {
       />
 
       {!loading && !user && <p className="text-ink-muted">Sign in with the admin account to see this.</p>}
-      {error && <p className="text-red-400">{error}</p>}
+      {error && <p className="text-danger">{error}</p>}
       {user && !report && !error && <p className="text-ink-faint">Loading…</p>}
 
       {report && f && (

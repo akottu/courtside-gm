@@ -97,8 +97,8 @@ export default function CopyScoreBlock(props: CopyScoreBlockProps) {
     >
       {copied ? (
         <>
-          <Icon name="check" className="text-emerald-400" />
-          <span className="text-emerald-400">Copied! Paste it anywhere</span>
+          <Icon name="check" className="text-success" />
+          <span className="text-success">Copied! Paste it anywhere</span>
         </>
       ) : (
         <>

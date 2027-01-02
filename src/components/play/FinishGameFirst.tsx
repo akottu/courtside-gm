@@ -61,7 +61,7 @@ export default function FinishGameFirst({
                 setBusy(true);
                 void onResign().finally(() => setBusy(false));
               }}
-              className="min-h-11 rounded-xl bg-red-500 text-sm font-bold text-ink transition hover:bg-red-400 disabled:opacity-60"
+              className="min-h-11 rounded-xl bg-danger-fill text-sm font-bold text-ink transition hover:bg-danger-fill-bright disabled:opacity-60"
             >
               {busy ? "Resigning…" : "Resign"}
             </button>
@@ -79,7 +79,7 @@ export default function FinishGameFirst({
               <button
                 type="button"
                 onClick={() => setConfirming(true)}
-                className="min-h-11 rounded-xl border border-line-strong bg-panel text-sm font-bold text-ink-soft transition hover:border-red-500/40 hover:text-red-300"
+                className="min-h-11 rounded-xl border border-line-strong bg-panel text-sm font-bold text-ink-soft transition hover:border-danger-line/40 hover:text-danger-soft"
               >
                 <Icon name="flag" /> Resign it
               </button>

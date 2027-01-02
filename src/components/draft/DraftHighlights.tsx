@@ -70,7 +70,7 @@ export default function DraftHighlights({ roster, budget = 25, winnerRoster, win
         {tile(
           "Biggest Steal",
           lastName(steal.player.name) ?? "",
-          "text-emerald-400",
+          "text-success",
           `${steal.player.rating} OVR · ${steal.auto ? "free" : `$${steal.paid}`}`,
         )}
         {tile(
@@ -84,7 +84,7 @@ export default function DraftHighlights({ roster, budget = 25, winnerRoster, win
           : tile(
               "Biggest Spend",
               lastName(bigSpend.player.name) ?? "",
-              "text-red-400",
+              "text-danger",
               `${bigSpend.player.rating} OVR · $${bigSpend.paid}`,
             )}
       </div>

@@ -208,7 +208,7 @@ export default function ProfilePage() {
           )}
 
           {error && (
-            <div className="rounded-xl border border-red-500/40 bg-red-500/5 px-4 py-3 text-sm text-red-300">
+            <div className="rounded-xl border border-danger-line/40 bg-danger-fill/5 px-4 py-3 text-sm text-danger-soft">
               Couldn&rsquo;t load your games: {error}
               <button onClick={mine.reload} className="ml-2 font-semibold underline underline-offset-2">
                 Retry

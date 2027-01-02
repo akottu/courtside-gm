@@ -45,7 +45,7 @@ export default function GroupFieldPanel({
               <span
                 className={`shrink-0 text-2xs font-semibold ${
                   status === "✓ in"
-                    ? "text-emerald-400"
+                    ? "text-success"
                     : status === "CPU playing"
                       ? "text-sky-400"
                       : status === "thinking…"

@@ -40,7 +40,7 @@ export default function FirstDraftResult({
             key={g.game}
             aria-label={`Game ${g.game}: ${g.userWin ? "won" : "lost"} ${g.userScore}-${g.cpuScore}`}
             className={`grid h-8 w-8 place-items-center rounded-md text-xs font-black ${
-              g.userWin ? "bg-emerald-500/20 text-emerald-300" : "bg-red-500/20 text-red-300"
+              g.userWin ? "bg-success-fill/20 text-success-soft" : "bg-danger-fill/20 text-danger-soft"
             }`}
           >
             {g.userWin ? "W" : "L"}

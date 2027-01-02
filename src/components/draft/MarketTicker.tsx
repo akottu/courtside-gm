@@ -8,7 +8,7 @@ const SECONDS_PER_MOVE = 3.5;
 
 function Tick({ t }: { t: MarketTick }) {
   return (
-    <span className={`shrink-0 pr-6 ${t.delta >= 0 ? "text-emerald-400" : "text-red-400"}`}>
+    <span className={`shrink-0 pr-6 ${t.delta >= 0 ? "text-success" : "text-danger"}`}>
       <Icon name={t.delta >= 0 ? "trending_up" : "trending_down"} /> {t.name}{" "}
       {t.delta >= 0 ? `+${t.delta}` : `−${-t.delta}`} <span className="text-ink-muted">{t.rating}</span>
     </span>

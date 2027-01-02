@@ -129,7 +129,7 @@ function Ladder({ bracket }: { bracket: Bracket }) {
     const box = current
       ? "border-amber-300 bg-amber-300/5"
       : lost
-        ? "border-red-400/60 bg-red-500/5"
+        ? "border-danger-line-bright/60 bg-danger-fill/5"
         : won
           ? "border-amber-300/30"
           : "border-line bg-surface";
@@ -162,7 +162,7 @@ function Ladder({ bracket }: { bracket: Bracket }) {
               <span className="flex-1 text-xs text-ink-dim">To be decided</span>
             )}
             {score && (
-              <span className={`shrink-0 font-num text-xs font-bold ${won ? "text-green-300" : "text-red-300"}`}>
+              <span className={`shrink-0 font-num text-xs font-bold ${won ? "text-green-300" : "text-danger-soft"}`}>
                 {score}
               </span>
             )}
@@ -187,7 +187,9 @@ function Ladder({ bracket }: { bracket: Bracket }) {
               <span className="text-3xs text-ink-dim">·</span>
             )}
             {score && (
-              <span className={`font-num text-2xs font-bold ${won ? "text-green-300" : "text-red-300"}`}>{score}</span>
+              <span className={`font-num text-2xs font-bold ${won ? "text-green-300" : "text-danger-soft"}`}>
+                {score}
+              </span>
             )}
           </li>
         ))}

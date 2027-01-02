@@ -145,7 +145,7 @@ export default function RosterSlot({
             {badge && (
               <span
                 className={`shrink-0 rounded px-1 py-0.5 text-4xs font-bold leading-none ${
-                  hasChemistry ? "bg-emerald-500/20 text-emerald-400" : "bg-panel-raised text-ink-faint"
+                  hasChemistry ? "bg-success-fill/20 text-success" : "bg-panel-raised text-ink-faint"
                 }`}
               >
                 {badge}

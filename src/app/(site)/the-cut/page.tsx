@@ -101,7 +101,7 @@ export default function TheCutPage() {
             {busy ? "Seating the CPUs…" : "Play vs 7 CPUs"}
           </button>
         )}
-        {error && <p className="text-sm text-red-400">{error}</p>}
+        {error && <p className="text-sm text-danger">{error}</p>}
       </section>
 
       <p className="text-sm text-ink-muted">

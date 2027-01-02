@@ -107,11 +107,11 @@ function DeficitInner() {
   const banner = (
     <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 px-4 py-2.5 text-center text-xs text-amber-200">
       <Icon name={userShort ? "trending_down" : "trending_up"} /> You start with{" "}
-      <span className={`font-money font-bold ${userShort ? "font-money text-red-400" : "text-emerald-400"}`}>
+      <span className={`font-money font-bold ${userShort ? "font-money text-danger" : "text-success"}`}>
         ${userStart}
       </span>{" "}
       vs the CPU&rsquo;s <span className="font-money font-bold text-ink-body">${cpuStart}</span> &mdash;{" "}
-      <span className={`font-bold ${userShort ? "text-red-400" : "text-emerald-400"}`}>
+      <span className={`font-bold ${userShort ? "text-danger" : "text-success"}`}>
         {userShort ? `$${gap} short` : `$${gap} ahead`}
       </span>
     </div>

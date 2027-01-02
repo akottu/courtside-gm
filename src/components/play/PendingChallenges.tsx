@@ -32,9 +32,9 @@ export default function PendingChallenges() {
   }
 
   return (
-    <section className="w-full rounded-2xl border border-red-500/30 bg-red-500/5 p-4">
-      <Eyebrow size="sm" className="mb-2.5 flex items-center gap-2 text-red-300">
-        <span className="h-2 w-2 rounded-full bg-red-500" />
+    <section className="w-full rounded-2xl border border-danger-line/30 bg-danger-fill/5 p-4">
+      <Eyebrow size="sm" className="mb-2.5 flex items-center gap-2 text-danger-soft">
+        <span className="h-2 w-2 rounded-full bg-danger-fill" />
         Challenges for you · {challenges.length}
       </Eyebrow>
       <ul className="flex flex-col gap-2">
@@ -70,7 +70,7 @@ export default function PendingChallenges() {
           );
         })}
       </ul>
-      {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
+      {error && <p className="mt-2 text-xs text-danger">{error}</p>}
     </section>
   );
 }

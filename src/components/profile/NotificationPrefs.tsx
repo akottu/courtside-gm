@@ -18,7 +18,7 @@ export default function NotificationPrefs() {
       <div className="min-w-0">
         <p className="text-sm font-semibold text-ink">Daily email updates</p>
         <p className="text-2xs text-ink-faint">Get notified about new daily themes and weekly challenge updates.</p>
-        {error && <p className="text-2xs text-red-400">Couldn&rsquo;t save: {error}</p>}
+        {error && <p className="text-2xs text-danger">Couldn&rsquo;t save: {error}</p>}
       </div>
       <button
         onClick={() => void toggle()}

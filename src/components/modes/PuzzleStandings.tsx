@@ -84,7 +84,7 @@ function TodayBoard({ format, day, refresh }: { format: DayBoardFormat; day: str
           ))}
         </div>
       ) : error ? (
-        <p className="py-3 text-center text-xs text-red-400">Couldn&apos;t load today&apos;s board: {error}</p>
+        <p className="py-3 text-center text-xs text-danger">Couldn&apos;t load today&apos;s board: {error}</p>
       ) : rows.length === 0 ? (
         <p className="py-3 text-center text-xs text-ink-faint">No one yet today. Be the first on the board.</p>
       ) : (
@@ -129,7 +129,7 @@ function DayRow({ row, me }: { row: DayBoardRow; me: boolean }) {
         <span className="relative min-w-0 flex-1 truncate text-xs font-semibold text-ink">{row.name}</span>
         <span
           className={`relative w-24 shrink-0 truncate text-right font-num text-xs font-bold ${
-            row.place === null ? "text-red-400" : "text-violet-300"
+            row.place === null ? "text-danger" : "text-violet-300"
           }`}
         >
           {row.result}

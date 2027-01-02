@@ -141,7 +141,7 @@ export default function FriendsLeaderboard() {
                 </Link>
               )}
               <div className="ml-auto flex items-center gap-3 text-xs">
-                <span className="text-emerald-400 font-semibold">{s.wins}W</span>
+                <span className="text-success font-semibold">{s.wins}W</span>
                 <span className="text-ink-faint">{s.losses}L</span>
                 <span className="font-power font-bold text-accent">{s.avgRating.toFixed(1)}</span>
               </div>

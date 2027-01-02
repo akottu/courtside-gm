@@ -24,7 +24,7 @@ export default function PuzzleRatingNote({ attempt, signedIn, onSignIn }: Props)
   if (attempt.status === "idle" || attempt.status === "sending")
     return <p className="text-sm text-ink-faint">Rating your try…</p>;
   if (attempt.status === "failed")
-    return <p className="text-sm text-red-300">Couldn&apos;t rate this one: {attempt.error}.</p>;
+    return <p className="text-sm text-danger-soft">Couldn&apos;t rate this one: {attempt.error}.</p>;
   const o = attempt.outcome;
   if (!o.rated)
     return (
@@ -32,12 +32,12 @@ export default function PuzzleRatingNote({ attempt, signedIn, onSignIn }: Props)
         Only your first try at a puzzle is rated (your rating is {o.rating}). This one is rated {o.puzzleRating}.
       </p>
     );
-  const tone = o.result === 1 ? "text-emerald-400" : o.result === 0.5 ? "text-accent-soft" : "text-red-400";
+  const tone = o.result === 1 ? "text-success" : o.result === 0.5 ? "text-accent-soft" : "text-danger";
   return (
     <p className="text-sm text-ink-body">
       <span className={`font-extrabold ${tone}`}>{RESULT[o.result]}</span> against a puzzle rated {o.puzzleRating}. Your
       puzzle rating: <span className="font-black font-num text-ink">{o.rating}</span>{" "}
-      <span className={`font-bold font-num ${o.change >= 0 ? "text-emerald-400" : "text-red-400"}`}>
+      <span className={`font-bold font-num ${o.change >= 0 ? "text-success" : "text-danger"}`}>
         ({o.change >= 0 ? "+" : ""}
         {o.change})
       </span>

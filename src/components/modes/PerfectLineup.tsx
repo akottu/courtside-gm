@@ -57,13 +57,13 @@ export default function PerfectLineup({ title, breakdown, highlight = false }: P
       </div>
       <p className="px-1 text-xs text-ink-muted">
         Ratings after position <span className="font-bold font-power text-ink">{strength.toFixed(1)}</span> + chemistry{" "}
-        <span className={`font-bold font-num ${chemistry > 0 ? "text-emerald-400" : "text-ink-faint"}`}>
+        <span className={`font-bold font-num ${chemistry > 0 ? "text-success" : "text-ink-faint"}`}>
           {chemistry.toFixed(1)}
         </span>{" "}
         = <span className="font-black font-power text-ink">{score.toFixed(1)}</span>
       </p>
       {groups.length > 0 ? (
-        <ul className="flex flex-col gap-0.5 px-1 text-xs text-emerald-400">
+        <ul className="flex flex-col gap-0.5 px-1 text-xs text-success">
           {groups.map((g) => (
             <li key={g.team}>
               {g.team}: {g.names.join(" + ")}, +{g.bonus} each

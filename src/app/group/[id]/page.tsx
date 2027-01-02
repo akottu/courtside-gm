@@ -83,7 +83,7 @@ function RatingMove({ member }: { member?: GroupMemberRow }) {
           {after - change} → <span className="text-ink-soft">{after}</span>{" "}
         </>
       )}
-      <span className={change > 0 ? "text-emerald-400" : change < 0 ? "text-red-400" : "text-ink-muted"}>
+      <span className={change > 0 ? "text-success" : change < 0 ? "text-danger" : "text-ink-muted"}>
         {change > 0 ? "+" : ""}
         {change}
       </span>
@@ -360,7 +360,7 @@ function GroupPageInner({
             >
               {guestJoining ? "Joining…" : needsCode ? "Rejoin" : "Join as Guest"}
             </button>
-            {guestError && <p className="text-xs text-red-400">{guestError}</p>}
+            {guestError && <p className="text-xs text-danger">{guestError}</p>}
           </div>
 
           {/* Divider */}
@@ -403,7 +403,7 @@ function GroupPageInner({
   const isMember = members.some((m) => m.user_id === effectiveUserId);
   const invitedMe = waitingInvites(invitesOf(match.invited)).some((i) => i.id === effectiveUserId);
   const isHost = user ? match.host_id === user.id : false;
-  const errorLine = actionError && <p className="text-center text-sm text-red-400">{actionError}</p>;
+  const errorLine = actionError && <p className="text-center text-sm text-danger">{actionError}</p>;
 
   const def = groupModeDef(match.mode);
   const gauntlet = def.kind === "elimination";
@@ -536,7 +536,7 @@ function GroupPageInner({
                         <button
                           onClick={() => void act({ op: "kick", id: match.id, userId: m.user_id })}
                           disabled={busy}
-                          className="text-3xs font-semibold text-red-400/70 hover:text-red-400 transition"
+                          className="text-3xs font-semibold text-danger/70 hover:text-danger transition"
                         >
                           kick
                         </button>
@@ -686,7 +686,7 @@ function GroupPageInner({
               key={m.user_id}
               className={`rounded-full border px-2.5 py-1 text-2xs font-semibold ${
                 m.submitted || m.cpu
-                  ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+                  ? "border-success-line/40 bg-success-fill/10 text-success-soft"
                   : "border-line text-ink-faint"
               }`}
             >
@@ -807,7 +807,7 @@ function GroupPageInner({
           <span
             key={m.user_id}
             className={`rounded-full border px-2.5 py-1 text-2xs font-semibold ${
-              m.submitted ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300" : "border-line text-ink-faint"
+              m.submitted ? "border-success-line/40 bg-success-fill/10 text-success-soft" : "border-line text-ink-faint"
             }`}
           >
             {m.submitted ? (
@@ -827,8 +827,8 @@ function GroupPageInner({
 
       {me?.submitted && !adjusting ? (
         <div className="flex flex-col items-center gap-3">
-          <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-5 py-4 text-center">
-            <p className="text-sm font-semibold text-emerald-300">Your list is locked in!</p>
+          <div className="rounded-xl border border-success-line/30 bg-success-fill/5 px-5 py-4 text-center">
+            <p className="text-sm font-semibold text-success-soft">Your list is locked in!</p>
             <p className="mt-1 text-xs text-ink-faint">
               {myList
                 ? `$${myList.filter((b) => !b.passed).reduce((s, b) => s + b.amount, 0)} across ${myList.filter((b) => !b.passed).length} players`
@@ -1233,7 +1233,7 @@ function GroupResultsView({
                             {" "}
                             <Icon name="arrow_forward" />{" "}
                           </span>
-                          <span className={final > base ? "text-emerald-400" : "text-red-400"}>{final.toFixed(1)}</span>
+                          <span className={final > base ? "text-success" : "text-danger"}>{final.toFixed(1)}</span>
                         </>
                       )}
                     </Eyebrow>
@@ -1269,7 +1269,7 @@ function GroupResultsView({
         onRunItBack={rerun.run}
         disabled={rerun.busy}
       />
-      {rerun.error && <p className="mt-2 text-center text-sm text-red-400">{rerun.error}</p>}
+      {rerun.error && <p className="mt-2 text-center text-sm text-danger">{rerun.error}</p>}
     </Shell>
   );
 }

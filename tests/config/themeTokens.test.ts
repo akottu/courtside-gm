@@ -77,6 +77,29 @@ test("the accent tokens' dark values are the brand (amber) steps the classes the
   for (const [name, hex] of Object.entries(steps)) assert.equal(dark.get(name), hex, name);
 });
 
+test("the status tokens' dark values are the red and emerald steps the classes they replaced used", () => {
+  const steps: Record<string, string> = {
+    "danger-soft": "#fca5a5",
+    danger: "#f87171",
+    "danger-fill-bright": "#f87171",
+    "danger-fill": "#ef4444",
+    "danger-wash-strong": "#7f1d1d",
+    "danger-wash": "#450a0a",
+    "danger-line-bright": "#f87171",
+    "danger-line": "#ef4444",
+    "danger-line-deep": "#7f1d1d",
+    "success-soft": "#6ee7b7",
+    success: "#34d399",
+    "success-fill-bright": "#34d399",
+    "success-fill": "#10b981",
+    "success-wash": "#022c22",
+    "success-line-bright": "#34d399",
+    "success-line": "#10b981",
+    "success-line-deep": "#064e3b",
+  };
+  for (const [name, hex] of Object.entries(steps)) assert.equal(dark.get(name), hex, name);
+});
+
 test("the mode kinds' dark values are KIND_COLORS, so a name and its icon match", () => {
   const byToken = { "kind-1v1": "1v1", "kind-solo": "Solo", "kind-group": "Group", "kind-puzzle": "Puzzle" } as const;
   for (const [token, kind] of Object.entries(byToken)) assert.equal(dark.get(token), KIND_COLORS[kind], token);

@@ -40,7 +40,7 @@ function LeaderboardRow({ row, rank, isMe }: { row: LBRow; rank: number; isMe: b
           {row.gm_title && <GmTitle title={row.gm_title} />}
         </span>
         <span
-          className={`shrink-0 font-num text-sm font-bold ${row.net_wins > 0 ? "text-accent" : row.net_wins === 0 ? "text-ink-muted" : "text-red-400"}`}
+          className={`shrink-0 font-num text-sm font-bold ${row.net_wins > 0 ? "text-accent" : row.net_wins === 0 ? "text-ink-muted" : "text-danger"}`}
         >
           {row.net_wins > 0 ? "+" : ""}
           {row.net_wins}

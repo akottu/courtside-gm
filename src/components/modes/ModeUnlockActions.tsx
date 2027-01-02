@@ -93,7 +93,7 @@ export default function ModeUnlockActions({
           You have {coins.toLocaleString()} coins; {(status.cost - coins).toLocaleString()} to go.
         </p>
       )}
-      {error && <p className="text-2xs text-red-400">{error}</p>}
+      {error && <p className="text-2xs text-danger">{error}</p>}
     </div>
   );
 }

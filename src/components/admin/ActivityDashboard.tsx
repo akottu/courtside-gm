@@ -89,7 +89,7 @@ export default function ActivityDashboard() {
         {!feed.loading && !feed.error && feed.games.length === 0 && user && (
           <p className="py-6 text-sm text-ink-muted">No games for these filters.</p>
         )}
-        {feed.error && <p className="py-4 text-sm text-red-400">{feed.error}</p>}
+        {feed.error && <p className="py-4 text-sm text-danger">{feed.error}</p>}
       </section>
 
       {feed.hasMore && (

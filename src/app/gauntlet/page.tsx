@@ -284,7 +284,7 @@ function RunLog({ results }: { results: RoundResult[] }) {
           <PoolLabel id={r.poolId} className="min-w-0 flex-1" />
           <span className="w-[84px] text-ink-muted">{r.tierName}</span>
           <span
-            className={`w-10 text-right font-num font-bold ${r.series.winner === "user" ? "text-green-300" : "text-red-300"}`}
+            className={`w-10 text-right font-num font-bold ${r.series.winner === "user" ? "text-green-300" : "text-danger-soft"}`}
           >
             {r.series.userWins}-{r.series.cpuWins}
           </span>

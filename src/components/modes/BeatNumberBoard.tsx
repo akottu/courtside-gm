@@ -44,7 +44,7 @@ export default function BeatNumberBoard({
           <span className="font-black font-power text-ink">{puzzle.targetScore.toFixed(1)}</span>
           {/* Days before the score decided it (dice did) make no such promise. */}
           {full && scoreDecides(puzzle.id) && (
-            <span className={`ml-2 text-xs font-bold ${ahead ? "text-emerald-300" : "text-ink-muted"}`}>
+            <span className={`ml-2 text-xs font-bold ${ahead ? "text-success-soft" : "text-ink-muted"}`}>
               {ahead ? "· better: wins" : "· not better yet"}
             </span>
           )}

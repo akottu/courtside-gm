@@ -42,7 +42,7 @@ export default function ChooseGmName() {
           onKeyDown={(e) => e.key === "Enter" && void save()}
           className="rounded-lg border border-line-strong bg-panel-deep px-3 py-2 text-sm text-ink focus:border-accent-line focus:outline-none"
         />
-        {error && <p className="text-xs text-red-400">{error}</p>}
+        {error && <p className="text-xs text-danger">{error}</p>}
         <div className="flex justify-end gap-3">
           <button onClick={dismissTakenName} className="text-sm text-ink-muted hover:text-ink-soft">
             Later

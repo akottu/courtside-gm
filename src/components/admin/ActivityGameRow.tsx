@@ -98,7 +98,7 @@ function Result({ game }: { game: ActivityGame }) {
   return (
     <>
       <span
-        className={`font-num text-sm font-bold ${game.won === null ? "text-ink-soft" : game.won ? "text-emerald-400" : "text-red-400"}`}
+        className={`font-num text-sm font-bold ${game.won === null ? "text-ink-soft" : game.won ? "text-success" : "text-danger"}`}
       >
         {game.won === null ? "" : game.won ? "W " : "L "}
         {game.score}

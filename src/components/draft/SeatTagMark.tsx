@@ -49,7 +49,7 @@ function Move({ change }: { change: number }) {
   const up = change > 0;
   const n = Math.abs(change);
   return (
-    <span className={`flex items-center ${up ? "text-emerald-400" : "text-red-400"}`}>
+    <span className={`flex items-center ${up ? "text-success" : "text-danger"}`}>
       <svg viewBox="0 0 6 6" aria-hidden className="h-[0.45em] w-[0.45em] shrink-0">
         <path d={up ? "M3 0 6 6H0z" : "M0 0h6L3 6z"} fill="currentColor" />
       </svg>
@@ -92,7 +92,11 @@ function markOf(tag: SeatTag): [React.ReactNode, string, string?] {
     case "trait": {
       const def = traitDef(tag.trait);
       return [
-        <EmojiIcon key="t" emoji={def?.emoji ?? "✨"} className={tag.buff ? "text-emerald-300" : "text-red-300"} />,
+        <EmojiIcon
+          key="t"
+          emoji={def?.emoji ?? "✨"}
+          className={tag.buff ? "text-success-soft" : "text-danger-soft"}
+        />,
         def ? `X-Factor: ${def.name}` : "X-Factor",
         def?.text,
       ];
@@ -104,7 +108,7 @@ function markOf(tag: SeatTag): [React.ReactNode, string, string?] {
         "His rating has moved with the market since you bought him.",
       ];
     case "stolen":
-      return [icon("domino_mask", "text-emerald-300"), "Stolen", "You took him off the other side."];
+      return [icon("domino_mask", "text-success-soft"), "Stolen", "You took him off the other side."];
     case "handed":
       return [
         icon("swap_horiz", "text-ink-body"),
@@ -116,7 +120,7 @@ function markOf(tag: SeatTag): [React.ReactNode, string, string?] {
     case "nominated":
       return [icon("campaign", "text-sky-300"), "Nominated", "You put him up for bidding."];
     case "taxed":
-      return [icon("receipt_long", "text-red-300"), "Luxury tax", "Signed over the soft cap, so he cost extra."];
+      return [icon("receipt_long", "text-danger-soft"), "Luxury tax", "Signed over the soft cap, so he cost extra."];
     case "waited":
       return [
         icon("hourglass_bottom", "text-sky-300"),
@@ -137,7 +141,7 @@ function markOf(tag: SeatTag): [React.ReactNode, string, string?] {
       ];
     case "locker":
       return [
-        icon(LOCKER_ICONS[tag.bonus], tag.bonus === "cooks" ? "text-red-300" : "text-emerald-300"),
+        icon(LOCKER_ICONS[tag.bonus], tag.bonus === "cooks" ? "text-danger-soft" : "text-success-soft"),
         LOCKER_TITLES[tag.bonus],
         tag.bonus === "cooks"
           ? `A Locker Room penalty: one star rated ${LOCKER.STAR_RATING}+ too many.`
@@ -146,6 +150,6 @@ function markOf(tag: SeatTag): [React.ReactNode, string, string?] {
     case "coin-flip":
       return [<Coin key="c" />, "Coin flip", "Tied bids: he was won on a coin flip."];
     case "free":
-      return [icon("redeem", "text-emerald-300"), "Free", "Handed over at no cost once the other roster was full."];
+      return [icon("redeem", "text-success-soft"), "Free", "Handed over at no cost once the other roster was full."];
   }
 }

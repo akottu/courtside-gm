@@ -19,9 +19,7 @@ export default function MarketQuote({ draft, player }: { draft: DraftState; play
         <span className="text-ink-faint">Open</span> <span className="font-rating text-ink-body">{open}</span>{" "}
         <span className="text-ink-faint">Now</span>{" "}
         <span className="font-rating font-bold text-ink">{player.rating}</span>{" "}
-        <span
-          className={`font-rating ${change > 0 ? "text-emerald-400" : change < 0 ? "text-red-400" : "text-ink-faint"}`}
-        >
+        <span className={`font-rating ${change > 0 ? "text-success" : change < 0 ? "text-danger" : "text-ink-faint"}`}>
           {change > 0 ? `+${change}` : change < 0 ? `−${-change}` : "±0"}
         </span>
       </div>
@@ -31,7 +29,7 @@ export default function MarketQuote({ draft, player }: { draft: DraftState; play
         <Sparkline path={ratingByRound(draft, player.id)} />
       )}
       <span
-        className={`font-semibold ${trend === 1 ? "text-emerald-400" : "text-red-400"}`}
+        className={`font-semibold ${trend === 1 ? "text-success" : "text-danger"}`}
         title={`His next move goes this way ${PCT}% of the time`}
       >
         <Icon name={trend === 1 ? "trending_up" : "trending_down"} /> {trend === 1 ? "Up" : "Down"}

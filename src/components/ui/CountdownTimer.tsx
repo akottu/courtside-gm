@@ -38,7 +38,7 @@ export default function CountdownTimer({ seconds, onExpire, label }: CountdownTi
       <div
         className={`rounded-full border-2 px-4 py-1 font-bignum text-2xl font-black tabular-nums transition-colors duration-200 ${
           urgent
-            ? "animate-pulse border-red-500 bg-red-500/15 text-red-400"
+            ? "animate-pulse border-danger-line bg-danger-fill/15 text-danger"
             : "border-accent-line/50 bg-accent-fill/10 text-accent-soft"
         }`}
       >

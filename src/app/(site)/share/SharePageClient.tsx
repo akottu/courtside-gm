@@ -66,7 +66,7 @@ export default function SharePageClient({ params }: Props) {
           <Eyebrow className="text-accent">
             {catLabel} &middot; vs {opponent}
           </Eyebrow>
-          <p className={`mt-2 text-4xl font-title font-extrabold ${won ? "text-emerald-400" : "text-red-400"}`}>
+          <p className={`mt-2 text-4xl font-title font-extrabold ${won ? "text-success" : "text-danger"}`}>
             {won ? "Won" : "Lost"} {score}
           </p>
           {lineup.length > 0 && (

@@ -46,7 +46,7 @@ export default function AnalyticsDashboard() {
       <AdminTabs />
       <AudienceFilter value={who} onChange={setWho} />
       {!loading && !user && <p className="text-ink-muted">Sign in with the admin account to see this.</p>}
-      {state.status === "failed" && <p className="text-red-400">{state.error}</p>}
+      {state.status === "failed" && <p className="text-danger">{state.error}</p>}
       {user && state.status === "loading" && (
         <div className="flex flex-col gap-3" aria-busy>
           <div className={`${card} h-24 animate-pulse`} />

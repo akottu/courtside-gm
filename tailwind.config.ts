@@ -42,6 +42,39 @@ const NEUTRAL_TOKENS = {
   },
 };
 
+/**
+ * Status colours as tokens (kit/theme.css), by use, each beside its hue in the palette and in that hue's step order:
+ * `danger` (red: losses, errors, leaving) and `success` (emerald: wins, gains, done). Text `text-danger` (400;
+ * `-soft` 300), fills `bg-danger-fill` (500; `-fill-bright` 400, `-wash` 950, `-wash-strong` 900), borders
+ * `border-danger-line` (500; `-line-bright` 400, `-line-deep` 900); the same for success.
+ */
+const DANGER_TOKENS = {
+  danger: {
+    soft: token("danger-soft"),
+    DEFAULT: token("danger"),
+    "fill-bright": token("danger-fill-bright"),
+    fill: token("danger-fill"),
+    "wash-strong": token("danger-wash-strong"),
+    wash: token("danger-wash"),
+    "line-bright": token("danger-line-bright"),
+    line: token("danger-line"),
+    "line-deep": token("danger-line-deep"),
+  },
+};
+
+const SUCCESS_TOKENS = {
+  success: {
+    soft: token("success-soft"),
+    DEFAULT: token("success"),
+    "fill-bright": token("success-fill-bright"),
+    fill: token("success-fill"),
+    wash: token("success-wash"),
+    "line-bright": token("success-line-bright"),
+    line: token("success-line"),
+    "line-deep": token("success-line-deep"),
+  },
+};
+
 const config: Config = {
   content: [
     // Everything under src/: hooks and contexts render class names too.
@@ -62,12 +95,14 @@ const config: Config = {
       ...NEUTRAL_TOKENS,
       stone: colors.stone,
       red: colors.red,
+      ...DANGER_TOKENS,
       orange: colors.orange,
       amber: colors.amber,
       yellow: colors.yellow,
       lime: colors.lime,
       green: colors.green,
       emerald: colors.emerald,
+      ...SUCCESS_TOKENS,
       teal: colors.teal,
       cyan: colors.cyan,
       sky: colors.sky,

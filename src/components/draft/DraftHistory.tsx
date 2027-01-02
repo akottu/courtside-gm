@@ -28,7 +28,7 @@ function BidBadge({ amount, passed, dropped }: { amount?: number; passed?: boole
     return (
       <span
         title={`Listed $${dropped}, but couldn't afford it by then`}
-        className="rounded-full bg-red-900/40 px-1.5 py-0.5 text-xs text-red-400 line-through"
+        className="rounded-full bg-danger-wash-strong/40 px-1.5 py-0.5 text-xs text-danger line-through"
       >
         ${dropped}
       </span>
@@ -54,7 +54,7 @@ function pickOutcome(entry: HistoryEntry, opp: string, self: string): { short: s
   return {
     short: mine ? "✓" : "✗",
     long: mine ? `✓ ${self === "You" ? "Yours" : `${self}'s`}` : `✗ ${opp}'s`,
-    cls: `font-semibold ${mine ? "text-green-400" : "text-red-400"}`,
+    cls: `font-semibold ${mine ? "text-green-400" : "text-danger"}`,
   };
 }
 
@@ -72,7 +72,7 @@ function outcome(entry: HistoryEntry, opp: string, self: string): { short: strin
     return {
       short: "🪙",
       long: `🪙 Flip → ${won ? self : opp}`,
-      cls: `font-semibold ${won ? "text-green-400" : "text-red-400"}`,
+      cls: `font-semibold ${won ? "text-green-400" : "text-danger"}`,
     };
   }
   // Mulligan: this sale was called off and he went straight back up (his next row is the real sale).
@@ -90,7 +90,7 @@ function outcome(entry: HistoryEntry, opp: string, self: string): { short: strin
     return {
       short: "✋",
       long: `✋ Stolen → ${mine ? self : opp}`,
-      cls: `font-semibold ${mine ? "text-green-400" : "text-red-400"}`,
+      cls: `font-semibold ${mine ? "text-green-400" : "text-danger"}`,
     };
   }
   if (entry.tie) return { short: "↩", long: "↩ Re-queued", cls: "text-yellow-500" };
@@ -100,7 +100,7 @@ function outcome(entry: HistoryEntry, opp: string, self: string): { short: strin
       long: `✓ ${self === "You" ? "You win" : `${self} wins`}`,
       cls: "font-semibold text-green-400",
     };
-  if (entry.winner === "cpu") return { short: "✗", long: `✗ ${opp} wins`, cls: "font-semibold text-red-400" };
+  if (entry.winner === "cpu") return { short: "✗", long: `✗ ${opp} wins`, cls: "font-semibold text-danger" };
   return { short: "—", long: "—", cls: "text-ink-faint" };
 }
 
@@ -174,7 +174,7 @@ export default function DraftHistory({
                       : entry.winner === "user"
                         ? "border border-green-900/30 bg-green-950/20"
                         : entry.winner === "cpu"
-                          ? "border border-red-900/30 bg-red-950/20"
+                          ? "border border-danger-line-deep/30 bg-danger-wash/20"
                           : entry.tie
                             ? "border border-yellow-900/30 bg-yellow-950/20"
                             : "bg-panel-raised/30"

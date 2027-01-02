@@ -18,7 +18,7 @@ export default function LuxuryTaxMeter({ draft, opponent = "CPU" }: { draft: Dra
         <span>
           <Icon name="diamond" /> Spent <span className="font-money font-bold text-ink">${spent}</span>
         </span>
-        <span className={over > 0 ? "text-red-300" : "text-ink-muted"}>
+        <span className={over > 0 ? "text-danger-soft" : "text-ink-muted"}>
           {over > 0 ? `Over by $${over} · −${tax.toFixed(1)}` : `$${LUX_SOFT_CAP - spent} before the tax`}
         </span>
         <span className="text-ink-muted">

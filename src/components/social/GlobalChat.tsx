@@ -247,7 +247,7 @@ export default function GlobalChat() {
       >
         <Icon name={open ? "close" : "chat"} />
         {!open && unread > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-3xs font-bold text-ink">
+          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-danger-fill px-1 text-3xs font-bold text-ink">
             {unread > 9 ? "9+" : unread}
           </span>
         )}

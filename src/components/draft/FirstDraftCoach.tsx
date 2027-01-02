@@ -7,8 +7,8 @@ import type { DraftState } from "@/domain/draft/draft";
 
 const TONE: Record<CoachLine["tone"], { box: string; title: string }> = {
   start: { box: "border-accent-line/40 bg-accent-fill/10", title: "text-accent" },
-  won: { box: "border-emerald-500/40 bg-emerald-500/10", title: "text-emerald-400" },
-  lost: { box: "border-red-500/40 bg-red-500/10", title: "text-red-300" },
+  won: { box: "border-success-line/40 bg-success-fill/10", title: "text-success" },
+  lost: { box: "border-danger-line/40 bg-danger-fill/10", title: "text-danger-soft" },
   even: { box: "border-line-strong bg-panel", title: "text-ink-body" },
   place: { box: "border-sky-500/40 bg-sky-500/10", title: "text-sky-300" },
 };

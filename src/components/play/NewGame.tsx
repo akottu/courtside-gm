@@ -297,7 +297,7 @@ export default function NewGame() {
           <div className="min-w-0">
             <p className="truncate text-[15px] font-bold text-ink">{summary}</p>
             {(online.error ?? startError) && (
-              <p className="text-xs font-semibold text-red-400">{online.error ?? startError}</p>
+              <p className="text-xs font-semibold text-danger">{online.error ?? startError}</p>
             )}
           </div>
           <button
