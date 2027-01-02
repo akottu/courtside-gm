@@ -87,12 +87,17 @@ function runTests(cwd: string, files: string[], env: Record<string, string>, lim
     const child = spawn(
       join(cwd, TSX),
       ["--conditions=react-server", "--test", "--experimental-test-isolation=none", "--test-reporter=dot", ...files],
-      { cwd, env: { ...process.env, NODE_NO_WARNINGS: "1", ...env }, stdio: "ignore" },
+      // Its own process group, so a timeout kills tsx's test process too (killing tsx alone left it running).
+      { cwd, env: { ...process.env, NODE_NO_WARNINGS: "1", ...env }, stdio: "ignore", detached: true },
     );
     let timedOut = false;
     const timer = setTimeout(() => {
       timedOut = true;
-      child.kill("SIGKILL");
+      try {
+        process.kill(-child.pid!, "SIGKILL");
+      } catch {
+        // Already gone: the group ended between the timer and the kill.
+      }
     }, limitMs);
     child.on("close", (code) => {
       clearTimeout(timer);
@@ -251,7 +256,8 @@ void (async () => {
       stored.measures[name]?.floor,
     );
     console.log(describe(v));
-    const next = v.status === "worse" ? v.limit : v.next;
+    // Only an improvement moves the floor (as ratchet.ts's ratchetLimits).
+    const next = v.status === "better" ? v.next : v.limit;
     stored.measures[name] = {
       floor: next,
       baseline: stored.measures[name]?.baseline ?? next,
