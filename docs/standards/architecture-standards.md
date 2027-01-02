@@ -165,8 +165,8 @@ Every fact lives in exactly one place and everything else imports it: a game num
 ## 8. Sharing behaviour: composition and interfaces
 
 - **No class inheritance.** `extends` is only for `Error` subclasses (`HttpError`, `MatchRuleError`). Components, hooks and domain code share behaviour by composition: a component takes `children` or named slots, a hook calls other hooks, a function takes the pieces it needs as arguments.
-- **A family of variants is an interface in `domain/`** with one implementation per variant and a registry from id to implementation. `MODE_CATALOG` (`domain/modes/catalog.ts`) is the model: each mode describes itself there, and screens list modes from it rather than naming them.
-- **Callers depend on the interface, not the variant.** No `if (mode === "blacktop")` outside that mode's own files: the difference becomes a field or a function on the interface. The count is measured (`modeBranches`, section 10; 265 on 2027-01-02; `npm run measures -- --code --files` lists them by file) and may only go down.
+- **A family of variants is an interface in `domain/`** with one implementation per variant and a registry from id to implementation. `MODE_CATALOG` (`domain/modes/catalog.ts`) is the model: each mode describes itself there, and screens list modes from it rather than naming them. `MODE_ENGINES` (`domain/modes/modeEngines.ts`) does the same for how a rated mode runs: its deal, budgets, start, strength and series, typed so a mode without an entry doesn't compile.
+- **Callers depend on the interface, not the variant.** No `if (mode === "blacktop")` outside that mode's own files: the difference becomes a field or a function on the interface. The count is measured (`modeBranches`, section 10; `npm run measures -- --code --files` lists them by file) and may only go down.
 - **Adding a variant** (a mode now, a sport later) means implementing the interface and registering it, with no edits to the screens that use it.
 
 ## 9. Every folder explains itself
@@ -184,7 +184,7 @@ Each one is measured and has a floor or a ceiling in [`measures.json`](../../mea
 |---|---|---|---|
 | Coverage per layer: files a test reaches, lines, branches, functions (`coverage.<layer>.*`) | floor | `npm run test:coverage`: the tests with V8's coverage, over every file in `src/` (below) | floors: domain 100 / 97.8 / 88.1 / 95.8; all of `src/` 24.2 / 38.1 / 29.4 / 44.1; components 3.2 / 0.6 / 0.2 / 0.4; hooks 2.6 / 0.8 / 0.3 / 1.8 |
 | Actions in the test inventory missing a tested path (`inventory.actionsMissingAPath`) | ceiling | the summary of `tests/INVENTORY.md` (testing-standards §7) | 115 of 1,211 |
-| Mode branches outside a mode's files (`modeBranches`) | ceiling | a `===`/`!==`/`case` on a name ending in `mode`/`Mode`/`modeId` against a string, outside that mode's own files (section 8) | 265 |
+| Mode branches outside a mode's files (`modeBranches`) | ceiling | a `===`/`!==`/`case` on a name ending in `mode`/`Mode`/`modeId` (or a mode's `.id`) against a string, outside that mode's own files (section 8) | 265; 311 once a mode's `.id` counted too (2027-01-02) |
 | Components over 250 lines, pages over 300, files over 400 (`size.*`) | ceiling | line counts (react-standards §1, coding-standards §4) | 16, 12, 46 |
 | Duplication: clones and % of lines (`duplication.*`) | ceiling | jscpd 4 with `.jscpd.json` (TypeScript in `src/`, generated files left out) | 237 clones, 3.01% of lines (ceiling 3.1) |
 | Layer exceptions in `.eslintrc.json` (`lint.layerExceptions`) and `eslint-disable` comments (`lint.disableComments`) | ceiling | files named one by one in an override; comments in `src/` | 30; 20 |

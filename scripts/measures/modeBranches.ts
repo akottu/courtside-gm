@@ -9,7 +9,10 @@ const MODE_NAME = /(^|[a-z])(mode|Mode)(Id)?$/;
 function namesAMode(node: ts.Expression): boolean {
   const inner = ts.isParenthesizedExpression(node) ? node.expression : node;
   if (ts.isIdentifier(inner)) return MODE_NAME.test(inner.text);
-  if (ts.isPropertyAccessExpression(inner)) return MODE_NAME.test(inner.name.text);
+  if (ts.isPropertyAccessExpression(inner))
+    // `game.mode`, or a mode's id (`mode.id`, `gameMode(x).id`).
+    return MODE_NAME.test(inner.name.text) || (inner.name.text === "id" && namesAMode(inner.expression));
+  if (ts.isCallExpression(inner) && ts.isIdentifier(inner.expression)) return MODE_NAME.test(inner.expression.text);
   if (ts.isElementAccessExpression(inner) && ts.isStringLiteral(inner.argumentExpression))
     return MODE_NAME.test(inner.argumentExpression.text);
   return false;

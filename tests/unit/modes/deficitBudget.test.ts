@@ -1,7 +1,7 @@
 /** deficitBudget: the short side's budget in a Deficit game, drawn from the match seed. */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { deficitBudget } from "@/domain/modes/modes";
+import { deficitBudget } from "@/domain/modes/deficit";
 import { withSeed } from "@/domain/rng";
 import { seeds } from "../../helpers/draft";
 

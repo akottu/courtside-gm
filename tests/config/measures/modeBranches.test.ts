@@ -42,3 +42,8 @@ test("a branch is reported with its line", () => {
   const [branch] = modeBranchesIn("src/hooks/useX.ts", `const a = 1;\n\nif (mode === "downhill") {}`);
   assert.deepEqual(branch, { path: "src/hooks/useX.ts", line: 3, mode: "downhill" });
 });
+
+test('a comparison of a mode\'s id counts too: `mode.id === "blacktop"`, `gameMode(x).id !== "full-gm"`', () => {
+  const code = `if (mode.id === "blacktop") {} if (gameMode(x).id !== "full-gm") {} if (player.id === "blacktop") {}`;
+  assert.deepEqual(modes("src/server/matchServer.ts", code), ["blacktop", "full-gm"]);
+});

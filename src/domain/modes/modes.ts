@@ -9,29 +9,20 @@
  * rated too, by where each person finishes among the people in the group
  * (src/domain/pvp/groupRatings); RATING_BOARDS lists all seven.
  */
-import { freshSteals } from "./steal";
-import { oneManAdjust, oneManStrength } from "./oneManShow";
-import { SNAKE_POOL_SIZE, snakeBoard, startSnakeDraft } from "./snakeDraft";
-import { freshMulligans } from "./mulligan";
-import { startCutDraft } from "./cutAndChoose";
-import { withMarket } from "./stockMarket";
-import { startTagging } from "./franchiseTag";
-import { startPickAuction } from "./pickAuction";
-import { LUX_HARD_CAP, LUX_SOFT_CAP, luxuryTax, luxuryTaxes, spentOn } from "./luxuryTax";
-import { blacktopTeamStrength, BLACKTOP_BUDGET, BLACKTOP_POOL_SIZE, simulateBlacktopSeries } from "./blacktop";
-import { chemistryBoost } from "@/domain/draft/chemistry";
-import { createModeDraft, startNomination, type DraftState } from "@/domain/draft/draft";
+import { SNAKE_POOL_SIZE } from "./snakeDraft";
+import { LUX_HARD_CAP } from "./luxuryTax";
+import { BLACKTOP_BUDGET, BLACKTOP_POOL_SIZE } from "./blacktop";
+import { createModeDraft, type DraftState } from "@/domain/draft/draft";
 import type { DraftRulesId } from "@/domain/draft/draftRules";
-import { facilityFor, GM_BUDGET, GM_POOL_SIZE, gmTeamStrength, simulateGmSeries } from "./fullGm";
-import { drawPool, getPool } from "@/domain/players/pools";
+import { GM_BUDGET, GM_POOL_SIZE } from "./fullGm";
+import { drawPool } from "@/domain/players/pools";
 import type { CpuDifficulty } from "@/domain/cpu/cpu";
-import { random } from "@/domain/rng";
-import { createPackageDraft, expandPackageRoster, PACKAGE_PAIRS } from "./packageDeal";
-import { createGiveTakeDraft, GIVE_TAKE_PAIRS } from "./giveAndTake";
-import { lockerRoomAdjust, lockerRoomBonuses, ownBonus } from "./lockerRoom";
+import { PACKAGE_PAIRS } from "./packageDeal";
+import { GIVE_TAKE_PAIRS } from "./giveAndTake";
+import { modeEngine, standardSeries, standardStrength } from "./modeEngines";
 import { withXFactor } from "./xfactor";
 import { xfactorSeries } from "./xfactorSeries";
-import { simulateSeries, teamStrength, type SeriesResult } from "@/domain/simulation/simulation";
+import type { SeriesResult } from "@/domain/simulation/simulation";
 import { STARTING_BUDGET, type Roster, type Side } from "@/domain/types";
 
 /**
@@ -485,90 +476,28 @@ export function gameMode(id: string | null | undefined): GameModeDef {
   return GAME_MODES.find((m) => m.id === id) ?? GAME_MODES[0];
 }
 
-/** Deficit: the short side's budget, $10–20 (seeded, so the server and replays agree). */
-export function deficitBudget(): number {
-  return 10 + Math.floor(random("deficit-budget") * 11);
-}
-
 /**
- * Rating handicap for Deficit, in rating points per dollar of budget gap.
- * The side with less money counts as this much weaker for every dollar it's
- * short, so the bigger the gap, the more the short side gains for a win (and
- * the less it loses), and the less the full side gains for beating it.
- * Simulated drafts between equal CPUs put each dollar at ~12–32 points for
- * sharp play (and near 0 for beginners, who waste the extra money anyway).
- */
-export const DEFICIT_ELO_PER_DOLLAR = 20;
-
-/**
- * A head-to-head draft for a mode. Must run inside the match seed. In
- * Deficit a coin flip picks the side that starts short.
+ * A head-to-head draft for a mode: the mode's deal, budgets and start on the shared draft (its MODE_ENGINES entry).
+ * Must run inside the match seed. `xfactor` is an old match's X-Factor setting, from before it was its own mode.
  */
 export function createMatchDraft(modeId: GameModeId, category: string, xfactor = false): DraftState {
   const mode = gameMode(modeId);
-  if (mode.id === "package-deal") {
-    // Pairs stand in for players (src/domain/modes/packageDeal); both GMs are people.
-    const draft = createPackageDraft(category, "starter");
-    return { ...draft, mode: mode.id, economyBudget: mode.budget, humans: ["user", "cpu"] };
-  }
-  if (mode.id === "give-and-take") {
-    // Pairs stand in for players here too (src/domain/modes/giveAndTake).
-    return { ...createGiveTakeDraft(category, "starter"), economyBudget: mode.budget, humans: ["user", "cpu"] };
-  }
-  const pool =
-    mode.id === "blacktop" || mode.id === "full-gm"
-      ? [...getPool(category)].sort(() => random("pvp-pool") - 0.5).slice(0, mode.poolSize)
-      : mode.id === "snake-draft"
-        ? snakeBoard(drawPool(category), getPool(category))
-        : drawPool(category);
-  let userBudget = mode.budget;
-  let cpuBudget = mode.budget;
-  if (mode.id === "deficit") {
-    const short = deficitBudget();
-    if (random("deficit-side") < 0.5) userBudget = short;
-    else cpuBudget = short;
-  }
+  const engine = modeEngine(mode.id);
+  if (engine.createDraft) return engine.createDraft(category, mode);
+  const budgets = engine.budgets?.(mode) ?? { user: mode.budget, cpu: mode.budget };
   const fresh = createModeDraft({
     category,
-    pool,
+    pool: engine.deal?.(category, mode) ?? drawPool(category),
     difficulty: "starter",
     rules: mode.rules,
-    userBudget,
-    cpuBudget,
+    userBudget: budgets.user,
+    cpuBudget: budgets.cpu,
     economyBudget: mode.budget,
     mode: mode.id,
   });
-  // Nomination: a coin flip decides who puts the first player up. Snake Draft: who picks first.
-  const draft =
-    mode.id === "nomination"
-      ? startNomination(fresh, random("nominate-first") < 0.5 ? "user" : "cpu")
-      : mode.id === "snake-draft"
-        ? startSnakeDraft(fresh, random("snake-first") < 0.5 ? "user" : "cpu")
-        : mode.id === "cut-and-choose"
-          ? startCutDraft(fresh, random("cut-first") < 0.5 ? "user" : "cpu")
-          : fresh;
-  const full: DraftState = {
-    ...draft,
-    humans: ["user", "cpu"],
-    ...(mode.id === "sunk-cost" ? { allPay: true } : {}),
-    ...(mode.id === "second-price" ? { secondPrice: true } : {}),
-    // Luxury Tax: $50 each to the hard cap, but the money that counts is the $25 soft cap.
-    ...(mode.id === "luxury-tax" ? { luxuryTax: true, economyBudget: LUX_SOFT_CAP } : {}),
-    ...(mode.id === "steal" ? { steal: freshSteals() } : {}),
-    ...(mode.id === "downhill" ? { downhill: { user: null, cpu: null } } : {}),
-    ...(mode.id === "one-man-show" ? { oneManShow: true } : {}),
-    ...(mode.id === "mulligan" ? { mulligan: freshMulligans() } : {}),
-    ...(mode.id === "locker-room" ? { lockerRoom: true } : {}),
-  };
-  // Stock Market: the market opens on the board as dealt (opening ratings, first arrows).
-  if (mode.id === "stock-market") return withMarket(full);
-  // Franchise Tag: both GMs tag a player before the bidding.
-  if (mode.id === "franchise-tag") return startTagging(full);
-  // Pick Auction: the edge (ties) starts with a coin flip.
-  if (mode.id === "pick-auction") return startPickAuction(full, random("pick-edge") < 0.5 ? "user" : "cpu");
-  // X-Factor: every pool player gets a trait. Its own mode since Nov 25 2026;
-  // `xfactor` is for matches from before, when it was a setting on any mode.
-  return xfactor || mode.id === "xfactor" ? withXFactor(full) : full;
+  const draft: DraftState = { ...fresh, humans: ["user", "cpu"] };
+  const started = engine.start?.(draft) ?? draft;
+  return xfactor && engine.takesXFactorSetting !== false ? withXFactor(started) : started;
 }
 
 /**
@@ -603,61 +532,20 @@ export function modeStrength(
   moneyLeft = 0,
   packages?: DraftState["packages"],
 ): number {
-  const mode = gameMode(modeId);
-  if (mode.id === "package-deal" && packages) {
-    const five = expandPackageRoster({ packages, category }, roster).roster;
-    return teamStrength(five) + chemistryBoost(five, category);
-  }
-  if (mode.id === "blacktop") return blacktopTeamStrength(roster, category);
-  if (mode.id === "full-gm") return gmTeamStrength(roster, category) + facilityFor(moneyLeft).bonus;
-  if (mode.id === "luxury-tax")
-    return teamStrength(roster) + chemistryBoost(roster, category) - luxuryTax(spentOn(roster));
-  if (mode.id === "one-man-show") return oneManStrength(roster) + chemistryBoost(roster, category);
-  // Locker Room: its own bonuses (an opposing anchor comes off in the series: lockerRoomAdjust).
-  if (mode.id === "locker-room")
-    return teamStrength(roster) + chemistryBoost(roster, category) + ownBonus(lockerRoomBonuses(roster, category));
-  return teamStrength(roster) + chemistryBoost(roster, category);
+  const engine = modeEngine(gameMode(modeId).id);
+  return engine.strength
+    ? engine.strength(roster, { category, moneyLeft, packages })
+    : standardStrength(roster, category);
 }
 
 /** The series for a finished draft, by the mode's own sim. Must run inside the match seed. */
 export function simulateMatchSeries(modeId: GameModeId, state: DraftState): SeriesResult {
   const mode = gameMode(modeId);
   if (state.xfactor) return xfactorSeries(state, `pvp-${mode.id}`);
-  if (mode.id === "blacktop") {
-    const bt = simulateBlacktopSeries(state.userRoster, state.cpuRoster, state.category, "pvp-bt");
-    // One game on a neutral court, in the shared series shape.
-    return { ...bt, games: bt.games.map((g) => ({ ...g, userHomeCourt: false })) };
-  }
-  if (mode.id === "full-gm") {
-    return simulateGmSeries(state.userRoster, state.cpuRoster, "pvp-gm", state.category, {
-      user: state.userBudget,
-      cpu: state.cpuBudget,
-    });
-  }
-  if (mode.id === "package-deal") {
-    // Each side's three pairs become its best five (its weakest fit cut), as against the CPU.
-    const user = expandPackageRoster(state, state.userRoster).roster;
-    const cpu = expandPackageRoster(state, state.cpuRoster).roster;
-    return simulateSeries(user, cpu, state.category, "pvp");
-  }
-  if (mode.id === "luxury-tax") {
-    const tax = luxuryTaxes(state);
-    return simulateSeries(state.userRoster, state.cpuRoster, state.category, "pvp", {
-      adjust: { user: -tax.user, cpu: -tax.cpu },
-    });
-  }
-  if (mode.id === "one-man-show") {
-    return simulateSeries(state.userRoster, state.cpuRoster, state.category, "pvp", { adjust: oneManAdjust(state) });
-  }
-  if (mode.id === "locker-room") {
-    return simulateSeries(state.userRoster, state.cpuRoster, state.category, "pvp", {
-      adjust: lockerRoomAdjust(state),
-    });
-  }
-  return simulateSeries(state.userRoster, state.cpuRoster, state.category, "pvp");
+  return modeEngine(mode.id).series?.(state) ?? standardSeries(state);
 }
 
-/** The game label in a series ("Game 3", or "The Game" for Blacktop's single game). */
+/** The game label in a series ("Game to 21" for Blacktop's single game). */
 export function seriesTitle(modeId: GameModeId): string {
-  return modeId === "blacktop" ? "Game to 21" : "7-Game Series";
+  return modeEngine(modeId).seriesTitle ?? "7-Game Series";
 }
